@@ -27,3 +27,10 @@ Welcome to the central archive. This space houses interactive worlds, real-time 
 <div class="pitch-container">
   <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vSf5D_2mLWRTT621cgRyGDIG0ncM8f-az_RPEOQa0dM47aLu5ko2mCqMU7iP2HHeg/pubembed?start=true&loop=true&delayms=3000" frameborder="0" width="100%" height="749" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
 </div>
+
+### Residential Architecture Breakdown
+
+#### 03 // Apartment Spatial Layout Technical Presentation
+<div class="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border: 1px solid #1e293b; border-radius: 4px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); margin-top: 1.5rem;">
+  <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vTe7D1cjF__H966IPhpEb1byZIWzFMi1AYW3Lfeu-jEtOvJuOT82jXMkzVti7OYSt0yhV71MJWvpVU1/pubembed?start=true&loop=true&delayms=3000" frameborder="0" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"></iframe>
+</div>
