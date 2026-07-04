@@ -17,45 +17,22 @@ Welcome to the central nexus. I am a 3D artist, animator, and motion designer sp
 </div>
 </div>
 
-<section class="portfolio-container">
+<section class="portfolio-container" style="margin-top: 4rem;">
 
-<h2 class="section-title">// 01 : 3D ENVIRONMENTS & MODELING</h2>
-<div class="portfolio-grid">
+<h2 class="section-title">// 01 : FEATURED ENVIRONMENT DESIGN</h2>
 
-<div class="project-card">
-<div class="sketchfab-embed-wrapper" style="width: 100%; height: 220px; overflow: hidden; border-bottom: 1px solid #1e293b;"> 
-<iframe title="Full House" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/81021050c8db47b2a14cb77da8cdf823/embed?ui_theme=dark&ui_hint=0" style="width: 100%; height: 100%; border: none;"></iframe> 
-</div>
-<div class="project-info">
-<h3>Full House Environment</h3>
-<p>Interactive 3D environmental design asset pipeline custom-modeled in Autodesk Maya. Explorable level layout demonstrating structural tracking, prop placement, and spatial scaling.</p>
-<p style="font-size: 11px; margin-top: 10px; font-family: monospace; color: var(--text-muted);">
-<a href="https://sketchfab.com/3d-models/full-house-81021050c8db47b2a14cb77da8cdf823" target="_blank" rel="nofollow" style="color: var(--neon-cyan); text-decoration: none;">View on Sketchfab →</a>
-</p>
-</div>
-</div>
+<div class="featured-project-showcase" style="background: rgba(10, 10, 12, 0.6); border: 1px solid #1e293b; border-radius: 6px; padding: 2rem; margin-top: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+  <h3 style="margin: 0 0 0.5rem 0; color: #fff; font-family: monospace; letter-spacing: 0.5px;">Apartment Spatial Layout — Technical Presentation</h3>
+  <p style="color: #a0a0a5; font-size: 0.95rem; margin-bottom: 2rem; line-height: 1.6;">A comprehensive demonstration of realistic residential level architecture, hard-surface asset continuity, and volumetric light testing. Designed and modeled natively inside Autodesk Maya to map production tracking constraints and uniform texel values.</p>
 
-<div class="project-card">
-<img src="/images/noen-scene.jpg" alt="Cyberpunk Scene Asset">
-<div class="project-info">
-<h3>Noen Environment Design</h3>
-<p>Scene layout and cinematic framing for our cyberpunk universe. Focused on world-building, structural prop placement, and post-production atmospheric depth.</p>
-</div>
-</div>
+  <div class="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border: 1px solid #334155; border-radius: 4px; background: #000;">
+    <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vTe7D1cjF__H966IPhpEb1byZIWzFMi1AYW3Lfeu-jEtOvJuOT82jXMkzVti7OYSt0yhV71MJWvpVU1/pubembed?start=true&loop=true&delayms=3000" frameborder="0" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"></iframe>
+  </div>
 
-</div>
-
-<h2 class="section-title">// 02 : MOTION & VISUAL DESIGN</h2>
-<div class="portfolio-grid">
-
-<div class="project-card">
-<img src="/images/storyboard.jpg" alt="Storyboard and Animation Layout">
-<div class="project-info">
-<h3>Multimedia Storyboarding & Pacing</h3>
-<p>Visual storytelling and sequence pacing layouts, focusing on microtiming, dramatic camera framing, and narrative data flow.</p>
-</div>
-</div>
-
+  <div style="margin-top: 1.5rem; display: flex; justify-content: flex-start; align-items: center; gap: 10px;">
+    <span style="font-family: monospace; font-size: 0.85rem; color: #64748b;">// PIPELINE ACTIONS:</span>
+    <a href="https://sketchfab.com/3d-models/full-house-81021050c8db47b2a14cb77da8cdf823" target="_blank" rel="nofollow" style="display: inline-block; font-family: monospace; font-size: 0.9rem; color: var(--neon-cyan); text-decoration: none; border: 1px solid var(--neon-cyan); padding: 0.4rem 1rem; border-radius: 4px; background: rgba(0, 255, 204, 0.02); transition: all 0.2s ease;">Launch Interactive Sketchfab 3D Viewport →</a>
+  </div>
 </div>
 
 </section>
