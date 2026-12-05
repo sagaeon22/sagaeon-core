@@ -31,10 +31,14 @@
   <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="{{ "assets/css/style.css" | relURL }}">
-  <link rel="stylesheet" href="{{ "assets/css/widgets.css" | relURL }}">
-  <script defer src="{{ "js/main.js" | relURL }}"></script>
-  <script defer src="{{ "js/widgets.js" | relURL }}"></script>
+  {{- $styleHash := substr (md5 (readFile "static/assets/css/style.css")) 0 8 -}}
+  {{- $widgetsCssHash := substr (md5 (readFile "static/assets/css/widgets.css")) 0 8 -}}
+  {{- $mainJsHash := substr (md5 (readFile "static/js/main.js")) 0 8 -}}
+  {{- $widgetsJsHash := substr (md5 (readFile "static/js/widgets.js")) 0 8 -}}
+  <link rel="stylesheet" href="{{ "assets/css/style.css" | relURL }}?v={{ $styleHash }}">
+  <link rel="stylesheet" href="{{ "assets/css/widgets.css" | relURL }}?v={{ $widgetsCssHash }}">
+  <script defer src="{{ "js/main.js" | relURL }}?v={{ $mainJsHash }}"></script>
+  <script defer src="{{ "js/widgets.js" | relURL }}?v={{ $widgetsJsHash }}"></script>
   {{- if and hugo.IsProduction .Site.Params.goatcounter }}
   <script data-goatcounter="https://{{ .Site.Params.goatcounter }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   {{- end }}
@@ -61,7 +65,7 @@
         <button type="button" class="ctrl-btn" data-lang-toggle aria-pressed="false" title="Switch language (English / Español)">EN / es</button>
         <div class="a11y-wrap">
           <button type="button" id="a11y-toggle" class="ctrl-btn" aria-controls="a11y-popover" aria-expanded="false" aria-pressed="false" aria-label="Accessibility options" title="Accessibility & Reading Options">A11Y</button>
-          <div id="a11y-popover" class="a11y-popover" role="region" aria-label="Accessibility options">
+          <div id="a11y-popover" class="a11y-popover" role="region" aria-label="Accessibility options" hidden>
             <p class="a11y-popover-title" data-en="// ACCESSIBILITY & INCLUSION" data-es="// ACCESIBILIDAD E INCLUSIÓN">// ACCESSIBILITY &amp; INCLUSION</p>
             <div class="a11y-row">
               <span data-en="High Contrast" data-es="Alto Contraste">High Contrast</span>
@@ -131,7 +135,7 @@
   <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Scroll to top" title="Back to top">↑</button>
 
   <!-- Command Palette (Ctrl+K / Cmd+K Quick-Launcher) -->
-  <div id="cmd-palette" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="SAGAEON Command Palette"
+  <div id="cmd-palette" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="SAGAEON Command Palette" hidden
        data-url-home="{{ "" | relURL }}"
        data-url-projects="{{ "projects/" | relURL }}"
        data-url-animation="{{ "animation/" | relURL }}"
@@ -158,7 +162,7 @@
   </div>
 
   <!-- Noen 2045 Secret Transmission Easter Egg Modal -->
-  <div id="noen-modal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Noen 2045 Intercepted Transmission">
+  <div id="noen-modal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Noen 2045 Intercepted Transmission" hidden>
     <div class="noen-dossier">
       <div class="noen-dossier-head">
         <span class="noen-badge">// DECRYPTED CASE FILE : SD-2045-ECHO</span>
@@ -183,7 +187,7 @@
        data-url-gamedev="{{ "gamedev/" | relURL }}"
        data-url-bio="{{ "bio/" | relURL }}"
        data-url-contact="{{ "contact/" | relURL }}">
-    <section id="echo-panel" class="echo-panel" role="dialog" aria-label="Ask Echo portfolio assistant">
+    <section id="echo-panel" class="echo-panel" role="dialog" aria-label="Ask Echo portfolio assistant" hidden>
       <div class="echo-header">
         <div class="echo-title-wrap">
           <span class="signal-dot" aria-hidden="true"></span>

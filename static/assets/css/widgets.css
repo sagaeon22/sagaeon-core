@@ -1,5 +1,9 @@
 /* SAGAEON Interactive Upgrades — Strictly inherits existing CSS variables & typography */
 
+[hidden] {
+  display: none !important;
+}
+
 /* Header Utility Controls & Responsive Mobile Nav */
 .header-right {
   display: flex;

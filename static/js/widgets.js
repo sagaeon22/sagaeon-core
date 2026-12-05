@@ -352,6 +352,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let booted = false;
     function setEchoOpen(open) {
+      echoPanel.hidden = !open;
       echoPanel.classList.toggle("is-open", open);
       echoLauncher.setAttribute("aria-expanded", String(open));
       if (open && !booted) {
@@ -507,10 +508,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (a11yToggle && a11yPopover) {
+    function setA11yOpen(open) {
+      a11yPopover.hidden = !open;
+      a11yPopover.classList.toggle("is-open", open);
+      a11yToggle.setAttribute("aria-expanded", String(open));
+    }
+
     a11yToggle.addEventListener("click", (e) => {
       e.stopPropagation();
-      const open = a11yPopover.classList.toggle("is-open");
-      a11yToggle.setAttribute("aria-expanded", String(open));
+      setA11yOpen(!a11yPopover.classList.contains("is-open"));
     });
 
     document.addEventListener("click", (e) => {
@@ -519,15 +525,13 @@ document.addEventListener("DOMContentLoaded", () => {
         !a11yPopover.contains(e.target) &&
         e.target !== a11yToggle
       ) {
-        a11yPopover.classList.remove("is-open");
-        a11yToggle.setAttribute("aria-expanded", "false");
+        setA11yOpen(false);
       }
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && a11yPopover.classList.contains("is-open")) {
-        a11yPopover.classList.remove("is-open");
-        a11yToggle.setAttribute("aria-expanded", "false");
+        setA11yOpen(false);
         a11yToggle.focus();
       }
     });
@@ -628,6 +632,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function setNoenOpen(open) {
     if (!noenModal) return;
+    noenModal.hidden = !open;
     noenModal.classList.toggle("is-open", open);
     if (open && noenClose) {
       setTimeout(() => noenClose.focus(), 50);
@@ -752,6 +757,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function setCmdOpen(open) {
+      cmdPalette.hidden = !open;
       cmdPalette.classList.toggle("is-open", open);
       if (open) {
         cmdInput.value = "";
