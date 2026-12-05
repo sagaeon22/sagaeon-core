@@ -13,6 +13,39 @@ description: "Ongoing 3D character animation study log and progression showcase 
 
 <section class="portfolio-container">
 
+<div class="milestone-deck" id="animation-milestones">
+<div class="milestone-header">
+<span class="project-controls-label" style="margin: 0;">// ANIMATION MENTOR PROGRESSION ROADMAP</span>
+<span class="milestone-pct">STAGE 01 / 04 · ACTIVE</span>
+</div>
+<div class="milestone-bar" role="progressbar" aria-valuenow="28" aria-valuemin="0" aria-valuemax="100" aria-label="Animation Mentor progression toward Game Animation path">
+<div class="milestone-bar-fill" style="width: 28%;"></div>
+</div>
+<div class="milestone-steps" role="tablist" aria-label="Animation Mentor milestones">
+<button type="button" class="milestone-step is-active" role="tab" aria-selected="true" data-stage="0" data-pct="28" data-badge="IN PROGRESS · CURRENT TERM" data-title="01 // Animation Basics (Mentor: Simi Eaton)" data-desc="Mastering the 12 principles in Autodesk Maya: timing &amp; spacing, squash &amp; stretch, pendulum/tail physics, overlapping action, and clean Graph Editor spline workflows.">
+<span class="milestone-tag">ACTIVE</span>
+<strong>01 · Animation Basics</strong>
+</button>
+<button type="button" class="milestone-step" role="tab" aria-selected="false" data-stage="1" data-pct="52" data-badge="NEXT MILESTONE" data-title="02 // Body Mechanics &amp; Weight" data-desc="Full-body physicality in Autodesk Maya: center-of-gravity shifts, strong silhouettes, anticipation, lifting weight, jumps, and believable momentum transfers.">
+<span class="milestone-tag">NEXT</span>
+<strong>02 · Body Mechanics</strong>
+</button>
+<button type="button" class="milestone-step" role="tab" aria-selected="false" data-stage="2" data-pct="76" data-badge="PLANNED STAGE" data-title="03 // Character Locomotion &amp; Cycles" data-desc="Production-grade walk, run, and transitional locomotion loops engineered for 360-degree camera readability, foot-locking precision, and responsive engine playback.">
+<span class="milestone-tag">PLANNED</span>
+<strong>03 · Locomotion Cycles</strong>
+</button>
+<button type="button" class="milestone-step" role="tab" aria-selected="false" data-stage="3" data-pct="100" data-badge="TARGET SPECIALIZATION" data-title="04 // Game Animation Path → UE5" data-desc="Targeting Animation Mentor's Game Animation specialization: combat/action sets, idle-to-run blends, Maya-to-Unreal Engine 5 retargeting, and real-time character rigs for Noen.">
+<span class="milestone-tag">TARGET</span>
+<strong>04 · Game Animation</strong>
+</button>
+</div>
+<div class="milestone-detail" id="milestone-detail" role="tabpanel" aria-live="polite">
+<span id="milestone-detail-badge" style="display: block; font-family: monospace; font-size: 0.75rem; color: var(--neon-cyan); margin-bottom: 0.35rem;">IN PROGRESS · CURRENT TERM</span>
+<h3 id="milestone-detail-title" style="margin: 0 0 0.45rem 0; color: #fff; font-family: monospace; font-size: 1rem;">01 // Animation Basics (Mentor: Simi Eaton)</h3>
+<p id="milestone-detail-desc" style="margin: 0; color: var(--text-muted); font-size: 0.9rem; line-height: 1.55;">Mastering the 12 principles in Autodesk Maya: timing &amp; spacing, squash &amp; stretch, pendulum/tail physics, overlapping action, and clean Graph Editor spline workflows.</p>
+</div>
+</div>
+
 <h2 class="section-title">// 01 : CURRICULUM &amp; MECHANICS PROGRESSION</h2>
 
 <div class="portfolio-grid">

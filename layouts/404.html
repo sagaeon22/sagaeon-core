@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <div class="homepage-content" style="text-align: left; max-width: 720px; margin: 2rem auto;">
+    <span style="display: block; font-family: monospace; font-size: 0.85rem; color: var(--neon-magenta); letter-spacing: 1.5px; margin-bottom: 0.75rem;" data-en="// ERROR 404 : SIGNAL LOST IN 2045 SAN DIEGO" data-es="// ERROR 404 : SEÑAL PERDIDA EN SAN DIEGO 2045">// ERROR 404 : SIGNAL LOST IN 2045 SAN DIEGO</span>
+    <h1 style="margin: 0 0 1rem 0; color: #fff;">404 // SECTOR NOT FOUND</h1>
+    <p style="color: var(--text-main); margin: 0 0 1.25rem 0; line-height: 1.7;" data-en="Echo scanned the SAGAEON mainframe, but these coordinates don't exist — or vanished into the neon rain. Use the routes below or press Ctrl+K to jump anywhere on the network." data-es="Echo escaneó el mainframe de SAGAEON, pero estas coordenadas no existen o desaparecieron en la lluvia de neón. Usa los enlaces abajo o presiona Ctrl+K para navegar.">Echo scanned the SAGAEON mainframe, but these coordinates don't exist — or vanished into the neon rain. Use the routes below or press Ctrl+K to jump anywhere on the network.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem;">
+      <a href="{{ "" | relURL }}" class="btn-nexus" data-en="Return to Mainframe (Home) →" data-es="Volver al Inicio →" style="display: inline-block; padding: 0.65rem 1.25rem; border: 1px solid var(--neon-cyan); color: var(--neon-cyan); text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(0, 255, 204, 0.04);">Return to Mainframe (Home) →</a>
+      <a href="{{ "projects/" | relURL }}" class="btn-nexus" data-en="Explore Projects →" data-es="Explorar Proyectos →" style="display: inline-block; padding: 0.65rem 1.25rem; border: 1px solid #1e293b; color: var(--text-main); text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(10, 10, 12, 0.6);">Explore Projects →</a>
+      <a href="{{ "gamedev/" | relURL }}" class="btn-nexus" data-en="Inspect Noen & Echo →" data-es="Ver Noen y Echo →" style="display: inline-block; padding: 0.65rem 1.25rem; border: 1px solid #1e293b; color: var(--text-main); text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(10, 10, 12, 0.6);">Inspect Noen &amp; Echo →</a>
+    </div>
+  </div>
+{{ end }}

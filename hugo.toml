@@ -9,6 +9,13 @@ title = 'SAGAEON'
   # Optional: set to your GoatCounter subdomain (e.g. 'sagaeon') for private analytics at https://sagaeon.goatcounter.com
   goatcounter = ''
 
+[params.social]
+  behance = 'https://www.behance.net/meipb'
+  sketchfab = 'https://sketchfab.com/meipuentebatista'
+  github = 'https://github.com/sagaeon22'
+  artstation = 'https://www.artstation.com/'
+  linkedin = 'https://www.linkedin.com/'
+
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]

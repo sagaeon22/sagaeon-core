@@ -734,3 +734,378 @@ body.a11y-reduced-motion *::after {
   }
 }
 
+/* =========================================================
+ * Footer Badges & Ctrl+K Trigger
+ * ========================================================= */
+.footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.footer-badges .signal-counter {
+  margin-top: 0;
+}
+
+.cmd-trigger-btn {
+  padding: 0.35rem 0.65rem;
+  background: rgba(10, 10, 12, 0.85);
+  border: 1px solid #1e293b;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.cmd-trigger-btn:hover {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+}
+
+/* =========================================================
+ * Command Palette (Ctrl+K) & Noen 2045 Secret Dossier Modal
+ * ========================================================= */
+.cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 1rem 2rem 1rem;
+  background: rgba(5, 6, 9, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.cmd-backdrop.is-open {
+  display: flex;
+}
+
+.cmd-dialog {
+  width: min(560px, 100%);
+  background: var(--panel-color);
+  border: 1px solid var(--neon-cyan);
+  border-radius: 6px;
+  box-shadow: 0 0 32px rgba(0, 243, 255, 0.22), 0 20px 50px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+
+.cmd-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  background: #0a0a0c;
+  border-bottom: 1px solid #1e293b;
+}
+
+.cmd-prompt {
+  font-family: monospace;
+  color: var(--neon-cyan);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.cmd-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-family: monospace;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.cmd-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.cmd-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+}
+
+.cmd-item:hover,
+.cmd-item.is-selected {
+  background: rgba(0, 243, 255, 0.08);
+  border-color: rgba(0, 243, 255, 0.45);
+  color: #fff;
+}
+
+.cmd-item-cat {
+  font-family: monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--neon-cyan);
+}
+
+.cmd-footer {
+  display: flex;
+  gap: 1.25rem;
+  padding: 0.6rem 1rem;
+  background: #0a0a0c;
+  border-top: 1px solid #1e293b;
+  font-family: monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Noen 2045 Secret Transmission Dossier */
+.noen-dossier {
+  width: min(560px, 100%);
+  background: #0a0a0c;
+  border: 1px solid var(--neon-magenta);
+  border-left: 4px solid var(--neon-cyan);
+  border-radius: 6px;
+  box-shadow: 0 0 36px rgba(255, 0, 85, 0.25), 0 0 18px rgba(0, 243, 255, 0.2);
+  overflow: hidden;
+}
+
+.noen-dossier-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.2rem;
+  background: var(--panel-color);
+  border-bottom: 1px solid #1e293b;
+}
+
+.noen-badge {
+  font-family: monospace;
+  font-size: 0.82rem;
+  color: var(--neon-magenta);
+  letter-spacing: 1.2px;
+  font-weight: 700;
+}
+
+.noen-dossier-body {
+  padding: 1.4rem 1.35rem;
+}
+
+.noen-meta {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: var(--neon-cyan);
+  letter-spacing: 0.8px;
+  margin: 0 0 1rem 0;
+}
+
+.noen-log {
+  color: var(--text-main);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin: 0 0 1rem 0;
+  padding: 0.9rem 1rem;
+  background: var(--panel-color);
+  border: 1px solid #1e293b;
+  border-radius: 4px;
+}
+
+.noen-sub {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  margin: 0 0 1rem 0;
+}
+
+/* =========================================================
+ * Animation Mentor Interactive Milestone Tracker
+ * ========================================================= */
+.milestone-deck {
+  background: var(--panel-color);
+  border: 1px solid #1e293b;
+  border-left: 4px solid var(--neon-cyan);
+  border-radius: 6px;
+  padding: 1.5rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+.milestone-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.milestone-pct {
+  font-family: monospace;
+  font-size: 0.78rem;
+  color: var(--neon-cyan);
+  letter-spacing: 0.8px;
+}
+
+.milestone-bar {
+  width: 100%;
+  height: 8px;
+  background: #0a0a0c;
+  border: 1px solid #1e293b;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 1.15rem;
+}
+
+.milestone-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+  box-shadow: 0 0 12px rgba(0, 243, 255, 0.45);
+  transition: width 0.35s ease;
+}
+
+.milestone-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.milestone-step {
+  text-align: left;
+  background: rgba(10, 10, 12, 0.85);
+  border: 1px solid #1e293b;
+  border-radius: 4px;
+  padding: 0.75rem 0.9rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.milestone-step strong {
+  display: block;
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.86rem;
+  margin-top: 0.25rem;
+}
+
+.milestone-tag {
+  font-family: monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+}
+
+.milestone-step:hover,
+.milestone-step.is-active {
+  border-color: var(--neon-cyan);
+  transform: translateY(-2px);
+}
+
+.milestone-step.is-active .milestone-tag {
+  color: var(--neon-cyan);
+}
+
+.milestone-detail {
+  background: rgba(10, 10, 12, 0.75);
+  border: 1px solid #1e293b;
+  border-radius: 4px;
+  padding: 1rem 1.15rem;
+}
+
+/* =========================================================
+ * Print / Save Bio PDF Stylesheet (Clean Recruiter Resume)
+ * ========================================================= */
+.print-only-meta {
+  display: none;
+}
+
+@media print {
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-family: 'Inter', Arial, sans-serif !important;
+    font-size: 10.5pt !important;
+    line-height: 1.45 !important;
+  }
+
+  #matrix-rain,
+  .site-header,
+  .site-footer,
+  #echo-widget,
+  #scroll-top-btn,
+  #cmd-palette,
+  #noen-modal,
+  .skip-link,
+  .btn-nexus,
+  #bio-print-btn {
+    display: none !important;
+  }
+
+  main.container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-only-meta {
+    display: block !important;
+    margin-top: 0.5rem;
+    font-family: monospace;
+    font-size: 9pt;
+    color: #334155 !important;
+  }
+
+  .homepage-content,
+  .project-card,
+  .featured-project-showcase {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-left: 3px solid #0f172a !important;
+    padding: 0.9rem 1rem !important;
+    margin-bottom: 0.75rem !important;
+    break-inside: avoid;
+  }
+
+  h1, h2, h3, h4, .section-title, .project-info h3 {
+    color: #0f172a !important;
+  }
+
+  .section-title {
+    margin-top: 1.25rem !important;
+    margin-bottom: 0.75rem !important;
+    border-bottom: 1px solid #94a3b8 !important;
+    font-size: 11pt !important;
+  }
+
+  p, li, span, .project-info p {
+    color: #1f2937 !important;
+  }
+
+  a {
+    color: #0f172a !important;
+    text-decoration: underline !important;
+  }
+
+  .portfolio-grid {
+    gap: 0.75rem !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+

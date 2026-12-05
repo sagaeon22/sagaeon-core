@@ -386,6 +386,16 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!text) return;
         echoInput.value = "";
         appendMessage("> " + text, true);
+        if (/2045|secret|override|case\s*file|konami|decrypt/i.test(text)) {
+          appendMessage(
+            currentLang === "es"
+              ? "// ACCESO CONCEDIDO — Desencriptando archivo confidencial SD-2045-ECHO..."
+              : "// OVERRIDE ACCEPTED — Decrypting confidential Case File SD-2045-ECHO...",
+            false
+          );
+          if (window.sagaeonOpenNoen2045) window.sagaeonOpenNoen2045();
+          return;
+        }
         const match = matchQuery(text);
         const bundle = copy[currentLang] || copy.en;
         if (match) {
@@ -404,6 +414,8 @@ document.addEventListener("DOMContentLoaded", () => {
         appendMessage((copy[currentLang] || copy.en).welcome, false);
       }
     });
+
+    window.sagaeonOpenEcho = () => setEchoOpen(true);
   }
 
   /* ---------------------------------------------------------
@@ -564,6 +576,235 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   applyA11y(true);
+
+  /* ---------------------------------------------------------
+   * 9. Bio One-Click Print / Save PDF
+   * --------------------------------------------------------- */
+  const bioPrintBtn = document.getElementById("bio-print-btn");
+  if (bioPrintBtn) {
+    bioPrintBtn.addEventListener("click", () => window.print());
+    if (window.location.search.includes("print=1")) {
+      setTimeout(() => window.print(), 350);
+    }
+  }
+
+  /* ---------------------------------------------------------
+   * 10. Interactive Animation Mentor Milestone Tracker
+   * --------------------------------------------------------- */
+  const milestoneRoot = document.getElementById("animation-milestones");
+  if (milestoneRoot) {
+    const steps = milestoneRoot.querySelectorAll(".milestone-step");
+    const fill = milestoneRoot.querySelector(".milestone-bar-fill");
+    const bar = milestoneRoot.querySelector(".milestone-bar");
+    const pctLabel = milestoneRoot.querySelector(".milestone-pct");
+    const detailBadge = document.getElementById("milestone-detail-badge");
+    const detailTitle = document.getElementById("milestone-detail-title");
+    const detailDesc = document.getElementById("milestone-detail-desc");
+
+    steps.forEach((step) => {
+      step.addEventListener("click", () => {
+        steps.forEach((s) => {
+          const active = s === step;
+          s.classList.toggle("is-active", active);
+          s.setAttribute("aria-selected", String(active));
+        });
+        const pct = step.getAttribute("data-pct") || "28";
+        const stageNum = Number(step.getAttribute("data-stage") || "0") + 1;
+        if (fill) fill.style.width = pct + "%";
+        if (bar) bar.setAttribute("aria-valuenow", pct);
+        if (pctLabel) pctLabel.textContent = `STAGE 0${stageNum} / 04 · ${pct}%`;
+        if (detailBadge) detailBadge.textContent = step.getAttribute("data-badge") || "";
+        if (detailTitle) detailTitle.textContent = step.getAttribute("data-title") || "";
+        if (detailDesc) detailDesc.textContent = step.getAttribute("data-desc") || "";
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------
+   * 11. Noen 2045 Secret Transmission Easter Egg + Konami Code
+   * --------------------------------------------------------- */
+  const noenModal = document.getElementById("noen-modal");
+  const noenClose = document.getElementById("noen-close");
+
+  function setNoenOpen(open) {
+    if (!noenModal) return;
+    noenModal.classList.toggle("is-open", open);
+    if (open && noenClose) {
+      setTimeout(() => noenClose.focus(), 50);
+    }
+  }
+
+  window.sagaeonOpenNoen2045 = () => setNoenOpen(true);
+
+  if (noenModal) {
+    if (noenClose) noenClose.addEventListener("click", () => setNoenOpen(false));
+    noenModal.addEventListener("click", (e) => {
+      if (e.target === noenModal) setNoenOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && noenModal.classList.contains("is-open")) {
+        setNoenOpen(false);
+      }
+    });
+
+    const konami = [
+      "ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown",
+      "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a",
+    ];
+    let kIdx = 0;
+    document.addEventListener("keydown", (e) => {
+      const target = e.target;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
+      const expected = konami[kIdx];
+      if (e.key === expected || e.key.toLowerCase() === expected) {
+        kIdx++;
+        if (kIdx === konami.length) {
+          kIdx = 0;
+          setNoenOpen(true);
+        }
+      } else {
+        kIdx = 0;
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------
+   * 12. Ctrl+K / Cmd+K Cyberpunk Command Palette
+   * --------------------------------------------------------- */
+  const cmdPalette = document.getElementById("cmd-palette");
+  const cmdInput = document.getElementById("cmd-input");
+  const cmdList = document.getElementById("cmd-list");
+  const cmdClose = document.getElementById("cmd-close");
+  const cmdTrigger = document.getElementById("cmd-trigger");
+
+  if (cmdPalette && cmdInput && cmdList) {
+    const u = {
+      home: cmdPalette.getAttribute("data-url-home") || "/",
+      projects: cmdPalette.getAttribute("data-url-projects") || "/projects/",
+      animation: cmdPalette.getAttribute("data-url-animation") || "/animation/",
+      gamedev: cmdPalette.getAttribute("data-url-gamedev") || "/gamedev/",
+      bio: cmdPalette.getAttribute("data-url-bio") || "/bio/",
+      about: cmdPalette.getAttribute("data-url-about") || "/about/",
+      contact: cmdPalette.getAttribute("data-url-contact") || "/contact/",
+      behance: cmdPalette.getAttribute("data-url-behance") || "https://www.behance.net/meipb",
+      sketchfab: cmdPalette.getAttribute("data-url-sketchfab") || "https://sketchfab.com/meipuentebatista",
+      github: cmdPalette.getAttribute("data-url-github") || "https://github.com/sagaeon22",
+    };
+
+    const commands = [
+      { label: "Home — SAGAEON Core", cat: "Page", keywords: "home index main start", run: () => (window.location.href = u.home) },
+      { label: "Projects Archive (Noen, Eternal Drive, Maya)", cat: "Page", keywords: "projects archive slides lookdev", run: () => (window.location.href = u.projects) },
+      { label: "Learning Animation (Animation Mentor & Maya)", cat: "Page", keywords: "animation mentor maya simi study", run: () => (window.location.href = u.animation) },
+      { label: "Upcoming Gamedev (Noen 2045 & Echo 3D)", cat: "Page", keywords: "gamedev ue5 unreal noen echo blob", run: () => (window.location.href = u.gamedev) },
+      { label: "Bio — Meinaldo Puente Batista", cat: "Page", keywords: "bio resume cv maryland arcgis bowie", run: () => (window.location.href = u.bio) },
+      { label: "About Studio", cat: "Page", keywords: "about studio pipelines", run: () => (window.location.href = u.about) },
+      { label: "Contact Mainframe", cat: "Page", keywords: "contact email hire form", run: () => (window.location.href = u.contact) },
+      { label: "Print / Save Bio as PDF Resume", cat: "Action", keywords: "print pdf resume download export", run: () => (document.getElementById("bio-print-btn") ? window.print() : (window.location.href = u.bio + "?print=1")) },
+      { label: "Open Ask Echo Recruiter Guide", cat: "Action", keywords: "echo chatbot bot assistant guide", run: () => window.sagaeonOpenEcho && window.sagaeonOpenEcho() },
+      { label: "Toggle Language (English / Español)", cat: "Setting", keywords: "language english spanish es en bilingual", run: () => applyLanguage(currentLang === "en" ? "es" : "en") },
+      { label: "Toggle High Contrast Mode (A11Y)", cat: "A11Y", keywords: "a11y accessibility contrast dark", run: () => { a11yState.contrast = !a11yState.contrast; applyA11y(false); } },
+      { label: "Toggle Matrix Rain Backdrop (FX)", cat: "Setting", keywords: "matrix rain fx pause motion", run: () => window.sagaeonMatrix && window.sagaeonMatrix.toggle() },
+      { label: "Sketchfab — 3D Models (Echo & Full House)", cat: "External", keywords: "sketchfab 3d mesh echo", run: () => window.open(u.sketchfab, "_blank", "noopener") },
+      { label: "Behance Portfolio", cat: "External", keywords: "behance portfolio design", run: () => window.open(u.behance, "_blank", "noopener") },
+      { label: "GitHub (@sagaeon22)", cat: "External", keywords: "github code repo", run: () => window.open(u.github, "_blank", "noopener") },
+      { label: "Decrypt Case File: SD-2045-ECHO (Secret)", cat: "Secret", keywords: "2045 noen secret easter egg decrypt override", run: () => setNoenOpen(true) },
+    ];
+
+    let filtered = commands.slice();
+    let selIdx = 0;
+
+    function renderCmdList() {
+      const q = cmdInput.value.trim().toLowerCase();
+      filtered = q
+        ? commands.filter((c) => (c.label + " " + c.cat + " " + c.keywords).toLowerCase().includes(q))
+        : commands.slice();
+      selIdx = Math.min(selIdx, Math.max(0, filtered.length - 1));
+      cmdList.innerHTML = "";
+
+      if (!filtered.length) {
+        const empty = document.createElement("li");
+        empty.className = "cmd-item";
+        empty.textContent = "// No matching commands found.";
+        cmdList.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((cmd, idx) => {
+        const li = document.createElement("li");
+        li.className = "cmd-item" + (idx === selIdx ? " is-selected" : "");
+        li.setAttribute("role", "option");
+        li.setAttribute("aria-selected", String(idx === selIdx));
+
+        const lbl = document.createElement("span");
+        lbl.textContent = cmd.label;
+        const cat = document.createElement("span");
+        cat.className = "cmd-item-cat";
+        cat.textContent = cmd.cat;
+        li.appendChild(lbl);
+        li.appendChild(cat);
+
+        li.addEventListener("click", () => {
+          setCmdOpen(false);
+          cmd.run();
+        });
+        cmdList.appendChild(li);
+      });
+    }
+
+    function setCmdOpen(open) {
+      cmdPalette.classList.toggle("is-open", open);
+      if (open) {
+        cmdInput.value = "";
+        selIdx = 0;
+        renderCmdList();
+        setTimeout(() => cmdInput.focus(), 40);
+      }
+    }
+
+    if (cmdTrigger) cmdTrigger.addEventListener("click", () => setCmdOpen(true));
+    if (cmdClose) cmdClose.addEventListener("click", () => setCmdOpen(false));
+    cmdPalette.addEventListener("click", (e) => {
+      if (e.target === cmdPalette) setCmdOpen(false);
+    });
+
+    cmdInput.addEventListener("input", () => {
+      selIdx = 0;
+      renderCmdList();
+    });
+
+    cmdInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (filtered.length) {
+          selIdx = (selIdx + 1) % filtered.length;
+          renderCmdList();
+        }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (filtered.length) {
+          selIdx = (selIdx - 1 + filtered.length) % filtered.length;
+          renderCmdList();
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (filtered[selIdx]) {
+          const run = filtered[selIdx].run;
+          setCmdOpen(false);
+          run();
+        }
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        setCmdOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCmdOpen(!cmdPalette.classList.contains("is-open"));
+      }
+    });
+  }
 
   // Apply saved language preference on load
   applyLanguage(currentLang);

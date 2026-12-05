@@ -28,6 +28,7 @@
   <meta name="twitter:description" content="{{ $description }}">
   <meta name="twitter:image" content="{{ $ogImage | absURL }}">
 
+  <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="{{ "assets/css/style.css" | relURL }}">
@@ -100,9 +101,11 @@
       <div>
         <h4>Connect</h4>
         <ul class="link-list">
-          <li><a href="https://www.behance.net/meipb" target="_blank" rel="noopener">Behance</a></li>
-          <li><a href="https://www.artstation.com/" target="_blank" rel="noopener">ArtStation</a></li>
-          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="{{ .Site.Params.social.behance | default "https://www.behance.net/meipb" }}" target="_blank" rel="noopener">Behance</a></li>
+          <li><a href="{{ .Site.Params.social.sketchfab | default "https://sketchfab.com/meipuentebatista" }}" target="_blank" rel="noopener">Sketchfab</a></li>
+          <li><a href="{{ .Site.Params.social.github | default "https://github.com/sagaeon22" }}" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="{{ .Site.Params.social.artstation | default "https://www.artstation.com/" }}" target="_blank" rel="noopener">ArtStation</a></li>
+          <li><a href="{{ .Site.Params.social.linkedin | default "https://www.linkedin.com/" }}" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="{{ "contact/" | relURL }}">Contact Form</a></li>
         </ul>
       </div>
@@ -113,16 +116,65 @@
       <div>
         <h4>Credits</h4>
         <p>© 2026 Sagaeon. Designed & coded for GitHub Pages.</p>
-        <div class="signal-counter" title="Total site visits">
-          <span class="signal-dot" aria-hidden="true"></span>
-          <span>// SIGNAL HITS:</span>
-          <strong id="sagaeon-visits">---</strong>
+        <div class="footer-badges">
+          <div class="signal-counter" title="Total site visits">
+            <span class="signal-dot" aria-hidden="true"></span>
+            <span>// SIGNAL HITS:</span>
+            <strong id="sagaeon-visits">---</strong>
+          </div>
+          <button type="button" id="cmd-trigger" class="cmd-trigger-btn" title="Open Command Palette (Ctrl+K)" aria-label="Open Command Palette">⌘K / CTRL+K</button>
         </div>
       </div>
     </div>
   </footer>
 
   <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Scroll to top" title="Back to top">↑</button>
+
+  <!-- Command Palette (Ctrl+K / Cmd+K Quick-Launcher) -->
+  <div id="cmd-palette" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="SAGAEON Command Palette"
+       data-url-home="{{ "" | relURL }}"
+       data-url-projects="{{ "projects/" | relURL }}"
+       data-url-animation="{{ "animation/" | relURL }}"
+       data-url-gamedev="{{ "gamedev/" | relURL }}"
+       data-url-bio="{{ "bio/" | relURL }}"
+       data-url-about="{{ "about/" | relURL }}"
+       data-url-contact="{{ "contact/" | relURL }}"
+       data-url-behance="{{ .Site.Params.social.behance | default "https://www.behance.net/meipb" }}"
+       data-url-sketchfab="{{ .Site.Params.social.sketchfab | default "https://sketchfab.com/meipuentebatista" }}"
+       data-url-github="{{ .Site.Params.social.github | default "https://github.com/sagaeon22" }}">
+    <div class="cmd-dialog">
+      <div class="cmd-header">
+        <span class="cmd-prompt">&gt;_</span>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="Jump to page or run command (e.g. Bio, Noen, PDF, ES, A11Y)..." autocomplete="off" aria-label="Search commands">
+        <button type="button" id="cmd-close" class="echo-close" aria-label="Close Command Palette">×</button>
+      </div>
+      <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Available commands"></ul>
+      <div class="cmd-footer">
+        <span>↑↓ Navigate</span>
+        <span>↵ Execute</span>
+        <span>ESC Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Noen 2045 Secret Transmission Easter Egg Modal -->
+  <div id="noen-modal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Noen 2045 Intercepted Transmission">
+    <div class="noen-dossier">
+      <div class="noen-dossier-head">
+        <span class="noen-badge">// DECRYPTED CASE FILE : SD-2045-ECHO</span>
+        <button type="button" id="noen-close" class="echo-close" aria-label="Close transmission">×</button>
+      </div>
+      <div class="noen-dossier-body">
+        <p class="noen-meta">TIMESTAMP: 2045.11.09 · 02:17 PST · SECTOR 7 — SAN DIEGO RAINLINE</p>
+        <p class="noen-log" data-en="<strong>[ECHO UNIT // LOG 045]</strong> Anomaly signature confirmed beneath the Neon Pier rail line. The green-dreadlocked detective left one encrypted directive before crossing into Sector 7: <em>&ldquo;If the city rewrites memory, look for the static between frames.&rdquo;</em>" data-es="<strong>[UNIDAD ECHO // REGISTRO 045]</strong> Firma de anomalía confirmada bajo la línea ferroviaria de Neon Pier. El detective de rastas verdes dejó una directiva encriptada antes de cruzar al Sector 7: <em>&ldquo;Si la ciudad reescribe la memoria, busca la estática entre fotogramas.&rdquo;</em>" data-i18n-html><strong>[ECHO UNIT // LOG 045]</strong> Anomaly signature confirmed beneath the Neon Pier rail line. The green-dreadlocked detective left one encrypted directive before crossing into Sector 7: <em>&ldquo;If the city rewrites memory, look for the static between frames.&rdquo;</em></p>
+        <p class="noen-sub" data-en="Unlock triggered via SAGAEON terminal override. Explore the real-time UE5 world and inspect Echo's 3D sculpt on the Gamedev deck." data-es="Transmisión desbloqueada desde la terminal SAGAEON. Explora el mundo en UE5 e inspecciona el modelo 3D de Echo en la sección Gamedev.">Unlock triggered via SAGAEON terminal override. Explore the real-time UE5 world and inspect Echo's 3D sculpt on the Gamedev deck.</p>
+        <div class="echo-cta-row">
+          <a href="{{ "gamedev/" | relURL }}" class="echo-cta">Enter Noen Gamedev Deck →</a>
+          <a href="{{ "projects/" | relURL }}" class="echo-cta">Inspect Pitch Archive →</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Ask Echo: Guided Recruiter & Visitor Quick-Menu Assistant -->
   <div id="echo-widget" class="echo-widget"
