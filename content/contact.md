@@ -13,20 +13,20 @@ Initiate direct routing protocol to the Sagaeon Studio mainframe. Recruiter aler
   
   <!-- Name Input -->
   <div style="margin-bottom: 1.5rem;">
-    <label style="display: block; color: var(--neon-cyan); margin-bottom: 0.5rem; font-size: 0.85rem; letter-spacing: 1px;">// IDENTITY.NAME :</label>
-    <input type="text" name="name" required style="width: 100%; padding: 0.75rem; background: #0a0a0c; border: 1px solid rgba(0, 255, 204, 0.3); border-radius: 4px; color: #fff; font-family: monospace; outline: none; transition: border 0.3s ease;" onfocus="this.style.border='1px solid var(--neon-cyan)'" onblur="this.style.border='1px solid rgba(0, 255, 204, 0.3)'">
+    <label for="contact-name" style="display: block; color: var(--neon-cyan); margin-bottom: 0.5rem; font-size: 0.85rem; letter-spacing: 1px;">// IDENTITY.NAME :</label>
+    <input id="contact-name" type="text" name="name" autocomplete="name" required style="width: 100%; padding: 0.75rem; background: #0a0a0c; border: 1px solid rgba(0, 255, 204, 0.3); border-radius: 4px; color: #fff; font-family: monospace; transition: border 0.3s ease;" onfocus="this.style.border='1px solid var(--neon-cyan)'" onblur="this.style.border='1px solid rgba(0, 255, 204, 0.3)'">
   </div>
 
   <!-- Email Input -->
   <div style="margin-bottom: 1.5rem;">
-    <label style="display: block; color: var(--neon-cyan); margin-bottom: 0.5rem; font-size: 0.85rem; letter-spacing: 1px;">// ROUTING.EMAIL :</label>
-    <input type="email" name="_replyto" required style="width: 100%; padding: 0.75rem; background: #0a0a0c; border: 1px solid rgba(0, 255, 204, 0.3); border-radius: 4px; color: #fff; font-family: monospace; outline: none; transition: border 0.3s ease;" onfocus="this.style.border='1px solid var(--neon-cyan)'" onblur="this.style.border='1px solid rgba(0, 255, 204, 0.3)'">
+    <label for="contact-email" style="display: block; color: var(--neon-cyan); margin-bottom: 0.5rem; font-size: 0.85rem; letter-spacing: 1px;">// ROUTING.EMAIL :</label>
+    <input id="contact-email" type="email" name="_replyto" autocomplete="email" required style="width: 100%; padding: 0.75rem; background: #0a0a0c; border: 1px solid rgba(0, 255, 204, 0.3); border-radius: 4px; color: #fff; font-family: monospace; transition: border 0.3s ease;" onfocus="this.style.border='1px solid var(--neon-cyan)'" onblur="this.style.border='1px solid rgba(0, 255, 204, 0.3)'">
   </div>
 
   <!-- Message Input -->
   <div style="margin-bottom: 2rem;">
-    <label style="display: block; color: var(--neon-cyan); margin-bottom: 0.5rem; font-size: 0.85rem; letter-spacing: 1px;">// TRANSMISSION.BODY :</label>
-    <textarea name="message" required rows="6" style="width: 100%; padding: 0.75rem; background: #0a0a0c; border: 1px solid rgba(0, 255, 204, 0.3); border-radius: 4px; color: #fff; font-family: monospace; outline: none; resize: vertical; transition: border 0.3s ease;" onfocus="this.style.border='1px solid var(--neon-cyan)'" onblur="this.style.border='1px solid rgba(0, 255, 204, 0.3)'"></textarea>
+    <label for="contact-message" style="display: block; color: var(--neon-cyan); margin-bottom: 0.5rem; font-size: 0.85rem; letter-spacing: 1px;">// TRANSMISSION.BODY :</label>
+    <textarea id="contact-message" name="message" required rows="6" style="width: 100%; padding: 0.75rem; background: #0a0a0c; border: 1px solid rgba(0, 255, 204, 0.3); border-radius: 4px; color: #fff; font-family: monospace; resize: vertical; transition: border 0.3s ease;" onfocus="this.style.border='1px solid var(--neon-cyan)'" onblur="this.style.border='1px solid rgba(0, 255, 204, 0.3)'"></textarea>
   </div>
 
   <!-- Submit Button -->

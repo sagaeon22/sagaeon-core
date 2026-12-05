@@ -5,9 +5,17 @@ document.addEventListener("DOMContentLoaded", () => {
     navLinks.forEach(link => {
       // Pull the original word from the custom HTML attribute you coded
       const originalText = link.getAttribute("data-glitch") || link.innerText;
+      if (!link.getAttribute("aria-label")) {
+        link.setAttribute("aria-label", originalText);
+      }
       let interval = null;
   
       link.addEventListener("mouseover", () => {
+        const reduced =
+          document.body.classList.contains("a11y-reduced-motion") ||
+          (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        if (reduced) return;
+
         let iteration = 0;
         clearInterval(interval);
   

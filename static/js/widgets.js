@@ -423,6 +423,148 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  /* ---------------------------------------------------------
+   * 8. Accessibility & Digital Inclusion Deck (A11Y)
+   * --------------------------------------------------------- */
+  const a11yToggle = document.getElementById("a11y-toggle");
+  const a11yPopover = document.getElementById("a11y-popover");
+  const a11yContrastBtn = document.getElementById("a11y-contrast-btn");
+  const a11yFontBtn = document.getElementById("a11y-font-btn");
+  const a11yMotionBtn = document.getElementById("a11y-motion-btn");
+  const a11yResetBtn = document.getElementById("a11y-reset-btn");
+  const a11ySizeBtns = document.querySelectorAll("[data-a11y-size]");
+
+  const a11yKey = "sagaeon-a11y";
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let a11yState = {
+    contrast: false,
+    readableFont: false,
+    reducedMotion: prefersReducedMotion,
+    size: 100,
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(a11yKey) || "null");
+    if (saved && typeof saved === "object") {
+      a11yState = { ...a11yState, ...saved };
+    }
+  } catch (_) {}
+
+  function applyA11y(syncMatrix) {
+    document.body.classList.toggle("a11y-contrast", Boolean(a11yState.contrast));
+    document.body.classList.toggle("a11y-readable-font", Boolean(a11yState.readableFont));
+    document.body.classList.toggle("a11y-reduced-motion", Boolean(a11yState.reducedMotion));
+    document.documentElement.style.fontSize = a11yState.size === 100 ? "" : a11yState.size + "%";
+
+    if (syncMatrix && window.sagaeonMatrix) {
+      if (a11yState.reducedMotion) {
+        window.sagaeonMatrix.setEnabled(false);
+      }
+    }
+
+    const activeAny =
+      a11yState.contrast ||
+      a11yState.readableFont ||
+      a11yState.reducedMotion ||
+      a11yState.size !== 100;
+
+    if (a11yToggle) {
+      a11yToggle.setAttribute("aria-pressed", String(activeAny));
+    }
+    if (a11yContrastBtn) {
+      a11yContrastBtn.setAttribute("aria-pressed", String(a11yState.contrast));
+      a11yContrastBtn.textContent = a11yState.contrast ? "ON" : "OFF";
+    }
+    if (a11yFontBtn) {
+      a11yFontBtn.setAttribute("aria-pressed", String(a11yState.readableFont));
+      a11yFontBtn.textContent = a11yState.readableFont ? "ON" : "OFF";
+    }
+    if (a11yMotionBtn) {
+      a11yMotionBtn.setAttribute("aria-pressed", String(a11yState.reducedMotion));
+      a11yMotionBtn.textContent = a11yState.reducedMotion ? "ON" : "OFF";
+    }
+    a11ySizeBtns.forEach((b) => {
+      const s = Number(b.getAttribute("data-a11y-size"));
+      b.setAttribute("aria-pressed", String(s === a11yState.size));
+    });
+
+    try {
+      localStorage.setItem(a11yKey, JSON.stringify(a11yState));
+    } catch (_) {}
+  }
+
+  if (a11yToggle && a11yPopover) {
+    a11yToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = a11yPopover.classList.toggle("is-open");
+      a11yToggle.setAttribute("aria-expanded", String(open));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (
+        a11yPopover.classList.contains("is-open") &&
+        !a11yPopover.contains(e.target) &&
+        e.target !== a11yToggle
+      ) {
+        a11yPopover.classList.remove("is-open");
+        a11yToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && a11yPopover.classList.contains("is-open")) {
+        a11yPopover.classList.remove("is-open");
+        a11yToggle.setAttribute("aria-expanded", "false");
+        a11yToggle.focus();
+      }
+    });
+  }
+
+  if (a11yContrastBtn) {
+    a11yContrastBtn.addEventListener("click", () => {
+      a11yState.contrast = !a11yState.contrast;
+      applyA11y(false);
+    });
+  }
+  if (a11yFontBtn) {
+    a11yFontBtn.addEventListener("click", () => {
+      a11yState.readableFont = !a11yState.readableFont;
+      applyA11y(false);
+    });
+  }
+  if (a11yMotionBtn) {
+    a11yMotionBtn.addEventListener("click", () => {
+      a11yState.reducedMotion = !a11yState.reducedMotion;
+      applyA11y(true);
+      if (!a11yState.reducedMotion && window.sagaeonMatrix) {
+        window.sagaeonMatrix.setEnabled(true);
+      }
+    });
+  }
+  a11ySizeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      a11yState.size = Number(btn.getAttribute("data-a11y-size")) || 100;
+      applyA11y(false);
+    });
+  });
+  if (a11yResetBtn) {
+    a11yResetBtn.addEventListener("click", () => {
+      a11yState = {
+        contrast: false,
+        readableFont: false,
+        reducedMotion: false,
+        size: 100,
+      };
+      applyA11y(false);
+      if (window.sagaeonMatrix) {
+        window.sagaeonMatrix.setEnabled(true);
+      }
+    });
+  }
+
+  applyA11y(true);
+
   // Apply saved language preference on load
   applyLanguage(currentLang);
 });

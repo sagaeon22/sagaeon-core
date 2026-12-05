@@ -39,30 +39,59 @@
   {{- end }}
 </head>
 <body>
+  <a class="skip-link" href="#main-content" data-en="Skip to main content" data-es="Saltar al contenido principal">Skip to main content</a>
+
   <!-- The Matrix Binary Rain Background Deck -->
-  <canvas id="matrix-rain"></canvas>
+  <canvas id="matrix-rain" aria-hidden="true"></canvas>
 
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="{{ "" | relURL }}"><span class="brand-glow">SAGAEON</span><span class="brand-sub">core</span></a>
-      <nav id="site-nav" class="site-nav">
-        <a class="nav-link" href="{{ "projects/" | relURL }}" data-glitch="Projects">Projects</a>
-        <a class="nav-link" href="{{ "animation/" | relURL }}" data-glitch="Animation">Animation</a>
-        <a class="nav-link" href="{{ "gamedev/" | relURL }}" data-glitch="Gamedev">Gamedev</a>
-        <a class="nav-link" href="{{ "bio/" | relURL }}" data-glitch="Bio">Bio</a>
-        <a class="nav-link" href="{{ "about/" | relURL }}" data-glitch="About">About</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="{{ "projects/" | relURL }}" data-glitch="Projects"{{ if eq .RelPermalink ("projects/" | relURL) }} aria-current="page"{{ end }}>Projects</a>
+        <a class="nav-link" href="{{ "animation/" | relURL }}" data-glitch="Animation"{{ if eq .RelPermalink ("animation/" | relURL) }} aria-current="page"{{ end }}>Animation</a>
+        <a class="nav-link" href="{{ "gamedev/" | relURL }}" data-glitch="Gamedev"{{ if eq .RelPermalink ("gamedev/" | relURL) }} aria-current="page"{{ end }}>Gamedev</a>
+        <a class="nav-link" href="{{ "bio/" | relURL }}" data-glitch="Bio"{{ if eq .RelPermalink ("bio/" | relURL) }} aria-current="page"{{ end }}>Bio</a>
+        <a class="nav-link" href="{{ "about/" | relURL }}" data-glitch="About"{{ if eq .RelPermalink ("about/" | relURL) }} aria-current="page"{{ end }}>About</a>
         <a class="nav-link" href="https://www.behance.net/meipb" target="_blank" rel="noopener" data-glitch="Behance">Behance</a>
-        <a class="nav-link" href="{{ "contact/" | relURL }}" data-glitch="Contact">Contact</a>
+        <a class="nav-link" href="{{ "contact/" | relURL }}" data-glitch="Contact"{{ if eq .RelPermalink ("contact/" | relURL) }} aria-current="page"{{ end }}>Contact</a>
       </nav>
       <div class="header-controls">
         <button type="button" class="ctrl-btn" data-lang-toggle aria-pressed="false" title="Switch language (English / Español)">EN / es</button>
+        <div class="a11y-wrap">
+          <button type="button" id="a11y-toggle" class="ctrl-btn" aria-controls="a11y-popover" aria-expanded="false" aria-pressed="false" aria-label="Accessibility options" title="Accessibility & Reading Options">A11Y</button>
+          <div id="a11y-popover" class="a11y-popover" role="region" aria-label="Accessibility options">
+            <p class="a11y-popover-title" data-en="// ACCESSIBILITY & INCLUSION" data-es="// ACCESIBILIDAD E INCLUSIÓN">// ACCESSIBILITY &amp; INCLUSION</p>
+            <div class="a11y-row">
+              <span data-en="High Contrast" data-es="Alto Contraste">High Contrast</span>
+              <button type="button" id="a11y-contrast-btn" class="a11y-toggle-btn" aria-pressed="false">OFF</button>
+            </div>
+            <div class="a11y-row">
+              <span data-en="Text Size" data-es="Tamaño de Texto">Text Size</span>
+              <div class="a11y-size-group" role="group" aria-label="Text size">
+                <button type="button" class="a11y-toggle-btn" data-a11y-size="100" aria-pressed="true">100%</button>
+                <button type="button" class="a11y-toggle-btn" data-a11y-size="115" aria-pressed="false">115%</button>
+                <button type="button" class="a11y-toggle-btn" data-a11y-size="130" aria-pressed="false">130%</button>
+              </div>
+            </div>
+            <div class="a11y-row">
+              <span data-en="Readable Font" data-es="Fuente Legible">Readable Font</span>
+              <button type="button" id="a11y-font-btn" class="a11y-toggle-btn" aria-pressed="false">OFF</button>
+            </div>
+            <div class="a11y-row">
+              <span data-en="Reduce Motion" data-es="Reducir Movimiento">Reduce Motion</span>
+              <button type="button" id="a11y-motion-btn" class="a11y-toggle-btn" aria-pressed="false">OFF</button>
+            </div>
+            <button type="button" id="a11y-reset-btn" class="a11y-reset-btn" data-en="Reset Defaults" data-es="Restablecer">Reset Defaults</button>
+          </div>
+        </div>
         <button type="button" id="matrix-toggle" class="ctrl-btn" aria-pressed="true" title="Toggle Matrix Rain backdrop">FX:ON</button>
         <button type="button" id="nav-toggle" class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation menu">☰ MENU</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" class="container" tabindex="-1">
     {{ block "main" . }}{{ end }}
   </main>
 

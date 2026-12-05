@@ -23,7 +23,7 @@ description: "SAGAEON project archive featuring Noen (Unreal Engine 5 cyberpunk 
 <a class="quick-jump-link" href="#project-eternal-drive">03 · Eternal Drive</a>
 <a class="quick-jump-link" href="#project-apartment">04 · Apartment Layout</a>
 </div>
-<div id="project-filter-status" class="filter-status">// SHOWING ALL 4 ARCHIVE ENTRIES</div>
+<div id="project-filter-status" class="filter-status" aria-live="polite">// SHOWING ALL 4 ARCHIVE ENTRIES</div>
 </div>
 
 <section id="project-noen" class="project-entry" data-tags="ue5 3d lookdev">

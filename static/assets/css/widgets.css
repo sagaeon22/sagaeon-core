@@ -533,3 +533,204 @@
     bottom: 4.4rem;
   }
 }
+
+/* =========================================================
+ * WCAG 2.1 AA Accessibility & Digital Inclusion Deck
+ * ========================================================= */
+
+/* Skip-to-main-content link (visible on keyboard focus) */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 1100;
+  padding: 0.7rem 1.15rem;
+  background: #0a0a0c;
+  color: var(--neon-cyan);
+  border: 2px solid var(--neon-cyan);
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 0 18px rgba(0, 243, 255, 0.35);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: none;
+}
+
+/* High-visibility keyboard focus rings across all interactive controls */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+}
+
+/* Active navigation indicator */
+.site-nav a[aria-current="page"] {
+  color: var(--neon-cyan);
+  text-shadow: var(--neon-glow);
+}
+
+/* Accessibility Popover Menu */
+.a11y-wrap {
+  position: relative;
+}
+
+.a11y-popover {
+  position: absolute;
+  top: calc(100% + 0.65rem);
+  right: 0;
+  width: min(300px, calc(100vw - 2rem));
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--panel-color);
+  border: 1px solid var(--neon-cyan);
+  border-radius: 6px;
+  box-shadow: 0 0 24px rgba(0, 243, 255, 0.18), 0 14px 36px rgba(0, 0, 0, 0.85);
+  z-index: 1050;
+}
+
+.a11y-popover.is-open {
+  display: flex;
+}
+
+.a11y-popover-title {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: var(--neon-cyan);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 0.5rem;
+  margin: 0;
+}
+
+.a11y-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.84rem;
+  color: var(--text-main);
+}
+
+.a11y-size-group {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.a11y-toggle-btn {
+  background: rgba(10, 10, 12, 0.9);
+  border: 1px solid #1e293b;
+  color: var(--text-muted);
+  font-family: monospace;
+  font-size: 0.74rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.a11y-toggle-btn:hover,
+.a11y-toggle-btn[aria-pressed="true"] {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  background: rgba(0, 243, 255, 0.1);
+}
+
+.a11y-reset-btn {
+  margin-top: 0.25rem;
+  padding: 0.4rem 0.65rem;
+  background: transparent;
+  border: 1px solid #1e293b;
+  color: var(--text-muted);
+  font-family: monospace;
+  font-size: 0.74rem;
+  border-radius: 4px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.a11y-reset-btn:hover {
+  border-color: var(--neon-magenta);
+  color: var(--neon-magenta);
+}
+
+/* Opt-in High Contrast Mode (WCAG AAA text contrast) */
+body.a11y-contrast {
+  --bg-color: #000000;
+  --panel-color: #0b0d12;
+  --text-main: #ffffff;
+  --text-muted: #d6e2f0;
+}
+
+body.a11y-contrast .homepage-content,
+body.a11y-contrast .project-card,
+body.a11y-contrast .project-entry,
+body.a11y-contrast .featured-project-showcase,
+body.a11y-contrast .project-controls,
+body.a11y-contrast .site-header,
+body.a11y-contrast .site-footer {
+  border-color: #64748b !important;
+}
+
+body.a11y-contrast .project-info p,
+body.a11y-contrast .featured-project-showcase p,
+body.a11y-contrast .hero-overlay p {
+  color: #e2e8f0 !important;
+}
+
+body.a11y-contrast main a,
+body.a11y-contrast footer a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+body.a11y-contrast #matrix-rain {
+  opacity: 0.08;
+}
+
+/* Opt-in Dyslexia-Friendly / Readable Font Mode */
+body.a11y-readable-font,
+body.a11y-readable-font h1,
+body.a11y-readable-font h2,
+body.a11y-readable-font h3,
+body.a11y-readable-font h4,
+body.a11y-readable-font .section-title,
+body.a11y-readable-font .brand,
+body.a11y-readable-font p,
+body.a11y-readable-font a,
+body.a11y-readable-font button {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif !important;
+  letter-spacing: 0.03em !important;
+  word-spacing: 0.08em;
+  line-height: 1.75;
+}
+
+/* Opt-in & OS Reduced Motion Mode */
+body.a11y-reduced-motion *,
+body.a11y-reduced-motion *::before,
+body.a11y-reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-dot {
+    animation: none;
+  }
+}
+
