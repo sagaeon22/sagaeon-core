@@ -858,10 +858,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function syncRoamerVisibility() {
-      const matrixOn = !window.sagaeonMatrix || window.sagaeonMatrix.isEnabled();
-      const reduced = document.body.classList.contains("a11y-reduced-motion") || prefersReducedMotion;
-      const show = roamerEnabled && matrixOn && !reduced;
-      roamer.classList.toggle("is-hidden", !show);
+      roamer.classList.toggle("is-hidden", !roamerEnabled);
+    }
+
+    function canRoamMotion() {
+      return roamerEnabled && !document.body.classList.contains("a11y-reduced-motion");
     }
 
     function showBubble(msg) {
@@ -875,7 +876,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function hopTo(targetX) {
-      if (roamer.classList.contains("is-hidden")) return;
+      if (!canRoamMotion()) return;
       const clamped = Math.max(16, Math.min(maxSafeX(), targetX));
       if (Math.abs(clamped - posX) < 12) return;
 
@@ -887,9 +888,16 @@ document.addEventListener("DOMContentLoaded", () => {
       roamer.style.transform = `translateX(${posX - 24}px)`;
     }
 
+    // Immediate welcoming hop shortly after page load so Echo is unmistakable
+    setTimeout(() => {
+      if (!document.hidden && canRoamMotion()) {
+        hopTo(Math.min(160, maxSafeX()));
+      }
+    }, 900);
+
     // Autonomous roam cadence (pause, look, hop)
     setInterval(() => {
-      if (roamer.classList.contains("is-hidden") || document.hidden) return;
+      if (!canRoamMotion() || document.hidden) return;
       const span = maxSafeX();
       const step = (Math.random() > 0.5 ? 1 : -1) * (80 + Math.random() * 190);
       let next = posX + step;
@@ -897,7 +905,7 @@ document.addEventListener("DOMContentLoaded", () => {
         next = Math.max(20, Math.min(span, posX - step));
       }
       hopTo(next);
-    }, 4200);
+    }, 3600);
 
     // Occasional natural eye blink
     setInterval(() => {

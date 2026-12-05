@@ -1119,8 +1119,8 @@ body.a11y-reduced-motion *::after {
 .echo-roamer {
   position: fixed;
   left: 24px;
-  bottom: 0.85rem;
-  z-index: 880;
+  bottom: 1rem;
+  z-index: 940;
   pointer-events: none;
   transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.25s ease;
   will-change: transform;
@@ -1140,16 +1140,18 @@ body.a11y-reduced-motion *::after {
   cursor: pointer;
   display: block;
   transform-origin: center bottom;
-  filter: drop-shadow(0 0 8px rgba(0, 243, 255, 0.32));
+  filter: drop-shadow(0 0 12px rgba(0, 243, 255, 0.52));
   transition: filter 0.2s ease;
 }
 
 .echo-pet-btn:hover {
-  filter: drop-shadow(0 0 14px rgba(0, 243, 255, 0.65));
+  filter: drop-shadow(0 0 18px rgba(0, 243, 255, 0.85));
 }
 
 .echo-svg {
   display: block;
+  width: 56px;
+  height: 56px;
   overflow: visible;
   transform-origin: center bottom;
 }
@@ -1200,7 +1202,7 @@ body.a11y-reduced-motion *::after {
 
 .echo-bubble {
   position: absolute;
-  bottom: 76px;
+  bottom: 82px;
   left: 0;
   white-space: nowrap;
   max-width: min(260px, 75vw);
@@ -1218,13 +1220,13 @@ body.a11y-reduced-motion *::after {
   pointer-events: none;
 }
 
-body.a11y-reduced-motion .echo-roamer {
-  display: none !important;
+body.a11y-reduced-motion .echo-antenna {
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .echo-roamer {
-    display: none !important;
+  .echo-antenna {
+    animation: none;
   }
 }
 
