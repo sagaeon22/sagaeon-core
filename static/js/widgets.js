@@ -816,7 +816,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ---------------------------------------------------------
-   * 13. Roaming Echo — Interactive Robotic Blob Companion
+   * 13. Roaming Echo — Cross-Page Interactive Robotic Blob
    * --------------------------------------------------------- */
   const roamer = document.getElementById("echo-roamer");
   const petBtn = document.getElementById("echo-pet-btn");
@@ -830,7 +830,17 @@ document.addEventListener("DOMContentLoaded", () => {
       if (localStorage.getItem("sagaeon-roamer") === "off") roamerEnabled = false;
     } catch (_) {}
 
+    const posKey = "sagaeon-echo-pos";
     let posX = 24;
+    let facingLeft = false;
+    try {
+      const savedPos = JSON.parse(sessionStorage.getItem(posKey) || "null");
+      if (savedPos && typeof savedPos.x === "number") {
+        posX = savedPos.x;
+        facingLeft = Boolean(savedPos.left);
+      }
+    } catch (_) {}
+
     let bubbleTimer = null;
     let happyTimer = null;
     let lineIdx = 0;
@@ -840,21 +850,35 @@ document.addEventListener("DOMContentLoaded", () => {
         "*beep* Scanning 2045 San Diego...",
         "Squash & stretch calibrated!",
         "Anomaly status: 100% friendly.",
-        "Psst... try Ctrl+K or the Konami code!",
-        "Check out my 3D sculpt on Gamedev!",
+        "Psst... double-click empty space to call me!",
+        "Try Ctrl+K or the Konami code!",
       ],
       es: [
         "*bip* Escaneando San Diego 2045...",
         "¡Squash & stretch calibrado!",
         "Anomalía robótica: 100% amigable.",
-        "Psst... ¡prueba Ctrl+K o el código Konami!",
-        "¡Mira mi modelo 3D en Gamedev!",
+        "Psst... ¡haz doble clic para llamarme!",
+        "¡Prueba Ctrl+K o el código Konami!",
       ],
+    };
+
+    const pageGreetings = {
+      projects: { en: "Scanning project archive...", es: "Escaneando archivo de proyectos..." },
+      animation: { en: "Maya splines looking smooth!", es: "¡Esas curvas en Maya van genial!" },
+      gamedev: { en: "Hey, my 3D sculpt is up there!", es: "¡Hey, mi modelo 3D está arriba!" },
+      bio: { en: "Maryland Digital Inclusion mode!", es: "¡Modo Inclusión Digital Maryland!" },
+      contact: { en: "Comm-link ready to transmit!", es: "¡Enlace listo para transmitir!" },
     };
 
     function maxSafeX() {
       // Keep clear of the // ASK ECHO launcher on the bottom-right
       return Math.max(40, window.innerWidth - 230);
+    }
+
+    function savePos() {
+      try {
+        sessionStorage.setItem(posKey, JSON.stringify({ x: posX, left: facingLeft }));
+      } catch (_) {}
     }
 
     function syncRoamerVisibility() {
@@ -875,37 +899,72 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 3200);
     }
 
+    // Restore Echo's exact position immediately from previous page (no jump reset)
+    posX = Math.max(16, Math.min(maxSafeX(), posX));
+    roamer.style.transition = "none";
+    roamer.classList.toggle("is-facing-left", facingLeft);
+    roamer.style.transform = `translateX(${posX - 24}px)`;
+    requestAnimationFrame(() => {
+      roamer.style.transition = "";
+    });
+
     function hopTo(targetX) {
       if (!canRoamMotion()) return;
       const clamped = Math.max(16, Math.min(maxSafeX(), targetX));
       if (Math.abs(clamped - posX) < 12) return;
 
-      roamer.classList.toggle("is-facing-left", clamped < posX);
+      facingLeft = clamped < posX;
+      roamer.classList.toggle("is-facing-left", facingLeft);
       posX = clamped;
+      savePos();
       roamer.classList.remove("is-hopping");
       void roamer.offsetWidth; // restart squash-and-stretch hop
       roamer.classList.add("is-hopping");
       roamer.style.transform = `translateX(${posX - 24}px)`;
     }
 
-    // Immediate welcoming hop shortly after page load so Echo is unmistakable
+    // Page arrival hop + subtle page-aware remark (once per page per session)
     setTimeout(() => {
-      if (!document.hidden && canRoamMotion()) {
-        hopTo(Math.min(160, maxSafeX()));
-      }
-    }, 900);
+      if (document.hidden || !canRoamMotion()) return;
+      const span = maxSafeX();
+      const nudge = posX + (posX > span / 2 ? -110 : 110);
+      hopTo(nudge);
 
-    // Autonomous roam cadence (pause, look, hop)
+      const path = window.location.pathname.toLowerCase();
+      const matchKey = Object.keys(pageGreetings).find((k) => path.includes("/" + k));
+      if (matchKey) {
+        const seenKey = "sagaeon-echo-greet-" + matchKey;
+        let seen = false;
+        try {
+          seen = sessionStorage.getItem(seenKey) === "1";
+          if (!seen) sessionStorage.setItem(seenKey, "1");
+        } catch (_) {}
+        if (!seen) {
+          const g = pageGreetings[matchKey];
+          showBubble(currentLang === "es" ? g.es : g.en);
+        }
+      }
+    }, 700);
+
+    // Autonomous roam cadence (pause, look, hop across the viewport)
     setInterval(() => {
       if (!canRoamMotion() || document.hidden) return;
       const span = maxSafeX();
-      const step = (Math.random() > 0.5 ? 1 : -1) * (80 + Math.random() * 190);
+      const step = (Math.random() > 0.5 ? 1 : -1) * (90 + Math.random() * 220);
       let next = posX + step;
       if (next < 20 || next > span) {
         next = Math.max(20, Math.min(span, posX - step));
       }
       hopTo(next);
-    }, 3600);
+    }, 3400);
+
+    // Double-click empty space to call Echo over
+    document.addEventListener("dblclick", (e) => {
+      if (!canRoamMotion()) return;
+      const tag = e.target && e.target.tagName;
+      if (["A", "BUTTON", "INPUT", "TEXTAREA", "IFRAME"].includes(tag)) return;
+      hopTo(e.clientX - 28);
+    });
 
     // Occasional natural eye blink
     setInterval(() => {
@@ -959,6 +1018,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", () => {
       if (posX > maxSafeX()) {
         posX = maxSafeX();
+        savePos();
         roamer.style.transform = `translateX(${posX - 24}px)`;
       }
     });
