@@ -20,7 +20,7 @@ Welcome to the central nexus. I am a 3D artist, animator, and motion designer sp
 
 <section class="portfolio-container" style="margin-top: 4rem;">
 
-<h2 class="section-title">// 01 : FEATURED INTERACTIVE ENVIRONMENT</h2>
+<h2 class="section-title">// 01 : FEATURED INTERACTIVE 3D SHOWCASE</h2>
 
 <div class="featured-project-showcase" style="background: rgba(10, 10, 12, 0.6); border: 1px solid #1e293b; border-radius: 6px; padding: 2rem; margin-top: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
   <h3 style="margin: 0 0 0.5rem 0; color: #fff; font-family: monospace; letter-spacing: 0.5px;">Full House Environment — Spatial Layout</h3>
@@ -33,6 +33,20 @@ Welcome to the central nexus. I am a 3D artist, animator, and motion designer sp
   <div style="margin-top: 1.5rem; display: flex; justify-content: flex-start; align-items: center; gap: 10px;">
     <span style="font-family: monospace; font-size: 0.85rem; color: #64748b;">// METADATA:</span>
     <a href="https://sketchfab.com/3d-models/full-house-81021050c8db47b2a14cb77da8cdf823" target="_blank" rel="nofollow noopener" style="display: inline-block; font-family: monospace; font-size: 0.85rem; color: var(--neon-cyan); text-decoration: none;">View Original Native Mesh on Sketchfab →</a>
+  </div>
+</div>
+
+<div class="featured-project-showcase" style="background: rgba(10, 10, 12, 0.6); border: 1px solid #1e293b; border-radius: 6px; padding: 2rem; margin-top: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+  <h3 style="margin: 0 0 0.5rem 0; color: #fff; font-family: monospace; letter-spacing: 0.5px;">Echo — Robotic Blob Anomaly</h3>
+  <p style="color: #a0a0a5; font-size: 0.95rem; margin-bottom: 2rem; line-height: 1.6;">Interactive 3D character asset for <strong>Echo</strong>, the companion robotic blob anomaly from the <em>Noen</em> cyberpunk detective universe. Rotate, zoom, and inspect the real-time sculpt directly in the viewport.</p>
+
+  <div class="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border: 1px solid #334155; border-radius: 4px; background: #000;">
+    <iframe title="Echo - Robotic Blob Anomaly" loading="lazy" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/fa5cf77dea3944ab82c245b3fd6be75a/embed?ui_theme=dark&ui_hint=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"></iframe>
+  </div>
+
+  <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 10px;">
+    <span style="font-family: monospace; font-size: 0.85rem; color: #64748b;">// METADATA:</span>
+    <a href="https://sketchfab.com/3d-models/echo-robotic-blob-anomaly-fa5cf77dea3944ab82c245b3fd6be75a" target="_blank" rel="nofollow noopener" style="display: inline-block; font-family: monospace; font-size: 0.85rem; color: var(--neon-cyan); text-decoration: none;">Echo - Robotic Blob Anomaly by meipuentebatista on Sketchfab →</a>
   </div>
 </div>
 
