@@ -46,6 +46,48 @@ description: "Upcoming Unreal Engine 5 game development initiatives by SAGAEON, 
 </div>
 </div>
 
+<div class="milestone-deck" id="noen-dossier" style="margin-top: 2rem;">
+<div class="milestone-header">
+<span class="project-controls-label" style="margin: 0;" data-en="// NOEN 2045 : INTERACTIVE CHARACTER & WORLD DOSSIER" data-es="// NOEN 2045 : EXPEDIENTE DE PERSONAJES Y MUNDO">// NOEN 2045 : INTERACTIVE CHARACTER &amp; WORLD DOSSIER</span>
+<span class="milestone-pct">CLEARANCE: LEVEL 02</span>
+</div>
+<div class="milestone-steps" role="tablist" aria-label="Noen 2045 character and world files">
+<button type="button" class="milestone-step is-active" role="tab" aria-selected="true"
+  data-badge-en="SUBJECT 01 · PROTAGONIST" data-badge-es="SUJETO 01 · PROTAGONISTA"
+  data-title-en="The Detective (2045 San Diego)" data-title-es="El Detective (San Diego 2045)"
+  data-desc-en="A green-dreadlocked neo-noir detective tracking memory-altering corporate anomalies across the neon-drenched streets of 2045 San Diego. Built for expressive Unreal Engine 5 character locomotion, dramatic silhouette framing, and investigative storytelling."
+  data-desc-es="Un detective neo-noir de rastas verdes que rastrea anomalías corporativas que alteran la memoria en las calles iluminadas con neón de San Diego 2045. Diseñado para locomoción expresiva en Unreal Engine 5 y narrativa investigativa."
+  data-meta="RIG: MAYA → UE5 · VISUAL STYLE: NEO-NOIR / MOEBIUS LINEWORK">
+<span class="milestone-tag">FILE 01</span>
+<strong>The Detective</strong>
+</button>
+<button type="button" class="milestone-step" role="tab" aria-selected="false"
+  data-badge-en="SUBJECT 02 · COMPANION ANOMALY" data-badge-es="SUJETO 02 · ANOMALÍA COMPAÑERA"
+  data-title-en="Echo — Robotic Blob Anomaly" data-title-es="Echo — Anomalía Robótica"
+  data-desc-en="An unclassified robotic blob companion combining expressive visor optics, adaptive squash-and-stretch deformation, and signal-scanning utilities. Acts as both narrative foil and real-time gameplay partner across hazardous sectors."
+  data-desc-es="Un compañero robótico tipo blob que combina visor óptico expresivo, deformación elástica squash-and-stretch y escaneo de señales. Funciona como aliado narrativo y mecánico en tiempo real."
+  data-meta="3D ASSET: LIVE ON SKETCHFAB · ANIMATION: SQUASH &amp; STRETCH + SECONDARY MOTION">
+<span class="milestone-tag">FILE 02</span>
+<strong>Echo (Companion)</strong>
+</button>
+<button type="button" class="milestone-step" role="tab" aria-selected="false"
+  data-badge-en="SECTOR FILE · SETTING" data-badge-es="ARCHIVO DE SECTOR · ESCENARIO"
+  data-title-en="2045 San Diego — Techno-Mythology" data-title-es="San Diego 2045 — Tecno-Mitología"
+  data-desc-en="A coastal cyberpunk metropolis where humid Pacific rainfall meets towering holographic transit lines, hidden data vaults, and Moebius-inspired graphic shadows. Engineered in Unreal Engine 5 for atmospheric lighting and modular exploration."
+  data-desc-es="Una metrópolis cyberpunk costera donde la lluvia del Pacífico se cruza con líneas holográficas de tránsito, bóvedas de datos ocultas y sombras estilizadas inspiradas en Moebius. Construida en Unreal Engine 5."
+  data-meta="ENGINE: UNREAL ENGINE 5 · LOOKDEV: HIGH-CONTRAST NEON SHADERS">
+<span class="milestone-tag">FILE 03</span>
+<strong>2045 San Diego</strong>
+</button>
+</div>
+<div class="milestone-detail" role="tabpanel" aria-live="polite">
+<span id="noen-dossier-badge" style="display: block; font-family: monospace; font-size: 0.75rem; color: var(--neon-cyan); margin-bottom: 0.35rem;">SUBJECT 01 · PROTAGONIST</span>
+<h3 id="noen-dossier-title" style="margin: 0 0 0.5rem 0; color: #fff; font-family: monospace; font-size: 1.05rem;">The Detective (2045 San Diego)</h3>
+<p id="noen-dossier-desc" style="margin: 0 0 0.85rem 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.6;">A green-dreadlocked neo-noir detective tracking memory-altering corporate anomalies across the neon-drenched streets of 2045 San Diego. Built for expressive Unreal Engine 5 character locomotion, dramatic silhouette framing, and investigative storytelling.</p>
+<span id="noen-dossier-meta" style="display: block; font-family: monospace; font-size: 0.75rem; color: var(--neon-magenta); letter-spacing: 0.6px;">RIG: MAYA → UE5 · VISUAL STYLE: NEO-NOIR / MOEBIUS LINEWORK</span>
+</div>
+</div>
+
 <h2 class="section-title">// 02 : DEVELOPMENT PILLARS &amp; UE5 INITIATIVES</h2>
 
 <div class="portfolio-grid">

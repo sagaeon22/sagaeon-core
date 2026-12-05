@@ -15,6 +15,7 @@ description: "SAGAEON project archive featuring Noen (Unreal Engine 5 cyberpunk 
 <button type="button" class="filter-btn" data-filter="maya" aria-pressed="false">Maya</button>
 <button type="button" class="filter-btn" data-filter="3d" aria-pressed="false">3D</button>
 <button type="button" class="filter-btn" data-filter="lookdev" aria-pressed="false">Lookdev</button>
+<button type="button" class="filter-btn" data-filter="gis" aria-pressed="false">GIS</button>
 </div>
 <div class="quick-jump-row">
 <span style="font-family: monospace; font-size: 0.75rem; color: var(--text-muted); margin-right: 0.25rem;">// QUICK-JUMP:</span>
@@ -22,8 +23,9 @@ description: "SAGAEON project archive featuring Noen (Unreal Engine 5 cyberpunk 
 <a class="quick-jump-link" href="#project-identity">02 · Title Identity</a>
 <a class="quick-jump-link" href="#project-eternal-drive">03 · Eternal Drive</a>
 <a class="quick-jump-link" href="#project-apartment">04 · Apartment Layout</a>
+<a class="quick-jump-link" href="#project-maryland-map">05 · MD Digital Asset Map</a>
 </div>
-<div id="project-filter-status" class="filter-status" aria-live="polite">// SHOWING ALL 4 ARCHIVE ENTRIES</div>
+<div id="project-filter-status" class="filter-status" aria-live="polite">// SHOWING ALL 5 ARCHIVE ENTRIES</div>
 </div>
 
 <section id="project-noen" class="project-entry" data-tags="ue5 3d lookdev">
@@ -75,5 +77,32 @@ description: "SAGAEON project archive featuring Noen (Unreal Engine 5 cyberpunk 
 <p>Residential architecture breakdown and spatial layout technical presentation.</p>
 <div class="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border: 1px solid #1e293b; border-radius: 4px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); margin-top: 1.5rem;">
 <iframe title="Apartment Spatial Layout Technical Presentation" loading="lazy" src="https://docs.google.com/presentation/d/e/2PACX-1vTe7D1cjF__H966IPhpEb1byZIWzFMi1AYW3Lfeu-jEtOvJuOT82jXMkzVti7OYSt0yhV71MJWvpVU1/pubembed?start=true&loop=true&delayms=8000" frameborder="0" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"></iframe>
+</div>
+</section>
+
+<section id="project-maryland-map" class="project-entry" data-tags="gis">
+<div class="project-tag-row">
+<span class="project-tag">GIS</span>
+<span class="project-tag">ArcGIS Experience Builder</span>
+<span class="project-tag">Digital Inclusion</span>
+</div>
+<h3 style="margin-top: 0;">05 // Maryland Digital Asset Map (University of Maryland Extension)</h3>
+<p data-en="Interactive statewide geospatial portal built with <strong>ArcGIS Experience Builder</strong> for <strong>Marylanders Online</strong>, cataloging approximately <strong>450 digital inclusion resources across all 24 Maryland jurisdictions</strong>." data-es="Portal geoespacial interactivo estatal construido con <strong>ArcGIS Experience Builder</strong> para <strong>Marylanders Online</strong>, catalogando aproximadamente <strong>450 recursos de inclusión digital en las 24 jurisdicciones de Maryland</strong>." data-i18n-html>Interactive statewide geospatial portal built with <strong>ArcGIS Experience Builder</strong> for <strong>Marylanders Online</strong>, cataloging approximately <strong>450 digital inclusion resources across all 24 Maryland jurisdictions</strong>.</p>
+<div class="impact-stats" style="margin-top: 1.25rem;">
+<div class="impact-stat">
+<strong>~450</strong>
+<span data-en="Mapped Resources" data-es="Recursos Mapeados">Mapped Resources</span>
+</div>
+<div class="impact-stat">
+<strong>24</strong>
+<span data-en="MD Jurisdictions" data-es="Jurisdicciones de MD">MD Jurisdictions</span>
+</div>
+<div class="impact-stat">
+<strong>ArcGIS</strong>
+<span data-en="Experience Builder" data-es="Experience Builder">Experience Builder</span>
+</div>
+</div>
+<div style="margin-top: 1.25rem;">
+<a href="{{< relurl "bio/" >}}" style="display: inline-block; font-family: monospace; font-size: 0.85rem; color: var(--neon-cyan); text-decoration: none;">Read Full Digital Inclusion Experience in Bio →</a>
 </div>
 </section>

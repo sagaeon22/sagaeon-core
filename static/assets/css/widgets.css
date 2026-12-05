@@ -1230,5 +1230,56 @@ body.a11y-reduced-motion .echo-antenna {
   }
 }
 
+/* =========================================================
+ * Public Impact Telemetry Grid (Maryland Digital Asset Map)
+ * ========================================================= */
+.impact-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.9rem;
+}
+
+.impact-stat {
+  background: rgba(18, 18, 22, 0.92);
+  border: 1px solid #1e293b;
+  border-radius: 4px;
+  padding: 0.95rem 1.1rem;
+}
+
+.impact-stat strong {
+  display: block;
+  font-family: 'Audiowide', sans-serif;
+  font-size: 1.35rem;
+  color: var(--neon-cyan);
+  letter-spacing: 1px;
+  margin-bottom: 0.25rem;
+}
+
+.impact-stat span {
+  font-family: monospace;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.cmd-trigger-btn[aria-pressed="true"] {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+}
+
+@media print {
+  .impact-stat {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  .impact-stat strong {
+    color: #0f172a !important;
+  }
+}
+
+
 
 

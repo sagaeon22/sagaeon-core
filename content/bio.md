@@ -70,6 +70,26 @@ description: "Bio for Meinaldo Puente Batista (SAGAEON) — bilingual (English/S
 </div>
 </div>
 
+<div class="featured-project-showcase impact-spotlight" style="background: rgba(10, 10, 12, 0.72); border: 1px solid #1e293b; border-left: 4px solid var(--neon-cyan); border-radius: 6px; padding: 1.75rem; margin-top: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.45);">
+<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.5rem;" data-en="// FEATURED PUBLIC IMPACT · ARCGIS EXPERIENCE BUILDER" data-es="// IMPACTO PÚBLICO DESTACADO · ARCGIS EXPERIENCE BUILDER">// FEATURED PUBLIC IMPACT · ARCGIS EXPERIENCE BUILDER</span>
+<h3 style="margin: 0 0 0.65rem 0; color: #fff; font-family: 'Audiowide', sans-serif; font-size: 1.2rem; letter-spacing: 0.8px;">Maryland Digital Asset Map (Marylanders Online)</h3>
+<p style="margin: 0 0 1.25rem 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.6;" data-en="Designed and built an interactive statewide geospatial resource hub for University of Maryland Extension, helping residents, navigators, and community organizations locate digital literacy programs, device access, and broadband support." data-es="Diseñó y construyó una plataforma geoespacial interactiva estatal para University of Maryland Extension, ayudando a residentes y organizaciones a localizar programas de alfabetización digital, acceso a dispositivos y conectividad.">Designed and built an interactive statewide geospatial resource hub for University of Maryland Extension, helping residents, navigators, and community organizations locate digital literacy programs, device access, and broadband support.</p>
+<div class="impact-stats">
+<div class="impact-stat">
+<strong>~450</strong>
+<span data-en="Digital Inclusion Resources" data-es="Recursos de Inclusión Digital">Digital Inclusion Resources</span>
+</div>
+<div class="impact-stat">
+<strong>24</strong>
+<span data-en="Maryland Jurisdictions" data-es="Jurisdicciones de Maryland">Maryland Jurisdictions</span>
+</div>
+<div class="impact-stat">
+<strong>EN / ES</strong>
+<span data-en="Bilingual Navigation & Outreach" data-es="Navegación Bilingüe">Bilingual Navigation &amp; Outreach</span>
+</div>
+</div>
+</div>
+
 <h2 class="section-title" data-en="// 03 : CORE TECHNICAL STACK" data-es="// 03 : STACK TÉCNICO PRINCIPAL">// 03 : CORE TECHNICAL STACK</h2>
 
 <div class="portfolio-grid">

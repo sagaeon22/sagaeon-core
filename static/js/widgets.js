@@ -711,6 +711,7 @@ document.addEventListener("DOMContentLoaded", () => {
       { label: "Toggle High Contrast Mode (A11Y)", cat: "A11Y", keywords: "a11y accessibility contrast dark", run: () => { a11yState.contrast = !a11yState.contrast; applyA11y(false); } },
       { label: "Toggle Matrix Rain Backdrop (FX)", cat: "Setting", keywords: "matrix rain fx pause motion", run: () => window.sagaeonMatrix && window.sagaeonMatrix.toggle() },
       { label: "Toggle Roaming Echo Companion", cat: "Fun", keywords: "echo blob pet companion roam hide show", run: () => window.sagaeonToggleRoamer && window.sagaeonToggleRoamer() },
+      { label: "Toggle Cyberpunk UI Sound FX (SFX)", cat: "Setting", keywords: "sound sfx audio mute beep chime", run: () => window.sagaeonToggleSfx && window.sagaeonToggleSfx() },
       { label: "LinkedIn Profile (Meinaldo Puente Batista)", cat: "External", keywords: "linkedin profile recruiter network", run: () => window.open(u.linkedin, "_blank", "noopener") },
       { label: "Sketchfab — 3D Models (Echo & Full House)", cat: "External", keywords: "sketchfab 3d mesh echo", run: () => window.open(u.sketchfab, "_blank", "noopener") },
       { label: "Behance Portfolio", cat: "External", keywords: "behance portfolio design", run: () => window.open(u.behance, "_blank", "noopener") },
@@ -753,6 +754,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         li.addEventListener("click", () => {
           setCmdOpen(false);
+          if (window.sagaeonSfx) window.sagaeonSfx.tick();
           cmd.run();
         });
         cmdList.appendChild(li);
@@ -763,6 +765,7 @@ document.addEventListener("DOMContentLoaded", () => {
       cmdPalette.hidden = !open;
       cmdPalette.classList.toggle("is-open", open);
       if (open) {
+        if (window.sagaeonSfx) window.sagaeonSfx.tick();
         cmdInput.value = "";
         selIdx = 0;
         renderCmdList();
@@ -799,6 +802,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (filtered[selIdx]) {
           const run = filtered[selIdx].run;
           setCmdOpen(false);
+          if (window.sagaeonSfx) window.sagaeonSfx.tick();
           run();
         }
       } else if (e.key === "Escape") {
@@ -963,6 +967,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!canRoamMotion()) return;
       const tag = e.target && e.target.tagName;
       if (["A", "BUTTON", "INPUT", "TEXTAREA", "IFRAME"].includes(tag)) return;
+      if (window.sagaeonSfx) window.sagaeonSfx.tick();
       hopTo(e.clientX - 28);
     });
 
@@ -995,6 +1000,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Click / Pet Echo interaction
     petBtn.addEventListener("click", () => {
+      if (window.sagaeonSfx) window.sagaeonSfx.echoBeep();
       roamer.classList.remove("is-excited");
       void roamer.offsetWidth;
       roamer.classList.add("is-excited");
@@ -1034,6 +1040,126 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     syncRoamerVisibility();
+  }
+
+  /* ---------------------------------------------------------
+   * 14. Opt-In Cyberpunk UI Sound FX (Pure Web Audio API)
+   * --------------------------------------------------------- */
+  const sfxBtn = document.getElementById("sfx-toggle");
+  let sfxEnabled = false;
+  try {
+    sfxEnabled = localStorage.getItem("sagaeon-sfx") === "on";
+  } catch (_) {}
+  let audioCtx = null;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playTone(freq, duration, type, volume, delay) {
+    if (!sfxEnabled) return;
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime + (delay || 0);
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(volume || 0.04, t + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + duration + 0.02);
+  }
+
+  window.sagaeonSfx = {
+    tick: () => playTone(880, 0.06, "triangle", 0.03, 0),
+    echoBeep: () => {
+      playTone(620, 0.08, "sine", 0.045, 0);
+      playTone(940, 0.11, "sine", 0.04, 0.07);
+    },
+    decrypt: () => {
+      playTone(440, 0.09, "triangle", 0.04, 0);
+      playTone(660, 0.09, "triangle", 0.04, 0.08);
+      playTone(990, 0.16, "sine", 0.045, 0.16);
+    },
+  };
+
+  function syncSfxBtn() {
+    if (!sfxBtn) return;
+    sfxBtn.setAttribute("aria-pressed", String(sfxEnabled));
+    sfxBtn.textContent = sfxEnabled ? "SFX:ON" : "SFX:OFF";
+    sfxBtn.title = sfxEnabled ? "Mute cyberpunk UI sound effects" : "Enable optional cyberpunk UI sound effects";
+  }
+
+  window.sagaeonToggleSfx = () => {
+    sfxEnabled = !sfxEnabled;
+    try {
+      localStorage.setItem("sagaeon-sfx", sfxEnabled ? "on" : "off");
+    } catch (_) {}
+    syncSfxBtn();
+    if (sfxEnabled) window.sagaeonSfx.decrypt();
+  };
+
+  if (sfxBtn) {
+    sfxBtn.addEventListener("click", () => window.sagaeonToggleSfx());
+    syncSfxBtn();
+  }
+
+  // Wrap Noen 2045 opener to trigger decrypt chime when SFX is enabled
+  if (window.sagaeonOpenNoen2045) {
+    const origNoen = window.sagaeonOpenNoen2045;
+    window.sagaeonOpenNoen2045 = () => {
+      if (window.sagaeonSfx) window.sagaeonSfx.decrypt();
+      origNoen();
+    };
+  }
+
+  /* ---------------------------------------------------------
+   * 15. Interactive Noen 2045 Character & World Dossier Tabs
+   * --------------------------------------------------------- */
+  const noenDossier = document.getElementById("noen-dossier");
+  if (noenDossier) {
+    const tabs = noenDossier.querySelectorAll(".milestone-step");
+    const dBadge = document.getElementById("noen-dossier-badge");
+    const dTitle = document.getElementById("noen-dossier-title");
+    const dDesc = document.getElementById("noen-dossier-desc");
+    const dMeta = document.getElementById("noen-dossier-meta");
+
+    function renderActiveDossier(tab) {
+      if (!tab) return;
+      const suffix = currentLang === "es" ? "es" : "en";
+      if (dBadge) dBadge.textContent = tab.getAttribute("data-badge-" + suffix) || "";
+      if (dTitle) dTitle.textContent = tab.getAttribute("data-title-" + suffix) || "";
+      if (dDesc) dDesc.textContent = tab.getAttribute("data-desc-" + suffix) || "";
+      if (dMeta) dMeta.textContent = tab.getAttribute("data-meta") || "";
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        if (window.sagaeonSfx) window.sagaeonSfx.tick();
+        renderActiveDossier(tab);
+      });
+    });
+
+    document.addEventListener("sagaeon:langchange", () => {
+      const active = noenDossier.querySelector(".milestone-step.is-active") || tabs[0];
+      renderActiveDossier(active);
+    });
   }
 
   // Apply saved language preference on load

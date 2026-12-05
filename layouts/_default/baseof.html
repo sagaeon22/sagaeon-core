@@ -31,6 +31,45 @@
   <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  {{- $sameAs := slice -}}
+  {{- with .Site.Params.social.linkedin }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+  {{- with .Site.Params.social.behance }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+  {{- with .Site.Params.social.sketchfab }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+  {{- with .Site.Params.social.github }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+  {{- with .Site.Params.social.artstation }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+  {{- $schema := dict
+    "@context" "https://schema.org"
+    "@graph" (slice
+      (dict
+        "@type" "Person"
+        "@id" (printf "%s#person" .Site.BaseURL)
+        "name" "Meinaldo Puente Batista"
+        "alternateName" "SAGAEON"
+        "url" .Site.BaseURL
+        "image" ($ogImage | absURL)
+        "jobTitle" "3D Artist, Motion Designer & Digital Inclusion Specialist"
+        "knowsLanguage" (slice "English" "Spanish")
+        "alumniOf" (slice
+          (dict "@type" "CollegeOrUniversity" "name" "Bowie State University")
+          (dict "@type" "EducationalOrganization" "name" "Animation Mentor")
+        )
+        "worksFor" (dict "@type" "Organization" "name" "University of Maryland Extension (Marylanders Online)")
+        "knowsAbout" (slice "Autodesk Maya" "Blender" "Unreal Engine 5" "Nomad Sculpt" "Adobe After Effects" "ArcGIS Experience Builder" "3D Character Animation" "Digital Inclusion" "Hugo")
+        "sameAs" $sameAs
+      )
+      (dict
+        "@type" "WebSite"
+        "@id" (printf "%s#website" .Site.BaseURL)
+        "url" .Site.BaseURL
+        "name" .Site.Title
+        "description" .Site.Params.description
+        "inLanguage" (slice "en" "es")
+        "publisher" (dict "@id" (printf "%s#person" .Site.BaseURL))
+      )
+    )
+  -}}
+  <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+
   {{- $styleHash := substr (md5 (readFile "static/assets/css/style.css")) 0 8 -}}
   {{- $widgetsCssHash := substr (md5 (readFile "static/assets/css/widgets.css")) 0 8 -}}
   {{- $mainJsHash := substr (md5 (readFile "static/js/main.js")) 0 8 -}}
@@ -127,6 +166,7 @@
             <strong id="sagaeon-visits">---</strong>
           </div>
           <button type="button" id="cmd-trigger" class="cmd-trigger-btn" title="Open Command Palette (Ctrl+K)" aria-label="Open Command Palette">⌘K / CTRL+K</button>
+          <button type="button" id="sfx-toggle" class="cmd-trigger-btn" aria-pressed="false" title="Enable optional cyberpunk UI sound effects">SFX:OFF</button>
         </div>
       </div>
     </div>
