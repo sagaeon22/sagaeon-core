@@ -105,11 +105,11 @@
       <div>
         <h4>Connect</h4>
         <ul class="link-list">
-          <li><a href="{{ .Site.Params.social.behance | default "https://www.behance.net/meipb" }}" target="_blank" rel="noopener">Behance</a></li>
-          <li><a href="{{ .Site.Params.social.sketchfab | default "https://sketchfab.com/meipuentebatista" }}" target="_blank" rel="noopener">Sketchfab</a></li>
-          <li><a href="{{ .Site.Params.social.github | default "https://github.com/sagaeon22" }}" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="{{ .Site.Params.social.artstation | default "https://www.artstation.com/" }}" target="_blank" rel="noopener">ArtStation</a></li>
-          <li><a href="{{ .Site.Params.social.linkedin | default "https://www.linkedin.com/" }}" target="_blank" rel="noopener">LinkedIn</a></li>
+          {{- with .Site.Params.social.linkedin }}<li><a href="{{ . }}" target="_blank" rel="noopener">LinkedIn</a></li>{{ end }}
+          {{- with .Site.Params.social.behance }}<li><a href="{{ . }}" target="_blank" rel="noopener">Behance</a></li>{{ end }}
+          {{- with .Site.Params.social.sketchfab }}<li><a href="{{ . }}" target="_blank" rel="noopener">Sketchfab</a></li>{{ end }}
+          {{- with .Site.Params.social.github }}<li><a href="{{ . }}" target="_blank" rel="noopener">GitHub</a></li>{{ end }}
+          {{- with .Site.Params.social.artstation }}<li><a href="{{ . }}" target="_blank" rel="noopener">ArtStation</a></li>{{ end }}
           <li><a href="{{ "contact/" | relURL }}">Contact Form</a></li>
         </ul>
       </div>
@@ -143,6 +143,7 @@
        data-url-bio="{{ "bio/" | relURL }}"
        data-url-about="{{ "about/" | relURL }}"
        data-url-contact="{{ "contact/" | relURL }}"
+       data-url-linkedin="{{ .Site.Params.social.linkedin | default "https://www.linkedin.com/in/meipuentebatista" }}"
        data-url-behance="{{ .Site.Params.social.behance | default "https://www.behance.net/meipb" }}"
        data-url-sketchfab="{{ .Site.Params.social.sketchfab | default "https://sketchfab.com/meipuentebatista" }}"
        data-url-github="{{ .Site.Params.social.github | default "https://github.com/sagaeon22" }}">

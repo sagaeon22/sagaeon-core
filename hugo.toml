@@ -13,8 +13,8 @@ title = 'SAGAEON'
   behance = 'https://www.behance.net/meipb'
   sketchfab = 'https://sketchfab.com/meipuentebatista'
   github = 'https://github.com/sagaeon22'
-  artstation = 'https://www.artstation.com/'
-  linkedin = 'https://www.linkedin.com/'
+  linkedin = 'https://www.linkedin.com/in/meipuentebatista'
+  artstation = ''
 
 [markup]
   [markup.goldmark]

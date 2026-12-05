@@ -15,7 +15,7 @@ description: "Bio for Meinaldo Puente Batista (SAGAEON) — bilingual (English/S
 <a href="{{< relurl "contact/" >}}" class="btn-nexus" data-en="Contact Mainframe →" data-es="Contactar Mainframe →" style="display: inline-block; padding: 0.6rem 1.2rem; border: 1px solid #1e293b; color: var(--text-main); text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(10, 10, 12, 0.6);">Contact Mainframe →</a>
 <button type="button" id="bio-print-btn" class="btn-nexus" data-en="Print / Save PDF ↓" data-es="Imprimir / Guardar PDF ↓" style="display: inline-block; padding: 0.6rem 1.2rem; border: 1px solid var(--neon-cyan); color: var(--neon-cyan); border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(0, 243, 255, 0.06); cursor: pointer;">Print / Save PDF ↓</button>
 </div>
-<div class="print-only-meta">www.sagaeon.com · github.com/sagaeon22 · behance.net/meipb · sketchfab.com/meipuentebatista · Maryland, USA (English / Spanish)</div>
+<div class="print-only-meta">www.sagaeon.com · linkedin.com/in/meipuentebatista · behance.net/meipb · sketchfab.com/meipuentebatista · github.com/sagaeon22 · Maryland, USA (EN / ES)</div>
 </div>
 
 <section class="portfolio-container">
