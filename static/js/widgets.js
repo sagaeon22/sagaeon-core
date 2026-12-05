@@ -185,7 +185,7 @@ document.addEventListener("DOMContentLoaded", () => {
             id: "bio",
             label: "Bio & Experience",
             answer:
-              "Meinaldo Puente Batista (SAGAEON) is a bilingual (English/Spanish) 3D Artist, Motion Designer, and Digital Inclusion Specialist based in Maryland. B.A. in VCDMA (Animation & Motion Graphics) from Bowie State University; IT Specialist & Digital Navigator at UMD Extension (built the Maryland Digital Asset Map covering ~450 resources across 24 jurisdictions); Bilingual Coordinator & Brand/Graphic Designer at Health Pro Consulting LLC; Certified Community Health Worker (CHW).",
+              "Meinaldo Puente Batista (SAGAEON) is a bilingual (English/Spanish) 3D Artist, Motion Designer, and Digital Inclusion Specialist based in Maryland. Pursuing a B.A. in VCDMA (Animation & Motion Graphics) at Bowie State University (in progress); IT Specialist & Digital Navigator at UMD Extension (built the Maryland Digital Asset Map covering ~450 resources across 24 jurisdictions); Bilingual Coordinator & Brand/Graphic Designer at Health Pro Consulting LLC; Certified Community Health Worker (CHW).",
             links: [{ label: "Open Bio →", href: routes.bio }],
           },
           {
@@ -238,7 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
             id: "bio",
             label: "Biografía y Experiencia",
             answer:
-              "Meinaldo Puente Batista (SAGAEON) es un Artista 3D, Diseñador de Movimiento y Especialista en Inclusión Digital bilingüe (inglés/español) radicado en Maryland. Licenciatura en VCDMA (Animación y Motion Graphics) en Bowie State University; Especialista de TI y Navegador Digital en UMD Extension (creó el Maryland Digital Asset Map con ~450 recursos en 24 jurisdicciones); Coordinador Bilingüe y Diseñador Gráfico en Health Pro Consulting LLC; Trabajador de Salud Comunitaria Certificado (CHW).",
+              "Meinaldo Puente Batista (SAGAEON) es un Artista 3D, Diseñador de Movimiento y Especialista en Inclusión Digital bilingüe (inglés/español) radicado en Maryland. Cursando la Licenciatura en VCDMA (Animación y Motion Graphics) en Bowie State University (en curso); Especialista de TI y Navegador Digital en UMD Extension (creó el Maryland Digital Asset Map con ~450 recursos en 24 jurisdicciones); Coordinador Bilingüe y Diseñador Gráfico en Health Pro Consulting LLC; Trabajador de Salud Comunitaria Certificado (CHW).",
             links: [{ label: "Ver Bio →", href: routes.bio }],
           },
           {

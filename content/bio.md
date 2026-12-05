@@ -25,9 +25,9 @@ description: "Bio for Meinaldo Puente Batista (SAGAEON) — bilingual (English/S
 <div class="portfolio-grid">
 <div class="project-card">
 <div class="project-info">
-<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); margin-bottom: 0.5rem;">// DEGREE · UNDERGRADUATE</span>
+<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); margin-bottom: 0.5rem;" data-en="// DEGREE · IN PROGRESS" data-es="// LICENCIATURA · EN CURSO">// DEGREE · IN PROGRESS</span>
 <h3>Bowie State University</h3>
-<p style="color: var(--text-main); margin-bottom: 0.6rem;"><strong>B.A. in Visual Communication &amp; Digital Media Arts (VCDMA)</strong> — Animation &amp; Motion Graphics</p>
+<p style="color: var(--text-main); margin-bottom: 0.6rem;" data-en="<strong>B.A. in Visual Communication &amp; Digital Media Arts (VCDMA)</strong> — Animation &amp; Motion Graphics <em>(In Progress)</em>" data-es="<strong>Licenciatura en Comunicación Visual y Artes Digitales (VCDMA)</strong> — Animación y Motion Graphics <em>(En Curso)</em>" data-i18n-html><strong>B.A. in Visual Communication &amp; Digital Media Arts (VCDMA)</strong> — Animation &amp; Motion Graphics <em>(In Progress)</em></p>
 <p data-en="Focused on 3D modeling, motion design, storyboarding, spatial environment pipelines, and cinematic visual communication." data-es="Enfocado en modelado 3D, diseño de movimiento, storyboarding, entornos espaciales y comunicación visual cinematográfica.">Focused on 3D modeling, motion design, storyboarding, spatial environment pipelines, and cinematic visual communication.</p>
 </div>
 </div>
