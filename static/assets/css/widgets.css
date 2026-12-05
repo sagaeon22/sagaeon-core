@@ -1052,6 +1052,7 @@ body.a11y-reduced-motion *::after {
   .site-header,
   .site-footer,
   #echo-widget,
+  #echo-roamer,
   #scroll-top-btn,
   #cmd-palette,
   #noen-modal,
@@ -1111,5 +1112,121 @@ body.a11y-reduced-motion *::after {
     grid-template-columns: repeat(2, 1fr) !important;
   }
 }
+
+/* =========================================================
+ * Roaming Echo — Interactive Robotic Blob Companion
+ * ========================================================= */
+.echo-roamer {
+  position: fixed;
+  left: 24px;
+  bottom: 0.85rem;
+  z-index: 880;
+  pointer-events: none;
+  transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.25s ease;
+  will-change: transform;
+}
+
+.echo-roamer.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  display: none;
+}
+
+.echo-pet-btn {
+  pointer-events: auto;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 0 8px rgba(0, 243, 255, 0.32));
+  transition: filter 0.2s ease;
+}
+
+.echo-pet-btn:hover {
+  filter: drop-shadow(0 0 14px rgba(0, 243, 255, 0.65));
+}
+
+.echo-svg {
+  display: block;
+  overflow: visible;
+  transform-origin: center bottom;
+}
+
+.echo-roamer.is-facing-left .echo-svg {
+  transform: scaleX(-1);
+}
+
+/* Real Animation Principles: Anticipation -> Hop Stretch -> Landing Squash */
+.echo-roamer.is-hopping .echo-pet-btn {
+  animation: echoHop 0.62s cubic-bezier(0.28, 0.84, 0.42, 1);
+}
+
+.echo-roamer.is-excited .echo-pet-btn {
+  animation: echoExcited 0.55s ease-in-out 2;
+}
+
+.echo-roamer.is-blinking .echo-eye {
+  transform-origin: center;
+  transform-box: fill-box;
+  transform: scaleY(0.12);
+}
+
+.echo-antenna {
+  transform-origin: 32px 16px;
+  animation: echoAntennaSway 2.8s ease-in-out infinite;
+}
+
+@keyframes echoHop {
+  0%   { transform: translateY(0) scale(1.12, 0.86); }
+  25%  { transform: translateY(-20px) scale(0.9, 1.14); }
+  60%  { transform: translateY(-24px) scale(0.96, 1.06); }
+  85%  { transform: translateY(0) scale(1.16, 0.84); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes echoExcited {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  20%      { transform: translateY(0) scale(1.18, 0.82); }
+  50%      { transform: translateY(-26px) scale(0.88, 1.16); }
+  80%      { transform: translateY(0) scale(1.14, 0.86); }
+}
+
+@keyframes echoAntennaSway {
+  0%, 100% { transform: rotate(-6deg); }
+  50%      { transform: rotate(9deg); }
+}
+
+.echo-bubble {
+  position: absolute;
+  bottom: 76px;
+  left: 0;
+  white-space: nowrap;
+  max-width: min(260px, 75vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0.4rem 0.7rem;
+  background: rgba(10, 10, 12, 0.94);
+  border: 1px solid var(--neon-cyan);
+  border-radius: 4px;
+  color: var(--text-main);
+  font-family: monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.3px;
+  box-shadow: 0 0 14px rgba(0, 243, 255, 0.22), 0 6px 18px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+body.a11y-reduced-motion .echo-roamer {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .echo-roamer {
+    display: none !important;
+  }
+}
+
 
 

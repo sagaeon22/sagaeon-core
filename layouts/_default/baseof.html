@@ -181,6 +181,44 @@
     </div>
   </div>
 
+  <!-- Roaming Echo: Interactive Robotic Blob Companion -->
+  <div id="echo-roamer" class="echo-roamer" aria-hidden="true">
+    <div id="echo-bubble" class="echo-bubble" hidden></div>
+    <button type="button" id="echo-pet-btn" class="echo-pet-btn" tabindex="-1" title="Echo — Robotic Blob Anomaly (Click to interact!)">
+      <svg class="echo-svg" viewBox="0 0 64 64" width="48" height="48" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="echoBodyGrad" cx="40%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#1e293b"/>
+            <stop offset="100%" stop-color="#0b0e14"/>
+          </radialGradient>
+        </defs>
+        <!-- Ground glow shadow -->
+        <ellipse class="echo-shadow" cx="32" cy="59" rx="18" ry="4" fill="rgba(0, 243, 255, 0.28)"/>
+        <!-- Antenna (overlapping action) -->
+        <g class="echo-antenna">
+          <path d="M32 16 C32 10, 36 8, 38 6" fill="none" stroke="#00f3ff" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="38" cy="6" r="3" fill="#ff0055"/>
+        </g>
+        <!-- Robotic Blob Body -->
+        <path class="echo-body-path" d="M12 42 C12 24, 20 15, 32 15 C44 15, 52 24, 52 42 C52 51, 46 55, 32 55 C18 55, 12 51, 12 42 Z" fill="url(#echoBodyGrad)" stroke="#00f3ff" stroke-width="2"/>
+        <!-- Metallic seam accent -->
+        <path d="M16 44 Q32 48 48 44" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+        <!-- Visor Screen -->
+        <rect x="18" y="25" width="28" height="15" rx="6" fill="#05070a" stroke="#1e293b" stroke-width="1.5"/>
+        <!-- Expressive Cyan Eyes -->
+        <g class="echo-eyes" id="echo-eyes">
+          <ellipse class="echo-eye" cx="26" cy="32.5" rx="3" ry="3.8" fill="#00f3ff"/>
+          <ellipse class="echo-eye" cx="38" cy="32.5" rx="3" ry="3.8" fill="#00f3ff"/>
+        </g>
+        <!-- Happy Eyes (^ ^) shown when petted -->
+        <g class="echo-eyes-happy" id="echo-eyes-happy" style="display: none;">
+          <path d="M22.5 34 L26 30 L29.5 34" fill="none" stroke="#00f3ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M34.5 34 L38 30 L41.5 34" fill="none" stroke="#00f3ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </button>
+  </div>
+
   <!-- Ask Echo: Guided Recruiter & Visitor Quick-Menu Assistant -->
   <div id="echo-widget" class="echo-widget"
        data-url-projects="{{ "projects/" | relURL }}"

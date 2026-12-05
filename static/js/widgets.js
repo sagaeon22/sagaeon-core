@@ -710,6 +710,7 @@ document.addEventListener("DOMContentLoaded", () => {
       { label: "Toggle Language (English / Español)", cat: "Setting", keywords: "language english spanish es en bilingual", run: () => applyLanguage(currentLang === "en" ? "es" : "en") },
       { label: "Toggle High Contrast Mode (A11Y)", cat: "A11Y", keywords: "a11y accessibility contrast dark", run: () => { a11yState.contrast = !a11yState.contrast; applyA11y(false); } },
       { label: "Toggle Matrix Rain Backdrop (FX)", cat: "Setting", keywords: "matrix rain fx pause motion", run: () => window.sagaeonMatrix && window.sagaeonMatrix.toggle() },
+      { label: "Toggle Roaming Echo Companion", cat: "Fun", keywords: "echo blob pet companion roam hide show", run: () => window.sagaeonToggleRoamer && window.sagaeonToggleRoamer() },
       { label: "LinkedIn Profile (Meinaldo Puente Batista)", cat: "External", keywords: "linkedin profile recruiter network", run: () => window.open(u.linkedin, "_blank", "noopener") },
       { label: "Sketchfab — 3D Models (Echo & Full House)", cat: "External", keywords: "sketchfab 3d mesh echo", run: () => window.open(u.sketchfab, "_blank", "noopener") },
       { label: "Behance Portfolio", cat: "External", keywords: "behance portfolio design", run: () => window.open(u.behance, "_blank", "noopener") },
@@ -812,6 +813,159 @@ document.addEventListener("DOMContentLoaded", () => {
         setCmdOpen(!cmdPalette.classList.contains("is-open"));
       }
     });
+  }
+
+  /* ---------------------------------------------------------
+   * 13. Roaming Echo — Interactive Robotic Blob Companion
+   * --------------------------------------------------------- */
+  const roamer = document.getElementById("echo-roamer");
+  const petBtn = document.getElementById("echo-pet-btn");
+  const bubble = document.getElementById("echo-bubble");
+  const eyesNormal = document.getElementById("echo-eyes");
+  const eyesHappy = document.getElementById("echo-eyes-happy");
+
+  if (roamer && petBtn) {
+    let roamerEnabled = true;
+    try {
+      if (localStorage.getItem("sagaeon-roamer") === "off") roamerEnabled = false;
+    } catch (_) {}
+
+    let posX = 24;
+    let bubbleTimer = null;
+    let happyTimer = null;
+    let lineIdx = 0;
+
+    const lines = {
+      en: [
+        "*beep* Scanning 2045 San Diego...",
+        "Squash & stretch calibrated!",
+        "Anomaly status: 100% friendly.",
+        "Psst... try Ctrl+K or the Konami code!",
+        "Check out my 3D sculpt on Gamedev!",
+      ],
+      es: [
+        "*bip* Escaneando San Diego 2045...",
+        "¡Squash & stretch calibrado!",
+        "Anomalía robótica: 100% amigable.",
+        "Psst... ¡prueba Ctrl+K o el código Konami!",
+        "¡Mira mi modelo 3D en Gamedev!",
+      ],
+    };
+
+    function maxSafeX() {
+      // Keep clear of the // ASK ECHO launcher on the bottom-right
+      return Math.max(40, window.innerWidth - 230);
+    }
+
+    function syncRoamerVisibility() {
+      const matrixOn = !window.sagaeonMatrix || window.sagaeonMatrix.isEnabled();
+      const reduced = document.body.classList.contains("a11y-reduced-motion") || prefersReducedMotion;
+      const show = roamerEnabled && matrixOn && !reduced;
+      roamer.classList.toggle("is-hidden", !show);
+    }
+
+    function showBubble(msg) {
+      if (!bubble) return;
+      bubble.textContent = msg;
+      bubble.hidden = false;
+      clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(() => {
+        bubble.hidden = true;
+      }, 3200);
+    }
+
+    function hopTo(targetX) {
+      if (roamer.classList.contains("is-hidden")) return;
+      const clamped = Math.max(16, Math.min(maxSafeX(), targetX));
+      if (Math.abs(clamped - posX) < 12) return;
+
+      roamer.classList.toggle("is-facing-left", clamped < posX);
+      posX = clamped;
+      roamer.classList.remove("is-hopping");
+      void roamer.offsetWidth; // restart squash-and-stretch hop
+      roamer.classList.add("is-hopping");
+      roamer.style.transform = `translateX(${posX - 24}px)`;
+    }
+
+    // Autonomous roam cadence (pause, look, hop)
+    setInterval(() => {
+      if (roamer.classList.contains("is-hidden") || document.hidden) return;
+      const span = maxSafeX();
+      const step = (Math.random() > 0.5 ? 1 : -1) * (80 + Math.random() * 190);
+      let next = posX + step;
+      if (next < 20 || next > span) {
+        next = Math.max(20, Math.min(span, posX - step));
+      }
+      hopTo(next);
+    }, 4200);
+
+    // Occasional natural eye blink
+    setInterval(() => {
+      if (roamer.classList.contains("is-hidden") || document.hidden) return;
+      roamer.classList.add("is-blinking");
+      setTimeout(() => roamer.classList.remove("is-blinking"), 140);
+    }, 3700);
+
+    // Subtle visor eye tracking toward mouse cursor
+    let lastLook = 0;
+    document.addEventListener(
+      "mousemove",
+      (e) => {
+        if (!eyesNormal || roamer.classList.contains("is-hidden")) return;
+        const now = Date.now();
+        if (now - lastLook < 80) return;
+        lastLook = now;
+        const rect = petBtn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = Math.max(-2.4, Math.min(2.4, (e.clientX - cx) / 140));
+        const dy = Math.max(-1.6, Math.min(1.6, (e.clientY - cy) / 140));
+        const facingFlip = roamer.classList.contains("is-facing-left") ? -1 : 1;
+        eyesNormal.setAttribute("transform", `translate(${(dx * facingFlip).toFixed(1)}, ${dy.toFixed(1)})`);
+      },
+      { passive: true }
+    );
+
+    // Click / Pet Echo interaction
+    petBtn.addEventListener("click", () => {
+      roamer.classList.remove("is-excited");
+      void roamer.offsetWidth;
+      roamer.classList.add("is-excited");
+
+      if (eyesNormal && eyesHappy) {
+        eyesNormal.style.display = "none";
+        eyesHappy.style.display = "block";
+        clearTimeout(happyTimer);
+        happyTimer = setTimeout(() => {
+          eyesNormal.style.display = "block";
+          eyesHappy.style.display = "none";
+          roamer.classList.remove("is-excited");
+        }, 1200);
+      }
+
+      const pool = lines[currentLang] || lines.en;
+      showBubble(pool[lineIdx % pool.length]);
+      lineIdx++;
+    });
+
+    window.addEventListener("resize", () => {
+      if (posX > maxSafeX()) {
+        posX = maxSafeX();
+        roamer.style.transform = `translateX(${posX - 24}px)`;
+      }
+    });
+
+    document.addEventListener("sagaeon:matrixchange", syncRoamerVisibility);
+
+    window.sagaeonToggleRoamer = () => {
+      roamerEnabled = !roamerEnabled;
+      try {
+        localStorage.setItem("sagaeon-roamer", roamerEnabled ? "on" : "off");
+      } catch (_) {}
+      syncRoamerVisibility();
+    };
+
+    syncRoamerVisibility();
   }
 
   // Apply saved language preference on load
