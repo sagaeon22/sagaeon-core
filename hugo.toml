@@ -1,6 +1,12 @@
 baseURL = 'https://www.sagaeon.com/'
-locale = 'en-us'
+languageCode = 'en-us'
 title = 'SAGAEON'
+
+[params]
+  description = 'Portfolio and production nexus of Meinaldo Puente Batista (SAGAEON) — bilingual 3D Artist, Motion Designer, Animator, and Digital Inclusion Specialist.'
+  author = 'Meinaldo Puente Batista (SAGAEON)'
+  ogImage = 'images/noen-poster.jpg'
+
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]

@@ -2,6 +2,7 @@
 title: "Contact"
 date: 2026-06-24
 draft: false
+description: "Contact Meinaldo Puente Batista (SAGAEON) for 3D art, animation, motion design, and digital inclusion collaborations or studio inquiries."
 ---
 
 # // ESTABLISH SECURE COMM-LINK
