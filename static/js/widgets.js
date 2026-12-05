@@ -1,0 +1,428 @@
+document.addEventListener("DOMContentLoaded", () => {
+  /* ---------------------------------------------------------
+   * 1. Mobile Hamburger Navigation Drawer
+   * --------------------------------------------------------- */
+  const navToggle = document.getElementById("nav-toggle");
+  const siteNav = document.getElementById("site-nav");
+  if (navToggle && siteNav) {
+    navToggle.addEventListener("click", () => {
+      const open = siteNav.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", String(open));
+    });
+    siteNav.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        siteNav.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------
+   * 2. Matrix Rain Toggle Control
+   * --------------------------------------------------------- */
+  const matrixBtn = document.getElementById("matrix-toggle");
+  function syncMatrixBtn(enabled) {
+    if (!matrixBtn) return;
+    matrixBtn.setAttribute("aria-pressed", String(enabled));
+    matrixBtn.textContent = enabled ? "FX:ON" : "FX:OFF";
+    matrixBtn.title = enabled ? "Pause Matrix Rain backdrop" : "Enable Matrix Rain backdrop";
+  }
+  if (matrixBtn) {
+    if (window.sagaeonMatrix) {
+      syncMatrixBtn(window.sagaeonMatrix.isEnabled());
+    }
+    matrixBtn.addEventListener("click", () => {
+      if (window.sagaeonMatrix) {
+        window.sagaeonMatrix.toggle();
+      }
+    });
+    document.addEventListener("sagaeon:matrixchange", (e) => {
+      syncMatrixBtn(Boolean(e.detail && e.detail.enabled));
+    });
+  }
+
+  /* ---------------------------------------------------------
+   * 3. Live Visitor Counter (Abacus API, session-deduped)
+   * --------------------------------------------------------- */
+  const visitEl = document.getElementById("sagaeon-visits");
+  if (visitEl) {
+    const host = window.location.hostname;
+    const isLocal = host === "localhost" || host === "127.0.0.1" || host === "";
+    const sessionKey = "sagaeon-visit-counted";
+    let alreadyCounted = false;
+    try {
+      alreadyCounted = sessionStorage.getItem(sessionKey) === "1";
+    } catch (_) {}
+
+    const endpoint =
+      isLocal || alreadyCounted
+        ? "https://abacus.jasoncameron.dev/get/sagaeon-com/visits"
+        : "https://abacus.jasoncameron.dev/hit/sagaeon-com/visits";
+
+    fetch(endpoint, { mode: "cors" })
+      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+      .then((data) => {
+        if (typeof data.value === "number") {
+          visitEl.textContent = data.value.toLocaleString();
+          if (!isLocal) {
+            try {
+              sessionStorage.setItem(sessionKey, "1");
+            } catch (_) {}
+          }
+        } else {
+          visitEl.textContent = "ONLINE";
+        }
+      })
+      .catch(() => {
+        visitEl.textContent = "ONLINE";
+      });
+  }
+
+  /* ---------------------------------------------------------
+   * 4. English / Spanish (EN / ES) Language Switcher
+   * --------------------------------------------------------- */
+  let currentLang = "en";
+  try {
+    const saved = localStorage.getItem("sagaeon-lang");
+    if (saved === "es" || saved === "en") currentLang = saved;
+  } catch (_) {}
+
+  const langToggleBtns = document.querySelectorAll("[data-lang-toggle]");
+
+  function applyLanguage(lang) {
+    currentLang = lang === "es" ? "es" : "en";
+    document.documentElement.lang = currentLang;
+    try {
+      localStorage.setItem("sagaeon-lang", currentLang);
+    } catch (_) {}
+
+    document.querySelectorAll("[data-en][data-es]").forEach((el) => {
+      const val = el.getAttribute(currentLang === "es" ? "data-es" : "data-en");
+      if (val !== null) {
+        if (el.hasAttribute("data-i18n-html")) {
+          el.innerHTML = val;
+        } else {
+          el.textContent = val;
+        }
+      }
+    });
+
+    langToggleBtns.forEach((btn) => {
+      btn.textContent = currentLang === "es" ? "ES / en" : "EN / es";
+      btn.setAttribute("aria-pressed", String(currentLang === "es"));
+    });
+
+    document.dispatchEvent(new CustomEvent("sagaeon:langchange", { detail: { lang: currentLang } }));
+  }
+
+  langToggleBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyLanguage(currentLang === "en" ? "es" : "en");
+    });
+  });
+
+  /* ---------------------------------------------------------
+   * 5. Projects Category Filter Tags
+   * --------------------------------------------------------- */
+  const filterBtns = document.querySelectorAll(".filter-btn[data-filter]");
+  const projectEntries = document.querySelectorAll(".project-entry[data-tags]");
+  const filterStatus = document.getElementById("project-filter-status");
+
+  if (filterBtns.length && projectEntries.length) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tag = btn.getAttribute("data-filter");
+        filterBtns.forEach((b) => {
+          b.classList.toggle("is-active", b === btn);
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        let visibleCount = 0;
+        projectEntries.forEach((entry) => {
+          const tags = (entry.getAttribute("data-tags") || "").split(/\s+/);
+          const show = tag === "all" || tags.includes(tag);
+          entry.classList.toggle("is-hidden", !show);
+          if (show) visibleCount++;
+        });
+        if (filterStatus) {
+          filterStatus.textContent =
+            tag === "all"
+              ? `// SHOWING ALL ${visibleCount} ARCHIVE ENTRIES`
+              : `// FILTER [${tag.toUpperCase()}]: ${visibleCount} MATCHING ${visibleCount === 1 ? "ENTRY" : "ENTRIES"}`;
+        }
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------
+   * 6. "Ask Echo" Guided Recruiter Quick-Menu Bot (EN / ES)
+   * --------------------------------------------------------- */
+  const echoRoot = document.getElementById("echo-widget");
+  const echoLauncher = document.getElementById("echo-launcher");
+  const echoPanel = document.getElementById("echo-panel");
+  const echoClose = document.getElementById("echo-close");
+  const echoMessages = document.getElementById("echo-messages");
+  const echoQuickMenu = document.getElementById("echo-quick-menu");
+  const echoForm = document.getElementById("echo-form");
+  const echoInput = document.getElementById("echo-input");
+
+  if (echoRoot && echoLauncher && echoPanel && echoMessages && echoQuickMenu) {
+    const routes = {
+      projects: echoRoot.getAttribute("data-url-projects") || "/projects/",
+      animation: echoRoot.getAttribute("data-url-animation") || "/animation/",
+      gamedev: echoRoot.getAttribute("data-url-gamedev") || "/gamedev/",
+      bio: echoRoot.getAttribute("data-url-bio") || "/bio/",
+      contact: echoRoot.getAttribute("data-url-contact") || "/contact/",
+      behance: "https://www.behance.net/meipb",
+    };
+
+    const copy = {
+      en: {
+        welcome:
+          "Signal established. I'm Echo, SAGAEON's portfolio guide. Pick a quick topic below or type a keyword (e.g. Maya, UE5, Noen, Spanish, Hire).",
+        placeholder: "Type a keyword (Maya, Noen, Hire)...",
+        topics: [
+          {
+            id: "bio",
+            label: "Bio & Experience",
+            answer:
+              "Meinaldo Puente Batista (SAGAEON) is a bilingual (English/Spanish) 3D Artist, Motion Designer, and Digital Inclusion Specialist based in Maryland. B.A. in VCDMA (Animation & Motion Graphics) from Bowie State University; IT Specialist & Digital Navigator at UMD Extension (built the Maryland Digital Asset Map covering ~450 resources across 24 jurisdictions); Bilingual Coordinator & Brand/Graphic Designer at Health Pro Consulting LLC; Certified Community Health Worker (CHW).",
+            links: [{ label: "Open Bio →", href: routes.bio }],
+          },
+          {
+            id: "stack",
+            label: "Tech Stack",
+            answer:
+              "Core technical stack: Autodesk Maya, Blender, Unreal Engine 5, Nomad Sculpt, Adobe After Effects, ArcGIS Experience Builder, Hugo, and Git.",
+            links: [
+              { label: "Full Stack in Bio →", href: routes.bio },
+              { label: "View Projects →", href: routes.projects },
+            ],
+          },
+          {
+            id: "noen",
+            label: "Noen & Echo (UE5)",
+            answer:
+              "Noen is SAGAEON's flagship cyberpunk detective world in development in Unreal Engine 5 — set in 2045 San Diego, following a green-dreadlocked protagonist and companion robotic blob anomaly Echo. You can inspect Echo's live 3D model on the Homepage and Upcoming Gamedev page.",
+            links: [
+              { label: "Upcoming Gamedev →", href: routes.gamedev },
+              { label: "Noen Pitch Decks →", href: routes.projects },
+            ],
+          },
+          {
+            id: "animation",
+            label: "Animation Mentor",
+            answer:
+              "Currently studying Animation Basics at Animation Mentor under mentor Simi Eaton, building toward the Game Animation path — focusing on body mechanics, locomotion, overlapping action, tail physics, and Autodesk Maya Graph Editor spline workflows.",
+            links: [{ label: "Study Log →", href: routes.animation }],
+          },
+          {
+            id: "hire",
+            label: "Hire / Contact",
+            answer:
+              "Open to 3D artist, character animation, motion design, creative tech, and bilingual digital inclusion roles or collaborations.",
+            links: [
+              { label: "Open Contact Form →", href: routes.contact },
+              { label: "Behance Portfolio ↗", href: routes.behance, external: true },
+            ],
+          },
+        ],
+        fallback:
+          "Signal received — try one of the quick-menu topics below (Bio, Tech Stack, Noen & Echo, Animation Mentor, or Hire / Contact) or jump straight to the Contact form.",
+      },
+      es: {
+        welcome:
+          "Señal establecida. Soy Echo, el guía del portafolio de SAGAEON. Elige un tema rápido abajo o escribe una palabra clave (ej. Maya, UE5, Noen, Bio, Contacto).",
+        placeholder: "Escribe una palabra (Maya, Noen, Contacto)...",
+        topics: [
+          {
+            id: "bio",
+            label: "Biografía y Experiencia",
+            answer:
+              "Meinaldo Puente Batista (SAGAEON) es un Artista 3D, Diseñador de Movimiento y Especialista en Inclusión Digital bilingüe (inglés/español) radicado en Maryland. Licenciatura en VCDMA (Animación y Motion Graphics) en Bowie State University; Especialista de TI y Navegador Digital en UMD Extension (creó el Maryland Digital Asset Map con ~450 recursos en 24 jurisdicciones); Coordinador Bilingüe y Diseñador Gráfico en Health Pro Consulting LLC; Trabajador de Salud Comunitaria Certificado (CHW).",
+            links: [{ label: "Ver Bio →", href: routes.bio }],
+          },
+          {
+            id: "stack",
+            label: "Herramientas y Stack",
+            answer:
+              "Stack técnico principal: Autodesk Maya, Blender, Unreal Engine 5, Nomad Sculpt, Adobe After Effects, ArcGIS Experience Builder, Hugo y Git.",
+            links: [
+              { label: "Ver Stack en Bio →", href: routes.bio },
+              { label: "Ver Proyectos →", href: routes.projects },
+            ],
+          },
+          {
+            id: "noen",
+            label: "Noen y Echo (UE5)",
+            answer:
+              "Noen es el mundo original cyberpunk detectivesco en desarrollo en Unreal Engine 5 — ambientado en San Diego 2045, protagonizado por un detective de rastas verdes y su compañero robótico Echo. Puedes rotar el modelo 3D interactivo de Echo en Inicio y en Upcoming Gamedev.",
+            links: [
+              { label: "Upcoming Gamedev →", href: routes.gamedev },
+              { label: "Ver Pitch de Noen →", href: routes.projects },
+            ],
+          },
+          {
+            id: "animation",
+            label: "Animation Mentor",
+            answer:
+              "Actualmente estudiando Animation Basics en Animation Mentor con la mentora Simi Eaton, rumbo al camino de Game Animation — enfocado en mecánica corporal, locomoción, overlapping action, física de cola y flujos de splines en el Graph Editor de Autodesk Maya.",
+            links: [{ label: "Ver Bitácora →", href: routes.animation }],
+          },
+          {
+            id: "hire",
+            label: "Contratar / Contacto",
+            answer:
+              "Disponible para oportunidades y colaboraciones en arte 3D, animación de personajes, diseño de movimiento y proyectos bilingües de inclusión digital.",
+            links: [
+              { label: "Formulario de Contacto →", href: routes.contact },
+              { label: "Portafolio en Behance ↗", href: routes.behance, external: true },
+            ],
+          },
+        ],
+        fallback:
+          "Señal recibida — prueba uno de los botones rápidos abajo (Biografía, Herramientas, Noen y Echo, Animation Mentor o Contacto) o abre el formulario de contacto.",
+      },
+    };
+
+    function appendMessage(text, isUser, links) {
+      const div = document.createElement("div");
+      div.className = "echo-msg " + (isUser ? "echo-msg-user" : "echo-msg-bot");
+      const p = document.createElement("div");
+      p.textContent = text;
+      div.appendChild(p);
+
+      if (links && links.length) {
+        const row = document.createElement("div");
+        row.className = "echo-cta-row";
+        links.forEach((lk) => {
+          const a = document.createElement("a");
+          a.className = "echo-cta";
+          a.href = lk.href;
+          a.textContent = lk.label;
+          if (lk.external) {
+            a.target = "_blank";
+            a.rel = "noopener";
+          }
+          row.appendChild(a);
+        });
+        div.appendChild(row);
+      }
+
+      echoMessages.appendChild(div);
+      echoMessages.scrollTop = echoMessages.scrollHeight;
+    }
+
+    function renderQuickMenu() {
+      const bundle = copy[currentLang] || copy.en;
+      echoQuickMenu.innerHTML = "";
+      if (echoInput) echoInput.placeholder = bundle.placeholder;
+      bundle.topics.forEach((t) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "echo-chip";
+        btn.textContent = t.label;
+        btn.addEventListener("click", () => {
+          appendMessage("> " + t.label, true);
+          appendMessage(t.answer, false, t.links);
+        });
+        echoQuickMenu.appendChild(btn);
+      });
+    }
+
+    function matchQuery(raw) {
+      const q = raw.toLowerCase();
+      const bundle = copy[currentLang] || copy.en;
+      if (/bio|resume|cv|experience|experiencia|maryland|bowie|arcgis|gis|health|chw|spanish|español|biling/.test(q)) {
+        return bundle.topics.find((t) => t.id === "bio");
+      }
+      if (/stack|tool|skill|maya|blender|nomad|after effects|hugo|git|software|herramienta/.test(q)) {
+        return bundle.topics.find((t) => t.id === "stack");
+      }
+      if (/noen|echo|blob|ue5|unreal|game|cyberpunk|san diego|sketchfab|3d/.test(q)) {
+        return bundle.topics.find((t) => t.id === "noen");
+      }
+      if (/anim|mentor|simi|locomotion|tail|spline|playblast|graph/.test(q)) {
+        return bundle.topics.find((t) => t.id === "animation");
+      }
+      if (/hire|contact|email|work|collab|behance|job|intern|contrat|trabaj/.test(q)) {
+        return bundle.topics.find((t) => t.id === "hire");
+      }
+      return null;
+    }
+
+    let booted = false;
+    function setEchoOpen(open) {
+      echoPanel.classList.toggle("is-open", open);
+      echoLauncher.setAttribute("aria-expanded", String(open));
+      if (open && !booted) {
+        booted = true;
+        appendMessage((copy[currentLang] || copy.en).welcome, false);
+        renderQuickMenu();
+      }
+      if (open && echoInput) {
+        setTimeout(() => echoInput.focus(), 60);
+      }
+    }
+
+    echoLauncher.addEventListener("click", () => {
+      setEchoOpen(!echoPanel.classList.contains("is-open"));
+    });
+
+    if (echoClose) {
+      echoClose.addEventListener("click", () => setEchoOpen(false));
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && echoPanel.classList.contains("is-open")) {
+        setEchoOpen(false);
+        echoLauncher.focus();
+      }
+    });
+
+    if (echoForm && echoInput) {
+      echoForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = echoInput.value.trim();
+        if (!text) return;
+        echoInput.value = "";
+        appendMessage("> " + text, true);
+        const match = matchQuery(text);
+        const bundle = copy[currentLang] || copy.en;
+        if (match) {
+          appendMessage(match.answer, false, match.links);
+        } else {
+          appendMessage(bundle.fallback, false, [
+            { label: currentLang === "es" ? "Ir a Contacto →" : "Go to Contact →", href: routes.contact },
+          ]);
+        }
+      });
+    }
+
+    document.addEventListener("sagaeon:langchange", () => {
+      renderQuickMenu();
+      if (booted) {
+        appendMessage((copy[currentLang] || copy.en).welcome, false);
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------
+   * 7. Scroll-to-Top Terminal Button
+   * --------------------------------------------------------- */
+  const scrollBtn = document.getElementById("scroll-top-btn");
+  if (scrollBtn) {
+    window.addEventListener(
+      "scroll",
+      () => {
+        scrollBtn.classList.toggle("is-visible", window.scrollY > 420);
+      },
+      { passive: true }
+    );
+    scrollBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // Apply saved language preference on load
+  applyLanguage(currentLang);
+});

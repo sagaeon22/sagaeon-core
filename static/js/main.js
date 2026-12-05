@@ -83,5 +83,35 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  setInterval(drawMatrix, 33);
+  let matrixTimer = null;
+  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const savedPref = localStorage.getItem("sagaeon-matrix");
+  let matrixEnabled = savedPref === null ? !prefersReduced : savedPref !== "off";
+
+  function setMatrixState(enabled) {
+    matrixEnabled = Boolean(enabled);
+    if (matrixTimer) {
+      clearInterval(matrixTimer);
+      matrixTimer = null;
+    }
+    if (matrixEnabled) {
+      canvas.style.opacity = "";
+      matrixTimer = setInterval(drawMatrix, 33);
+    } else {
+      canvas.style.opacity = "0";
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    try {
+      localStorage.setItem("sagaeon-matrix", matrixEnabled ? "on" : "off");
+    } catch (_) {}
+    document.dispatchEvent(new CustomEvent("sagaeon:matrixchange", { detail: { enabled: matrixEnabled } }));
+  }
+
+  window.sagaeonMatrix = {
+    isEnabled: () => matrixEnabled,
+    setEnabled: setMatrixState,
+    toggle: () => setMatrixState(!matrixEnabled),
+  };
+
+  setMatrixState(matrixEnabled);
 });

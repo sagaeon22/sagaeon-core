@@ -6,6 +6,8 @@ title = 'SAGAEON'
   description = 'Portfolio and production nexus of Meinaldo Puente Batista (SAGAEON) — bilingual 3D Artist, Motion Designer, Animator, and Digital Inclusion Specialist.'
   author = 'Meinaldo Puente Batista (SAGAEON)'
   ogImage = 'images/noen-poster.jpg'
+  # Optional: set to your GoatCounter subdomain (e.g. 'sagaeon') for private analytics at https://sagaeon.goatcounter.com
+  goatcounter = ''
 
 [markup]
   [markup.goldmark]
