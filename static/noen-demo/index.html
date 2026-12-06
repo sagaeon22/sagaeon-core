@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>NOEN: The Gray Noise — Case 01 Demo (v3.2 Portraits + Auto-Save)</title>
+  <title>NOEN: The Gray Noise — Case 01 + Case 02 Playable Demo (v4.0)</title>
   <meta name="description" content="Play the interactive Case 01 browser demo of NOEN: The Gray Noise — a 2.5D cyber-noir detective mystery set in Elyria, 2045 by Sagaeon Studio." />
   <meta property="og:title" content="NOEN: The Gray Noise — Playable Case 01 Demo" />
   <meta property="og:description" content="Investigate a locked-room murder in Zone 14, translate glowing runes, uncover hidden surveillance rooms, and weigh permanent Memory Loss." />
@@ -94,7 +94,7 @@
           </div>
           <div class="min-w-0">
             <h1 class="text-sm sm:text-base font-bold tracking-wide uppercase truncate">NOEN: The Gray Noise</h1>
-            <p class="text-xs text-[var(--muted-foreground)] truncate">Elyria, 2045 • Case 01 <span id="save-pill" class="hidden ml-1.5 text-[10px] font-mono text-emerald-400">💾 SAVED</span></p>
+            <p class="text-xs text-[var(--muted-foreground)] truncate"><span id="header-case-label">Elyria, 2045 • Case 01</span> <span id="save-pill" class="hidden ml-1.5 text-[10px] font-mono text-emerald-400">💾 SAVED</span></p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
@@ -103,6 +103,9 @@
           </button>
           <button id="btn-audio" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-cyan-500/50 bg-cyan-500/10 text-cyan-400 text-xs font-mono font-bold">
             🔊 ON
+          </button>
+          <button id="btn-case2-jump" onclick="startCase02(true)" title="Jump straight to Case 02: The Memory Chapel" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-violet-500/60 bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 text-xs font-mono font-bold">
+            CASE 02 →
           </button>
           <button onclick="resetSaveGame()" title="Start a fresh playthrough" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-rose-400/60 text-[var(--muted-foreground)] hover:text-rose-300 text-xs font-mono font-bold">
             NEW
@@ -120,7 +123,7 @@
           <span id="strain-label" class="font-mono font-bold text-cyan-400 tabular-nums truncate">0% CLEAR</span>
         </div>
         <button onclick="openClueDrawer()" class="font-mono font-bold px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)] shrink-0">
-          CLUES: <span id="clue-count" class="text-cyan-400">0</span>/10
+          CLUES: <span id="clue-count" class="text-cyan-400">0</span>/<span id="clue-max">10</span>
         </button>
       </div>
     </header>
@@ -179,7 +182,7 @@
             </div>
             <div class="font-mono text-xs sm:text-sm tracking-[0.42em] text-cyan-300 mt-1.5">THE GRAY NOISE</div>
             <div class="w-24 h-px bg-gradient-to-r from-transparent via-violet-400 to-transparent my-2.5"></div>
-            <div class="font-mono text-[11px] uppercase tracking-widest text-slate-300">Case 01 • Static in Zone 14</div>
+            <div id="title-drop-sub" class="font-mono text-[11px] uppercase tracking-widest text-slate-300">Case 01 • Static in Zone 14</div>
           </div>
           <div id="scene-art" class="relative z-10 w-full h-full"></div>
           <div id="pins-layer" class="absolute inset-0 z-20 pointer-events-none"></div>
@@ -231,7 +234,7 @@
             <button id="desk-runes-btn" onclick="openModal('modal-grimoire')" class="relative px-3 py-2 rounded-lg border border-violet-500/50 bg-violet-500/15 hover:bg-violet-500/25 text-violet-400 text-xs font-mono font-bold">
               ᚹ [R] RUNES <span class="ready-runes hidden ml-1 px-1.5 py-0.5 rounded bg-violet-500 text-white text-[10px]">READY</span>
             </button>
-            <button id="desk-solve-btn" onclick="openModal('modal-board')" class="relative px-3 py-2 rounded-lg border border-rose-500/50 bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 text-xs font-mono font-bold">
+            <button id="desk-solve-btn" onclick="openSolveBoard()" class="relative px-3 py-2 rounded-lg border border-rose-500/50 bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 text-xs font-mono font-bold">
               📋 [TAB] SOLVE <span class="ready-solve hidden ml-1 px-1.5 py-0.5 rounded bg-rose-500 text-white text-[10px]">READY</span>
             </button>
           </div>
@@ -315,7 +318,7 @@
         <span class="text-base leading-none">ᚹ</span>
         <span class="text-[11px] font-bold">RUNES</span>
       </button>
-      <button onclick="openModal('modal-board')" class="relative min-h-[52px] rounded-xl border border-rose-500/50 bg-rose-500/15 flex flex-col items-center justify-center gap-0.5 text-rose-400 font-mono">
+      <button onclick="openSolveBoard()" class="relative min-h-[52px] rounded-xl border border-rose-500/50 bg-rose-500/15 flex flex-col items-center justify-center gap-0.5 text-rose-400 font-mono">
         <span class="ready-solve hidden absolute -top-1.5 right-1 px-1 rounded bg-rose-500 text-white text-[9px] font-extrabold">!</span>
         <span class="text-base leading-none">📋</span>
         <span class="text-[11px] font-bold">SOLVE</span>
@@ -491,6 +494,53 @@
           </button>
         </div>
       </div>
+      <div id="case2-runes-section" class="hidden pt-3 border-t border-[var(--border)] space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">Case 02 Runes: Chapel &amp; Crypt</h3>
+          <span id="rune2-lock-badge" class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">UNSOLVED</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl font-mono text-amber-400">ᚷ</span>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">CHAPEL GLASS</span>
+            </div>
+            <p id="hint-light" class="text-sm text-[var(--muted-foreground)] leading-snug">Scan the stained-glass mural in the Memory Chapel.</p>
+            <select id="guess-light" class="w-full min-h-[44px] text-base rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2">
+              <option value="">-- Pick Meaning --</option>
+              <option value="LIGHT">LIGHT</option>
+              <option value="QUIET">QUIET</option>
+              <option value="END">END</option>
+              <option value="TIME">TIME</option>
+            </select>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl font-mono text-rose-400">ᛞ</span>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">CRYPT ARCHIVE</span>
+            </div>
+            <p id="hint-end" class="text-sm text-[var(--muted-foreground)] leading-snug">Reconstruct the 5-step Timeline or find Dr. Solis’s recorder.</p>
+            <select id="guess-end" class="w-full min-h-[44px] text-base rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2">
+              <option value="">-- Pick Meaning --</option>
+              <option value="LIGHT">LIGHT</option>
+              <option value="QUIET">QUIET</option>
+              <option value="END">END</option>
+              <option value="MEMORY">MEMORY</option>
+            </select>
+          </div>
+        </div>
+        <button onclick="validateCase02Runes()" class="w-full min-h-[46px] rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-mono font-bold">
+          LOCK IN CASE 02 RUNES (ᚷ &amp; ᛞ)
+        </button>
+        <div id="rune2-feedback" class="hidden text-sm font-mono px-3.5 py-2.5 rounded-xl leading-snug"></div>
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="font-mono text-base text-amber-300 font-bold">ᚷ — SEE (+8% Memory Loss)</div>
+          <p class="text-xs text-[var(--muted-foreground)]">Burns through redacted corporate plates inside the Flooded Crypt. <b class="text-rose-400">Fractures your Precinct Partners Photo (Noen &amp; Marco).</b></p>
+          <button id="btn-cast-see" onclick="castSeeOnPlaque()" disabled class="w-full min-h-[44px] rounded-xl text-xs font-mono font-bold border border-amber-500/50 bg-amber-500/15 text-amber-300 disabled:opacity-40">
+            LOCKED — TRANSLATE ᚷ (LIGHT) FIRST
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -555,17 +605,178 @@
           </div>
           <div id="flowchart-nodes" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm"></div>
         </div>
+        <button onclick="startCase02(false)" class="w-full min-h-[52px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-violet-600 hover:brightness-110 text-white text-sm font-mono font-bold tracking-wider shadow-lg">
+          ▶ CONTINUE TO CASE 02: THE MEMORY CHAPEL →
+        </button>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <button onclick="returnToSanctuaryAfterDemo()" class="min-h-[48px] px-4 py-2 rounded-xl bg-cyan-600 text-white text-sm font-mono font-bold">
-            GO HOME TO SOMBRA
+          <button onclick="returnToSanctuaryAfterDemo()" class="min-h-[46px] px-4 py-2 rounded-xl bg-cyan-600/80 text-white text-xs font-mono font-bold">
+            VISIT SANCTUARY FIRST
           </button>
-          <button onclick="resetSaveGame(true)" class="min-h-[48px] px-4 py-2 rounded-xl border border-[var(--border)] text-sm font-mono font-bold">
-            PLAY AGAIN
+          <button onclick="resetSaveGame(true)" class="min-h-[46px] px-4 py-2 rounded-xl border border-[var(--border)] text-xs font-mono font-bold">
+            REPLAY CASE 01
           </button>
         </div>
       </div>
     </div>
   </div>
+  <!-- MODAL 6: KEEPSAKE PHOTO INSPECTOR -->
+  <div id="modal-keepsake" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-cyan-500/50 rounded-2xl max-w-lg w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div id="keepsake-tag" class="text-xs font-mono text-cyan-400 uppercase tracking-widest font-bold">Memory Keepsake</div>
+          <h2 id="keepsake-title" class="text-base font-bold mt-0.5">Framed Photo</h2>
+        </div>
+        <button onclick="closeModal('modal-keepsake')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+      <div id="keepsake-img-wrap" class="relative rounded-xl overflow-hidden border-2 border-slate-700 bg-slate-950 aspect-[4/3]"></div>
+      <p id="keepsake-caption" class="text-sm text-slate-300 leading-relaxed"></p>
+      <div id="keepsake-status" class="text-xs font-mono px-3 py-2 rounded-lg border"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 7: CASE 02 — CHOIR HARMONIC PILLAR PUZZLE -->
+  <div id="modal-choir" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-amber-500/60 rounded-2xl max-w-lg w-full p-4 sm:p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-amber-400 uppercase tracking-widest font-bold">Case 02 • Acoustic Puzzle</div>
+          <h2 class="text-base font-bold mt-0.5">Harmonize the Three Choir Pillars</h2>
+        </div>
+        <button onclick="closeModal('modal-choir')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+      <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+        The trapped voices inside the Chapel Nave are screaming out of phase. Tune all 3 resonant pillars into a clean harmonic chord (<b class="text-amber-300">220 Hz • 330 Hz • 440 Hz</b>) to calm the Choir and unseal the Flooded Crypt.
+      </p>
+      <div id="choir-scan-hint" class="text-xs font-mono px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 text-cyan-300">
+        TIP: Tap SCAN in the Chapel Nave to reveal the carved pitch markings (A3 = 220 • E4 = 330 • A4 = 440).
+      </div>
+      <div class="space-y-3" id="choir-sliders">
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="text-amber-300 font-bold">PILLAR I (BASS ECHO)</span>
+            <span id="choir-val-0" class="text-slate-300 font-bold">180 Hz</span>
+          </div>
+          <input id="choir-in-0" type="range" min="160" max="300" step="10" value="180" oninput="updateChoirPillar(0, this.value)" class="w-full accent-amber-400 h-2.5 rounded-lg cursor-pointer"/>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="text-cyan-300 font-bold">PILLAR II (FIFTH HARMONIC)</span>
+            <span id="choir-val-1" class="text-slate-300 font-bold">290 Hz</span>
+          </div>
+          <input id="choir-in-1" type="range" min="260" max="400" step="10" value="290" oninput="updateChoirPillar(1, this.value)" class="w-full accent-cyan-400 h-2.5 rounded-lg cursor-pointer"/>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="text-violet-300 font-bold">PILLAR III (OCTAVE VOICE)</span>
+            <span id="choir-val-2" class="text-slate-300 font-bold">490 Hz</span>
+          </div>
+          <input id="choir-in-2" type="range" min="380" max="520" step="10" value="490" oninput="updateChoirPillar(2, this.value)" class="w-full accent-violet-400 h-2.5 rounded-lg cursor-pointer"/>
+        </div>
+      </div>
+      <div id="choir-status" class="text-xs font-mono px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-300 text-center">
+        DISSONANT — Align all 3 pillars to calm the Choir.
+      </div>
+      <button onclick="lockChoirHarmony()" class="w-full min-h-[48px] rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-mono font-bold">
+        🎵 SOUND HARMONIC CHORD
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 8: CASE 02 — 5-STEP MEMORY TIMELINE RECONSTRUCTION -->
+  <div id="modal-timeline" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-cyan-500/60 rounded-2xl max-w-xl w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-cyan-400 uppercase tracking-widest font-bold">Case 02 • Archive Reconstruction</div>
+          <h2 class="text-base font-bold mt-0.5">Order the 5 Project V-AeL Memory Logs</h2>
+        </div>
+        <button onclick="closeModal('modal-timeline')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+      <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+        Use <b>▲ / ▼</b> to arrange these 5 fragmented Crypt logs from <b>earliest (#1)</b> to <b>most recent (#5)</b>.
+      </p>
+      <div id="timeline-list" class="space-y-2"></div>
+      <div id="timeline-feedback" class="hidden text-sm font-mono px-3.5 py-2.5 rounded-xl"></div>
+      <button id="btn-timeline-check" onclick="verifyTimelineOrder()" class="w-full min-h-[48px] rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-mono font-bold">
+        VERIFY ARCHIVE TIMELINE
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 9: CASE 02 SOLVE BOARD -->
+  <div id="modal-board-c2" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-violet-500/60 rounded-2xl max-w-xl w-full p-4 sm:p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-violet-400 uppercase tracking-widest font-bold">Case 02 Report • The Memory Chapel</div>
+          <h2 class="text-base font-bold mt-0.5">Decide the Fate of the Archive</h2>
+        </div>
+        <button onclick="closeModal('modal-board-c2')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+
+      <div id="board-c2-form" class="space-y-3.5">
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <label class="text-xs font-mono font-bold text-cyan-400 block">1. WHO BUILT PROJECT V-AeL INSIDE THE CHAPEL?</label>
+          <select id="ded2-architect" class="w-full min-h-[46px] text-base rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2">
+            <option value="">-- Pick Your Theory --</option>
+            <option value="SOLIS">Dr. Victor Solis — using Vael (Subject 00) and Zone 14 test subjects</option>
+            <option value="MARCO">Det. Marco Reyes ran the Chapel archive in secret</option>
+            <option value="ACCIDENT">An old municipal radio tower that glitched on its own</option>
+          </select>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <label class="text-xs font-mono font-bold text-cyan-400 block">2. WHAT IS "THE CHOIR" HUMMING INSIDE THE PILLARS?</label>
+          <select id="ded2-choir" class="w-full min-h-[46px] text-base rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2">
+            <option value="">-- Pick Your Theory --</option>
+            <option value="CITIZENS">Extracted memories of living Zone 14 citizens trapped on loop inside corporate servers</option>
+            <option value="BOTS">Broken Unit-7 security bots echoing old precinct dispatches</option>
+            <option value="STATIC">Harmless acid-rain feedback bouncing off stained glass</option>
+          </select>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <label class="text-xs font-mono font-bold text-rose-400 block">3. YOUR PERMANENT CHOICE FOR THE MEMORY ARCHIVE</label>
+          <select id="ded2-choice" class="w-full min-h-[46px] text-base rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2">
+            <option value="">-- Decide Their Fate --</option>
+            <option value="RELEASE">RELEASE — Broadcast the tuned archive across Elyria (Exposes Project V-AeL early; sparks upper-city riots)</option>
+            <option value="SEAL">SEAL — Lock the Chapel quietly to protect surviving families’ peace (Keeps your trail dark for Case 03)</option>
+            <option value="END_CHOIR">CAST RUNE ᛞ (END) — Permanently silence the suffering Choir (+25% Memory Loss — requires ᛞ translated!)</option>
+          </select>
+        </div>
+
+        <button onclick="submitCase02Board()" class="w-full min-h-[52px] rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-mono font-bold tracking-wider shadow-lg">
+          🔏 STAMP &amp; FILE CASE 02 REPORT
+        </button>
+      </div>
+
+      <div id="board-c2-result" class="hidden space-y-4">
+        <div class="relative">
+          <div id="case2-stamp" class="hidden pointer-events-none absolute top-3 right-3 z-20 px-3 py-1 rounded border-2 border-violet-400 text-violet-300 font-mono text-xs font-black tracking-widest bg-slate-950/85">
+            CASE 02 FILED
+          </div>
+          <div id="board-c2-outcome-card" class="p-4 rounded-xl bg-slate-950 border border-violet-500/50 text-slate-100 space-y-2"></div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold">Two-Case Detective Record (Case 01 → Case 02)</div>
+            <span class="text-[10px] font-mono text-[var(--muted-foreground)]">CARRIED TO CASE 03</span>
+          </div>
+          <div id="flowchart-c2-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button onclick="returnToSanctuaryAfterCase02()" class="min-h-[48px] px-4 py-2 rounded-xl bg-violet-600 text-white text-sm font-mono font-bold">
+            RETURN TO SANCTUARY
+          </button>
+          <button onclick="resetSaveGame(true)" class="min-h-[48px] px-4 py-2 rounded-xl border border-[var(--border)] text-sm font-mono font-bold">
+            REPLAY FROM CASE 01
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 
   <script>
     // =========================================================================
@@ -771,15 +982,23 @@
       hintTier: 1,
       lastHintStage: '',
       texts: [],
-      unreadTexts: 0
+      unreadTexts: 0,
+      activeCase: 1,
+      choirHz: [180, 290, 490],
+      timelineOrder: ['TL3', 'TL1', 'TL5', 'TL2', 'TL4'],
+      case2Filed: false,
+      case2Choice: null
     };
 
     const SCENES = [
-      { id: 'SANCTUARY', label: 'Noen’s Home', unlocked: () => true },
-      { id: 'ALLEY', label: 'Zone 14 Alley', unlocked: () => state.flags.has('UNLOCK_Z14') },
-      { id: 'CLINIC', label: 'Mateo’s Shop', unlocked: () => state.flags.has('UNLOCK_Z14') },
-      { id: 'ALCOVE', label: 'Mina', unlocked: () => state.flags.has('UNLOCK_Z14') },
-      { id: 'CLOSET', label: 'Hidden Room', unlocked: () => state.flags.has('CLOSET_OPEN') }
+      { id: 'SANCTUARY', label: 'Noen’s Home', unlocked: () => true, caseNum: 0 },
+      { id: 'ALLEY', label: 'Zone 14 Alley', unlocked: () => state.flags.has('UNLOCK_Z14'), caseNum: 1 },
+      { id: 'CLINIC', label: 'Mateo’s Shop', unlocked: () => state.flags.has('UNLOCK_Z14'), caseNum: 1 },
+      { id: 'ALCOVE', label: 'Mina', unlocked: () => state.flags.has('UNLOCK_Z14'), caseNum: 1 },
+      { id: 'CLOSET', label: 'Hidden Room', unlocked: () => state.flags.has('CLOSET_OPEN'), caseNum: 1 },
+      { id: 'CHAPEL_NAVE', label: 'Memory Chapel', unlocked: () => state.activeCase === 2, caseNum: 2 },
+      { id: 'CRYPT_ARCHIVE', label: 'Flooded Crypt', unlocked: () => state.flags.has('CHOIR_TUNED'), caseNum: 2 },
+      { id: 'CHAPEL_BALCONY', label: 'Glass Balcony', unlocked: () => state.flags.has('TIMELINE_SOLVED'), caseNum: 2 }
     ];
 
     function syncScrapCounters() {
@@ -855,6 +1074,21 @@
           '',
           '<div class="absolute inset-0 pointer-events-none" style="background:repeating-linear-gradient(0deg,rgba(192,132,252,0.14) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 16px rgba(192,132,252,0.45)"></div>'
         );
+      }
+      if (speaker === 'DR. SOLIS') {
+        return `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <rect width="64" height="64" fill="#090d1a"/>
+          <path d="M10 64 L16 42 L48 42 L54 64 Z" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+          <path d="M24 42 L32 54 L40 42 Z" fill="#e2e8f0"/>
+          <circle cx="32" cy="26" r="12" fill="#d4a373"/>
+          <path d="M19 24 Q20 11 32 12 Q44 11 45 24 L42 18 L22 18 Z" fill="#334155"/>
+          <path d="M22 14 L25 18 M39 14 L42 18" stroke="#cbd5e1" stroke-width="1.6"/>
+          <rect x="21" y="23" width="9" height="5" rx="1" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+          <rect x="34" y="23" width="9" height="5" rx="1" fill="#0f172a" stroke="#c084fc" stroke-width="1.2"/>
+          <line x1="30" y1="25" x2="34" y2="25" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="23" y1="25.5" x2="28" y2="25.5" stroke="#22d3ee" stroke-width="1"/>
+          <line x1="36" y1="25.5" x2="41" y2="25.5" stroke="#e879f9" stroke-width="1"/>
+        </svg>`;
       }
       if (speaker === 'UNKNOWN') {
         return `<svg viewBox="0 0 64 64" class="w-full h-full">
@@ -935,10 +1169,16 @@
     }
 
     function updateReadyBadges() {
-      const runesReady = state.flags.has('FOUND_WIST') && state.flags.has('FOUND_REN') && !state.flags.has('RUNES_VALIDATED');
-      const solveReady = state.flags.has('VAEL_HEARD') && !state.caseFiled;
+      const runesReady = state.activeCase === 2
+        ? ((state.flags.has('FOUND_LIGHT') && !state.flags.has('RUNE_LIGHT_SOLVED')) || (state.flags.has('FOUND_END') && !state.flags.has('RUNE_END_SOLVED')))
+        : (state.flags.has('FOUND_WIST') && state.flags.has('FOUND_REN') && !state.flags.has('RUNES_VALIDATED'));
+      const solveReady = state.activeCase === 2
+        ? (state.flags.has('C2_VAEL_MET') && !state.case2Filed)
+        : (state.flags.has('VAEL_HEARD') && !state.caseFiled);
       document.querySelectorAll('.ready-runes').forEach(el => el.classList.toggle('hidden', !runesReady));
       document.querySelectorAll('.ready-solve').forEach(el => el.classList.toggle('hidden', !solveReady));
+      const cm = document.getElementById('clue-max');
+      if (cm) cm.textContent = state.activeCase === 2 ? '16' : '10';
     }
 
     function addMemoryLoss(delta, deletedText) {
@@ -1013,6 +1253,61 @@
     }
 
     function getCurrentHintPack() {
+      if (state.activeCase === 2) {
+        if (!state.flags.has('CHOIR_TUNED')) {
+          return {
+            stage: 'C2_CHOIR',
+            question: 'Case 02: What is screaming inside the Memory Chapel pillars — and how do you calm The Choir without harming them?',
+            tiers: [
+              'Enter the Memory Chapel from your Apartment, use SCAN to read the stained glass (ᚷ) and carved pillar pitches, and WALL TAP the cracked confessional.',
+              'Tap the Choir Pillars Console and align all 3 sliders into harmony: Pillar I = 220 Hz, Pillar II = 330 Hz, Pillar III = 440 Hz.',
+              'Open Choir Pillars → set 220 / 330 / 440 Hz → tap SOUND HARMONIC CHORD to unseal the Flooded Crypt!'
+            ]
+          };
+        }
+        if (!state.flags.has('TIMELINE_SOLVED')) {
+          return {
+            stage: 'C2_TIMELINE',
+            question: 'Case 02: Inside the Flooded Crypt, reconstruct how Dr. Victor Solis built Project V-AeL from Zone 14.',
+            tiers: [
+              'Inspect the Redacted Plaque (use Mina’s UnderGrid key or translate ᚷ = LIGHT to cast SEE) and open the 5-Step Timeline Terminal.',
+              'Order the 5 Crypt logs chronologically: Zone 14 recruiting → Vael extracted → 618 Hz weaponized → Mateo’s wall → Choir sealed.',
+              'Tap Memory Timeline → order logs 1→5 → click VERIFY to unlock the Shattered Glass Balcony and rune ᛞ (END)!'
+            ]
+          };
+        }
+        if (!state.flags.has('C2_VAEL_MET')) {
+          return {
+            stage: 'C2_VAEL',
+            question: 'Case 02: Someone is waiting in the neon storm outside the Shattered Glass Balcony at 618.0 Hz.',
+            tiers: [
+              'Head up to the Glass Balcony tab and inspect the towering violet hologram in the rain.',
+              'Use the Sound Frequency Tuner on Vael’s Hologram and lock onto 618.0 Hz.',
+              'On the Glass Balcony, tap Vael’s Hologram → slide frequency to 618.0 Hz → speak face-to-face with Vael!'
+            ]
+          };
+        }
+        if (!state.case2Filed) {
+          return {
+            stage: 'C2_SOLVE',
+            question: 'Case 02 Final Choice: Release the Archive to Elyria, Seal the Chapel quietly, or pay +25% Memory Loss to cast END (ᛞ)?',
+            tiers: [
+              'All Case 02 evidence is ready! Tap SOLVE to open the Case 02 Report (or translate ᛞ = END in RUNES first if you want the mercy ending).',
+              'Identify Dr. Victor Solis (Q1) and trapped Zone 14 citizens (Q2), then choose the permanent fate of the Choir.',
+              'Tap SOLVE → pick Dr. Victor Solis + Trapped Zone 14 Citizens → choose RELEASE, SEAL, or END → STAMP!'
+            ]
+          };
+        }
+        return {
+          stage: 'C2_DONE',
+          question: 'Case 02 closed — return to Noen’s Home, inspect which Keepsake Photos survived, and read Dr. Solis’s message in TEXTS.',
+          tiers: [
+            'Inspect all 3 Sanctuary Desk Photos (Vael, 10th Birthday, Precinct) to see the visual scars of every rune you used.',
+            'Read your TEXTS tab for Dr. Victor Solis’s UnderGrid invitation teasing Case 03.',
+            'Replay from Case 01 (hit NEW) to try a 0% Memory Loss clean-detective run or a different fate for Mina & The Choir!'
+          ]
+        };
+      }
       if (!state.flags.has('UNLOCK_Z14')) {
         return {
           stage: 'HOME',
@@ -1173,7 +1468,7 @@
     function renderNav() {
       const nav = document.getElementById('scene-nav');
       nav.innerHTML = '';
-      SCENES.forEach(s => {
+      SCENES.filter(s => s.caseNum === 0 || s.caseNum === state.activeCase).forEach(s => {
         const unlocked = s.unlocked();
         const active = state.scene === s.id;
         const btn = document.createElement('button');
@@ -1273,14 +1568,21 @@
             <path d="M374 274 Q371 262 377 254 M383 274 Q386 262 380 252" fill="none" stroke="#bae6fd" stroke-width="1.5" opacity="0.6"/>
             <rect x="365" y="280" width="28" height="34" rx="4" fill="#2563eb" stroke="#93c5fd"/>
             <path d="M393 286 C402 286 402 306 393 306" fill="none" stroke="#93c5fd" stroke-width="2.5"/>
-            <rect x="240" y="260" width="60" height="54" rx="4" fill="${glitchedPhoto ? '#1e0921' : '#1e293b'}" stroke="${glitchedPhoto ? '#f43f5e' : '#94a3b8'}" stroke-width="2.5"/>
-            ${glitchedPhoto
-              ? `<text x="270" y="286" text-anchor="middle" fill="#fb7185" font-size="16" font-family="monospace">ᚹ</text><text x="270" y="304" text-anchor="middle" fill="#c084fc" font-size="11" font-family="monospace">GONE</text>`
-              : `<circle cx="260" cy="281" r="7" fill="#8d5524"/><circle cx="280" cy="281" r="7" fill="#e9d5ff"/><text x="270" y="305" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">VAEL</text>`
-            }
-            <!-- Memory Shelf: Paper Lantern Ticket + Scratched Vinyl + Elyria Radio -->
-            <rect x="430" y="276" width="44" height="36" rx="4" fill="${state.flags.has('USED_OPEN_RUNE') ? '#1e0921' : '#7c2d12'}" stroke="${state.flags.has('USED_OPEN_RUNE') ? '#f43f5e' : '#fbbf24'}" stroke-width="2"/>
-            <text x="452" y="299" text-anchor="middle" fill="${state.flags.has('USED_OPEN_RUNE') ? '#fb7185' : '#fef08a'}" font-size="12" font-family="monospace">${state.flags.has('USED_OPEN_RUNE') ? 'ᚱᚷ' : '🏮'}</text>
+            <!-- Real Framed Keepsake Photos on Noen's Desk -->
+            <defs>
+              <clipPath id="clip-p-vael"><rect x="234" y="256" width="66" height="54" rx="3"/></clipPath>
+              <clipPath id="clip-p-bday"><rect x="424" y="264" width="58" height="46" rx="3"/></clipPath>
+              <clipPath id="clip-p-prec"><rect x="168" y="264" width="58" height="46" rx="3"/></clipPath>
+            </defs>
+            <image href="${HERO_ASSETS.photo_vael}" x="234" y="256" width="66" height="54" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-p-vael)" opacity="${glitchedPhoto ? '0.28' : '0.96'}"/>
+            <rect x="234" y="256" width="66" height="54" rx="3" fill="none" stroke="${glitchedPhoto ? '#f43f5e' : '#94a3b8'}" stroke-width="2.5"/>
+            ${glitchedPhoto ? `<text x="267" y="290" text-anchor="middle" fill="#fb7185" font-size="18" font-family="monospace" font-weight="bold">ᚹ</text>` : ''}
+            <image href="${HERO_ASSETS.photo_birthday}" x="424" y="264" width="58" height="46" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-p-bday)" opacity="${state.flags.has('USED_OPEN_RUNE') ? '0.25' : '0.96'}"/>
+            <rect x="424" y="264" width="58" height="46" rx="3" fill="none" stroke="${state.flags.has('USED_OPEN_RUNE') ? '#f43f5e' : '#fbbf24'}" stroke-width="2"/>
+            ${state.flags.has('USED_OPEN_RUNE') ? `<text x="453" y="293" text-anchor="middle" fill="#fb7185" font-size="15" font-family="monospace" font-weight="bold">ᚱᚷ</text>` : ''}
+            <image href="${HERO_ASSETS.photo_precinct}" x="168" y="264" width="58" height="46" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-p-prec)" opacity="${state.flags.has('USED_SEE_RUNE') ? '0.28' : '0.96'}"/>
+            <rect x="168" y="264" width="58" height="46" rx="3" fill="none" stroke="${state.flags.has('USED_SEE_RUNE') ? '#fbbf24' : '#38bdf8'}" stroke-width="2"/>
+            ${state.flags.has('USED_SEE_RUNE') ? `<text x="197" y="293" text-anchor="middle" fill="#fde047" font-size="16" font-family="monospace" font-weight="bold">ᚷ</text>` : ''}
             <circle cx="515" cy="296" r="20" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
             <circle cx="515" cy="296" r="6" fill="#ec4899"/>
             <rect x="82" y="278" width="76" height="36" rx="5" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
@@ -1329,34 +1631,46 @@
         });
 
         addInteract({
-          x: 34, y: 63, icon: glitchedPhoto ? '⚠️' : '🔍', title: glitchedPhoto ? 'Erased Photo of Vael' : 'Photo of Vael',
-          sub: glitchedPhoto ? 'Overwritten by rune ᚹ' : 'Memory Keepsake #1 • Sector 4 rain', color: glitchedPhoto ? 'crimson' : 'amber',
+          x: 34, y: 63, icon: glitchedPhoto ? '⚠️' : '🖼️', title: glitchedPhoto ? 'Erased Photo of Vael' : 'Photo of Vael (View)',
+          sub: glitchedPhoto ? 'Overwritten by rune ᚹ' : 'Keepsake #1 • Sector 4 rain', color: glitchedPhoto ? 'crimson' : 'amber',
           onClick: () => {
             addClue('CLUE_VAEL_PHOTO', 'Photo of Vael', 'Personal', 'Printed photo of Noen and Vael in the rain. Paper resists corporate edits — not Memory Loss.');
+            openKeepsakeModal('vael');
             if (glitchedPhoto) {
               setDialogue('NOEN', 'FADING', 'Where Vael’s face used to be, I only see the glowing rune <b>ᚹ</b>. Using <b>WAKE</b> took the sound of her laugh right off my desk.', []);
             } else {
-              setDialogue('NOEN', 'QUIET', 'Two years since Vael vanished. Digital files get rewritten — so I keep her in paper and ink.', [
-                { label: 'Answer Det. Marco’s Call', style: 'emerald', action: triggerMarcoCall }
-              ]);
+              setDialogue('NOEN', 'QUIET', 'Two years since Vael vanished. Digital files get rewritten — so I keep her in paper and ink.', []);
             }
           }
         });
 
         const lanternBurned = state.flags.has('USED_OPEN_RUNE');
         addInteract({
-          x: 56, y: 65, icon: lanternBurned ? '🔥' : '🏮', title: lanternBurned ? 'Burned Lantern Ticket' : '10th-Birthday Ticket',
-          sub: lanternBurned ? 'Erased by OPEN rune (ᚱᚷ)' : 'Memory Keepsake #2 • Childhood',
+          x: 56, y: 65, icon: lanternBurned ? '🔥' : '🏮', title: lanternBurned ? 'Burned Birthday Photo' : '10th-Birthday Photo (View)',
+          sub: lanternBurned ? 'Erased by OPEN rune (ᚱᚷ)' : 'Keepsake #2 • Paper lanterns',
           color: lanternBurned ? 'crimson' : 'amber',
           onClick: () => {
+            if (lanternBurned) SFX.memoryGlitch();
+            openKeepsakeModal('birthday');
             if (lanternBurned) {
-              SFX.memoryGlitch();
-              setDialogue('NOEN', 'FADING', 'I hold the paper ticket in my hand, but I can’t remember whose birthday it was — only the rune <b>ᚱᚷ</b> humming in my ears.', []);
+              setDialogue('NOEN', 'FADING', 'I hold the burned birthday print in my hand, but I can’t remember whose lanterns those were — only <b>ᚱᚷ</b> humming in my ears.', []);
             } else {
-              setDialogue('NOEN', 'WARM', 'Folded paper lantern ticket from my 10th birthday — roof glowing amber over the old canal before the towers went up. Worth keeping intact.', [
-                { label: 'Answer Det. Marco’s Call', style: 'emerald', action: triggerMarcoCall }
-              ]);
+              setDialogue('NOEN', 'WARM', 'My 10th birthday lantern night over the old canal before the towers went up. Worth keeping intact.', []);
             }
+          }
+        });
+
+        const precinctSeared = state.flags.has('USED_SEE_RUNE');
+        addInteract({
+          x: 24, y: 65, icon: precinctSeared ? '⚡' : '🪪', title: precinctSeared ? 'Bleached Precinct Photo' : 'Precinct Photo (View)',
+          sub: precinctSeared ? 'Seared by SEE rune (ᚷ)' : 'Keepsake #3 • Noen & Marco',
+          color: precinctSeared ? 'crimson' : 'cyan',
+          onClick: () => {
+            if (precinctSeared) SFX.memoryGlitch();
+            openKeepsakeModal('precinct');
+            setDialogue('NOEN', precinctSeared ? 'FADING' : 'CALM', precinctSeared
+              ? 'Casting <b>SEE (ᚷ)</b> bleached Marco’s face right off the precinct print. I still have his number — not the night we made detective.'
+              : 'Me and Det. Marco Reyes outside Elyria Precinct. He still keeps a paper notebook because paper can’t be remotely patched.', []);
           }
         });
 
@@ -1387,15 +1701,29 @@
           }
         });
 
-        addInteract({
-          x: 19, y: 44, icon: '📡', title: state.flags.has('UNLOCK_Z14') ? 'Go to Zone 14 Alley' : 'Answer Det. Marco',
-          sub: state.flags.has('UNLOCK_Z14') ? 'Head to the crime scene' : 'Incoming police call',
-          color: 'emerald', pulse: !state.flags.has('UNLOCK_Z14'),
-          onClick: () => {
-            if (!state.flags.has('UNLOCK_Z14')) triggerMarcoCall();
-            else { state.scene = 'ALLEY'; renderScene(); }
-          }
-        });
+        if (state.activeCase === 2) {
+          addInteract({
+            x: 19, y: 44, icon: '⛪', title: 'Go to The Memory Chapel',
+            sub: 'Case 02 • Sunset Archive', color: 'amber', pulse: !state.case2Filed,
+            onClick: () => { state.scene = 'CHAPEL_NAVE'; renderScene(); }
+          });
+        } else if (state.caseFiled) {
+          addInteract({
+            x: 19, y: 44, icon: '⛪', title: 'Start Case 02: Memory Chapel',
+            sub: 'Continue with your Case 01 choices!', color: 'violet', pulse: true,
+            onClick: () => startCase02(false)
+          });
+        } else {
+          addInteract({
+            x: 19, y: 44, icon: '📡', title: state.flags.has('UNLOCK_Z14') ? 'Go to Zone 14 Alley' : 'Answer Det. Marco',
+            sub: state.flags.has('UNLOCK_Z14') ? 'Head to the crime scene' : 'Incoming police call',
+            color: 'emerald', pulse: !state.flags.has('UNLOCK_Z14'),
+            onClick: () => {
+              if (!state.flags.has('UNLOCK_Z14')) triggerMarcoCall();
+              else { state.scene = 'ALLEY'; renderScene(); }
+            }
+          });
+        }
       }
 
       // SCENE 1: ALLEY
@@ -1673,6 +2001,247 @@
         });
       }
 
+      // SCENE 5 (CASE 02): MEMORY CHAPEL — SUNSET NAVE
+      else if (state.scene === 'CHAPEL_NAVE') {
+        badge.textContent = 'CASE 02 • THE MEMORY CHAPEL (SUNSET)';
+        const scanned = state.sonarActive;
+        if (scanned) state.flags.add('SCANNED_NAVE');
+        const tuned = state.flags.has('CHOIR_TUNED');
+        art.innerHTML = `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="chapelSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2e1038"/><stop offset="55%" stop-color="#9a3412"/><stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+              <linearGradient id="sunBeam" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.34"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="450" fill="#0b0d17"/>
+            <path d="M315 290 L315 110 Q400 22 485 110 L485 290 Z" fill="url(#chapelSky)" stroke="#fb923c" stroke-width="3"/>
+            <line x1="400" y1="45" x2="400" y2="290" stroke="#1e293b" stroke-width="4"/>
+            <circle cx="400" cy="128" r="34" fill="none" stroke="#f59e0b" stroke-width="3"/>
+            <text x="400" y="140" text-anchor="middle" fill="${scanned ? '#fde047' : '#fb923c'}" font-size="34" font-family="monospace" font-weight="bold" class="${scanned ? 'glitch-flicker' : ''}">ᚷ</text>
+            <polygon points="325,140 475,140 620,420 210,420" fill="url(#sunBeam)"/>
+            <rect x="110" y="70" width="54" height="295" rx="4" fill="#171929" stroke="${tuned ? '#34d399' : '#f59e0b'}" stroke-width="2.5"/>
+            <rect x="215" y="95" width="48" height="270" rx="4" fill="#171929" stroke="${tuned ? '#34d399' : '#38bdf8'}" stroke-width="2.5"/>
+            <rect x="540" y="95" width="48" height="270" rx="4" fill="#171929" stroke="${tuned ? '#34d399' : '#c084fc'}" stroke-width="2.5"/>
+            ${scanned ? `
+              <text x="137" y="195" text-anchor="middle" fill="#fde047" font-size="14" font-family="monospace" font-weight="bold">220</text>
+              <text x="239" y="210" text-anchor="middle" fill="#67e8f9" font-size="14" font-family="monospace" font-weight="bold">330</text>
+              <text x="564" y="210" text-anchor="middle" fill="#e879f9" font-size="14" font-family="monospace" font-weight="bold">440</text>
+            ` : ''}
+            <rect x="640" y="155" width="115" height="190" rx="6" fill="#1c1917" stroke="${state.thumperMode ? '#fbbf24' : '#475569'}" stroke-width="${state.thumperMode ? '3.5' : '2'}" stroke-dasharray="6 4"/>
+            <text x="697" y="245" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="monospace">HOLLOW NICHE</text>
+            <polygon points="0,355 800,355 800,450 0,450" fill="#090f1d"/>
+            <rect x="330" y="366" width="140" height="58" rx="6" fill="${tuned ? '#082f49' : '#1e293b'}" stroke="${tuned ? '#34d399' : '#64748b'}" stroke-width="2.5"/>
+            <text x="400" y="400" text-anchor="middle" fill="${tuned ? '#6ee7b7' : '#94a3b8'}" font-size="12" font-family="monospace" font-weight="bold">${tuned ? 'CRYPT OPEN ↓' : 'SEALED CRYPT'}</text>
+          </svg>`;
+
+        addInteract({
+          x: 50, y: 28, icon: '🪟', title: state.flags.has('FOUND_LIGHT') ? 'Stained Glass ᚷ (Saved)' : 'Inspect Stained Glass (ᚷ)',
+          sub: 'Glowing rune inside sunset beam', color: 'amber', pulse: !state.flags.has('FOUND_LIGHT'),
+          onClick: () => {
+            state.flags.add('FOUND_LIGHT');
+            addClue('CLUE_RUNE_LIGHT', 'Chapel Rune ᚷ (Stained Glass)', 'Rune', 'Blazing inside the sunset glass beside the inscription: "Truth illuminates what glass conceals."');
+            const hl = document.getElementById('hint-light');
+            if (hl) hl.textContent = 'Clue: Blazing inside the sunset beam — "Truth illuminates what glass conceals."';
+            SFX.zeldaChime();
+            setDialogue('NOEN', 'FOCUSED', 'Golden sunset cuts straight through the cracked glass, lighting up the rune <b>ᚷ</b>. Beneath it: <i>"Truth illuminates what glass conceals."</i> Open <b>RUNES</b> to translate it.', [
+              { label: 'Open RUNES Notebook', style: 'violet', action: () => openModal('modal-grimoire') }
+            ]);
+            renderScene();
+          }
+        });
+
+        addInteract({
+          x: 24, y: 48, icon: '🎵', title: tuned ? 'Choir Pillars (Harmonized)' : 'Tune 3 Choir Pillars',
+          sub: tuned ? 'Voices calmed • Crypt open' : 'Non-combat acoustic harmony puzzle', color: tuned ? 'emerald' : 'amber', pulse: !tuned,
+          onClick: openChoirModal
+        });
+
+        addInteract({
+          x: 87, y: 54, icon: '✋', title: state.flags.has('FOUND_SOLIS_TAPE') ? 'Solis’s Field Recorder' : 'Cracked Confessional Wall',
+          sub: state.thumperMode ? 'TAP NOW with Wall Tap!' : 'Use WALL TAP (✋) to test hollow stone', color: state.thumperMode ? 'amber' : 'cyan',
+          onClick: () => {
+            if (state.flags.has('FOUND_SOLIS_TAPE')) {
+              setDialogue('DR. SOLIS', 'RECORDING', '<i>"Log 44: Project V-AeL works too well. The Choir remembers everything the Corporation erased. If anyone finds the Crypt, use ᛞ only if mercy fails."</i>', []);
+              return;
+            }
+            if (state.thumperMode) {
+              SFX.thumperHollow();
+              state.flags.add('FOUND_SOLIS_TAPE');
+              state.flags.add('FOUND_END');
+              state.thumperMode = false;
+              updateThumperButtons();
+              const he = document.getElementById('hint-end');
+              if (he) he.textContent = 'Clue: Solis whispered that ᛞ is the kill-switch to silence a ghost forever.';
+              addClue('CLUE_SOLIS_TAPE', 'Dr. Victor Solis’s Recorder', 'Audio', 'Hidden behind hollow chapel plaster. Admits Project V-AeL trapped living Zone 14 memories as The Choir and warns of rune ᛞ.');
+              setDialogue('DR. SOLIS', 'AUDIO LOG', '<i>"This is Dr. Victor Solis. They told me we were archiving trauma — not building a city-wide override. I hid the kill-switch rune <b>ᛞ</b> in the Crypt to silence ghosts forever, if I ever lost my nerve..."</i>', [
+                { label: 'Open RUNES to Translate ᚷ & ᛞ', style: 'violet', action: () => openModal('modal-grimoire') }
+              ]);
+              renderScene();
+            } else {
+              SFX.thumperSolid();
+              setDialogue('NOEN', 'FOCUSED', 'Hollow echo behind this cracked stone panel. Turn on <b>WALL TAP (✋)</b> and knock it loose.', [
+                { label: 'Turn On WALL TAP (✋)', style: 'amber', action: toggleThumper }
+              ]);
+            }
+          }
+        });
+
+        if (tuned) {
+          addInteract({
+            x: 50, y: 82, icon: '⬇️', title: 'Descend to Flooded Crypt',
+            sub: 'Submerged server archive', color: 'cyan', pulse: !state.flags.has('TIMELINE_SOLVED'),
+            onClick: () => { state.scene = 'CRYPT_ARCHIVE'; renderScene(); }
+          });
+        }
+      }
+
+      // SCENE 6 (CASE 02): FLOODED CRYPT ARCHIVE
+      else if (state.scene === 'CRYPT_ARCHIVE') {
+        badge.textContent = 'CASE 02 • FLOODED CRYPT ARCHIVE';
+        const plaqueDone = state.flags.has('PLAQUE_DECRYPTED');
+        const tlDone = state.flags.has('TIMELINE_SOLVED');
+        art.innerHTML = `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <rect width="800" height="450" fill="#040b16"/>
+            <rect x="65" y="45" width="95" height="270" rx="5" fill="#0f172a" stroke="#0ea5e9" stroke-width="2"/>
+            <rect x="190" y="65" width="85" height="250" rx="5" fill="#0f172a" stroke="#6366f1" stroke-width="2"/>
+            <rect x="530" y="55" width="95" height="260" rx="5" fill="#0f172a" stroke="#0ea5e9" stroke-width="2"/>
+            <line x1="85" y1="90" x2="140" y2="90" stroke="#22d3ee" stroke-width="3" stroke-dasharray="6 4"/>
+            <line x1="85" y1="125" x2="140" y2="125" stroke="#a855f7" stroke-width="3" stroke-dasharray="10 5"/>
+            <line x1="550" y1="100" x2="605" y2="100" stroke="#22d3ee" stroke-width="3" stroke-dasharray="8 4"/>
+            <rect x="315" y="135" width="170" height="115" rx="8" fill="#082f49" stroke="${tlDone ? '#34d399' : '#38bdf8'}" stroke-width="3"/>
+            <text x="400" y="176" text-anchor="middle" fill="#e0f2fe" font-size="13" font-family="monospace" font-weight="bold">V-AeL TIMELINE</text>
+            <text x="400" y="205" text-anchor="middle" fill="${tlDone ? '#6ee7b7' : '#fbbf24'}" font-size="12" font-family="monospace">${tlDone ? '5/5 VERIFIED ✦' : '5 LOGS SCRAMBLED'}</text>
+            <rect x="655" y="130" width="115" height="145" rx="6" fill="#111827" stroke="${plaqueDone ? '#34d399' : '#f59e0b'}" stroke-width="2.5"/>
+            <text x="712" y="168" text-anchor="middle" fill="${plaqueDone ? '#6ee7b7' : '#fbbf24'}" font-size="11" font-family="monospace" font-weight="bold">${plaqueDone ? 'SUBJECT 00:' : 'REDACTED'}</text>
+            <text x="712" y="192" text-anchor="middle" fill="${plaqueDone ? '#e879f9' : '#64748b'}" font-size="12" font-family="monospace" font-weight="bold">${plaqueDone ? 'VAEL / CLEO' : '████ ████'}</text>
+            <text x="712" y="232" text-anchor="middle" fill="#fb7185" font-size="22" font-family="monospace">ᛞ</text>
+            <polygon points="0,310 800,310 800,450 0,450" fill="#06213a"/>
+            <line x1="40" y1="345" x2="260" y2="345" stroke="#22d3ee" stroke-width="1.5" opacity="0.5"/>
+            <line x1="340" y1="382" x2="680" y2="382" stroke="#a855f7" stroke-width="1.5" opacity="0.45"/>
+          </svg>`;
+
+        addInteract({
+          x: 50, y: 42, icon: '🗂️', title: tlDone ? 'Timeline Verified (5/5)' : 'Memory Timeline Terminal',
+          sub: tlDone ? 'Balcony unsealed • ᛞ revealed' : 'Order 5 Project V-AeL logs', color: tlDone ? 'emerald' : 'cyan', pulse: !tlDone,
+          onClick: openTimelineModal
+        });
+
+        addInteract({
+          x: 88, y: 45, icon: plaqueDone ? '📄' : '🔒', title: plaqueDone ? 'V-AeL Plaque (Decrypted)' : 'Redacted Corporate Plaque',
+          sub: plaqueDone ? 'Names Solis, Vael & Cleo!' : 'Decrypt cleanly or cast SEE (ᚷ)', color: plaqueDone ? 'emerald' : 'amber', pulse: !plaqueDone,
+          onClick: () => {
+            if (plaqueDone) {
+              setDialogue('NOEN', 'UNEASY', 'The plaque names <b>Dr. Victor Solis</b>, <b>Subject 00: VAEL</b>, and a live telemetry mirror inside my own AI: <b>CLEO-AI</b>. Someone has been watching my investigation from inside my headset.', []);
+              return;
+            }
+            const btns = [];
+            if (state.flags.has('MINA_CRYPT_KEY') || state.flags.has('TIMELINE_SOLVED')) {
+              btns.push({
+                label: state.flags.has('MINA_CRYPT_KEY') ? 'Use Mina’s UnderGrid Key (0% Memory Loss!)' : 'Cross-Check w/ Verified Timeline (0% Loss!)',
+                style: 'emerald',
+                action: () => {
+                  state.flags.add('PLAQUE_DECRYPTED');
+                  SFX.zeldaChime();
+                  addClue('CLUE_SOLIS_PLAQUE', 'Project V-AeL Plaque (Clean)', 'Archive', 'Decrypted cleanly (0% loss): "Subject 00: VAEL • Architect: Dr. Victor Solis • Telemetry Mirror: CLEO-AI."');
+                  setDialogue('NOEN', 'SHARP', 'Zero memory burned. The black bars drop away: <b>"SUBJECT 00: VAEL — ARCHITECT: DR. VICTOR SOLIS — TELEMETRY MIRROR: CLEO-AI."</b> Wait… Cleo’s been mirroring my case feed straight to the Corporation?', []);
+                  renderScene();
+                }
+              });
+            }
+            btns.push({
+              label: state.flags.has('RUNE_LIGHT_SOLVED') ? 'Cast SEE ᚷ (+8% Memory Loss — Burns Precinct Photo)' : 'Open RUNES to Translate ᚷ (LIGHT)',
+              style: 'violet',
+              action: () => state.flags.has('RUNE_LIGHT_SOLVED') ? castSeeOnPlaque() : openModal('modal-grimoire')
+            });
+            setDialogue('NOEN', 'FOCUSED', 'Thick corporate redaction bars cover the brass archive plaque. I can burn right through them with <b>SEE (ᚷ)</b> — or decrypt it cleanly if I have Mina’s key or finish the Timeline first.', btns);
+          }
+        });
+
+        addInteract({
+          x: 16, y: 45, icon: '🎙️', title: 'Dr. Solis Final Warning',
+          sub: 'Submerged console playback', color: 'violet',
+          onClick: () => {
+            setDialogue('DR. SOLIS', 'CRYPT LOG', '<i>"Noen — if Vael led you here, don’t trust your precinct link. Meet me in the UnderGrid after you face her on the balcony. And whatever you do, don’t let the Upper City erase the Choir before people hear the truth."</i>', []);
+          }
+        });
+
+        if (tlDone) {
+          addInteract({
+            x: 50, y: 80, icon: '⬆️', title: 'Climb to Glass Balcony',
+            sub: 'Vael’s signal (618.0 Hz) waiting', color: 'violet', pulse: !state.flags.has('C2_VAEL_MET'),
+            onClick: () => { state.scene = 'CHAPEL_BALCONY'; renderScene(); }
+          });
+        }
+      }
+
+      // SCENE 7 (CASE 02): SHATTERED GLASS BALCONY — VAEL CONFRONTATION
+      else if (state.scene === 'CHAPEL_BALCONY') {
+        badge.textContent = 'CASE 02 • SHATTERED GLASS BALCONY';
+        const metVael = state.flags.has('C2_VAEL_MET');
+        art.innerHTML = `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="balcSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e0836"/><stop offset="52%" stop-color="#581c87"/><stop offset="100%" stop-color="#070d1f"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="450" fill="url(#balcSky)"/>
+            <rect x="30" y="130" width="70" height="220" fill="#090d1a"/><rect x="120" y="95" width="90" height="255" fill="#0f172a"/>
+            <rect x="590" y="85" width="85" height="265" fill="#0f172a"/><rect x="695" y="120" width="75" height="230" fill="#090d1a"/>
+            <circle cx="400" cy="185" r="145" fill="none" stroke="#334155" stroke-width="10" stroke-dasharray="45 14 70 12"/>
+            <g class="glitch-flicker">
+              <path d="M315 355 L330 145 Q355 58 400 58 Q445 58 470 145 L485 355 Z" fill="#a855f7" opacity="0.55"/>
+              <ellipse cx="400" cy="148" rx="38" ry="48" fill="#f3e8ff" opacity="0.82"/>
+              <circle cx="386" cy="142" r="4" fill="#3b0764"/><circle cx="414" cy="142" r="4" fill="#3b0764"/>
+              <path d="M402 184 L485 206 M398 192 L505 224 M408 200 L470 242" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="6 3"/>
+              <text x="488" y="182" fill="#67e8f9" font-size="13" font-family="monospace" font-weight="bold">VAEL • 618.0 Hz</text>
+            </g>
+            <rect x="0" y="345" width="800" height="105" fill="#0a0f1d"/>
+            <line x1="0" y1="345" x2="800" y2="345" stroke="#c084fc" stroke-width="3" opacity="0.7"/>
+            <rect x="575" y="290" width="120" height="58" rx="6" fill="#1e0a24" stroke="#f43f5e" stroke-width="2.5"/>
+            <text x="635" y="324" text-anchor="middle" fill="#fda4af" font-size="11" font-family="monospace" font-weight="bold">CHOIR CORE ᛞ</text>
+          </svg>`;
+
+        addInteract({
+          x: 50, y: 40, icon: '👻', title: metVael ? 'Speak to Vael Again' : 'Tune Vael’s Hologram (618.0 Hz)',
+          sub: 'Towering violet echo outside the glass', color: 'violet', pulse: !metVael,
+          onClick: () => {
+            if (metVael) {
+              setDialogue('VAEL', '618.0 Hz', '<i>"The Choir is yours to free, seal, or silence, Noen. Just remember — whatever you pay in Memory Loss never grows back. Meet Solis in the UnderGrid next."</i>', [
+                { label: 'Decide the Archive’s Fate (SOLVE CASE 02)', style: 'amber', action: () => openModal('modal-board-c2') }
+              ]);
+              return;
+            }
+            openFrequencyTuner({
+              title: 'Shattered Balcony — Vael Hologram',
+              targetHz: 618.0,
+              resultTitle: 'FACE-TO-FACE SIGNAL LOCKED (618.0 Hz)',
+              resultText: '"Noen... you still remember the rain. Don’t let them broadcast through me. And check Cleo’s channel before Case 03 — she isn’t only listening for you."',
+              onLock: () => {
+                state.flags.add('C2_VAEL_MET');
+                addClue('CLUE_VAEL_BALCONY', 'Vael’s Warning on the Balcony', 'Memory Link', 'Vael warns that Project V-AeL is preparing a city-wide broadcast and that Cleo carries a corporate telemetry mirror.');
+                triggerUnknownCallerHack();
+                setDialogue('VAEL', '618.0 Hz', '<i>"Noen... you remembered the rain. They trapped Zone 14’s witnesses inside the Choir so nobody could name them. Decide what becomes of this archive — and watch Cleo."</i>', [
+                  { label: 'Open Case 02 Report & Choir Decision', style: 'amber', action: () => openModal('modal-board-c2') }
+                ]);
+                renderScene();
+              }
+            });
+          }
+        });
+
+        addInteract({
+          x: 79, y: 72, icon: '⚖️', title: 'The Choir Core (Case 02 Choice)',
+          sub: 'Release, Seal, or Silence w/ ᛞ (END)', color: 'crimson', pulse: metVael && !state.case2Filed,
+          onClick: () => openModal('modal-board-c2')
+        });
+      }
+
       const colorMap = {
         cyan: { pin: 'bg-cyan-500 text-slate-950 border-white', card: 'border-cyan-500/50 bg-cyan-500/10 hover:bg-cyan-500/20' },
         amber: { pin: 'bg-amber-400 text-slate-950 border-white', card: 'border-amber-500/50 bg-amber-500/10 hover:bg-amber-500/20' },
@@ -1844,11 +2413,14 @@
       grid.innerHTML = '';
 
       const tiles = [
-        { svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><rect width="120" height="120" fill="#18121e"/><rect x="6" y="6" width="108" height="108" fill="none" stroke="#22c55e" stroke-width="5"/><circle cx="44" cy="40" r="18" fill="#dc2626" stroke="#fbbf24" stroke-width="2.5"/><rect x="52" y="72" width="32" height="36" rx="4" fill="#2563eb" stroke="#93c5fd"/><text x="16" y="26" fill="#fde047" font-size="13" font-family="monospace" font-weight="bold">TOP-L</text></svg>` },
-        { svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><rect width="120" height="120" fill="#111827"/><rect x="6" y="6" width="108" height="108" fill="none" stroke="#22c55e" stroke-width="5"/><path d="M30 112 L42 62 L84 62 L94 112 Z" fill="#1e293b"/><circle cx="62" cy="40" r="16" fill="#94a3b8"/><circle cx="76" cy="76" r="7" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/><text x="16" y="26" fill="#38bdf8" font-size="13" font-family="monospace" font-weight="bold">TOP-R</text></svg>` },
-        { svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><rect width="120" height="120" fill="#1f1210"/><rect x="6" y="6" width="108" height="108" fill="none" stroke="#ea580c" stroke-width="5"/><rect x="20" y="30" width="80" height="54" rx="5" fill="#ea580c"/><rect x="36" y="40" width="48" height="34" fill="#f8fafc"/><text x="60" y="63" text-anchor="middle" fill="#0f172a" font-size="16" font-family="monospace" font-weight="bold">7 - 4</text><text x="16" y="106" fill="#fdba74" font-size="13" font-family="monospace" font-weight="bold">BOT-L</text></svg>` },
-        { svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><rect width="120" height="120" fill="#1c1414"/><rect x="6" y="6" width="108" height="108" fill="none" stroke="#ea580c" stroke-width="5"/><circle cx="78" cy="42" r="14" fill="#c68642"/><path d="M56 96 L64 60 L92 60 L98 96 Z" fill="#991b1b"/><rect x="14" y="40" width="42" height="34" fill="#f8fafc"/><text x="35" y="63" text-anchor="middle" fill="#0f172a" font-size="16" font-family="monospace" font-weight="bold">1 - 9</text><text x="16" y="106" fill="#fdba74" font-size="13" font-family="monospace" font-weight="bold">BOT-R</text></svg>` }
+        { img: HERO_ASSETS.scrap_1, label: 'Mina & Mateo' },
+        { img: HERO_ASSETS.scrap_2, label: 'Cleaner in Alley' },
+        { img: HERO_ASSETS.scrap_3, label: 'Jaguar QR' },
+        { img: HERO_ASSETS.scrap_4, label: 'Receipt 7419' }
       ];
+      grid.className = state.flags.has('PHOTO_SOLVED')
+        ? 'grid grid-cols-2 gap-0.5 max-w-[340px] mx-auto bg-emerald-500/20 p-1.5 rounded-xl border-2 border-emerald-400 shadow-lg'
+        : 'grid grid-cols-2 gap-2.5 max-w-[340px] mx-auto bg-slate-950 p-3 rounded-xl border border-slate-800';
 
       tiles.forEach((t, idx) => {
         const hasScrap = state.scrapsFound.has(idx);
@@ -1862,7 +2434,7 @@
         }`;
         if (!hasScrap) btn.innerHTML = `<span>MISSING<br/>SCRAP #${idx + 1}</span>`;
         else {
-          btn.innerHTML = `<div class="w-full h-full transition-transform duration-200" style="transform: rotate(${rot}deg);">${t.svg}</div>`;
+          btn.innerHTML = `<div class="w-full h-full transition-transform duration-200" style="transform: rotate(${rot}deg);"><img src="${t.img}" alt="${t.label}" class="w-full h-full object-cover block" /></div>`;
           btn.onclick = () => {
             SFX.click();
             state.tileRotations[idx] = (state.tileRotations[idx] + 90) % 360;
@@ -2080,9 +2652,9 @@
       closeModal('modal-board');
       state.scene = 'SANCTUARY';
       renderScene();
-      setDialogue('NOEN', 'FADING', 'Back home, rain hits the glass. Look outside the window, check your keepsakes, listen to the <b>Elyria Rain Radio</b>, and read your new <b>TEXTS</b> &amp; <b>CLUES</b>. <b>End of Case 01 Prototype.</b>', [
-        { label: 'Read New Phone TEXTS', style: 'violet', action: () => showSideTab('texts') },
-        { label: 'Check Your CLUES Archive', style: 'amber', action: () => showSideTab('archive') }
+      setDialogue('NOEN', 'FADING', 'Back home, rain hits the glass. Inspect your <b>3 Sanctuary Desk Photos</b> to see what Memory Loss left behind — then head into <b>Case 02: The Memory Chapel</b>!', [
+        { label: '▶ Start Case 02: The Memory Chapel →', style: 'amber', action: () => startCase02(false) },
+        { label: 'Read New Phone TEXTS', style: 'violet', action: () => showSideTab('texts') }
       ]);
     }
 
@@ -2215,10 +2787,403 @@
       requestAnimationFrame(draw);
     }
 
+
     // =========================================================================
-    // 13. AUTO-SAVE & CONTINUE LATER (BROWSER LOCALSTORAGE)
+    // 14. CASE 01 REAL HERO ART (KEEPSAKES) & FULL CASE 02: ECHOES OF THE ARCHIVE
     // =========================================================================
-    const SAVE_KEY = 'noen_elyria_case01_save_v31';
+    const HERO_ASSETS = {
+        'scrap_1': '/images/case01/scrap_1.jpg',
+        'scrap_2': '/images/case01/scrap_2.jpg',
+        'scrap_3': '/images/case01/scrap_3.jpg',
+        'scrap_4': '/images/case01/scrap_4.jpg',
+        'photo_vael': '/images/case01/photo_vael.jpg',
+        'photo_birthday': '/images/case01/photo_birthday.jpg',
+        'photo_precinct': '/images/case01/photo_precinct.jpg'
+    };
+
+    const TIMELINE_CANONICAL = [
+      { id: 'TL1', code: 'LOG 01', text: 'Corporate scouts quietly recruit insomniac couriers outside Zone 14’s La Tostadora.' },
+      { id: 'TL2', code: 'LOG 02', text: 'Dr. Victor Solis extracts Subject 00 (Vael) in Sector 4 and folds her voice into the core.' },
+      { id: 'TL3', code: 'LOG 03', text: 'Project V-AeL weaponizes the 618.0 Hz static carrier to rewrite witnesses on demand.' },
+      { id: 'TL4', code: 'LOG 04', text: 'Mateo Cruz discovers the hidden spy-rig behind his shop wall and tears the proof into 4 scraps.' },
+      { id: 'TL5', code: 'LOG 05', text: 'To silence leaks, Solis seals the surviving memory echoes — "The Choir" — inside the Memory Chapel.' }
+    ];
+
+    function triggerUnknownCallerHack() {
+      SFX.opticalHack();
+      const ov = document.getElementById('hack-overlay');
+      if (ov) {
+        ov.classList.remove('hack-flash-anim');
+        void ov.offsetWidth;
+        ov.classList.add('hack-flash-anim');
+      }
+      setCaption('[⚠ OPTIC OVERRIDE] UNKNOWN CALLER: "Walk away from the Chapel glass, detective."');
+    }
+
+    function openKeepsakeModal(key) {
+      SFX.click();
+      const wrap = document.getElementById('keepsake-img-wrap');
+      const tag = document.getElementById('keepsake-tag');
+      const title = document.getElementById('keepsake-title');
+      const cap = document.getElementById('keepsake-caption');
+      const st = document.getElementById('keepsake-status');
+
+      if (key === 'vael') {
+        const lost = state.memoryLoss >= 15;
+        tag.textContent = 'KEEPSAKE #1 • SECTOR 4 RAIN';
+        title.textContent = lost ? 'Erased Photo of Vael' : 'Noen & Vael — Sector 4 Rain';
+        wrap.innerHTML = `<img src="${HERO_ASSETS.photo_vael}" alt="Noen and Vael in Sector 4 rain" class="w-full h-full object-cover block" style="${lost ? 'filter: grayscale(1) contrast(1.45) brightness(0.45);' : ''}" />`
+          + (lost ? `<div class="absolute inset-0 flex flex-col items-center justify-center bg-fuchsia-950/55 pointer-events-none"><div class="text-5xl font-mono text-rose-400 glitch-flicker">ᚹ</div><div class="text-xs font-mono tracking-widest text-rose-200 mt-1 px-2 py-0.5 rounded bg-slate-950/85 border border-rose-500/60">OVERWRITTEN BY WAKE (ᚹᚱ)</div></div>` : '');
+        cap.textContent = lost
+          ? 'You stare at the matte paper, but where Vael’s laugh used to live, only static and the glowing rune ᚹ remain.'
+          : 'Two years before the rain turned static. Digital records vanish overnight in Elyria — paper remembers.';
+        st.className = lost
+          ? 'text-xs font-mono px-3 py-2 rounded-lg border border-rose-500/60 bg-rose-500/15 text-rose-300'
+          : 'text-xs font-mono px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 text-cyan-300';
+        st.textContent = lost ? 'STATUS: PERMANENTLY CORRUPTED BY MEMORY LOSS' : 'STATUS: INTACT MEMORY ANCHOR';
+      } else if (key === 'birthday') {
+        const burned = state.flags.has('USED_OPEN_RUNE');
+        tag.textContent = 'KEEPSAKE #2 • CHILDHOOD';
+        title.textContent = burned ? 'Burned 10th-Birthday Photo' : '10th Birthday — Paper Lanterns';
+        wrap.innerHTML = `<img src="${HERO_ASSETS.photo_birthday}" alt="Noen 10th Birthday paper lantern photo" class="w-full h-full object-cover block" style="${burned ? 'filter: sepia(0.9) hue-rotate(-35deg) brightness(0.4) contrast(1.5);' : ''}" />`
+          + (burned ? `<div class="absolute inset-0 flex flex-col items-center justify-center bg-rose-950/60 pointer-events-none"><div class="text-5xl font-mono text-rose-400 glitch-flicker">ᚱᚷ</div><div class="text-xs font-mono tracking-widest text-rose-200 mt-1 px-2 py-0.5 rounded bg-slate-950/85 border border-rose-500/60">ERASED BY OPEN RUNE</div></div>` : '');
+        cap.textContent = burned
+          ? 'Warm gold lanterns should mean something to you — instead you only feel the cold iron click of Mateo’s wall safe.'
+          : 'Warm paper lanterns drifting over the old canal before corporate glass swallowed the skyline. Worth keeping intact.';
+        st.className = burned
+          ? 'text-xs font-mono px-3 py-2 rounded-lg border border-rose-500/60 bg-rose-500/15 text-rose-300'
+          : 'text-xs font-mono px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-300';
+        st.textContent = burned ? 'STATUS: BURNED WHEN YOU CAST OPEN (ᚱᚷ)' : 'STATUS: INTACT — SAFE SOLVED CLEANLY';
+      } else if (key === 'precinct') {
+        const seared = state.flags.has('USED_SEE_RUNE');
+        tag.textContent = 'KEEPSAKE #3 • ELYRIA PRECINCT';
+        title.textContent = seared ? 'Seared Precinct Photo' : 'Noen & Det. Marco Reyes';
+        wrap.innerHTML = `<img src="${HERO_ASSETS.photo_precinct}" alt="Noen and Det. Marco Reyes outside Elyria Precinct" class="w-full h-full object-cover block" style="${seared ? 'filter: invert(0.15) brightness(1.35) contrast(1.8) saturate(0.2);' : ''}" />`
+          + (seared ? `<div class="absolute inset-0 flex flex-col items-center justify-center bg-amber-950/55 pointer-events-none"><div class="text-5xl font-mono text-amber-300 glitch-flicker">ᚷ</div><div class="text-xs font-mono tracking-widest text-amber-100 mt-1 px-2 py-0.5 rounded bg-slate-950/85 border border-amber-400/60">BLEACHED BY SEE RUNE (ᚷ)</div></div>` : '');
+        cap.textContent = seared
+          ? 'Blinding white static has bleached Marco’s face out of the print. You remember his badge number — not why you trusted him.'
+          : 'First week on homicide together outside Elyria Precinct. Marco still refuses digital tablets — says paper doesn’t lie.';
+        st.className = seared
+          ? 'text-xs font-mono px-3 py-2 rounded-lg border border-rose-500/60 bg-rose-500/15 text-rose-300'
+          : 'text-xs font-mono px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 text-cyan-300';
+        st.textContent = seared ? 'STATUS: BLEACHED BY CASE 02 RUNE SEE (ᚷ)' : 'STATUS: INTACT PARTNER MEMORY';
+      }
+      openModal('modal-keepsake');
+    }
+
+    function openSolveBoard() {
+      if (state.activeCase === 2) openModal('modal-board-c2');
+      else openModal('modal-board');
+    }
+
+    function startCase02(quickJump = false) {
+      closeModal('modal-board');
+      if (quickJump && !state.caseFiled) {
+        state.flags.add('UNLOCK_Z14');
+        state.flags.add('VAEL_HEARD');
+        state.caseFiled = true;
+        state.caseChoice = state.caseChoice || 'TRUTH';
+      }
+      state.activeCase = 2;
+      state.flags.add('CASE2_STARTED');
+      state.sanctuaryCycle = 'SUNSET';
+      state.scene = 'SANCTUARY';
+
+      const c2r = document.getElementById('case2-runes-section');
+      if (c2r) c2r.classList.remove('hidden');
+      const jumpBtn = document.getElementById('btn-case2-jump');
+      if (jumpBtn) jumpBtn.classList.add('hidden');
+      const hdr = document.getElementById('header-case-label');
+      if (hdr) hdr.textContent = 'Elyria, 2045 • Case 02: The Memory Chapel';
+
+      if (!state.flags.has('C2_INTRO_SENT')) {
+        state.flags.add('C2_INTRO_SENT');
+        if (state.caseChoice === 'TRUTH') {
+          state.flags.add('MINA_CRYPT_KEY');
+          addText('TXT_C2_MINA', 'MINA [BURNER]', '18:14 PM', 'Heard you’re heading to the Memory Chapel at sunset. I lifted a Zone 14 decryption key for the Crypt plaque — use it so you don’t have to burn another memory on a rune.', 'emerald');
+        } else if (state.caseChoice === 'PEACE') {
+          addText('TXT_C2_MARCO', 'DET. MARCO REYES', '18:16 PM', 'I’m watching the old Chapel perimeter, Noen. Whatever you hid in Mateo’s report, don’t let it get you killed inside there.', 'amber');
+        } else {
+          addText('TXT_C2_MARCO', 'DET. MARCO REYES', '18:15 PM', 'Precinct drones are sweeping the blocks around the Memory Chapel after our Zone 14 raid. Slip in through the stained-glass Nave before curfew.', 'rose');
+        }
+        addText('TXT_C2_VAEL', 'VAEL [618.0 Hz]', '18:19 PM', 'Sunset light hits the cracked stained glass at 18:30. Listen to the Choir Pillars, Noen — don’t silence them before you know who they are.', 'violet');
+      }
+
+      const ov = document.getElementById('title-drop-overlay');
+      if (ov) {
+        const sub = document.getElementById('title-drop-sub');
+        if (sub) sub.textContent = 'Case 02 • Echoes of the Archive';
+        ov.classList.remove('hidden', 'title-drop-anim');
+        void ov.offsetWidth;
+        ov.classList.add('title-drop-anim');
+        SFX.singingBowlLock();
+        setTimeout(() => ov.classList.add('hidden'), 3900);
+      }
+
+      renderScene();
+      setCaption('[CASE 02 • SUNSET CYCLE] Your Case 01 choices & Memory Loss carried over.');
+      const carryNote = state.caseChoice === 'TRUTH'
+        ? 'Mina sent you an UnderGrid Crypt key via <b>TEXTS</b> because you told her the truth.'
+        : state.caseChoice === 'PEACE'
+        ? 'Marco is suspicious after your quiet Zone 14 report — check <b>TEXTS</b>.'
+        : 'Police sweeps have Zone 14 on edge after you gave Marco the notebook — check <b>TEXTS</b>.';
+      setDialogue('NOEN', 'SUNSET • CASE 02', `Golden sunset cuts across the apartment glass. Current Memory Loss: <b>${state.memoryLoss}%</b>. ${carryNote} Head to <b>The Memory Chapel</b> whenever you’re ready.`, [
+        { label: 'Enter The Memory Chapel (Case 02) →', style: 'amber', action: () => { state.scene = 'CHAPEL_NAVE'; renderScene(); } },
+        { label: 'Inspect Your 3 Desk Photos First', style: 'cyan', action: () => openKeepsakeModal('precinct') }
+      ]);
+    }
+
+    function openChoirModal() {
+      openModal('modal-choir');
+      const hint = document.getElementById('choir-scan-hint');
+      if (hint) {
+        hint.textContent = state.flags.has('SCANNED_NAVE')
+          ? '✦ SCANNER LOCKED CARVED PITCHES: Pillar I = 220 Hz • Pillar II = 330 Hz • Pillar III = 440 Hz'
+          : 'TIP: Tap SCAN in the Chapel Nave to reveal the carved pitch markings on the stone pillars.';
+      }
+      [0, 1, 2].forEach(i => {
+        const inp = document.getElementById('choir-in-' + i);
+        const val = document.getElementById('choir-val-' + i);
+        if (inp) inp.value = state.choirHz[i];
+        if (val) val.textContent = state.choirHz[i] + ' Hz';
+      });
+      refreshChoirStatus();
+    }
+
+    function updateChoirPillar(idx, hz) {
+      state.choirHz[idx] = Number(hz);
+      const val = document.getElementById('choir-val-' + idx);
+      if (val) val.textContent = hz + ' Hz';
+      SFX.tunerPing(Math.max(0, 1 - Math.abs(Number(hz) - [220, 330, 440][idx]) / 120));
+      refreshChoirStatus();
+    }
+
+    function refreshChoirStatus() {
+      const targets = [220, 330, 440];
+      const matches = state.choirHz.filter((v, i) => v === targets[i]).length;
+      const st = document.getElementById('choir-status');
+      if (!st) return;
+      if (matches === 3) {
+        st.className = 'text-xs font-mono px-3 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300 text-center font-bold';
+        st.textContent = '✦ PURE A-MAJOR HARMONY LOCKED (220 • 330 • 440 Hz) — Tap SOUND HARMONIC CHORD!';
+      } else {
+        st.className = 'text-xs font-mono px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-300 text-center';
+        st.textContent = `${matches}/3 PILLARS IN HARMONY — Keep tuning until the static clears.`;
+      }
+    }
+
+    function lockChoirHarmony() {
+      const targets = [220, 330, 440];
+      if (state.choirHz.every((v, i) => v === targets[i])) {
+        state.flags.add('CHOIR_TUNED');
+        SFX.singingBowlLock();
+        closeModal('modal-choir');
+        addClue('CLUE_CHOIR_HARMONY', 'The Choir Harmonic Lock', 'Acoustic', 'Tuning the three Chapel pillars to 220/330/440 Hz calmed dozens of trapped Zone 14 voices and unsealed the Flooded Crypt.');
+        setCaption('[CHOIR CALMED] Stone floor parts — Flooded Crypt Archive unlocked!');
+        setDialogue('NOEN', 'SHAKEN', 'The shrieking static resolves into a soft human chorus — dozens of Zone 14 voices breathing in unison. Beneath the altar, the stone seal parts toward the <b>Flooded Crypt Archive</b>.', [
+          { label: 'Descend into the Flooded Crypt →', style: 'cyan', action: () => { state.scene = 'CRYPT_ARCHIVE'; renderScene(); } }
+        ]);
+        renderScene();
+      } else {
+        SFX.thumperSolid();
+        refreshChoirStatus();
+      }
+    }
+
+    function openTimelineModal() {
+      openModal('modal-timeline');
+      renderTimelineList();
+    }
+
+    function renderTimelineList() {
+      const el = document.getElementById('timeline-list');
+      if (!el) return;
+      el.innerHTML = '';
+      state.timelineOrder.forEach((id, idx) => {
+        const item = TIMELINE_CANONICAL.find(x => x.id === id);
+        const solved = state.flags.has('TIMELINE_SOLVED');
+        const row = document.createElement('div');
+        row.className = `p-3 rounded-xl border flex items-center gap-2.5 ${solved ? 'border-emerald-400/60 bg-emerald-500/10' : 'border-[var(--border)] bg-slate-950'}`;
+        row.innerHTML = `
+          <span class="w-6 h-6 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs font-bold flex items-center justify-center text-cyan-300 shrink-0">${idx + 1}</span>
+          <p class="text-xs sm:text-sm leading-snug flex-1 text-slate-200">${item.text}</p>
+          <div class="flex flex-col gap-1 shrink-0">
+            <button ${idx === 0 || solved ? 'disabled' : ''} onclick="moveTimelineItem(${idx}, -1)" class="w-8 h-7 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-30 text-xs font-mono font-bold">▲</button>
+            <button ${idx === state.timelineOrder.length - 1 || solved ? 'disabled' : ''} onclick="moveTimelineItem(${idx}, 1)" class="w-8 h-7 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-30 text-xs font-mono font-bold">▼</button>
+          </div>`;
+        el.appendChild(row);
+      });
+    }
+
+    function moveTimelineItem(idx, delta) {
+      SFX.click();
+      const target = idx + delta;
+      if (target < 0 || target >= state.timelineOrder.length) return;
+      const arr = state.timelineOrder;
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      renderTimelineList();
+    }
+
+    function verifyTimelineOrder() {
+      const expected = TIMELINE_CANONICAL.map(x => x.id);
+      const ok = state.timelineOrder.every((id, i) => id === expected[i]);
+      const fb = document.getElementById('timeline-feedback');
+      fb.classList.remove('hidden');
+      if (ok) {
+        state.flags.add('TIMELINE_SOLVED');
+        state.flags.add('FOUND_END');
+        SFX.zeldaChime();
+        fb.className = 'text-sm font-mono px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
+        fb.textContent = '✦ ARCHIVE TIMELINE LOCKED! Shattered Glass Balcony unsealed — and final rune ᛞ (END) decrypted.';
+        const hEnd = document.getElementById('hint-end');
+        if (hEnd) hEnd.textContent = 'Clue: Solis carved ᛞ beside the kill-switch labeled "To silence a ghost forever."';
+        addClue('CLUE_TIMELINE', 'Project V-AeL 5-Step Timeline', 'Archive', 'Proves Dr. Victor Solis extracted Vael (Subject 00) and trapped Zone 14 witnesses as The Choir inside the Chapel.');
+        renderTimelineList();
+        setCaption('[ARCHIVE VERIFIED] Stairwell to Shattered Glass Balcony unsealed!');
+        renderScene();
+      } else {
+        const rightCount = state.timelineOrder.filter((id, i) => id === expected[i]).length;
+        SFX.thumperSolid();
+        fb.className = 'text-sm font-mono px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-400/50 text-rose-300';
+        fb.textContent = `${rightCount}/5 logs in the right slot. Think chronologically: Zone 14 recruiting → Vael extracted → 618 Hz weaponized → Mateo’s wall → Choir sealed.`;
+      }
+    }
+
+    function validateCase02Runes() {
+      const g = document.getElementById('guess-light').value;
+      const d = document.getElementById('guess-end').value;
+      const fb = document.getElementById('rune2-feedback');
+      fb.classList.remove('hidden');
+      if (g === 'LIGHT') {
+        state.flags.add('RUNE_LIGHT_SOLVED');
+        const btnSee = document.getElementById('btn-cast-see');
+        if (btnSee) {
+          btnSee.disabled = false;
+          btnSee.textContent = 'CAST SEE (ᚷ) ON CRYPT PLAQUE (+8% MEMORY LOSS)';
+        }
+      }
+      if (d === 'END') {
+        state.flags.add('RUNE_END_SOLVED');
+      }
+      if (g === 'LIGHT' && d === 'END') {
+        SFX.singingBowlLock();
+        fb.className = 'text-sm font-mono px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
+        fb.textContent = '✦ BOTH CASE 02 RUNES LOCKED! ᚷ = LIGHT (SEE) and ᛞ = END (Silence the Choir).';
+        const b2 = document.getElementById('rune2-lock-badge');
+        if (b2) { b2.textContent = 'SOLVED ✦'; b2.className = 'text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold'; }
+        renderScene();
+      } else if (g === 'LIGHT' || d === 'END') {
+        SFX.click();
+        fb.className = 'text-sm font-mono px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/60 text-amber-300';
+        fb.textContent = g === 'LIGHT'
+          ? '✦ ᚷ = LIGHT unlocked (SEE ready)! Still need ᛞ (check Dr. Solis’s Crypt archive clue).'
+          : '✦ ᛞ = END unlocked! Still need ᚷ (scan the stained-glass sunbeam in the Chapel Nave).';
+        renderScene();
+      } else {
+        SFX.thumperSolid();
+        fb.className = 'text-sm font-mono px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-400/50 text-rose-300';
+        fb.textContent = 'Not quite! ᚷ shines in the Chapel sunbeam; ᛞ sits on Solis’s kill-switch to silence ghosts forever.';
+      }
+    }
+
+    function castSeeOnPlaque() {
+      if (!state.flags.has('RUNE_LIGHT_SOLVED')) return;
+      closeModal('modal-grimoire');
+      state.scene = 'CRYPT_ARCHIVE';
+      if (!state.flags.has('PLAQUE_DECRYPTED')) {
+        state.flags.add('PLAQUE_DECRYPTED');
+        state.flags.add('USED_SEE_RUNE');
+        addMemoryLoss(8, 'LOST: [First Shift Outside Elyria Precinct — Marco’s Face]');
+        addClue('CLUE_SOLIS_PLAQUE', 'Project V-AeL Plaque (SEE)', 'Archive', 'Unredacted via SEE (ᚷ): "Subject 00: VAEL • Architect: Dr. Victor Solis • Telemetry Mirror: CLEO-AI."');
+        setCaption('[RUNE: SEE] Corporate black bars burn away — Precinct photo seared.');
+        setDialogue('NOEN', 'FADING', 'I whisper <b>SEE</b>. White fire strips the black ink off the Crypt plaque: <b>"SUBJECT 00: VAEL — ARCHITECT: DR. VICTOR SOLIS — TELEMETRY MIRROR: CLEO."</b> Back home, Marco’s face bleaches off my desk photo.', [
+          { label: 'Inspect Precinct Photo Status', style: 'amber', action: () => openKeepsakeModal('precinct') }
+        ]);
+      }
+      renderScene();
+    }
+
+    function submitCase02Board() {
+      const arch = document.getElementById('ded2-architect').value;
+      const choir = document.getElementById('ded2-choir').value;
+      const choice = document.getElementById('ded2-choice').value;
+      if (!arch || !choir || !choice) { SFX.thumperSolid(); alert('Fill all 3 choices first.'); return; }
+      if (choice === 'END_CHOIR' && !state.flags.has('RUNE_END_SOLVED')) {
+        SFX.thumperSolid();
+        alert('You must translate rune ᛞ = END inside RUNES before you can cast END on the Choir!');
+        return;
+      }
+
+      if (choice === 'END_CHOIR' && !state.flags.has('USED_END_RUNE')) {
+        state.flags.add('USED_END_RUNE');
+        addMemoryLoss(25, 'LOST: [The Name of the Street Where You Grew Up]');
+      }
+      state.case2Filed = true;
+      state.case2Choice = choice;
+      SFX.caseStamp();
+
+      const score = (arch === 'SOLIS' ? 1 : 0) + (choir === 'CITIZENS' ? 1 : 0);
+      const accuracyLabel = score === 2 ? 'MASTER INVESTIGATOR (2/2 CORRECT)' : score === 1 ? 'PARTIAL ARCHIVE (1/2)' : 'BURIED SIGNAL (0/2)';
+      const choiceCopy = {
+        RELEASE: 'You routed the tuned Choir across Elyria’s midnight bands. Thousands hear the truth of Project V-AeL before dawn — sirens echo across the Upper Glass.',
+        SEAL: 'You locked the Flooded Crypt behind reinforced iron. Surviving Zone 14 families keep their fragile peace, and Dr. Solis doesn’t know you’re already tracing him to the UnderGrid.',
+        END_CHOIR: 'You spoke ᛞ (END) into the glass wind. The trapped Choir sighed once and went mercifully silent — taking a huge piece of your own past with them.'
+      }[choice];
+
+      document.getElementById('board-c2-form').classList.add('hidden');
+      document.getElementById('board-c2-result').classList.remove('hidden');
+
+      const stamp = document.getElementById('case2-stamp');
+      if (stamp) {
+        stamp.classList.remove('hidden', 'stamp-slam');
+        void stamp.offsetWidth;
+        stamp.classList.add('stamp-slam');
+      }
+
+      document.getElementById('board-c2-outcome-card').innerHTML = `
+        <div class="text-xs font-mono text-violet-400 uppercase font-bold">${accuracyLabel}</div>
+        <h3 class="text-base font-bold">Case 02 Complete • Next: Case 03 — UnderGrid &amp; Sterile Glass</h3>
+        <p class="text-sm leading-relaxed text-slate-300">${choiceCopy}</p>
+        <div class="pt-2 flex flex-wrap gap-2 text-xs font-mono">
+          <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700">CUMULATIVE MEMORY LOSS: <b class="text-rose-400">${state.memoryLoss}%</b></span>
+          <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700">TOTAL CLUES: <b class="text-cyan-400">${state.clues.size}</b></span>
+        </div>`;
+
+      const nodes = [
+        { title: 'Case 01 • Mina’s Fate', val: state.caseChoice === 'TRUTH' ? 'Told Truth (UnderGrid Ally)' : state.caseChoice === 'PEACE' ? 'Protected Peace' : 'Precinct Raid', stat: 'Carried into Case 02' },
+        { title: 'Case 02 • Crypt Plaque', val: state.flags.has('USED_SEE_RUNE') ? 'Cast SEE ᚷ (+8%)' : 'Clean Decryption (0%)', stat: state.flags.has('USED_SEE_RUNE') ? '52% burned Marco’s photo' : '48% kept photo intact' },
+        { title: 'Case 02 • The Choir', val: choice === 'RELEASE' ? 'Broadcast Publicly' : choice === 'SEAL' ? 'Sealed Quietly' : 'Silenced w/ END ᛞ (+25%)', stat: choice === 'RELEASE' ? '47% exposed Project V-AeL' : choice === 'SEAL' ? '34% sealed the Chapel' : '19% paid the 25% price' },
+        { title: 'Case 03 Teaser', val: 'Cleo Telemetry Mirror Flagged', stat: 'UnderGrid → Dr. Victor Solis' }
+      ];
+      document.getElementById('flowchart-c2-nodes').innerHTML = nodes.map(n => `
+        <div class="p-3 rounded-xl border border-violet-500/40 bg-violet-500/10 space-y-1">
+          <div class="font-mono text-xs text-[var(--muted-foreground)]">${n.title}</div>
+          <div class="font-bold leading-snug">${n.val}</div>
+          <div class="font-mono text-[11px] text-cyan-300 pt-0.5">${n.stat}</div>
+        </div>`).join('');
+
+      addText('TXT_C2_SOLIS', 'DR. VICTOR SOLIS [UNDERGRID]', '22:08 PM', 'Impressive, detective. You found the Chapel — and you noticed the telemetry mirror inside Cleo. Come down to the UnderGrid before the Upper City erases us both.', 'amber');
+      addText('TXT_C2_VAEL_END', 'VAEL [618.0 Hz]', '22:11 PM', 'I saw you on the glass balcony, Noen. Hold onto your photos. In Case 03, you’ll finally see what happened the night I vanished.', 'violet');
+      renderArchive();
+      updateObjective();
+    }
+
+    function returnToSanctuaryAfterCase02() {
+      closeModal('modal-board-c2');
+      state.scene = 'SANCTUARY';
+      state.sanctuaryCycle = 'NIGHT';
+      renderScene();
+      setDialogue('NOEN', 'END OF CASE 02', 'Storm clouds swallow Elyria again. Check your <b>3 Sanctuary Desk Photos</b> to see which memories survived both cases, and read Dr. Victor Solis’s message in <b>TEXTS</b>. <b>Case 03: UnderGrid &amp; Sterile Glass</b> awaits.', [
+        { label: 'Read Dr. Solis’s New TEXT', style: 'amber', action: () => showSideTab('texts') },
+        { label: 'Inspect Your Keepsake Photos', style: 'cyan', action: () => openKeepsakeModal('vael') }
+      ]);
+    }
+
+    // =========================================================================
+    // 13. AUTO-SAVE & CONTINUE LATER (BROWSER LOCALSTORAGE — CASE 01 + CASE 02)
+    // =========================================================================
+    const SAVE_KEY = 'noen_elyria_save_v40';
+    const LEGACY_SAVE_KEY = 'noen_elyria_case01_save_v31';
     let savePillTimer = null;
 
     function saveProgress() {
@@ -2235,7 +3200,12 @@
           caseFiled: state.caseFiled,
           caseChoice: state.caseChoice,
           texts: state.texts,
-          unreadTexts: state.unreadTexts
+          unreadTexts: state.unreadTexts,
+          activeCase: state.activeCase,
+          choirHz: state.choirHz,
+          timelineOrder: state.timelineOrder,
+          case2Filed: state.case2Filed,
+          case2Choice: state.case2Choice
         };
         localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
         const pill = document.getElementById('save-pill');
@@ -2251,7 +3221,7 @@
 
     function loadProgress() {
       try {
-        const raw = localStorage.getItem(SAVE_KEY);
+        const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem(LEGACY_SAVE_KEY);
         if (!raw) return false;
         const p = JSON.parse(raw);
         if (!p || typeof p !== 'object') return false;
@@ -2270,6 +3240,28 @@
         state.caseChoice = p.caseChoice || null;
         state.texts = Array.isArray(p.texts) ? p.texts : [];
         state.unreadTexts = Number(p.unreadTexts || 0);
+        state.activeCase = Number(p.activeCase || 1);
+        state.choirHz = Array.isArray(p.choirHz) && p.choirHz.length === 3 ? p.choirHz : [180, 290, 490];
+        state.timelineOrder = Array.isArray(p.timelineOrder) && p.timelineOrder.length === 5 ? p.timelineOrder : ['TL3', 'TL1', 'TL5', 'TL2', 'TL4'];
+        state.case2Filed = Boolean(p.case2Filed);
+        state.case2Choice = p.case2Choice || null;
+
+        if (state.activeCase === 2) {
+          const c2r = document.getElementById('case2-runes-section');
+          if (c2r) c2r.classList.remove('hidden');
+          const jb = document.getElementById('btn-case2-jump');
+          if (jb) jb.classList.add('hidden');
+          const hdr = document.getElementById('header-case-label');
+          if (hdr) hdr.textContent = 'Elyria, 2045 • Case 02: The Memory Chapel';
+        }
+        if (state.flags.has('RUNE_LIGHT_SOLVED')) {
+          const gl = document.getElementById('guess-light'); if (gl) gl.value = 'LIGHT';
+          const bs = document.getElementById('btn-cast-see');
+          if (bs) { bs.disabled = false; bs.textContent = 'CAST SEE (ᚷ) ON CRYPT PLAQUE (+8% MEMORY LOSS)'; }
+        }
+        if (state.flags.has('RUNE_END_SOLVED')) {
+          const ge = document.getElementById('guess-end'); if (ge) ge.value = 'END';
+        }
 
         document.getElementById('clue-count').textContent = state.clues.size;
         if (state.flags.has('FOUND_WIST')) {
@@ -2295,7 +3287,7 @@
 
     function resetSaveGame(skipConfirm = false) {
       if (!skipConfirm && !confirm('Start a fresh playthrough of Case 01? Your saved progress will be cleared.')) return;
-      try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+      try { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(LEGACY_SAVE_KEY); } catch (e) {}
       location.reload();
     }
 
