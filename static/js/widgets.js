@@ -170,6 +170,7 @@ document.addEventListener("DOMContentLoaded", () => {
       projects: echoRoot.getAttribute("data-url-projects") || "/projects/",
       animation: echoRoot.getAttribute("data-url-animation") || "/animation/",
       gamedev: echoRoot.getAttribute("data-url-gamedev") || "/gamedev/",
+      demo: echoRoot.getAttribute("data-url-demo") || "/noen-demo/",
       bio: echoRoot.getAttribute("data-url-bio") || "/bio/",
       contact: echoRoot.getAttribute("data-url-contact") || "/contact/",
       behance: "https://www.behance.net/meipb",
@@ -200,12 +201,13 @@ document.addEventListener("DOMContentLoaded", () => {
           },
           {
             id: "noen",
-            label: "Noen & Echo (UE5)",
+            label: "NOEN: The Gray Noise (Demo)",
             answer:
-              "Noen is SAGAEON's flagship cyberpunk detective world in development in Unreal Engine 5 — set in 2045 San Diego, following a green-dreadlocked protagonist and companion robotic blob anomaly Echo. You can inspect Echo's live 3D model on the Homepage and Upcoming Gamedev page.",
+              "NOEN: The Gray Noise is SAGAEON's flagship 2.5D cyber-noir detective mystery set in Elyria, 2045 — featuring Noen, his lost partner Vael (618.0 Hz), his black cat Sombra, glowing Power Runes, permanent Memory Loss, and Echo's live 3D sculpt. You can play Case 01 right now in your browser (with auto-save)!",
             links: [
+              { label: "▶ Play Case 01 Demo →", href: routes.demo },
               { label: "Upcoming Gamedev →", href: routes.gamedev },
-              { label: "Noen Pitch Decks →", href: routes.projects },
+              { label: "Pitch Archive →", href: routes.projects },
             ],
           },
           {
@@ -253,12 +255,13 @@ document.addEventListener("DOMContentLoaded", () => {
           },
           {
             id: "noen",
-            label: "Noen y Echo (UE5)",
+            label: "NOEN: The Gray Noise (Demo)",
             answer:
-              "Noen es el mundo original cyberpunk detectivesco en desarrollo en Unreal Engine 5 — ambientado en San Diego 2045, protagonizado por un detective de rastas verdes y su compañero robótico Echo. Puedes rotar el modelo 3D interactivo de Echo en Inicio y en Upcoming Gamedev.",
+              "NOEN: The Gray Noise es el misterio detectivesco cyber-noir 2.5D de SAGAEON ambientado en Elyria, 2045 — protagonizado por Noen, su compañera perdida Vael (618.0 Hz), su gata negra Sombra, runas de poder, pérdida permanente de memoria y el modelo 3D interactivo de Echo. ¡Puedes jugar el Caso 01 ahora mismo en tu navegador (con autoguardado)!",
             links: [
+              { label: "▶ Jugar Demo Caso 01 →", href: routes.demo },
               { label: "Upcoming Gamedev →", href: routes.gamedev },
-              { label: "Ver Pitch de Noen →", href: routes.projects },
+              { label: "Ver Archivo Pitch →", href: routes.projects },
             ],
           },
           {
@@ -338,7 +341,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (/stack|tool|skill|maya|blender|nomad|after effects|hugo|git|software|herramienta/.test(q)) {
         return bundle.topics.find((t) => t.id === "stack");
       }
-      if (/noen|echo|blob|ue5|unreal|game|cyberpunk|san diego|sketchfab|3d/.test(q)) {
+      if (/noen|echo|blob|ue5|unreal|game|cyberpunk|elyria|vael|sombra|demo|gray noise|rune|618|san diego|sketchfab|3d/.test(q)) {
         return bundle.topics.find((t) => t.id === "noen");
       }
       if (/anim|mentor|simi|locomotion|tail|spline|playblast|graph/.test(q)) {
@@ -390,8 +393,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (/2045|secret|override|case\s*file|konami|decrypt/i.test(text)) {
           appendMessage(
             currentLang === "es"
-              ? "// ACCESO CONCEDIDO — Desencriptando archivo confidencial SD-2045-ECHO..."
-              : "// OVERRIDE ACCEPTED — Decrypting confidential Case File SD-2045-ECHO...",
+              ? "// ACCESO CONCEDIDO — Desencriptando archivo confidencial ELY-2045-618..."
+              : "// OVERRIDE ACCEPTED — Decrypting confidential Case File ELY-2045-618...",
             false
           );
           if (window.sagaeonOpenNoen2045) window.sagaeonOpenNoen2045();
@@ -688,6 +691,7 @@ document.addEventListener("DOMContentLoaded", () => {
       projects: cmdPalette.getAttribute("data-url-projects") || "/projects/",
       animation: cmdPalette.getAttribute("data-url-animation") || "/animation/",
       gamedev: cmdPalette.getAttribute("data-url-gamedev") || "/gamedev/",
+      demo: cmdPalette.getAttribute("data-url-demo") || "/noen-demo/",
       bio: cmdPalette.getAttribute("data-url-bio") || "/bio/",
       about: cmdPalette.getAttribute("data-url-about") || "/about/",
       contact: cmdPalette.getAttribute("data-url-contact") || "/contact/",
@@ -701,7 +705,8 @@ document.addEventListener("DOMContentLoaded", () => {
       { label: "Home — SAGAEON Core", cat: "Page", keywords: "home index main start", run: () => (window.location.href = u.home) },
       { label: "Projects Archive (Noen, Eternal Drive, Maya)", cat: "Page", keywords: "projects archive slides lookdev", run: () => (window.location.href = u.projects) },
       { label: "Learning Animation (Animation Mentor & Maya)", cat: "Page", keywords: "animation mentor maya simi study", run: () => (window.location.href = u.animation) },
-      { label: "Upcoming Gamedev (Noen 2045 & Echo 3D)", cat: "Page", keywords: "gamedev ue5 unreal noen echo blob", run: () => (window.location.href = u.gamedev) },
+      { label: "▶ Play NOEN: The Gray Noise — Case 01 Demo", cat: "Play", keywords: "play demo noen gray noise elyria case 01 game browser", run: () => (window.location.href = u.demo) },
+      { label: "Upcoming Gamedev (NOEN Elyria 2045 & Echo 3D)", cat: "Page", keywords: "gamedev ue5 unreal noen elyria vael sombra echo blob", run: () => (window.location.href = u.gamedev) },
       { label: "Bio — Meinaldo Puente Batista", cat: "Page", keywords: "bio resume cv maryland arcgis bowie", run: () => (window.location.href = u.bio) },
       { label: "About Studio", cat: "Page", keywords: "about studio pipelines", run: () => (window.location.href = u.about) },
       { label: "Contact Mainframe", cat: "Page", keywords: "contact email hire form", run: () => (window.location.href = u.contact) },
@@ -716,7 +721,7 @@ document.addEventListener("DOMContentLoaded", () => {
       { label: "Sketchfab — 3D Models (Echo & Full House)", cat: "External", keywords: "sketchfab 3d mesh echo", run: () => window.open(u.sketchfab, "_blank", "noopener") },
       { label: "Behance Portfolio", cat: "External", keywords: "behance portfolio design", run: () => window.open(u.behance, "_blank", "noopener") },
       { label: "GitHub (@sagaeon22)", cat: "External", keywords: "github code repo", run: () => window.open(u.github, "_blank", "noopener") },
-      { label: "Decrypt Case File: SD-2045-ECHO (Secret)", cat: "Secret", keywords: "2045 noen secret easter egg decrypt override", run: () => setNoenOpen(true) },
+      { label: "Decrypt Case File: ELY-2045-618 (Secret)", cat: "Secret", keywords: "2045 noen secret easter egg decrypt override", run: () => setNoenOpen(true) },
     ];
 
     let filtered = commands.slice();
@@ -851,14 +856,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const lines = {
       en: [
-        "*beep* Scanning 2045 San Diego...",
+        "*beep* Scanning Elyria, 2045...",
+        "*beep* 618.0 Hz signal detected in Zone 14!",
         "Squash & stretch calibrated!",
         "Anomaly status: 100% friendly.",
         "Psst... double-click empty space to call me!",
         "Try Ctrl+K or the Konami code!",
       ],
       es: [
-        "*bip* Escaneando San Diego 2045...",
+        "*bip* Escaneando Elyria, 2045...",
+        "*bip* ¡Señal de 618.0 Hz detectada en Zona 14!",
         "¡Squash & stretch calibrado!",
         "Anomalía robótica: 100% amigable.",
         "Psst... ¡haz doble clic para llamarme!",

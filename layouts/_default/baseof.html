@@ -181,6 +181,7 @@
        data-url-projects="{{ "projects/" | relURL }}"
        data-url-animation="{{ "animation/" | relURL }}"
        data-url-gamedev="{{ "gamedev/" | relURL }}"
+       data-url-demo="{{ "noen-demo/" | relURL }}"
        data-url-bio="{{ "bio/" | relURL }}"
        data-url-about="{{ "about/" | relURL }}"
        data-url-contact="{{ "contact/" | relURL }}"
@@ -191,7 +192,7 @@
     <div class="cmd-dialog">
       <div class="cmd-header">
         <span class="cmd-prompt">&gt;_</span>
-        <input type="text" id="cmd-input" class="cmd-input" placeholder="Jump to page or run command (e.g. Bio, Noen, PDF, ES, A11Y)..." autocomplete="off" aria-label="Search commands">
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="Jump to page or run command (e.g. Demo, Noen, Bio, PDF, ES)..." autocomplete="off" aria-label="Search commands">
         <button type="button" id="cmd-close" class="echo-close" aria-label="Close Command Palette">×</button>
       </div>
       <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Available commands"></ul>
@@ -204,18 +205,19 @@
   </div>
 
   <!-- Noen 2045 Secret Transmission Easter Egg Modal -->
-  <div id="noen-modal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Noen 2045 Intercepted Transmission" hidden>
+  <div id="noen-modal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="NOEN: The Gray Noise Intercepted Transmission" hidden>
     <div class="noen-dossier">
       <div class="noen-dossier-head">
-        <span class="noen-badge">// DECRYPTED CASE FILE : SD-2045-ECHO</span>
+        <span class="noen-badge">// DECRYPTED CASE FILE : ELY-2045-618</span>
         <button type="button" id="noen-close" class="echo-close" aria-label="Close transmission">×</button>
       </div>
       <div class="noen-dossier-body">
-        <p class="noen-meta">TIMESTAMP: 2045.11.09 · 02:17 PST · SECTOR 7 — SAN DIEGO RAINLINE</p>
-        <p class="noen-log" data-en="<strong>[ECHO UNIT // LOG 045]</strong> Anomaly signature confirmed beneath the Neon Pier rail line. The green-dreadlocked detective left one encrypted directive before crossing into Sector 7: <em>&ldquo;If the city rewrites memory, look for the static between frames.&rdquo;</em>" data-es="<strong>[UNIDAD ECHO // REGISTRO 045]</strong> Firma de anomalía confirmada bajo la línea ferroviaria de Neon Pier. El detective de rastas verdes dejó una directiva encriptada antes de cruzar al Sector 7: <em>&ldquo;Si la ciudad reescribe la memoria, busca la estática entre fotogramas.&rdquo;</em>" data-i18n-html><strong>[ECHO UNIT // LOG 045]</strong> Anomaly signature confirmed beneath the Neon Pier rail line. The green-dreadlocked detective left one encrypted directive before crossing into Sector 7: <em>&ldquo;If the city rewrites memory, look for the static between frames.&rdquo;</em></p>
-        <p class="noen-sub" data-en="Unlock triggered via SAGAEON terminal override. Explore the real-time UE5 world and inspect Echo's 3D sculpt on the Gamedev deck." data-es="Transmisión desbloqueada desde la terminal SAGAEON. Explora el mundo en UE5 e inspecciona el modelo 3D de Echo en la sección Gamedev.">Unlock triggered via SAGAEON terminal override. Explore the real-time UE5 world and inspect Echo's 3D sculpt on the Gamedev deck.</p>
+        <p class="noen-meta">TIMESTAMP: 2045.11.09 · 02:17 · ZONE 14 — ELYRIA RAINLINE · 618.0 Hz</p>
+        <p class="noen-log" data-en="<strong>[ECHO UNIT // LOG 618]</strong> Anomaly signature confirmed behind La Tostadora alley. Noen left one encrypted directive before waking Unit-7: <em>&ldquo;If Elyria rewrites memory, listen for the static between frames — and watch Sombra’s collar.&rdquo;</em>" data-es="<strong>[UNIDAD ECHO // REGISTRO 618]</strong> Firma de anomalía confirmada detrás del callejón de La Tostadora. Noen dejó una directiva encriptada antes de despertar a Unit-7: <em>&ldquo;Si Elyria reescribe la memoria, escucha la estática entre fotogramas — y vigila el collar de Sombra.&rdquo;</em>" data-i18n-html><strong>[ECHO UNIT // LOG 618]</strong> Anomaly signature confirmed behind La Tostadora alley. Noen left one encrypted directive before waking Unit-7: <em>&ldquo;If Elyria rewrites memory, listen for the static between frames — and watch Sombra’s collar.&rdquo;</em></p>
+        <p class="noen-sub" data-en="Unlock triggered via SAGAEON terminal override. Play Case 01 directly in your browser or inspect Echo's 3D sculpt on the Gamedev deck." data-es="Transmisión desbloqueada desde la terminal SAGAEON. Juega el Caso 01 directo en tu navegador o inspecciona el modelo 3D de Echo en la sección Gamedev.">Unlock triggered via SAGAEON terminal override. Play Case 01 directly in your browser or inspect Echo's 3D sculpt on the Gamedev deck.</p>
         <div class="echo-cta-row">
-          <a href="{{ "gamedev/" | relURL }}" class="echo-cta">Enter Noen Gamedev Deck →</a>
+          <a href="{{ "noen-demo/" | relURL }}" class="echo-cta">▶ Play Case 01 Demo →</a>
+          <a href="{{ "gamedev/" | relURL }}" class="echo-cta">Enter Gamedev Deck →</a>
           <a href="{{ "projects/" | relURL }}" class="echo-cta">Inspect Pitch Archive →</a>
         </div>
       </div>
@@ -265,6 +267,7 @@
        data-url-projects="{{ "projects/" | relURL }}"
        data-url-animation="{{ "animation/" | relURL }}"
        data-url-gamedev="{{ "gamedev/" | relURL }}"
+       data-url-demo="{{ "noen-demo/" | relURL }}"
        data-url-bio="{{ "bio/" | relURL }}"
        data-url-contact="{{ "contact/" | relURL }}">
     <section id="echo-panel" class="echo-panel" role="dialog" aria-label="Ask Echo portfolio assistant" hidden>
