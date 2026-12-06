@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>NOEN: The Gray Noise — Case 01 + Case 02 Playable Demo (v4.0)</title>
+  <title>NOEN: The Gray Noise — Cases 01–03 Playable Demo (v5.0)</title>
   <meta name="description" content="Play the interactive Case 01 browser demo of NOEN: The Gray Noise — a 2.5D cyber-noir detective mystery set in Elyria, 2045 by Sagaeon Studio." />
   <meta property="og:title" content="NOEN: The Gray Noise — Playable Case 01 Demo" />
   <meta property="og:description" content="Investigate a locked-room murder in Zone 14, translate glowing runes, uncover hidden surveillance rooms, and weigh permanent Memory Loss." />
@@ -104,7 +104,7 @@
           <button id="btn-audio" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-cyan-500/50 bg-cyan-500/10 text-cyan-400 text-xs font-mono font-bold">
             🔊 ON
           </button>
-          <button id="btn-case2-jump" onclick="startCase02(true)" title="Jump straight to Case 02: The Memory Chapel" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-violet-500/60 bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 text-xs font-mono font-bold">
+          <button id="btn-case2-jump" onclick="jumpNextCase()" title="Jump straight to Case 02: The Memory Chapel" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-violet-500/60 bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 text-xs font-mono font-bold">
             CASE 02 →
           </button>
           <button onclick="resetSaveGame()" title="Start a fresh playthrough" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-rose-400/60 text-[var(--muted-foreground)] hover:text-rose-300 text-xs font-mono font-bold">
@@ -541,6 +541,37 @@
           </button>
         </div>
       </div>
+      <div id="case3-runes-section" class="hidden pt-3 border-t border-[var(--border)] space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold">Case 03 Final Rune: Complete the 5-Rune Lexicon</h3>
+          <span id="rune3-lock-badge" class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">UNSOLVED</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-3xl font-mono text-cyan-400">ᚺ</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">UNDERGRID DEAD-ZONE</span>
+          </div>
+          <p id="hint-quiet" class="text-sm text-[var(--muted-foreground)] leading-snug">Inspect the silent acoustic damper booth in the UnderGrid Market.</p>
+          <select id="guess-quiet" class="w-full min-h-[44px] text-base rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2">
+            <option value="">-- Pick Meaning --</option>
+            <option value="QUIET">QUIET</option>
+            <option value="LIGHT">LIGHT</option>
+            <option value="END">END</option>
+            <option value="TIME">TIME</option>
+          </select>
+        </div>
+        <button onclick="validateCase03Rune()" class="w-full min-h-[46px] rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-mono font-bold">
+          LOCK IN FINAL RUNE ᚺ (UNLOCKS HUSH)
+        </button>
+        <div id="rune3-feedback" class="hidden text-sm font-mono px-3.5 py-2.5 rounded-xl leading-snug"></div>
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="font-mono text-base text-cyan-300 font-bold">ᚺ — HUSH (+8% Memory Loss)</div>
+          <p class="text-xs text-[var(--muted-foreground)]">Instantly drops The Warden’s Corporate Core decibel sensors to 0 dB. <b class="text-rose-400">Permanently silences your Scratched Vinyl song back home.</b></p>
+          <button id="btn-cast-hush-grim" onclick="castHushOnWarden()" disabled class="w-full min-h-[44px] rounded-xl text-xs font-mono font-bold border border-cyan-500/50 bg-cyan-500/15 text-cyan-300 disabled:opacity-40">
+            LOCKED — TRANSLATE ᚺ (QUIET) FIRST
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -765,17 +796,144 @@
           </div>
           <div id="flowchart-c2-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm"></div>
         </div>
+        <button onclick="startCase03(false)" class="w-full min-h-[52px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 hover:brightness-110 text-white text-sm font-mono font-bold tracking-wider shadow-lg">
+          ▶ CONTINUE TO CASE 03: UNDERGRID &amp; STERILE GLASS →
+        </button>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <button onclick="returnToSanctuaryAfterCase02()" class="min-h-[48px] px-4 py-2 rounded-xl bg-violet-600 text-white text-sm font-mono font-bold">
-            RETURN TO SANCTUARY
+          <button onclick="returnToSanctuaryAfterCase02()" class="min-h-[46px] px-4 py-2 rounded-xl bg-violet-600/80 text-white text-xs font-mono font-bold">
+            VISIT SANCTUARY FIRST
           </button>
-          <button onclick="resetSaveGame(true)" class="min-h-[48px] px-4 py-2 rounded-xl border border-[var(--border)] text-sm font-mono font-bold">
+          <button onclick="resetSaveGame(true)" class="min-h-[46px] px-4 py-2 rounded-xl border border-[var(--border)] text-xs font-mono font-bold">
             REPLAY FROM CASE 01
           </button>
         </div>
       </div>
     </div>
   </div>
+  <!-- MODAL 10: CASE 03 — UNDERGRID BROKERS MOLE INTERROGATION -->
+  <div id="modal-brokers" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-cyan-500/60 rounded-2xl max-w-xl w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-cyan-400 uppercase tracking-widest font-bold">Case 03 • UnderGrid Heartbeat Check</div>
+          <h2 class="text-base font-bold mt-0.5">Unmask the Corporate Mole Among the 3 Brokers</h2>
+        </div>
+        <button onclick="closeModal('modal-brokers')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+      <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+        One of these three UnderGrid brokers works for the Corporation and is luring you into a cleaner ambush. Check their <b>Heartbeat Monitor</b> readings and stories — then accuse the mole cleanly (0% Memory Loss).
+      </p>
+      <div id="brokers-mina-tip" class="hidden text-xs font-mono px-3 py-2 rounded-lg border border-emerald-500/50 bg-emerald-500/15 text-emerald-300"></div>
+      <div id="brokers-cards" class="space-y-2.5"></div>
+      <div id="brokers-feedback" class="hidden text-sm font-mono px-3.5 py-2.5 rounded-xl"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 11: CASE 03 — THE WARDEN ACOUSTIC VAULT SET-PIECE -->
+  <div id="modal-warden" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-rose-500/60 rounded-2xl max-w-lg w-full p-4 sm:p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-rose-400 uppercase tracking-widest font-bold">Case 03 • Non-Combat Acoustic Set-Piece</div>
+          <h2 class="text-base font-bold mt-0.5">Outsmart The Warden’s Vault Monitors</h2>
+        </div>
+        <button onclick="closeModal('modal-warden')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+      <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+        Bypass all <b>3 sterile vault rings</b> without letting <b>The Warden’s Noise Meter</b> hit 100 dB. Use quiet timing cleanly (0% Loss) or cast <b>HUSH (ᚺ)</b> to mute every sensor instantly!
+      </p>
+      <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-rose-300 font-bold">WARDEN NOISE LEVEL</span>
+          <span id="warden-noise-label" class="text-cyan-300 font-bold">15 dB • QUIET</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden">
+          <div id="warden-noise-bar" class="h-full bg-cyan-400 transition-all duration-300" style="width: 15%;"></div>
+        </div>
+      </div>
+      <div id="warden-locks" class="space-y-2.5"></div>
+      <div id="warden-feedback" class="hidden text-sm font-mono px-3.5 py-2.5 rounded-xl"></div>
+      <div class="pt-2 border-t border-[var(--border)] space-y-1.5">
+        <button id="btn-warden-hush" onclick="castHushOnWarden()" class="w-full min-h-[46px] rounded-xl border border-violet-500/60 bg-violet-500/20 hover:bg-violet-500/30 text-violet-300 text-xs sm:text-sm font-mono font-bold">
+          USE RUNE: HUSH ᚺ (+8% MEMORY LOSS — MUTES ALL SENSORS)
+        </button>
+        <p class="text-[11px] font-mono text-rose-400/90 text-center">⚠ Permanently silences your Sanctuary keepsake: 🎵 Scratched Vinyl (Noen &amp; Vael’s song)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 12: CASE 03 SOLVE BOARD & 3-CASE FINALE PREVIEW -->
+  <div id="modal-board-c3" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-cyan-500/60 rounded-2xl max-w-xl w-full p-4 sm:p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-cyan-400 uppercase tracking-widest font-bold">Case 03 Report • UnderGrid &amp; Sterile Glass</div>
+          <h2 class="text-base font-bold mt-0.5">Finalize Your Investigation Before Sector 7</h2>
+        </div>
+        <button onclick="closeModal('modal-board-c3')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+
+      <div id="board-c3-form" class="space-y-3.5">
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <label class="text-xs font-mono font-bold text-cyan-400 block">1. HOW DID THE CORPORATION TRACK EVERY MOVE YOU MADE?</label>
+          <select id="ded3-tracker" class="w-full min-h-[46px] text-base rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2">
+            <option value="">-- Pick Your Theory --</option>
+            <option value="CLEO_MIRROR">A hidden corporate telemetry mirror embedded inside Cleo’s precinct AI link</option>
+            <option value="SOMBRA">Sombra’s glowing cyber-collar was broadcasting GPS coordinates</option>
+            <option value="COFFEE">Micro-chips baked inside La Tostadora coffee beans</option>
+          </select>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <label class="text-xs font-mono font-bold text-cyan-400 block">2. WHAT DID YOUR OWN DELETED EXECUTIVE FILE (FILE_NOEN_00) PROVE?</label>
+          <select id="ded3-secret" class="w-full min-h-[46px] text-base rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2">
+            <option value="">-- Pick Your Theory --</option>
+            <option value="TRAPPED_VAEL">A forged precinct order tricked Noen into leading Vael into the Sector 4 trap — then erased his memory of that night</option>
+            <option value="NOEN_EXEC">Noen secretly founded the Corporation and built Project V-AeL himself</option>
+            <option value="VAEL_LEFT">Vael retired voluntarily and moved off-world</option>
+          </select>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <label class="text-xs font-mono font-bold text-rose-400 block">3. YOUR EXECUTIVE VAULT CHOICE (SETS UP CASE 04 FINALE)</label>
+          <select id="ded3-choice" class="w-full min-h-[46px] text-base rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2">
+            <option value="">-- Choose Your Final Move --</option>
+            <option value="LEAK_FILES">LEAK CITYWIDE — Broadcast Project V-AeL’s raw files onto every Elyria skyline screen (Sparks a citywide uprising; Det. Marco goes rogue to back you)</option>
+            <option value="GO_DARK">GO IN DARK — Wipe vault logs and slip silently beneath Sector 7 (Zero casualties in the streets; stealth approach to Vael’s Core)</option>
+          </select>
+        </div>
+
+        <button onclick="submitCase03Board()" class="w-full min-h-[52px] rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-mono font-bold tracking-wider shadow-lg">
+          🔏 STAMP &amp; FILE CASE 03 REPORT
+        </button>
+      </div>
+
+      <div id="board-c3-result" class="hidden space-y-4">
+        <div class="relative">
+          <div id="case3-stamp" class="hidden pointer-events-none absolute top-3 right-3 z-20 px-3 py-1 rounded border-2 border-cyan-400 text-cyan-300 font-mono text-xs font-black tracking-widest bg-slate-950/85">
+            CASE 03 FILED
+          </div>
+          <div id="board-c3-outcome-card" class="p-4 rounded-xl bg-slate-950 border border-cyan-500/50 text-slate-100 space-y-2"></div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-mono uppercase tracking-wider text-violet-400 font-bold">Complete 3-Case Arc Record (Case 01 → 02 → 03)</div>
+            <span class="text-[10px] font-mono text-cyan-400">READY FOR CASE 04 FINALE</span>
+          </div>
+          <div id="flowchart-c3-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button onclick="returnToSanctuaryAfterCase03()" class="min-h-[48px] px-4 py-2 rounded-xl bg-cyan-600 text-white text-sm font-mono font-bold">
+            RETURN HOME TO SOMBRA
+          </button>
+          <button onclick="resetSaveGame(true)" class="min-h-[48px] px-4 py-2 rounded-xl border border-[var(--border)] text-sm font-mono font-bold">
+            NEW 3-CASE RUN
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 
 
   <script>
@@ -987,7 +1145,12 @@
       choirHz: [180, 290, 490],
       timelineOrder: ['TL3', 'TL1', 'TL5', 'TL2', 'TL4'],
       case2Filed: false,
-      case2Choice: null
+      case2Choice: null,
+      cleoChoice: null,
+      wardenNoise: 15,
+      wardenLocks: [false, false, false],
+      case3Filed: false,
+      case3Choice: null
     };
 
     const SCENES = [
@@ -998,7 +1161,11 @@
       { id: 'CLOSET', label: 'Hidden Room', unlocked: () => state.flags.has('CLOSET_OPEN'), caseNum: 1 },
       { id: 'CHAPEL_NAVE', label: 'Memory Chapel', unlocked: () => state.activeCase === 2, caseNum: 2 },
       { id: 'CRYPT_ARCHIVE', label: 'Flooded Crypt', unlocked: () => state.flags.has('CHOIR_TUNED'), caseNum: 2 },
-      { id: 'CHAPEL_BALCONY', label: 'Glass Balcony', unlocked: () => state.flags.has('TIMELINE_SOLVED'), caseNum: 2 }
+      { id: 'CHAPEL_BALCONY', label: 'Glass Balcony', unlocked: () => state.flags.has('TIMELINE_SOLVED'), caseNum: 2 },
+      { id: 'UNDERGRID_MARKET', label: 'UnderGrid Market', unlocked: () => state.activeCase === 3, caseNum: 3 },
+      { id: 'SOLIS_BUNKER', label: 'Solis’s Bunker', unlocked: () => state.flags.has('MOLE_UNMASKED'), caseNum: 3 },
+      { id: 'CORP_ATRIUM', label: 'Corporate Core', unlocked: () => state.flags.has('CLEO_RESOLVED'), caseNum: 3 },
+      { id: 'VAEL_LAB', label: 'Vael’s Lab', unlocked: () => state.flags.has('WARDEN_PASSED'), caseNum: 3 }
     ];
 
     function syncScrapCounters() {
@@ -1169,16 +1336,21 @@
     }
 
     function updateReadyBadges() {
-      const runesReady = state.activeCase === 2
+      const runesReady = state.activeCase === 3
+        ? (state.flags.has('FOUND_QUIET') && !state.flags.has('RUNE_QUIET_SOLVED'))
+        : state.activeCase === 2
         ? ((state.flags.has('FOUND_LIGHT') && !state.flags.has('RUNE_LIGHT_SOLVED')) || (state.flags.has('FOUND_END') && !state.flags.has('RUNE_END_SOLVED')))
         : (state.flags.has('FOUND_WIST') && state.flags.has('FOUND_REN') && !state.flags.has('RUNES_VALIDATED'));
-      const solveReady = state.activeCase === 2
+      const solveReady = state.activeCase === 3
+        ? (state.flags.has('READ_NOEN_FILE') && !state.case3Filed)
+        : state.activeCase === 2
         ? (state.flags.has('C2_VAEL_MET') && !state.case2Filed)
         : (state.flags.has('VAEL_HEARD') && !state.caseFiled);
       document.querySelectorAll('.ready-runes').forEach(el => el.classList.toggle('hidden', !runesReady));
       document.querySelectorAll('.ready-solve').forEach(el => el.classList.toggle('hidden', !solveReady));
       const cm = document.getElementById('clue-max');
-      if (cm) cm.textContent = state.activeCase === 2 ? '16' : '10';
+      if (cm) cm.textContent = state.activeCase === 3 ? '21' : state.activeCase === 2 ? '16' : '10';
+      syncCaseJumpButton();
     }
 
     function addMemoryLoss(delta, deletedText) {
@@ -1253,6 +1425,72 @@
     }
 
     function getCurrentHintPack() {
+      if (state.activeCase === 3) {
+        if (!state.flags.has('MOLE_UNMASKED')) {
+          return {
+            stage: 'C3_MOLE',
+            question: 'Case 03 (Part A): One of the 3 UnderGrid brokers works for the Corporation. Who is the mole?',
+            tiers: [
+              'Head to the UnderGrid Market, check the Silent Dead-Zone Booth for rune ᚺ, and question the 3 brokers.',
+              'Look at the Heartbeat Monitor readings on Vex, Sora, and Kael — one shows an artificial lie-suppressor spike.',
+              'Open UnderGrid Brokers → accuse KAEL (146 BPM suppressor spike!) to unlock Dr. Victor Solis’s Bunker!'
+            ]
+          };
+        }
+        if (!state.flags.has('CLEO_RESOLVED')) {
+          return {
+            stage: 'C3_CLEO',
+            question: 'Case 03 (Part A): Dr. Victor Solis found a corporate telemetry mirror inside Cleo. Quarantine her or trust her?',
+            tiers: [
+              'Enter Solis’s Bunker, use WALL TAP on the hollow copper pipe for Vael’s voice echo, and confront Dr. Solis.',
+              'Tap Dr. Victor Solis to view the Cleo tracker proof and make your permanent choice (Quarantine vs. Trust).',
+              'Choose QUARANTINE CLEO or TRUST CLEO with Dr. Solis to unlock the lift to the Corporate Core!'
+            ]
+          };
+        }
+        if (!state.flags.has('WARDEN_PASSED')) {
+          return {
+            stage: 'C3_WARDEN',
+            question: 'Case 03 (Part B): Outsmart The Warden’s acoustic monitors in the Corporate Core without tripping 100 dB.',
+            tiers: [
+              'Ride up to the Corporate Core and inspect The Warden’s Acoustic Vault (or translate ᚺ = QUIET in RUNES for HUSH).',
+              'Tap The Warden Vault and bypass all 3 rings cleanly (<100 dB total) — or cast HUSH (ᚺ) for +8% Memory Loss.',
+              'Clear Lock 1, Lock 2, and Lock 3 inside The Warden Vault to open Vael’s Executive Lab!'
+            ]
+          };
+        }
+        if (!state.flags.has('READ_NOEN_FILE')) {
+          return {
+            stage: 'C3_FILE',
+            question: 'Case 03 Climax: Inside Vael’s Executive Lab sits a sealed file with your own name on it (FILE_NOEN_00).',
+            tiers: [
+              'Enter Vael’s Lab and inspect FILE_NOEN_00 on the floating executive screen.',
+              'Open FILE_NOEN_00 to uncover what the Corporation erased from Noen’s own memory two years ago.',
+              'Tap FILE_NOEN_00 → then tap SOLVE to file Case 03 and set your path into the Case 04 Finale!'
+            ]
+          };
+        }
+        if (!state.case3Filed) {
+          return {
+            stage: 'C3_SOLVE',
+            question: 'Case 03 Final Choice: Leak Project V-AeL’s files onto every skyline screen or slip silently into Sector 7?',
+            tiers: [
+              'All Case 03 clues are in! Tap SOLVE to open the Case 03 Report.',
+              'Connect Cleo’s telemetry mirror (Q1) and the forged order that trapped Vael (Q2), then pick LEAK vs. GO DARK.',
+              'Tap SOLVE → pick Cleo’s telemetry mirror + Forged order trapped Vael → choose LEAK or GO DARK → STAMP!'
+            ]
+          };
+        }
+        return {
+          stage: 'C3_DONE',
+          question: 'All 3 Cases Complete! Check your Sanctuary keepsakes & final TEXTS — Case 04: The Living Script awaits.',
+          tiers: [
+            'Return to Noen’s Home to inspect which of your 3 Desk Photos & Scratched Vinyl survived all 3 cases!',
+            'Check your TEXTS tab for final messages from Det. Marco, Cleo, and Vael before Sector 7.',
+            'Tap NEW in the header anytime to try a 0% Memory Loss clean run across all 3 cases!'
+          ]
+        };
+      }
       if (state.activeCase === 2) {
         if (!state.flags.has('CHOIR_TUNED')) {
           return {
@@ -1674,13 +1912,21 @@
           }
         });
 
+        const vinylMuted = state.flags.has('USED_HUSH_RUNE');
         addInteract({
-          x: 65, y: 66, icon: '🎵', title: 'Play Scratched Vinyl', sub: 'Memory Keepsake #3 • Noen & Vael’s song',
-          color: 'violet',
+          x: 65, y: 66, icon: vinylMuted ? '🔇' : '🎵', title: vinylMuted ? 'Silenced Vinyl (ᚺ)' : 'Play Scratched Vinyl',
+          sub: vinylMuted ? 'Erased by HUSH rune (ᚺ)' : 'Memory Keepsake #4 • Noen & Vael’s song',
+          color: vinylMuted ? 'crimson' : 'violet',
           onClick: () => {
-            SFX.playVinylRiff();
-            setCaption('[VINYL] Spinning Track 02 — Rain Over Sector 4...');
-            setDialogue('NOEN', 'NOSTALGIC', 'Vael used to play this scratched side-B track every rainy Friday after shift. Five seconds of warm analog noise before the needle skips.', []);
+            if (vinylMuted) {
+              SFX.memoryGlitch();
+              setCaption('[VINYL] Only dead silence & faint hiss — Track 02 erased by ᚺ');
+              setDialogue('NOEN', 'FADING', 'The needle drops onto the spinning vinyl, but I hear nothing at all — casting <b>HUSH (ᚺ)</b> against The Warden took Vael’s favorite melody right out of my head.', []);
+            } else {
+              SFX.playVinylRiff();
+              setCaption('[VINYL] Spinning Track 02 — Rain Over Sector 4...');
+              setDialogue('NOEN', 'NOSTALGIC', 'Vael used to play this scratched side-B track every rainy Friday after shift. Five seconds of warm analog noise before the needle skips.', []);
+            }
           }
         });
 
@@ -1701,7 +1947,19 @@
           }
         });
 
-        if (state.activeCase === 2) {
+        if (state.activeCase === 3) {
+          addInteract({
+            x: 19, y: 44, icon: '🚇', title: 'Go to UnderGrid / Corporate Core',
+            sub: 'Case 03 • UnderGrid & Sterile Glass', color: 'cyan', pulse: !state.case3Filed,
+            onClick: () => { state.scene = state.flags.has('CLEO_RESOLVED') ? 'CORP_ATRIUM' : 'UNDERGRID_MARKET'; renderScene(); }
+          });
+        } else if (state.activeCase === 2 && state.case2Filed) {
+          addInteract({
+            x: 19, y: 44, icon: '🚇', title: 'Start Case 03: UnderGrid & Glass',
+            sub: 'Continue with your Case 01 + 02 choices!', color: 'cyan', pulse: true,
+            onClick: () => startCase03(false)
+          });
+        } else if (state.activeCase === 2) {
           addInteract({
             x: 19, y: 44, icon: '⛪', title: 'Go to The Memory Chapel',
             sub: 'Case 02 • Sunset Archive', color: 'amber', pulse: !state.case2Filed,
@@ -2239,6 +2497,235 @@
           x: 79, y: 72, icon: '⚖️', title: 'The Choir Core (Case 02 Choice)',
           sub: 'Release, Seal, or Silence w/ ᛞ (END)', color: 'crimson', pulse: metVael && !state.case2Filed,
           onClick: () => openModal('modal-board-c2')
+        });
+      }
+
+      // SCENE 8 (CASE 03 — PART A): THE UNDERGRID MARKET
+      else if (state.scene === 'UNDERGRID_MARKET') {
+        badge.textContent = 'CASE 03 • THE UNDERGRID MARKET';
+        const scanned = state.sonarActive;
+        const moleDone = state.flags.has('MOLE_UNMASKED');
+        art.innerHTML = `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <rect width="800" height="450" fill="#050814"/>
+            <!-- Subterranean Fiber-Optic Bazaar Stalls -->
+            <rect x="40" y="90" width="165" height="235" rx="6" fill="#0f172a" stroke="#22d3ee" stroke-width="2.5"/>
+            <text x="122" y="128" text-anchor="middle" fill="#67e8f9" font-size="13" font-family="monospace" font-weight="bold">SILENT BOOTH</text>
+            <text x="122" y="195" text-anchor="middle" fill="${scanned ? '#67e8f9' : '#38bdf8'}" font-size="38" font-family="monospace" font-weight="bold" class="${scanned ? 'glitch-flicker' : ''}">ᚺ</text>
+            <text x="122" y="240" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="monospace">0.0 dB ZONE</text>
+            <!-- Center 3 Brokers Stall -->
+            <rect x="255" y="110" width="275" height="215" rx="8" fill="#130d24" stroke="#e879f9" stroke-width="2.5"/>
+            <text x="392" y="146" text-anchor="middle" fill="#f0abfc" font-size="14" font-family="monospace" font-weight="bold">3 UNDERGRID BROKERS</text>
+            <circle cx="310" cy="215" r="22" fill="#0f172a" stroke="#34d399" stroke-width="2.5"/><text x="310" y="256" text-anchor="middle" fill="#6ee7b7" font-size="11" font-family="monospace">VEX</text>
+            <circle cx="392" cy="215" r="22" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/><text x="392" y="256" text-anchor="middle" fill="#fde047" font-size="11" font-family="monospace">SORA</text>
+            <circle cx="474" cy="215" r="22" fill="#0f172a" stroke="#f43f5e" stroke-width="2.5"/><text x="474" y="256" text-anchor="middle" fill="#fda4af" font-size="11" font-family="monospace">KAEL</text>
+            <!-- Red Cable Gate to Solis's Bunker -->
+            <rect x="590" y="120" width="160" height="210" rx="6" fill="${moleDone ? '#1c1917' : '#0f172a'}" stroke="${moleDone ? '#34d399' : '#f43f5e'}" stroke-width="3"/>
+            <text x="670" y="210" text-anchor="middle" fill="${moleDone ? '#6ee7b7' : '#fda4af'}" font-size="13" font-family="monospace" font-weight="bold">${moleDone ? 'SOLIS BUNKER' : 'RED CABLE GATE'}</text>
+            <text x="670" y="236" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="monospace">${moleDone ? 'UNLOCKED →' : 'LOCKED'}</text>
+            <!-- Wet Fiber Floor -->
+            <polygon points="0,325 800,325 800,450 0,450" fill="#070d1d"/>
+            <line x1="20" y1="365" x2="780" y2="365" stroke="#22d3ee" stroke-width="2" stroke-dasharray="14 8" opacity="0.5"/>
+            <line x1="60" y1="398" x2="740" y2="398" stroke="#c084fc" stroke-width="2" stroke-dasharray="10 6" opacity="0.45"/>
+          </svg>`;
+
+        addInteract({
+          x: 15, y: 45, icon: '🔇', title: state.flags.has('FOUND_QUIET') ? 'Dead-Zone Rune ᚺ (Saved)' : 'Inspect Silent Booth (ᚺ)',
+          sub: 'Acoustic dead-zone hiding final rune', color: 'cyan', pulse: !state.flags.has('FOUND_QUIET'),
+          onClick: () => {
+            state.flags.add('FOUND_QUIET');
+            addClue('CLUE_RUNE_QUIET', 'UnderGrid Rune ᚺ (Silent Booth)', 'Rune', 'Etched inside a 0 dB acoustic damper booth beside the words: "Silence keeps The Warden blind."');
+            const hq = document.getElementById('hint-quiet');
+            if (hq) hq.textContent = 'Clue: Etched in a 0 dB dead-zone booth — "Silence keeps The Warden blind."';
+            SFX.zeldaChime();
+            setDialogue('NOEN', 'FOCUSED', 'Step inside this booth and the roar of the UnderGrid drops to pure zero. Glowing on the lead glass: the final rune <b>ᚺ</b> — <i>"Silence keeps The Warden blind."</i>', [
+              { label: 'Open RUNES to Translate ᚺ', style: 'violet', action: () => openModal('modal-grimoire') }
+            ]);
+            renderScene();
+          }
+        });
+
+        addInteract({
+          x: 49, y: 48, icon: '💓', title: moleDone ? 'Brokers (Mole Exposed)' : 'Question the 3 Brokers',
+          sub: moleDone ? 'Kael exposed • Vex opened gate' : 'Use Heartbeat Monitor to unmask mole', color: moleDone ? 'emerald' : 'crimson', pulse: !moleDone,
+          onClick: openBrokersModal
+        });
+
+        if (moleDone) {
+          addInteract({
+            x: 84, y: 50, icon: '🚪', title: 'Enter Dr. Solis’s Neuro-Bunker',
+            sub: 'Red Cable Gate unlocked by Vex', color: 'amber', pulse: !state.flags.has('CLEO_RESOLVED'),
+            onClick: () => { state.scene = 'SOLIS_BUNKER'; renderScene(); }
+          });
+        }
+      }
+
+      // SCENE 9 (CASE 03 — PART A): DR. VICTOR SOLIS'S NEURO-BUNKER
+      else if (state.scene === 'SOLIS_BUNKER') {
+        badge.textContent = 'CASE 03 • DR. VICTOR SOLIS’S BUNKER';
+        const cleoDone = state.flags.has('CLEO_RESOLVED');
+        art.innerHTML = `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <rect width="800" height="450" fill="#0d0c14"/>
+            <!-- Amber Desk Lamp Glow + Neural Tubes -->
+            <rect x="65" y="65" width="120" height="245" rx="6" fill="#171324" stroke="#a855f7" stroke-width="2.5"/>
+            <line x1="90" y1="100" x2="160" y2="100" stroke="#c084fc" stroke-width="3"/>
+            <line x1="90" y1="145" x2="160" y2="145" stroke="#22d3ee" stroke-width="3"/>
+            <!-- Center Cleo Telemetry Oscilloscope -->
+            <rect x="245" y="105" width="295" height="165" rx="10" fill="#081421" stroke="${cleoDone ? '#34d399' : '#f43f5e'}" stroke-width="3"/>
+            <text x="392" y="142" text-anchor="middle" fill="#fde047" font-size="13" font-family="monospace" font-weight="bold">CLEO-AI TELEMETRY MIRROR</text>
+            <path d="M275 198 L315 198 L335 162 L355 232 L380 180 L410 212 L440 198 L510 198" fill="none" stroke="${cleoDone ? '#34d399' : '#fb7185'}" stroke-width="3"/>
+            <text x="392" y="248" text-anchor="middle" fill="${cleoDone ? '#6ee7b7' : '#fda4af'}" font-size="11" font-family="monospace">${cleoDone ? (state.cleoChoice === 'QUARANTINE' ? 'QUARANTINED' : 'INVERTED BY CLEO') : 'LIVE CORPORATE FEED!'}</text>
+            <!-- Hollow Copper Pipe Panel -->
+            <rect x="605" y="110" width="135" height="205" rx="6" fill="#1c1917" stroke="${state.thumperMode ? '#fbbf24' : '#78716c'}" stroke-width="${state.thumperMode ? '3.5' : '2'}" stroke-dasharray="6 4"/>
+            <text x="672" y="210" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="monospace">HOLLOW PIPE</text>
+            <polygon points="0,315 800,315 800,450 0,450" fill="#111019"/>
+          </svg>`;
+
+        addInteract({
+          x: 49, y: 42, icon: '🧪', title: cleoDone ? 'Speak to Dr. Solis' : 'Confront Dr. Solis (Cleo Twist!)',
+          sub: cleoDone ? `Cleo: ${state.cleoChoice}` : 'Proof of corporate tracker inside Cleo', color: cleoDone ? 'emerald' : 'crimson', pulse: !cleoDone,
+          onClick: () => {
+            if (cleoDone) {
+              setDialogue('DR. SOLIS', 'URGENT', 'Take the cargo lift straight to the <b>Corporate Core</b>. Watch your noise level around <b>The Warden</b> — Vael’s Executive Lab holds the file they deleted from your own head.', [
+                { label: 'Ride Lift to Corporate Core →', style: 'cyan', action: () => { state.scene = 'CORP_ATRIUM'; renderScene(); } }
+              ]);
+              return;
+            }
+            setDialogue('DR. SOLIS', 'HAUNTED', 'Look at the spike on my scope, Noen. Every clue you scanned since Zone 14 was mirrored straight to the Upper City through <b>Cleo</b>. Decide now — lock her in my firewall, or gamble that she’s still on your side.', [
+              { label: 'QUARANTINE CLEO (Cuts tracker • Stealth bonus vs. Warden)', style: 'amber', action: () => resolveCleoChoice('QUARANTINE') },
+              { label: 'TRUST CLEO (Keep partner online • Cleo spoofs Lock #2)', style: 'cyan', action: () => resolveCleoChoice('TRUST') }
+            ]);
+          }
+        });
+
+        addInteract({
+          x: 84, y: 48, icon: '✋', title: state.flags.has('FOUND_VAEL_ECHO_C3') ? 'Vael Pre-Crash Echo (Saved)' : 'Hollow Copper Pipe Wall',
+          sub: state.thumperMode ? 'TAP NOW with Wall Tap!' : 'Use WALL TAP (✋) to check hidden cache', color: state.thumperMode ? 'amber' : 'violet',
+          onClick: () => {
+            if (state.flags.has('FOUND_VAEL_ECHO_C3')) {
+              setDialogue('VAEL', 'PRE-CRASH AUDIO', '<i>"Noen, if this Sector 4 stakeout goes sideways, promise me you’ll keep our Friday vinyl spinning — and feed Sombra on time."</i>', []);
+              return;
+            }
+            if (state.thumperMode) {
+              SFX.thumperHollow();
+              state.flags.add('FOUND_VAEL_ECHO_C3');
+              state.thumperMode = false;
+              updateThumperButtons();
+              addClue('CLUE_VAEL_ECHO_S4', 'Vael’s Pre-Crash Voice Echo', 'Memory Link', 'Hidden tape inside Solis’s bunker: Vael laughing before the Sector 4 ambush, asking Noen to keep their Friday vinyl spinning.');
+              setDialogue('VAEL', 'PRE-CRASH TAPE', '<i>"Noen, if this Sector 4 stakeout goes sideways, promise me you’ll keep our Friday vinyl spinning — and feed Sombra on time."</i>', []);
+              renderScene();
+            } else {
+              SFX.thumperSolid();
+              setDialogue('NOEN', 'FOCUSED', 'Sounds hollow behind this copper housing. Flip on <b>WALL TAP (✋)</b> and knock it loose.', [
+                { label: 'Turn On WALL TAP (✋)', style: 'amber', action: toggleThumper }
+              ]);
+            }
+          }
+        });
+
+        if (cleoDone) {
+          addInteract({
+            x: 16, y: 48, icon: '⬆️', title: 'Ascend to The Corporate Core',
+            sub: 'Part B • Sterile Glass (Night)', color: 'cyan', pulse: !state.flags.has('WARDEN_PASSED'),
+            onClick: () => { state.scene = 'CORP_ATRIUM'; renderScene(); }
+          });
+        }
+      }
+
+      // SCENE 10 (CASE 03 — PART B): THE CORPORATE CORE (STERILE GLASS + THE WARDEN)
+      else if (state.scene === 'CORP_ATRIUM') {
+        badge.textContent = 'CASE 03 • THE CORPORATE CORE (THE WARDEN)';
+        const passed = state.flags.has('WARDEN_PASSED');
+        art.innerHTML = `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <rect width="800" height="450" fill="#090d16"/>
+            <!-- Sterile White & Obsidian Pillars -->
+            <rect x="45" y="0" width="75" height="330" fill="#e2e8f0" opacity="0.14"/>
+            <rect x="680" y="0" width="75" height="330" fill="#e2e8f0" opacity="0.14"/>
+            <!-- Overhead Acoustic Sentinel: THE WARDEN -->
+            <circle cx="400" cy="115" r="78" fill="none" stroke="${passed ? '#34d399' : '#f43f5e'}" stroke-width="2" stroke-dasharray="10 6" opacity="0.6"/>
+            <circle cx="400" cy="115" r="46" fill="#0f172a" stroke="${passed ? '#34d399' : '#fb7185'}" stroke-width="3.5"/>
+            <circle cx="400" cy="115" r="14" fill="${passed ? '#34d399' : '#f43f5e'}" class="${passed ? '' : 'glitch-flicker'}"/>
+            <text x="400" y="184" text-anchor="middle" fill="${passed ? '#6ee7b7' : '#fda4af'}" font-size="13" font-family="monospace" font-weight="bold">${passed ? 'THE WARDEN • BYPASSED' : 'THE WARDEN • ACOUSTIC LOCK'}</text>
+            <!-- Vault Doors to Vael's Lab -->
+            <rect x="305" y="205" width="190" height="145" rx="6" fill="${passed ? '#082f49' : '#111827'}" stroke="${passed ? '#38bdf8' : '#475569'}" stroke-width="3"/>
+            <text x="400" y="280" text-anchor="middle" fill="${passed ? '#67e8f9' : '#94a3b8'}" font-size="13" font-family="monospace" font-weight="bold">${passed ? 'VAEL’S LAB OPEN →' : 'EXECUTIVE VAULT'}</text>
+            <polygon points="0,340 800,340 800,450 0,450" fill="#050811"/>
+            <line x1="0" y1="340" x2="800" y2="340" stroke="${passed ? '#34d399' : '#f43f5e'}" stroke-width="2" opacity="0.65"/>
+          </svg>`;
+
+        addInteract({
+          x: 50, y: 32, icon: passed ? '✅' : '👁️', title: passed ? 'The Warden (Bypassed)' : 'Bypass The Warden’s Vault',
+          sub: passed ? 'Acoustic monitors cleared' : 'Quiet 3-lock set-piece or cast HUSH (ᚺ)', color: passed ? 'emerald' : 'crimson', pulse: !passed,
+          onClick: openWardenModal
+        });
+
+        if (passed) {
+          addInteract({
+            x: 50, y: 64, icon: '🚪', title: 'Enter Vael’s Executive Lab',
+            sub: 'Project V-AeL inner sanctum', color: 'violet', pulse: !state.flags.has('READ_NOEN_FILE'),
+            onClick: () => { state.scene = 'VAEL_LAB'; renderScene(); }
+          });
+        }
+      }
+
+      // SCENE 11 (CASE 03 — PART B CLIMAX): VAEL'S PRESERVED EXECUTIVE LAB
+      else if (state.scene === 'VAEL_LAB') {
+        badge.textContent = 'CASE 03 • VAEL’S EXECUTIVE LAB';
+        const readFile = state.flags.has('READ_NOEN_FILE');
+        art.innerHTML = `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <rect width="800" height="450" fill="#060913"/>
+            <!-- Glass Neural Chair Chamber -->
+            <rect x="105" y="75" width="190" height="245" rx="10" fill="#130d24" stroke="#a855f7" stroke-width="2.5"/>
+            <ellipse cx="200" cy="185" rx="45" ry="65" fill="#7e22ce" opacity="0.25"/>
+            <text x="200" y="285" text-anchor="middle" fill="#e879f9" font-size="12" font-family="monospace" font-weight="bold">SUBJECT 00 CHAIR</text>
+            <!-- Floating Executive File: FILE_NOEN_00 -->
+            <rect x="335" y="85" width="215" height="165" rx="8" fill="#0c1526" stroke="${readFile ? '#34d399' : '#f43f5e'}" stroke-width="3"/>
+            <text x="442" y="122" text-anchor="middle" fill="#fda4af" font-size="13" font-family="monospace" font-weight="bold">FILE_NOEN_00</text>
+            <text x="442" y="155" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="monospace">${readFile ? 'SECTOR 4 TRAP' : 'DELETED MEMORY'}</text>
+            <text x="442" y="182" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="monospace">${readFile ? 'FORGED ORDER' : 'CLASSIFICATION: OMEGA'}</text>
+            <text x="442" y="220" text-anchor="middle" fill="#67e8f9" font-size="18" font-family="monospace">ᚹ ᚱ ᚷ ᛞ ᚺ</text>
+            <!-- Citywide Broadcast Console -->
+            <rect x="590" y="140" width="155" height="170" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="667" y="210" text-anchor="middle" fill="#67e8f9" font-size="12" font-family="monospace" font-weight="bold">ELYRIA UPLINK</text>
+            <text x="667" y="236" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">LEAK OR GO DARK</text>
+            <polygon points="0,320 800,320 800,450 0,450" fill="#090e1a"/>
+          </svg>`;
+
+        addInteract({
+          x: 55, y: 38, icon: '📂', title: readFile ? 'FILE_NOEN_00 (Read)' : 'Open FILE_NOEN_00 (Your Deleted Night!)',
+          sub: readFile ? 'The truth of Sector 4 uncovered' : 'Sealed corporate dossier with Noen’s name', color: readFile ? 'emerald' : 'crimson', pulse: !readFile,
+          onClick: () => {
+            const first = !state.flags.has('READ_NOEN_FILE');
+            state.flags.add('READ_NOEN_FILE');
+            if (first) {
+              SFX.memoryGlitch();
+              addClue('CLUE_NOEN_FILE', 'FILE_NOEN_00 (Deleted Night)', 'Personal', 'Proves a forged precinct order tricked Noen into leading Vael into the Sector 4 trap — then wiped that night from Noen’s own mind.');
+            }
+            setDialogue('NOEN', 'SHATTERED', 'My hands are shaking. Two years ago, a forged precinct order sent me and Vael into Sector 4 alone — <b>I walked her straight into their extraction rig</b>, and then they scrubbed the night clean out of my own skull.', [
+              { label: 'Answer Det. Marco & Decide Your Final Move (SOLVE)', style: 'amber', action: () => openModal('modal-board-c3') }
+            ]);
+            renderScene();
+          }
+        });
+
+        addInteract({
+          x: 25, y: 44, icon: '📞', title: 'Encrypted Comms: Det. Marco',
+          sub: 'Precinct partner check-in', color: 'amber',
+          onClick: () => {
+            const marcoWarm = state.caseChoice === 'PRECINCT' || state.caseChoice === 'TRUTH';
+            setDialogue('DET. MARCO', marcoWarm ? 'LOYAL' : 'GUARDED', marcoWarm
+              ? 'Noen — I just pulled the old Sector 4 dispatch log on paper. That signature was forged from the top floor. Whatever you choose on that uplink, I’m backing you when we hit Sector 7.'
+              : 'You’ve been cutting me out since Zone 14, Noen — but I just saw the Sector 4 forge myself. Don’t bury this alone. Tell me what you’re doing with those executive files.', []);
+          }
+        });
+
+        addInteract({
+          x: 84, y: 50, icon: '📡', title: 'Executive Uplink (File Case 03)',
+          sub: 'Leak Citywide vs. Go In Dark', color: 'cyan', pulse: readFile && !state.case3Filed,
+          onClick: () => openModal('modal-board-c3')
         });
       }
 
@@ -2872,7 +3359,8 @@
     }
 
     function openSolveBoard() {
-      if (state.activeCase === 2) openModal('modal-board-c2');
+      if (state.activeCase === 3) openModal('modal-board-c3');
+      else if (state.activeCase === 2) openModal('modal-board-c2');
       else openModal('modal-board');
     }
 
@@ -3173,16 +3661,420 @@
       state.scene = 'SANCTUARY';
       state.sanctuaryCycle = 'NIGHT';
       renderScene();
-      setDialogue('NOEN', 'END OF CASE 02', 'Storm clouds swallow Elyria again. Check your <b>3 Sanctuary Desk Photos</b> to see which memories survived both cases, and read Dr. Victor Solis’s message in <b>TEXTS</b>. <b>Case 03: UnderGrid &amp; Sterile Glass</b> awaits.', [
-        { label: 'Read Dr. Solis’s New TEXT', style: 'amber', action: () => showSideTab('texts') },
-        { label: 'Inspect Your Keepsake Photos', style: 'cyan', action: () => openKeepsakeModal('vael') }
+      setDialogue('NOEN', 'READY FOR CASE 03', 'Storm clouds swallow Elyria again. Inspect your <b>3 Sanctuary Desk Photos</b> — then descend into <b>Case 03: UnderGrid &amp; Sterile Glass</b>!', [
+        { label: '▶ Start Case 03: UnderGrid & Sterile Glass →', style: 'cyan', action: () => startCase03(false) },
+        { label: 'Read Dr. Solis’s New TEXT', style: 'amber', action: () => showSideTab('texts') }
+      ]);
+    }
+
+
+    // =========================================================================
+    // 15. FULL CASE 03: UNDERGRID & STERILE GLASS (PART A + PART B)
+    // =========================================================================
+    function jumpNextCase() {
+      if (state.activeCase === 1) startCase02(true);
+      else if (state.activeCase === 2) startCase03(true);
+    }
+
+    function syncCaseJumpButton() {
+      const jb = document.getElementById('btn-case2-jump');
+      if (!jb) return;
+      if (state.activeCase === 1) {
+        jb.classList.remove('hidden');
+        jb.textContent = 'CASE 02 →';
+        jb.title = 'Jump straight to Case 02: The Memory Chapel';
+      } else if (state.activeCase === 2) {
+        jb.classList.remove('hidden');
+        jb.textContent = 'CASE 03 →';
+        jb.title = 'Jump straight to Case 03: UnderGrid & Sterile Glass';
+      } else {
+        jb.classList.add('hidden');
+      }
+    }
+
+    function startCase03(quickJump = false) {
+      closeModal('modal-board-c2');
+      closeModal('modal-board');
+      if (quickJump) {
+        if (!state.caseFiled) {
+          state.flags.add('UNLOCK_Z14');
+          state.flags.add('VAEL_HEARD');
+          state.caseFiled = true;
+          state.caseChoice = state.caseChoice || 'TRUTH';
+        }
+        if (!state.case2Filed) {
+          state.flags.add('CASE2_STARTED');
+          state.flags.add('CHOIR_TUNED');
+          state.flags.add('TIMELINE_SOLVED');
+          state.flags.add('C2_VAEL_MET');
+          state.case2Filed = true;
+          state.case2Choice = state.case2Choice || 'RELEASE';
+        }
+      }
+      state.activeCase = 3;
+      state.flags.add('CASE3_STARTED');
+      state.sanctuaryCycle = 'DAY';
+      state.scene = 'SANCTUARY';
+
+      const c2r = document.getElementById('case2-runes-section');
+      if (c2r) c2r.classList.remove('hidden');
+      const c3r = document.getElementById('case3-runes-section');
+      if (c3r) c3r.classList.remove('hidden');
+      const hdr = document.getElementById('header-case-label');
+      if (hdr) hdr.textContent = 'Elyria, 2045 • Case 03: UnderGrid & Sterile Glass';
+      syncCaseJumpButton();
+
+      if (!state.flags.has('C3_INTRO_SENT')) {
+        state.flags.add('C3_INTRO_SENT');
+        if (state.case2Choice === 'RELEASE') {
+          addText('TXT_C3_NEWS', 'ELYRIA DISPATCH', '09:12 AM', 'BREAKING: Unauthorized Memory Chapel audio leaked across city bands. Upper Glass towers entering acoustic lockdown under THE WARDEN.', 'rose');
+        } else if (state.case2Choice === 'END_CHOIR') {
+          addText('TXT_C3_SOLIS', 'DR. VICTOR SOLIS', '09:14 AM', 'I felt the Choir go silent last night, detective. You actually spoke ᛞ. Meet me in the UnderGrid Market — trust only one of the three brokers.', 'violet');
+        } else {
+          addText('TXT_C3_SOLIS', 'DR. VICTOR SOLIS', '09:14 AM', 'Smart move sealing the Chapel quietly. Come down to the UnderGrid Market — watch the three brokers closely, one is a corporate plant.', 'amber');
+        }
+        if (state.caseChoice === 'TRUTH') {
+          addText('TXT_C3_MINA', 'MINA [UNDERGRID]', '09:18 AM', 'I’m watching the UnderGrid booths from above. Careful around Kael — his coat smells like Upper-City ozone and he wears a corporate lie-suppressor.', 'emerald');
+        }
+      }
+
+      const ov = document.getElementById('title-drop-overlay');
+      if (ov) {
+        const sub = document.getElementById('title-drop-sub');
+        if (sub) sub.textContent = 'Case 03 • UnderGrid & Sterile Glass';
+        ov.classList.remove('hidden', 'title-drop-anim');
+        void ov.offsetWidth;
+        ov.classList.add('title-drop-anim');
+        SFX.singingBowlLock();
+        setTimeout(() => ov.classList.add('hidden'), 3900);
+      }
+
+      renderScene();
+      setCaption('[CASE 03 • DAY CYCLE] UnderGrid Market unlocked • All prior choices carried over.');
+      setDialogue('NOEN', 'DAYLIGHT • CASE 03', `Grey overcast morning over Elyria. Cumulative Memory Loss: <b>${state.memoryLoss}%</b>. Dr. Victor Solis is hiding beneath the city in the <b>UnderGrid Market</b> — and one of the brokers waiting for me is a corporate mole.`, [
+        { label: 'Descend to the UnderGrid Market →', style: 'cyan', action: () => { state.scene = 'UNDERGRID_MARKET'; renderScene(); } },
+        { label: 'Read New Case 03 TEXTS', style: 'amber', action: () => showSideTab('texts') }
+      ]);
+    }
+
+    // PART A: 3-BROKER MOLE INTERROGATION
+    function openBrokersModal() {
+      openModal('modal-brokers');
+      const tip = document.getElementById('brokers-mina-tip');
+      if (tip) {
+        if (state.caseChoice === 'TRUTH') {
+          tip.classList.remove('hidden');
+          tip.textContent = '✦ MINA’S UNDERGRID INTEL (Case 01 Ally): Kael carries an Upper-City ozone pass and a pulse-suppressor chip.';
+        } else {
+          tip.classList.add('hidden');
+        }
+      }
+      renderBrokersList();
+    }
+
+    function renderBrokersList() {
+      const box = document.getElementById('brokers-cards');
+      if (!box) return;
+      const solved = state.flags.has('MOLE_UNMASKED');
+      const brokers = [
+        {
+          id: 'VEX', name: 'VEX • Signal Runner', bpm: '72 BPM (STEADY)', bpmCls: 'text-emerald-300 border-emerald-500/40 bg-emerald-500/10',
+          quote: '“Solis lives past the Red Cable Gate. Ignore Kael — I saw him flash an Upper-City transit fob ten minutes ago.”'
+        },
+        {
+          id: 'SORA', name: 'SORA • Memory Splicer', bpm: '94 BPM (NERVOUS)', bpmCls: 'text-amber-300 border-amber-500/40 bg-amber-500/10',
+          quote: '“I’m jumpy because cleaners swept Sector 12! Whoever’s on corporate payroll flinches whenever 618.0 Hz hums on the rail.”'
+        },
+        {
+          id: 'KAEL', name: 'KAEL • Clean-Coat Broker', bpm: '146 BPM • SUPPRESSOR SPIKE!', bpmCls: 'text-rose-300 border-rose-500/60 bg-rose-500/15 glitch-flicker',
+          quote: '“Solis asked me to escort you straight into the North Cargo Lift — come alone, leave your scanner off, trust me.”'
+        }
+      ];
+      box.innerHTML = brokers.map(b => `
+        <div class="p-3.5 rounded-xl bg-slate-950 border ${solved && b.id === 'KAEL' ? 'border-emerald-400 bg-emerald-500/10' : 'border-slate-800'} space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold text-cyan-300">${b.name}</span>
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded border ${b.bpmCls}">♥ ${b.bpm}</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-snug">${b.quote}</p>
+          <button ${solved ? 'disabled' : ''} onclick="accuseBroker('${b.id}')" class="w-full min-h-[40px] rounded-lg border border-rose-500/50 bg-rose-500/15 hover:bg-rose-500/25 disabled:opacity-40 text-rose-200 text-xs font-mono font-bold">
+            ${solved && b.id === 'KAEL' ? '✦ CORPORATE MOLE EXPOSED' : `ACCUSE ${b.id} AS CORPORATE MOLE`}
+          </button>
+        </div>`).join('');
+    }
+
+    function accuseBroker(id) {
+      const fb = document.getElementById('brokers-feedback');
+      fb.classList.remove('hidden');
+      if (id === 'KAEL') {
+        state.flags.add('MOLE_UNMASKED');
+        SFX.zeldaChime();
+        fb.className = 'text-sm font-mono px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
+        fb.textContent = '✦ MOLE UNMASKED! Kael’s lie-suppressor spikes and he bolts for the lift. Vex unlocks the Red Cable Gate to Dr. Victor Solis’s Bunker!';
+        addClue('CLUE_MOLE_KAEL', 'Corporate Mole Unmasked (Kael)', 'UnderGrid', 'Kael’s 146 BPM lie-suppressor glitch exposed an Upper-City ambush. Vex opened the real path to Dr. Victor Solis.');
+        renderBrokersList();
+        renderScene();
+        setTimeout(() => {
+          closeModal('modal-brokers');
+          setDialogue('NOEN', 'SHARP', 'Kael’s pulse-suppressor redlined at 146 BPM the second I mentioned 618.0 Hz. He bolted before the cleaners could lock the tunnel. Vex just slid open the <b>Red Cable Gate</b> to <b>Dr. Victor Solis’s Neuro-Bunker</b>.', [
+            { label: 'Enter Dr. Solis’s Neuro-Bunker →', style: 'amber', action: () => { state.scene = 'SOLIS_BUNKER'; renderScene(); } }
+          ]);
+        }, 900);
+      } else {
+        SFX.thumperSolid();
+        fb.className = 'text-sm font-mono px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-400/50 text-rose-300';
+        fb.textContent = `Not ${id}! Check the Heartbeat Monitor — only one broker has an artificial 146 BPM lie-suppressor spike and asks you to turn off your scanner.`;
+      }
+    }
+
+    // PART A: CASE 03 FINAL RUNE ᚺ = QUIET -> HUSH
+    function validateCase03Rune() {
+      const q = document.getElementById('guess-quiet').value;
+      const fb = document.getElementById('rune3-feedback');
+      fb.classList.remove('hidden');
+      if (q === 'QUIET') {
+        state.flags.add('RUNE_QUIET_SOLVED');
+        SFX.singingBowlLock();
+        fb.className = 'text-sm font-mono px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
+        fb.textContent = '✦ ALL 5 ELDER FUTHARK RUNES COMPLETE! ᚺ = QUIET → Power Word HUSH unlocked!';
+        const b3 = document.getElementById('rune3-lock-badge');
+        if (b3) { b3.textContent = 'SOLVED ✦'; b3.className = 'text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold'; }
+        const bh = document.getElementById('btn-cast-hush-grim');
+        if (bh) { bh.disabled = false; bh.textContent = 'CAST HUSH (ᚺ) ON THE WARDEN (+8% MEMORY LOSS)'; }
+        setCaption('[LEXICON COMPLETE] All 5 Runes translated: ᚹ ᚱ ᚷ ᛞ ᚺ!');
+        renderScene();
+      } else {
+        SFX.thumperSolid();
+        fb.className = 'text-sm font-mono px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-400/50 text-rose-300';
+        fb.textContent = 'Not quite! ᚺ sat inside a dead-zone acoustic booth where every sound vanished.';
+      }
+    }
+
+    // PART A: DOUBLE TWIST #1 — CLEO'S TRACKER CHOICE
+    function resolveCleoChoice(decision) {
+      state.cleoChoice = decision;
+      state.flags.add('CLEO_RESOLVED');
+      if (decision === 'QUARANTINE') {
+        SFX.thumperHollow();
+        addClue('CLUE_CLEO_TRACKER', 'Cleo’s Corporate Tracker (Quarantined)', 'Betrayal', 'Dr. Solis isolated a live corporate telemetry mirror inside Cleo. You quarantined her channel — cutting corporate surveillance cleanly.');
+        setCaption('[CLEO QUARANTINED] Corporate telemetry link severed.');
+        setDialogue('DR. SOLIS', 'SERIOUS', 'Done — your headset is dark to the Upper City now. Cleo won’t forgive you easily, but <b>The Warden</b> won’t see you coming either. Take my maintenance pass up to the <b>Corporate Core</b>.', [
+          { label: 'Ascend to The Corporate Core (Night) →', style: 'cyan', action: () => { state.scene = 'CORP_ATRIUM'; renderScene(); } }
+        ]);
+      } else {
+        SFX.adaptiveChime();
+        addClue('CLUE_CLEO_TRACKER', 'Cleo’s Corporate Tracker (Trusted)', 'Loyalty', 'Solis exposed a hidden corporate mirror inside Cleo — but you chose to trust her. Cleo vowed to invert the link and hack the Corporate Core for you.');
+        setCaption('[CLEO TRUSTED] Cleo inverted her own corporate mirror to help you!');
+        setDialogue('CLEO', 'GRATEFUL', 'Thank you for not shutting me in a box, Noen. I didn’t know they wired a mirror into my precinct kernel — I’m flipping it inside-out right now. When we hit <b>The Warden</b>, I’ll spoof one lock for you.', [
+          { label: 'Ascend to The Corporate Core (Night) →', style: 'cyan', action: () => { state.scene = 'CORP_ATRIUM'; renderScene(); } }
+        ]);
+      }
+      renderScene();
+    }
+
+    // PART B: THE WARDEN ACOUSTIC VAULT SET-PIECE
+    function openWardenModal() {
+      openModal('modal-warden');
+      renderWardenUI();
+    }
+
+    function renderWardenUI() {
+      const bar = document.getElementById('warden-noise-bar');
+      const lbl = document.getElementById('warden-noise-label');
+      const box = document.getElementById('warden-locks');
+      const hushBtn = document.getElementById('btn-warden-hush');
+      if (!box) return;
+
+      const noise = state.wardenNoise;
+      if (bar) {
+        bar.style.width = `${Math.min(100, noise)}%`;
+        bar.className = `h-full transition-all duration-300 ${noise >= 75 ? 'bg-rose-500' : noise >= 45 ? 'bg-amber-400' : 'bg-cyan-400'}`;
+      }
+      if (lbl) {
+        lbl.textContent = `${noise} dB • ${noise >= 75 ? 'CRITICAL' : noise >= 45 ? 'ELEVATED' : 'QUIET'}`;
+      }
+      if (hushBtn) {
+        if (state.flags.has('WARDEN_PASSED')) {
+          hushBtn.disabled = true;
+          hushBtn.textContent = '✦ VAULT OPEN';
+        } else if (state.flags.has('RUNE_QUIET_SOLVED')) {
+          hushBtn.disabled = false;
+          hushBtn.textContent = 'CAST RUNE: HUSH ᚺ (+8% MEMORY LOSS — MUTES ALL SENSORS)';
+        } else {
+          hushBtn.disabled = true;
+          hushBtn.textContent = 'LOCKED — TRANSLATE ᚺ (QUIET) IN RUNES FIRST (OR SOLVE CLEANLY!)';
+        }
+      }
+
+      const locks = [
+        {
+          idx: 0, title: 'LOCK 1 • DECIBEL CURTAIN',
+          desc: state.cleoChoice === 'QUARANTINE' ? 'Air-gap bonus active (+15 dB quiet slip).' : 'Time your footstep between the acoustic ping.',
+          cleanLabel: 'Slip Quietly (+20 dB)', noiseCost: state.cleoChoice === 'QUARANTINE' ? 15 : 22
+        },
+        {
+          idx: 1, title: 'LOCK 2 • THERMAL KEYPAD SEAL',
+          desc: state.cleoChoice === 'TRUST' ? 'Cleo spoofs this seal silently (0 dB)!' : 'Read residual heat prints and enter softly.',
+          cleanLabel: state.cleoChoice === 'TRUST' ? 'Let Cleo Spoof Seal (0 dB!)' : 'Soft Thermal Bypass (+25 dB)', noiseCost: state.cleoChoice === 'TRUST' ? 0 : 25
+        },
+        {
+          idx: 2, title: 'LOCK 3 • TIME-LAG SHUTTER',
+          desc: 'Wait for the 0.8s Warden sweep gap and slide the obsidian latch.',
+          cleanLabel: 'Slide Latch in Sweep Gap (+25 dB)', noiseCost: 25
+        }
+      ];
+
+      box.innerHTML = locks.map(l => {
+        const done = state.wardenLocks[l.idx];
+        return `
+          <div class="p-3 rounded-xl border ${done ? 'border-emerald-400/60 bg-emerald-500/10' : 'border-slate-800 bg-slate-950'} flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-xs font-mono font-bold ${done ? 'text-emerald-300' : 'text-cyan-300'}">${done ? '✦ ' : ''}${l.title}</div>
+              <div class="text-xs text-slate-400 mt-0.5">${l.desc}</div>
+            </div>
+            <button ${done || state.flags.has('WARDEN_PASSED') ? 'disabled' : ''} onclick="bypassWardenLock(${l.idx}, ${l.noiseCost})" class="min-h-[38px] px-3 py-1.5 rounded-lg border border-cyan-500/50 bg-cyan-500/15 hover:bg-cyan-500/25 disabled:opacity-40 text-cyan-200 text-xs font-mono font-bold shrink-0">
+              ${done ? 'OPEN' : l.cleanLabel}
+            </button>
+          </div>`;
+      }).join('');
+    }
+
+    function bypassWardenLock(idx, cost) {
+      const fb = document.getElementById('warden-feedback');
+      state.wardenNoise = Math.min(100, state.wardenNoise + cost);
+      if (state.wardenNoise >= 100) {
+        SFX.thumperSolid();
+        state.wardenNoise = 15;
+        state.wardenLocks = [false, false, false];
+        fb.classList.remove('hidden');
+        fb.className = 'text-sm font-mono px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-400/60 text-rose-300';
+        fb.textContent = '⚠ 100 dB TRIPPED! Security shutters reset cleanly — breathe and try again or cast HUSH (ᚺ).';
+        renderWardenUI();
+        return;
+      }
+      SFX.click();
+      state.wardenLocks[idx] = true;
+      if (state.wardenLocks.every(Boolean)) {
+        state.flags.add('WARDEN_PASSED');
+        SFX.zeldaChime();
+        fb.classList.remove('hidden');
+        fb.className = 'text-sm font-mono px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
+        fb.textContent = '✦ CLEAN BYPASS (0% MEMORY LOSS)! The Warden never heard you — Vael’s Executive Lab is open!';
+        addClue('CLUE_WARDEN_CLEAN', 'Warden Vault Bypassed Silently', 'Stealth', 'Slipped past The Warden’s obsidian monitors with 0% Memory Loss and entered Project V-AeL’s Executive Lab.');
+        renderWardenUI();
+        renderScene();
+        setTimeout(() => {
+          closeModal('modal-warden');
+          setDialogue('NOEN', 'FOCUSED', 'Zero alarms. The obsidian vault doors part smoothly into <b>Vael’s Preserved Executive Lab</b>.', [
+            { label: 'Enter Vael’s Executive Lab →', style: 'violet', action: () => { state.scene = 'VAEL_LAB'; renderScene(); } }
+          ]);
+        }, 850);
+      } else {
+        renderWardenUI();
+      }
+    }
+
+    function castHushOnWarden() {
+      if (!state.flags.has('RUNE_QUIET_SOLVED') || state.flags.has('WARDEN_PASSED')) return;
+      closeModal('modal-grimoire');
+      closeModal('modal-warden');
+      state.scene = 'CORP_ATRIUM';
+      state.wardenNoise = 0;
+      state.wardenLocks = [true, true, true];
+      state.flags.add('WARDEN_PASSED');
+      state.flags.add('USED_HUSH_RUNE');
+      addMemoryLoss(8, 'LOST: [Track 02 — Noen & Vael’s Scratched Vinyl Melody]');
+      addClue('CLUE_WARDEN_HUSH', 'Warden Silenced w/ HUSH (ᚺ)', 'Rune', 'Dropped Corporate Core acoustic monitors to 0 dB using HUSH (ᚺ) — permanently silencing your Vinyl keepsake at home.');
+      setCaption('[RUNE: HUSH] Dead silence falls across the glass atrium — Vinyl track erased.');
+      setDialogue('NOEN', 'FADING', 'I whisper <b>HUSH (ᚺ)</b>. Every hum in the Corporate Core dies at once — and somewhere in the back of my mind, Vael’s favorite Friday vinyl track turns to empty hiss. The vault doors to <b>Vael’s Lab</b> stand open.', [
+        { label: 'Enter Vael’s Executive Lab →', style: 'violet', action: () => { state.scene = 'VAEL_LAB'; renderScene(); } }
+      ]);
+      renderScene();
+    }
+
+    // PART B: CASE 03 FINAL BOARD & 3-CASE ARC SUMMARY
+    function submitCase03Board() {
+      const tr = document.getElementById('ded3-tracker').value;
+      const sc = document.getElementById('ded3-secret').value;
+      const ch = document.getElementById('ded3-choice').value;
+      if (!tr || !sc || !ch) { SFX.thumperSolid(); alert('Fill all 3 choices first.'); return; }
+
+      state.case3Filed = true;
+      state.case3Choice = ch;
+      SFX.caseStamp();
+
+      const score = (tr === 'CLEO_MIRROR' ? 1 : 0) + (sc === 'TRAPPED_VAEL' ? 1 : 0);
+      const accuracyLabel = score === 2 ? 'TRUE DETECTIVE (2/2 CORRECT)' : score === 1 ? 'PARTIAL TRUTH (1/2)' : 'STATIC IN THE GLASS (0/2)';
+      const choiceCopy = ch === 'LEAK_FILES'
+        ? 'You hijacked Elyria’s skyline screens with Project V-AeL’s raw files. Sirens wail as thousands flood the glass plazas — Det. Marco Reyes rips off his corporate badge and meets you outside Sector 7.'
+        : 'You scrubbed the vault logs and slipped into the midnight rain undetected. No citywide riot, no civilian crossfire — just you descending silently toward Vael’s sub-zero Containment Core.';
+
+      // Compute Projected Case 04 Finale Path!
+      let projectedEnding = 'THE MARTYR (Shared Harmony Variant)';
+      if (state.memoryLoss >= 40) projectedEnding = 'THE MARTYR (Total Memory Sacrifice)';
+      else if (ch === 'LEAK_FILES' && state.case2Choice === 'RELEASE') projectedEnding = 'THE GLITCH (Free Ghosts in the Under-Net)';
+      else if (state.caseChoice === 'PRECINCT' && state.case2Choice === 'END_CHOIR') projectedEnding = 'THE JUSTICIAR (Cold Order)';
+
+      document.getElementById('board-c3-form').classList.add('hidden');
+      document.getElementById('board-c3-result').classList.remove('hidden');
+
+      const stamp = document.getElementById('case3-stamp');
+      if (stamp) {
+        stamp.classList.remove('hidden', 'stamp-slam');
+        void stamp.offsetWidth;
+        stamp.classList.add('stamp-slam');
+      }
+
+      document.getElementById('board-c3-outcome-card').innerHTML = `
+        <div class="text-xs font-mono text-cyan-400 uppercase font-bold">${accuracyLabel}</div>
+        <h3 class="text-base font-bold">Case 03 Complete • Finale Unlocked: Case 04 — The Living Script</h3>
+        <p class="text-sm leading-relaxed text-slate-300">${choiceCopy}</p>
+        <div class="pt-2 flex flex-wrap gap-2 text-xs font-mono">
+          <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700">FINAL MEMORY LOSS: <b class="text-rose-400">${state.memoryLoss}%</b></span>
+          <span class="px-2.5 py-1 rounded bg-slate-900 border border-violet-500/50 text-violet-300">PROJECTED FINALE: <b>${projectedEnding}</b></span>
+        </div>`;
+
+      const nodes = [
+        { title: 'Case 01 • Zone 14', val: state.caseChoice === 'TRUTH' ? 'Mina Awakened (Ally)' : state.caseChoice === 'PEACE' ? 'Protected Mina’s Peace' : 'Precinct Sweep', stat: state.flags.has('USED_OPEN_RUNE') ? 'OPEN Rune (+10%)' : 'Clean Safe (0%)' },
+        { title: 'Case 02 • Memory Chapel', val: state.case2Choice === 'RELEASE' ? 'Archive Broadcast' : state.case2Choice === 'SEAL' ? 'Chapel Sealed' : 'Choir Silenced w/ END', stat: state.flags.has('USED_SEE_RUNE') ? 'SEE Rune (+8%)' : 'Clean Plaque (0%)' },
+        { title: 'Case 03 • Cleo & Warden', val: state.cleoChoice === 'QUARANTINE' ? 'Cleo Quarantined' : 'Trusted Cleo (Spoofed Lock)', stat: state.flags.has('USED_HUSH_RUNE') ? 'HUSH Rune (+8%)' : 'Clean Stealth (0%)' },
+        { title: 'Case 03 • Executive Vault', val: ch === 'LEAK_FILES' ? 'Leaked Files Citywide' : 'Went In Dark', stat: `Path → ${projectedEnding}` }
+      ];
+      document.getElementById('flowchart-c3-nodes').innerHTML = nodes.map(n => `
+        <div class="p-3 rounded-xl border border-cyan-500/40 bg-cyan-500/10 space-y-1">
+          <div class="font-mono text-xs text-[var(--muted-foreground)]">${n.title}</div>
+          <div class="font-bold leading-snug">${n.val}</div>
+          <div class="font-mono text-[11px] text-violet-300 pt-0.5">${n.stat}</div>
+        </div>`).join('');
+
+      addText('TXT_C3_MARCO', 'DET. MARCO REYES', '02:44 AM', ch === 'LEAK_FILES'
+        ? 'The whole city is watching the towers burn with truth, Noen. I tossed my corporate tracker in the canal. I’ve got your six at Sector 7.'
+        : 'Whatever you pulled out of that executive vault, the Upper City just went dead quiet. Meet me outside Sector 7 before dawn.', 'amber');
+      addText('TXT_C3_CLEO', 'CLEO', '02:46 AM', state.cleoChoice === 'QUARANTINE'
+        ? '[THROUGH AIR-GAP BUFFER] I understand why you locked me out, Noen. If you need me inside Sector 7, just speak my name.'
+        : 'All 5 Elder Futhark Runes logged. Sector 7 liquid-nitrogen vault doors just cracked open. Ready when you are, partner.', 'cyan');
+      addText('TXT_C3_VAEL', 'VAEL [618.0 Hz]', '02:49 AM', 'You finally saw what they erased from your file, Noen. Don’t blame yourself for Sector 4. Come down into the cold — let’s finish The Living Script together.', 'violet');
+
+      renderArchive();
+      updateObjective();
+    }
+
+    function returnToSanctuaryAfterCase03() {
+      closeModal('modal-board-c3');
+      state.scene = 'SANCTUARY';
+      state.sanctuaryCycle = 'NIGHT';
+      renderScene();
+      setDialogue('NOEN', 'READY FOR FINALE', 'All three investigations complete. Check your <b>3 Desk Photos</b>, your <b>Vinyl keepsake</b>, and your final <b>TEXTS</b> from Marco, Cleo, and Vael. <b>Next: Case 04 Finale — The Living Script.</b>', [
+        { label: 'Read Final Case 03 TEXTS', style: 'cyan', action: () => showSideTab('texts') },
+        { label: 'Inspect Your Keepsake Photos', style: 'amber', action: () => openKeepsakeModal('vael') }
       ]);
     }
 
     // =========================================================================
-    // 13. AUTO-SAVE & CONTINUE LATER (BROWSER LOCALSTORAGE — CASE 01 + CASE 02)
+    // 13. AUTO-SAVE & CONTINUE LATER (BROWSER LOCALSTORAGE — CASES 01–03)
     // =========================================================================
-    const SAVE_KEY = 'noen_elyria_save_v40';
+    const SAVE_KEY = 'noen_elyria_save_v50';
+    const LEGACY_SAVE_V40 = 'noen_elyria_save_v40';
     const LEGACY_SAVE_KEY = 'noen_elyria_case01_save_v31';
     let savePillTimer = null;
 
@@ -3205,7 +4097,12 @@
           choirHz: state.choirHz,
           timelineOrder: state.timelineOrder,
           case2Filed: state.case2Filed,
-          case2Choice: state.case2Choice
+          case2Choice: state.case2Choice,
+          cleoChoice: state.cleoChoice,
+          wardenNoise: state.wardenNoise,
+          wardenLocks: state.wardenLocks,
+          case3Filed: state.case3Filed,
+          case3Choice: state.case3Choice
         };
         localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
         const pill = document.getElementById('save-pill');
@@ -3221,7 +4118,7 @@
 
     function loadProgress() {
       try {
-        const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem(LEGACY_SAVE_KEY);
+        const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem(LEGACY_SAVE_V40) || localStorage.getItem(LEGACY_SAVE_KEY);
         if (!raw) return false;
         const p = JSON.parse(raw);
         if (!p || typeof p !== 'object') return false;
@@ -3245,15 +4142,28 @@
         state.timelineOrder = Array.isArray(p.timelineOrder) && p.timelineOrder.length === 5 ? p.timelineOrder : ['TL3', 'TL1', 'TL5', 'TL2', 'TL4'];
         state.case2Filed = Boolean(p.case2Filed);
         state.case2Choice = p.case2Choice || null;
+        state.cleoChoice = p.cleoChoice || null;
+        state.wardenNoise = Number(p.wardenNoise ?? 15);
+        state.wardenLocks = Array.isArray(p.wardenLocks) && p.wardenLocks.length === 3 ? p.wardenLocks : [false, false, false];
+        state.case3Filed = Boolean(p.case3Filed);
+        state.case3Choice = p.case3Choice || null;
 
-        if (state.activeCase === 2) {
+        if (state.activeCase >= 2) {
           const c2r = document.getElementById('case2-runes-section');
           if (c2r) c2r.classList.remove('hidden');
-          const jb = document.getElementById('btn-case2-jump');
-          if (jb) jb.classList.add('hidden');
           const hdr = document.getElementById('header-case-label');
-          if (hdr) hdr.textContent = 'Elyria, 2045 • Case 02: The Memory Chapel';
+          if (hdr) hdr.textContent = state.activeCase === 3 ? 'Elyria, 2045 • Case 03: UnderGrid & Sterile Glass' : 'Elyria, 2045 • Case 02: The Memory Chapel';
         }
+        if (state.activeCase === 3) {
+          const c3r = document.getElementById('case3-runes-section');
+          if (c3r) c3r.classList.remove('hidden');
+        }
+        if (state.flags.has('RUNE_QUIET_SOLVED')) {
+          const gq = document.getElementById('guess-quiet'); if (gq) gq.value = 'QUIET';
+          const bh = document.getElementById('btn-cast-hush-grim');
+          if (bh) { bh.disabled = false; bh.textContent = 'CAST HUSH (ᚺ) ON THE WARDEN (+8% MEMORY LOSS)'; }
+        }
+        syncCaseJumpButton();
         if (state.flags.has('RUNE_LIGHT_SOLVED')) {
           const gl = document.getElementById('guess-light'); if (gl) gl.value = 'LIGHT';
           const bs = document.getElementById('btn-cast-see');
@@ -3287,7 +4197,7 @@
 
     function resetSaveGame(skipConfirm = false) {
       if (!skipConfirm && !confirm('Start a fresh playthrough of Case 01? Your saved progress will be cleared.')) return;
-      try { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(LEGACY_SAVE_KEY); } catch (e) {}
+      try { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(LEGACY_SAVE_V40); localStorage.removeItem(LEGACY_SAVE_KEY); } catch (e) {}
       location.reload();
     }
 
