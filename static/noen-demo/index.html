@@ -1,0 +1,2336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>NOEN: The Gray Noise — Case 01 Demo (v3.1 Auto-Save)</title>
+  <meta name="description" content="Play the interactive Case 01 browser demo of NOEN: The Gray Noise — a 2.5D cyber-noir detective mystery set in Elyria, 2045 by Sagaeon Studio." />
+  <meta property="og:title" content="NOEN: The Gray Noise — Playable Case 01 Demo" />
+  <meta property="og:description" content="Investigate a locked-room murder in Zone 14, translate glowing runes, uncover hidden surveillance rooms, and weigh permanent Memory Loss." />
+  <meta property="og:image" content="https://www.sagaeon.com/images/noen-steam-capsule.jpg" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #060913;
+      --card: #0d1323;
+      --border: #1e293b;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+    }
+    @keyframes sonarRing {
+      0% { transform: scale(0.05); opacity: 0.95; }
+      100% { transform: scale(2.8); opacity: 0; }
+    }
+    @keyframes glitchFlicker {
+      0%, 92%, 100% { opacity: 1; transform: translate(0,0); }
+      93% { opacity: 0.7; transform: translate(-2px, 1px); }
+      95% { opacity: 0.9; transform: translate(2px, -1px); }
+      97% { opacity: 0.6; transform: translate(-1px, 0); }
+    }
+    @keyframes pinPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34,211,238,0.65); }
+      50% { box-shadow: 0 0 0 8px rgba(34,211,238,0); }
+    }
+    @keyframes opticalHack {
+      0% { opacity: 0; }
+      12% { opacity: 0.85; transform: translate(-3px, 2px); }
+      25% { opacity: 0.2; transform: translate(3px, -2px); }
+      42% { opacity: 0.75; transform: translate(-2px, 0); }
+      70% { opacity: 0.35; }
+      100% { opacity: 0; transform: translate(0, 0); }
+    }
+    @keyframes titleDrop {
+      0% { opacity: 0; transform: scale(1.08); }
+      15% { opacity: 1; transform: scale(1); }
+      80% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.98); }
+    }
+    @keyframes stampSlam {
+      0% { opacity: 0; transform: scale(2.3) rotate(-14deg); }
+      65% { opacity: 1; transform: scale(0.92) rotate(-8deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+    }
+    @keyframes springPop {
+      0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+      70% { opacity: 1; transform: translateY(-2px) scale(1.005); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .sonar-anim { animation: sonarRing 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .glitch-flicker { animation: glitchFlicker 3.5s infinite; }
+    .pin-pulse { animation: pinPulse 2s infinite; }
+    .hack-flash { animation: opticalHack 1.15s ease-out forwards; }
+    .title-drop-anim { animation: titleDrop 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .stamp-slam { animation: stampSlam 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .modal-spring { animation: springPop 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none;
+      height: 12px; border-radius: 999px; background: #1e293b;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 28px; height: 28px; border-radius: 999px;
+      background: #22d3ee; border: 3px solid #020617; cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 28px; height: 28px; border-radius: 999px;
+      background: #22d3ee; border: 3px solid #020617; cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 pb-24 lg:pb-6">
+  <div id="app" class="max-w-6xl mx-auto px-3 sm:px-5 py-3 space-y-3">
+
+    <div class="flex items-center justify-between text-xs font-mono text-slate-400 px-1">
+      <a href="/gamedev/" class="hover:text-cyan-300 transition">← BACK TO SAGAEON STUDIO</a>
+      <span class="text-[11px] text-slate-500">AUTO-SAVES IN YOUR BROWSER</span>
+    </div>
+    <!-- COMPACT MOBILE-FIRST HEADER -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-lg flex items-center justify-center font-mono font-bold text-sm border border-cyan-400/50 bg-slate-950 text-cyan-300 shrink-0">
+            N◉
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold tracking-wide uppercase truncate">NOEN: The Gray Noise</h1>
+            <p class="text-xs text-[var(--muted-foreground)] truncate">Elyria, 2045 • Case 01 <span id="save-pill" class="hidden ml-1.5 text-[10px] font-mono text-emerald-400">💾 SAVED</span></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-assist" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-amber-500/50 bg-amber-500/10 text-amber-400 text-xs font-mono font-bold">
+            HINT
+          </button>
+          <button id="btn-audio" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-cyan-500/50 bg-cyan-500/10 text-cyan-400 text-xs font-mono font-bold">
+            🔊 ON
+          </button>
+          <button onclick="resetSaveGame()" title="Start a fresh playthrough" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-rose-400/60 text-[var(--muted-foreground)] hover:text-rose-300 text-xs font-mono font-bold">
+            NEW
+          </button>
+        </div>
+      </div>
+
+      <!-- Memory Loss + Clues Row -->
+      <div class="flex items-center justify-between gap-3 pt-1.5 border-t border-[var(--border)] text-xs">
+        <div class="flex items-center gap-2 flex-1 min-w-0">
+          <span class="font-mono text-[var(--muted-foreground)] shrink-0">MEMORY LOSS</span>
+          <div class="flex-1 max-w-[115px] h-2.5 rounded-full bg-slate-800 overflow-hidden">
+            <div id="strain-bar" class="h-full bg-cyan-400 transition-all duration-500" style="width: 0%;"></div>
+          </div>
+          <span id="strain-label" class="font-mono font-bold text-cyan-400 tabular-nums truncate">0% CLEAR</span>
+        </div>
+        <button onclick="openClueDrawer()" class="font-mono font-bold px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)] shrink-0">
+          CLUES: <span id="clue-count" class="text-cyan-400">0</span>/10
+        </button>
+      </div>
+    </header>
+
+    <!-- MEMORY LOST TOAST -->
+    <div id="memory-toast" class="hidden rounded-xl border-2 border-rose-500/70 bg-slate-950 text-rose-100 p-3.5 flex items-start justify-between gap-3 shadow-lg">
+      <div class="flex items-start gap-2.5 min-w-0">
+        <span class="text-2xl font-mono text-rose-400 shrink-0">ᚹ</span>
+        <div class="min-w-0">
+          <div class="text-xs font-mono uppercase tracking-wider text-rose-400 font-bold">Memory Erased Forever</div>
+          <div id="memory-toast-text" class="text-sm font-semibold mt-0.5 leading-snug"></div>
+        </div>
+      </div>
+      <button onclick="document.getElementById('memory-toast').classList.add('hidden')" class="min-h-[36px] text-xs font-mono px-2.5 py-1 rounded border border-rose-400/50 text-rose-200 shrink-0">OK</button>
+    </div>
+
+    <!-- 3-TIER GRADUATED HINT BANNER -->
+    <div id="assist-banner" class="hidden rounded-xl border border-amber-500/50 bg-amber-500/15 px-3.5 py-3 space-y-2 text-sm">
+      <div class="flex items-start justify-between gap-3">
+        <div class="leading-relaxed min-w-0">
+          <span id="assist-tier-label" class="font-mono font-bold text-amber-400 text-xs block mb-0.5">CLEO • LEVEL 1 NUDGE</span>
+          <span id="assist-text"></span>
+        </div>
+        <button onclick="document.getElementById('assist-banner').classList.add('hidden')" class="min-h-[36px] px-2 text-xs font-mono text-amber-400 font-bold shrink-0">HIDE</button>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-amber-500/25">
+        <span class="text-xs font-mono text-amber-300/80">Still stuck? Step up a hint without spoiling early.</span>
+        <button id="btn-more-hint" onclick="stepUpHint()" class="min-h-[34px] px-3 py-1 rounded-lg border border-amber-400/60 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-mono font-bold shrink-0">
+          NEED MORE HELP →
+        </button>
+      </div>
+    </div>
+
+    <!-- LOCATION TABS -->
+    <nav class="flex items-center gap-2 overflow-x-auto pb-1 whitespace-nowrap" id="scene-nav"></nav>
+
+    <!-- MAIN RESPONSIVE LAYOUT -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- LEFT: 2.5D SCENE + BIG TAP CARDS -->
+      <div class="lg:col-span-7 space-y-3 min-w-0">
+
+        <!-- 2.5D VIEWPORT -->
+        <div id="viewport" class="relative rounded-xl border border-[var(--border)] overflow-hidden bg-slate-950 select-none aspect-[16/10] sm:aspect-[16/9]">
+          <canvas id="rain-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
+          <div id="sonar-overlay" class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"></div>
+          <div id="hack-overlay" class="pointer-events-none absolute inset-0 z-40 opacity-0 bg-gradient-to-br from-rose-600/75 via-fuchsia-950/60 to-slate-950/80 flex items-center justify-center">
+            <div class="font-mono text-xs sm:text-sm font-extrabold tracking-widest text-rose-100 px-3 py-1.5 rounded border border-rose-300/80 bg-rose-950/90">
+              ⚠ OPTIC SIGNAL OVERRIDE — UNKNOWN CALLER
+            </div>
+          </div>
+          <!-- DELAYED CINEMATIC TITLE DROP -->
+          <div id="title-drop-overlay" class="hidden pointer-events-none absolute inset-0 z-40 bg-slate-950/85 backdrop-blur-[2px] flex flex-col items-center justify-center text-center px-4">
+            <div class="font-mono text-3xl sm:text-5xl font-black tracking-[0.28em] text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-slate-100 to-violet-400">
+              N◉EN
+            </div>
+            <div class="font-mono text-xs sm:text-sm tracking-[0.42em] text-cyan-300 mt-1.5">THE GRAY NOISE</div>
+            <div class="w-24 h-px bg-gradient-to-r from-transparent via-violet-400 to-transparent my-2.5"></div>
+            <div class="font-mono text-[11px] uppercase tracking-widest text-slate-300">Case 01 • Static in Zone 14</div>
+          </div>
+          <div id="scene-art" class="relative z-10 w-full h-full"></div>
+          <div id="pins-layer" class="absolute inset-0 z-20 pointer-events-none"></div>
+
+          <div class="absolute top-2.5 left-2.5 right-2.5 z-30 flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
+            <div class="flex items-center gap-1.5">
+              <span id="scene-badge" class="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-slate-950/90 border border-cyan-500/40 text-cyan-300 backdrop-blur-sm"></span>
+              <button id="btn-cycle" onclick="cycleSanctuaryLight()" class="hidden pointer-events-auto text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-slate-950/90 border border-amber-400/50 text-amber-300 hover:bg-amber-500/20 backdrop-blur-sm">
+                🌙 NIGHT
+              </button>
+            </div>
+            <span id="mode-badge" class="hidden text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-amber-950/95 border border-amber-400/70 text-amber-300"></span>
+          </div>
+
+          <div class="absolute bottom-2 left-2.5 right-2.5 z-30 pointer-events-none">
+            <div id="caption-bar" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-950/85 border border-slate-700/80 text-slate-200 truncate">
+              [SOUND] Soft city static • Rain on glass
+            </div>
+          </div>
+        </div>
+
+        <!-- THUMB-FRIENDLY SCENE INTERACTION CARDS -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)] font-bold">
+              What’s Here — Tap to Inspect
+            </h2>
+            <button id="btn-inline-sonar" class="min-h-[36px] px-3 py-1 rounded-lg border border-cyan-500/60 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-400 text-xs font-mono font-bold">
+              📡 SCAN [Q]
+            </button>
+          </div>
+          <div id="action-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </section>
+
+        <!-- DESKTOP TOOL BAR -->
+        <div class="hidden lg:flex bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="triggerSonarPulse()" class="px-3 py-2 rounded-lg border border-cyan-500/50 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-400 text-xs font-mono font-bold">
+              📡 [Q] SCANNER
+            </button>
+            <button id="desk-thumper" onclick="toggleThumper()" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-amber-400/60 text-xs font-mono font-bold">
+              ✋ [T] WALL TAP
+            </button>
+            <button onclick="openPuzzleModal()" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-emerald-400/60 text-xs font-mono font-bold">
+              🧩 [P] PHOTO (<span class="scrap-count">0</span>/4)
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="desk-runes-btn" onclick="openModal('modal-grimoire')" class="relative px-3 py-2 rounded-lg border border-violet-500/50 bg-violet-500/15 hover:bg-violet-500/25 text-violet-400 text-xs font-mono font-bold">
+              ᚹ [R] RUNES <span class="ready-runes hidden ml-1 px-1.5 py-0.5 rounded bg-violet-500 text-white text-[10px]">READY</span>
+            </button>
+            <button id="desk-solve-btn" onclick="openModal('modal-board')" class="relative px-3 py-2 rounded-lg border border-rose-500/50 bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 text-xs font-mono font-bold">
+              📋 [TAB] SOLVE <span class="ready-solve hidden ml-1 px-1.5 py-0.5 rounded bg-rose-500 text-white text-[10px]">READY</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: CRISP DIALOGUE, CLUE NOTES & PHONE TEXTS -->
+      <aside id="dialogue-anchor" class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl flex flex-col overflow-hidden min-w-0">
+        <div class="flex border-b border-[var(--border)] text-xs font-mono">
+          <button id="tab-log" class="flex-1 py-3 text-center border-b-2 border-cyan-400 font-bold text-cyan-400">DIALOGUE</button>
+          <button id="tab-archive" class="flex-1 py-3 text-center border-b-2 border-transparent text-[var(--muted-foreground)] font-semibold">CLUES</button>
+          <button id="tab-texts" class="flex-1 py-3 text-center border-b-2 border-transparent text-[var(--muted-foreground)] font-semibold">
+            TEXTS <span id="texts-badge" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-bold">0</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: DIALOGUE -->
+        <div id="panel-log" class="p-4 space-y-3.5">
+          <div class="flex items-start gap-3">
+            <div id="speaker-portrait" class="w-16 h-16 rounded-xl overflow-hidden shrink-0 border-2 border-slate-700 bg-slate-900"></div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span id="speaker-name" class="text-sm font-mono font-bold tracking-wider uppercase text-cyan-400">NOEN</span>
+                <span id="speaker-mood" class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">HOME</span>
+              </div>
+              <p id="dialogue-text" class="text-[15px] leading-relaxed mt-2"></p>
+            </div>
+          </div>
+
+          <!-- Heartbeat Monitor (Mina interrogation) -->
+          <div id="vocal-stress-box" class="hidden rounded-xl border border-rose-500/60 bg-slate-950 p-3 space-y-2">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="text-rose-400 font-bold">♥ HEARTBEAT SPIKE DETECTED</span>
+              <span class="text-rose-300 font-bold">126 BPM</span>
+            </div>
+            <canvas id="stress-canvas" width="320" height="46" class="w-full h-11 rounded bg-slate-900"></canvas>
+          </div>
+
+          <!-- Big Choices -->
+          <div id="choices-container" class="space-y-2.5"></div>
+
+          <!-- Active Question (Information Gap Theory) -->
+          <div class="pt-3 border-t border-[var(--border)]">
+            <div class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-1">Active Mystery Question</div>
+            <div id="objective-text" class="text-sm leading-relaxed text-[var(--muted-foreground)]"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CLUE NOTES -->
+        <div id="panel-archive" class="hidden p-4 space-y-3 max-h-[520px] overflow-y-auto">
+          <p class="text-sm text-[var(--muted-foreground)]">Every clue you find stays saved here so you can review anytime.</p>
+          <div id="archive-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- TAB 3: PHONE TEXTS (Cyberpunk 2077 Living World) -->
+        <div id="panel-texts" class="hidden p-4 space-y-3 max-h-[520px] overflow-y-auto">
+          <p class="text-sm text-[var(--muted-foreground)]">Encrypted messages from Det. Marco, Mina, and Elyria’s grid.</p>
+          <div id="texts-list" class="space-y-2.5"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- STICKY MOBILE BOTTOM TOOL DOCK -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[var(--card)]/95 backdrop-blur-md border-t border-[var(--border)] px-2 py-2 shadow-2xl">
+    <div class="grid grid-cols-5 gap-1.5 max-w-xl mx-auto">
+      <button onclick="triggerSonarPulse()" class="min-h-[52px] rounded-xl border border-cyan-500/50 bg-cyan-500/15 flex flex-col items-center justify-center gap-0.5 text-cyan-400 font-mono">
+        <span class="text-base leading-none">📡</span>
+        <span class="text-[11px] font-bold">SCAN</span>
+      </button>
+      <button id="mob-thumper" onclick="toggleThumper()" class="min-h-[52px] rounded-xl border border-[var(--border)] bg-[var(--background)] flex flex-col items-center justify-center gap-0.5 font-mono">
+        <span class="text-base leading-none">✋</span>
+        <span class="text-[11px] font-bold">WALL TAP</span>
+      </button>
+      <button onclick="openPuzzleModal()" class="min-h-[52px] rounded-xl border border-emerald-500/50 bg-emerald-500/10 flex flex-col items-center justify-center gap-0.5 text-emerald-400 font-mono">
+        <span class="text-base leading-none">🧩</span>
+        <span class="text-[11px] font-bold">PHOTO <span class="scrap-count">0</span>/4</span>
+      </button>
+      <button onclick="openModal('modal-grimoire')" class="relative min-h-[52px] rounded-xl border border-violet-500/50 bg-violet-500/15 flex flex-col items-center justify-center gap-0.5 text-violet-400 font-mono">
+        <span class="ready-runes hidden absolute -top-1.5 right-1 px-1 rounded bg-violet-500 text-white text-[9px] font-extrabold">!</span>
+        <span class="text-base leading-none">ᚹ</span>
+        <span class="text-[11px] font-bold">RUNES</span>
+      </button>
+      <button onclick="openModal('modal-board')" class="relative min-h-[52px] rounded-xl border border-rose-500/50 bg-rose-500/15 flex flex-col items-center justify-center gap-0.5 text-rose-400 font-mono">
+        <span class="ready-solve hidden absolute -top-1.5 right-1 px-1 rounded bg-rose-500 text-white text-[9px] font-extrabold">!</span>
+        <span class="text-base leading-none">📋</span>
+        <span class="text-[11px] font-bold">SOLVE</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 1: SOUND TUNER -->
+  <div id="modal-tuner" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="bg-[var(--card)] border border-cyan-500/50 rounded-2xl max-w-lg w-full p-4 sm:p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-cyan-400 uppercase tracking-widest font-bold">Sound Tuner</div>
+          <h2 id="tuner-title" class="text-base font-bold mt-0.5">Buzzing Neon Sign</h2>
+        </div>
+        <button onclick="closeModal('modal-tuner')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+      <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-2">
+        <canvas id="tuner-canvas" width="440" height="120" class="w-full h-28 rounded"></canvas>
+        <div class="flex items-center justify-between text-sm font-mono">
+          <span class="text-slate-300">MATCH: <span id="tuner-lock-pct" class="text-cyan-300 font-bold">0%</span></span>
+          <span class="text-cyan-300 font-bold tabular-nums"><span id="tuner-hz">300.0</span> Hz</span>
+        </div>
+      </div>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-[var(--muted-foreground)]">Line up Blue Wave with Red Wave</span>
+          <span id="tuner-status" class="text-amber-400 font-bold">TUNING...</span>
+        </div>
+        <input id="tuner-slider" type="range" min="250" max="700" step="0.5" value="300" class="w-full" />
+        <div class="grid grid-cols-4 gap-2">
+          <button onclick="nudgeTuner(-10)" class="min-h-[44px] rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono text-sm font-bold">-10</button>
+          <button onclick="nudgeTuner(-1)" class="min-h-[44px] rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono text-sm font-bold">-1</button>
+          <button onclick="nudgeTuner(1)" class="min-h-[44px] rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono text-sm font-bold">+1</button>
+          <button onclick="nudgeTuner(10)" class="min-h-[44px] rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono text-sm font-bold">+10</button>
+        </div>
+      </div>
+      <div id="tuner-result" class="hidden rounded-xl border border-emerald-400/60 bg-emerald-500/15 p-3.5 space-y-1.5">
+        <div id="tuner-result-title" class="text-xs font-mono font-bold text-emerald-400"></div>
+        <p id="tuner-result-text" class="text-sm leading-relaxed"></p>
+        <button onclick="closeModal('modal-tuner')" class="mt-2 w-full min-h-[44px] rounded-lg bg-emerald-600 text-white text-sm font-mono font-bold">CONTINUE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: 4-PIECE PHOTO PUZZLE -->
+  <div id="modal-puzzle" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="bg-[var(--card)] border border-emerald-500/50 rounded-2xl max-w-lg w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-emerald-400 uppercase tracking-widest font-bold">Photo Puzzle</div>
+          <h2 class="text-base font-bold mt-0.5">Torn Coffee Poster &amp; Clinic Photo</h2>
+        </div>
+        <button onclick="closeModal('modal-puzzle')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+      <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+        Tap any piece to <b>rotate it</b> until all 4 pieces turn <b class="text-emerald-400">green &amp; right-side up</b>.
+      </p>
+      <div id="puzzle-locked-msg" class="hidden rounded-xl border border-amber-500/50 bg-amber-500/15 p-3 text-sm leading-relaxed">
+        You have <b><span id="puzzle-found-num">0</span> of 4</b> scraps. Grab Scrap #1 from the coffee poster in the <b>Alley</b>, and the rest inside <b>Mateo’s Clinic</b>.
+      </div>
+      <div id="puzzle-grid" class="grid grid-cols-2 gap-2.5 max-w-[300px] mx-auto bg-slate-950 p-3 rounded-xl border border-slate-800"></div>
+      <div id="puzzle-solved-banner" class="hidden rounded-xl border border-emerald-400/60 bg-emerald-500/15 p-3.5 space-y-2">
+        <div class="text-xs font-mono font-bold text-emerald-400">✦ PHOTO RESTORED!</div>
+        <p class="text-sm leading-relaxed">
+          <b>1) Safe Code:</b> The Jaguar’s chest reads <b class="font-mono text-emerald-300">7 - 4 - 1 - 9</b> (opens safe with 0% Memory Loss).<br/>
+          <b>2) Big Clue:</b> Mina WAS inside with Mateo — and a man in a blue suit! Tap <b>WALL TAP</b> on the clinic’s patched wall.
+        </p>
+        <button onclick="closeModal('modal-puzzle')" class="w-full min-h-[44px] rounded-lg bg-emerald-600 text-white text-sm font-mono font-bold">GOT IT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: WALL SAFE -->
+  <div id="modal-safe" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="bg-[var(--card)] border border-amber-500/50 rounded-2xl max-w-md w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-amber-400 uppercase tracking-widest font-bold">Mateo’s Wall Safe</div>
+          <h2 class="text-base font-bold mt-0.5">Solve Cleanly or Force with a Rune</h2>
+        </div>
+        <button onclick="closeModal('modal-safe')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+      <div id="safe-thermal-note" class="text-sm rounded-xl p-3 border border-amber-400/40 bg-amber-500/10 leading-relaxed">
+        Tap <b>SCAN</b> in the clinic to spot warm fingerprints on the keys, or finish the <b>Photo Puzzle</b> for the code.
+      </div>
+      <div class="bg-slate-950 rounded-xl p-3.5 border border-slate-800 space-y-3">
+        <div id="safe-display" class="font-mono text-2xl tracking-[0.4em] text-center py-2.5 rounded-lg bg-slate-900 text-cyan-300 border border-slate-700">_ _ _ _</div>
+        <div id="safe-keypad" class="grid grid-cols-3 gap-2"></div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="clearSafe()" class="min-h-[46px] rounded-xl bg-slate-800 text-sm font-mono font-bold text-slate-200">CLEAR</button>
+          <button onclick="submitSafe()" class="min-h-[46px] rounded-xl bg-cyan-600 text-sm font-mono font-bold text-white">ENTER</button>
+        </div>
+      </div>
+      <div class="pt-2 border-t border-[var(--border)] space-y-2">
+        <div class="text-xs text-[var(--muted-foreground)]">
+          Or force it open right now with the rune <b class="font-mono text-violet-400">ᚱᚷ (OPEN)</b> — costs <b class="text-rose-400">+10% Memory Loss</b>.
+        </div>
+        <div class="space-y-1.5">
+          <button onclick="castOpenOnSafe()" class="w-full min-h-[46px] rounded-xl border border-violet-500/60 bg-violet-500/20 text-violet-300 text-sm font-mono font-bold">
+            USE RUNE: OPEN (+10% MEMORY LOSS)
+          </button>
+          <p class="text-[11px] font-mono text-rose-400/90 text-center">⚠ Permanently burns your Sanctuary keepsake: 🏮 10th-Birthday Lantern Ticket</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: SIMPLIFIED RUNES (1-WORD ENGLISH MEANINGS!) -->
+  <div id="modal-grimoire" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-violet-500/60 rounded-2xl max-w-xl w-full p-4 sm:p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-violet-400 uppercase tracking-widest font-bold">Noen’s Runes</div>
+          <h2 class="text-base font-bold mt-0.5">Match Each Symbol → Unlock Power Word</h2>
+        </div>
+        <button onclick="closeModal('modal-grimoire')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold">Step 1: Translate Both Glowing Runes</h3>
+          <span id="rune-lock-badge" class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">UNSOLVED</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl font-mono text-violet-400">ᚹ</span>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">ALLEY NEON</span>
+            </div>
+            <p id="hint-wist" class="text-sm text-[var(--muted-foreground)] leading-snug">Tune the buzzing neon sign in Zone 14 Alley for a clue.</p>
+            <select id="guess-wist" class="w-full min-h-[44px] text-base rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2">
+              <option value="">-- Pick Meaning --</option>
+              <option value="MEMORY">MEMORY</option>
+              <option value="TIME">TIME</option>
+              <option value="QUIET">QUIET</option>
+              <option value="END">END</option>
+            </select>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl font-mono text-violet-400">ᚱ</span>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">CLINIC SAFE</span>
+            </div>
+            <p id="hint-ren" class="text-sm text-[var(--muted-foreground)] leading-snug">Open Mateo’s wall safe to read his notebook clue.</p>
+            <select id="guess-ren" class="w-full min-h-[44px] text-base rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2">
+              <option value="">-- Pick Meaning --</option>
+              <option value="MEMORY">MEMORY</option>
+              <option value="TIME">TIME</option>
+              <option value="QUIET">QUIET</option>
+              <option value="END">END</option>
+            </select>
+          </div>
+        </div>
+
+        <button onclick="validateRunes()" class="w-full min-h-[48px] rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-mono font-bold tracking-wide">
+          LOCK IN TRANSLATION
+        </button>
+        <div id="rune-feedback" class="hidden text-sm font-mono px-3.5 py-2.5 rounded-xl leading-snug"></div>
+      </div>
+
+      <div class="pt-3 border-t border-[var(--border)] space-y-2.5">
+        <h3 class="text-xs font-mono uppercase tracking-wider text-rose-400 font-bold">Step 2: Combined Power Word</h3>
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+          <div>
+            <div class="font-mono text-xl text-violet-400 font-bold">ᚹᚱ — WAKE</div>
+            <p class="text-sm text-[var(--muted-foreground)] mt-0.5 leading-snug">Brings dead Unit-7 back for 60 seconds so you can hear its last memory. <b class="text-rose-400">Costs +15% Memory Loss — permanently overwrites your framed Photo of Vael.</b></p>
+          </div>
+          <button id="btn-cast-wake" onclick="castWake()" disabled class="w-full min-h-[48px] rounded-xl text-sm font-mono font-bold border border-violet-500/50 bg-violet-500/15 text-violet-300 disabled:opacity-40">
+            LOCKED — TRANSLATE BOTH RUNES FIRST
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: SOLVE CASE BOARD -->
+  <div id="modal-board" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-rose-500/50 rounded-2xl max-w-xl w-full p-4 sm:p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-rose-400 uppercase tracking-widest font-bold">Case Board</div>
+          <h2 class="text-base font-bold mt-0.5">File Your Report (Your Choices Stick)</h2>
+        </div>
+        <button onclick="closeModal('modal-board')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+
+      <div id="board-form" class="space-y-3.5">
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <label class="text-xs font-mono font-bold text-cyan-400 block">1. WHAT REALLY HAPPENED TO MATEO &amp; UNIT-7?</label>
+          <select id="ded-cause" class="w-full min-h-[46px] text-base rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2">
+            <option value="">-- Pick Your Theory --</option>
+            <option value="STROKE">Medical accident (Precinct’s lazy guess)</option>
+            <option value="CLEANER_VAEL">A man in a blue suit confronted Mateo — then Vael’s voice hit the room’s speakers and fried Unit-7</option>
+            <option value="MINA_ROBBERY">Mina robbed Mateo and broke Unit-7 herself</option>
+          </select>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <label class="text-xs font-mono font-bold text-cyan-400 block">2. WHY DID MINA SWEAR MATEO WAS ALONE?</label>
+          <select id="ded-mina" class="w-full min-h-[46px] text-base rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2">
+            <option value="">-- Pick Your Theory --</option>
+            <option value="LYING">She was lying on purpose</option>
+            <option value="MEMORY_PATCH">A hidden machine behind Mateo’s wall secretly erased and rewrote her memory</option>
+            <option value="DRUNK">She simply forgot</option>
+          </select>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <label class="text-xs font-mono font-bold text-rose-400 block">3. YOUR FINAL CHOICE FOR MINA</label>
+          <select id="ded-choice" class="w-full min-h-[46px] text-base rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2">
+            <option value="">-- Choose What To Do --</option>
+            <option value="TRUTH">Tell Mina the truth &amp; give her the photo (Scares her, but she becomes a loyal ally later)</option>
+            <option value="PEACE">Let her keep the peaceful fake memory &amp; hide her name (Protects her, hurts Marco’s trust)</option>
+            <option value="PRECINCT">Hand the full notebook to Det. Marco Reyes (High police trust, causes raids in Zone 14)</option>
+          </select>
+        </div>
+
+        <button onclick="submitCaseBoard()" class="w-full min-h-[52px] rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-mono font-bold tracking-wider shadow-lg">
+          🔏 STAMP &amp; FILE CASE 01 REPORT
+        </button>
+      </div>
+
+      <div id="board-result" class="hidden space-y-4">
+        <div class="relative">
+          <div id="case-stamp" class="hidden pointer-events-none absolute top-3 right-3 z-20 px-3 py-1 rounded border-2 border-rose-500 text-rose-400 font-mono text-xs font-black tracking-widest bg-slate-950/85">
+            CASE 01 FILED
+          </div>
+          <div id="board-outcome-card" class="p-4 rounded-xl bg-slate-950 border border-cyan-500/50 text-slate-100 space-y-2"></div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-mono uppercase tracking-wider text-violet-400 font-bold">Your Story Path vs. Other Detectives</div>
+            <span class="text-[10px] font-mono text-[var(--muted-foreground)]">GLOBAL BENCHMARK</span>
+          </div>
+          <div id="flowchart-nodes" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button onclick="returnToSanctuaryAfterDemo()" class="min-h-[48px] px-4 py-2 rounded-xl bg-cyan-600 text-white text-sm font-mono font-bold">
+            GO HOME TO SOMBRA
+          </button>
+          <button onclick="resetSaveGame(true)" class="min-h-[48px] px-4 py-2 rounded-xl border border-[var(--border)] text-sm font-mono font-bold">
+            PLAY AGAIN
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SYNTHESIZED SOUND ENGINE
+    // =========================================================================
+    const SFX = (() => {
+      let ctx = null, enabled = true, bedStarted = false, bedGain = null, padOscs = [], padFilter = null;
+
+      function init() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          ctx = new AC();
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+        if (!bedStarted && enabled) startAmbience();
+        return ctx;
+      }
+
+      function startAmbience() {
+        if (!ctx || bedStarted) return;
+        bedStarted = true;
+        bedGain = ctx.createGain();
+        bedGain.gain.value = enabled ? 0.036 : 0;
+        bedGain.connect(ctx.destination);
+
+        // 36Hz Gray Noise sub-bed
+        const sub = ctx.createOscillator();
+        sub.type = 'sine'; sub.frequency.value = 36;
+        const subG = ctx.createGain(); subG.gain.value = 0.55;
+        sub.connect(subG).connect(bedGain); sub.start();
+
+        // Warm Cyber-Noir Minor-9th Synth Pad (shifts colder with Memory Loss)
+        padFilter = ctx.createBiquadFilter();
+        padFilter.type = 'lowpass'; padFilter.frequency.value = 420;
+        const padGain = ctx.createGain(); padGain.gain.value = 0.19;
+        padFilter.connect(padGain).connect(bedGain);
+        [65.41, 98.0, 146.83, 155.56].forEach((freq, idx) => {
+          const o = ctx.createOscillator();
+          o.type = idx % 2 === 0 ? 'triangle' : 'sine';
+          o.frequency.value = freq;
+          o.detune.value = idx * 3 - 4;
+          o.connect(padFilter); o.start();
+          padOscs.push(o);
+        });
+
+        // 2045 Acid Rain hiss
+        const bufSize = ctx.sampleRate * 2;
+        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+        const noise = ctx.createBufferSource();
+        noise.buffer = buf; noise.loop = true;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass'; filter.frequency.value = 1800; filter.Q.value = 0.7;
+        const nGain = ctx.createGain(); nGain.gain.value = 0.22;
+        noise.connect(filter).connect(nGain).connect(bedGain); noise.start();
+      }
+
+      function updateMood(loss) {
+        if (!ctx || !padFilter) return;
+        const ratio = Math.min(1, loss / 40);
+        padFilter.frequency.setTargetAtTime(420 - ratio * 220, ctx.currentTime, 0.4);
+        padOscs.forEach((o, idx) => {
+          o.detune.setTargetAtTime((idx % 2 ? 1 : -1) * (3 + ratio * 18), ctx.currentTime, 0.5);
+        });
+      }
+
+      function toggle() {
+        enabled = !enabled;
+        if (bedGain && ctx) bedGain.gain.setTargetAtTime(enabled ? 0.036 : 0, ctx.currentTime, 0.1);
+        return enabled;
+      }
+
+      function tone(freq, dur = 0.2, type = 'sine', vol = 0.12, slideTo = null) {
+        if (!enabled) return;
+        const c = init(); if (!c) return;
+        const osc = c.createOscillator(), g = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, c.currentTime);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, c.currentTime + dur);
+        g.gain.setValueAtTime(vol, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + dur);
+        osc.connect(g).connect(c.destination);
+        osc.start(); osc.stop(c.currentTime + dur);
+      }
+
+      return {
+        toggle,
+        updateMood,
+        click: () => tone(620, 0.06, 'triangle', 0.06, 480),
+        textPing: () => {
+          tone(784, 0.08, 'sine', 0.08);
+          setTimeout(() => tone(1046.5, 0.14, 'sine', 0.08), 85);
+        },
+        caseStamp: () => {
+          tone(110, 0.14, 'triangle', 0.24, 38);
+          setTimeout(() => tone(520, 0.08, 'square', 0.06, 260), 40);
+          setTimeout(() => [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) =>
+            setTimeout(() => tone(f, 0.34, 'triangle', 0.1), idx * 95)
+          ), 160);
+        },
+        titleDrop: () => {
+          tone(55, 1.8, 'sine', 0.22, 41);
+          setTimeout(() => tone(220, 1.3, 'triangle', 0.09, 218), 140);
+          setTimeout(() => tone(329.63, 1.2, 'sine', 0.07), 280);
+          setTimeout(() => tone(493.88, 1.4, 'sine', 0.06), 440);
+        },
+        playVinylRiff: () => {
+          // Warm 5-second lo-fi cyber-noir vinyl chord melody (Noen & Vael's song)
+          const notes = [
+            [261.63, 0], [311.13, 380], [392.0, 760], [466.16, 1140],
+            [392.0, 1650], [349.23, 2100], [311.13, 2550], [293.66, 3050], [261.63, 3600]
+          ];
+          notes.forEach(([f, ms]) => setTimeout(() => tone(f, 0.72, 'triangle', 0.085, f * 0.996), ms));
+        },
+        adaptiveChime: () => {
+          // Subtle noir Rhodes arpeggio stem when investigation gains momentum
+          [293.66, 349.23, 440, 523.25].forEach((f, idx) =>
+            setTimeout(() => tone(f, 0.55, 'sine', 0.045), idx * 240)
+          );
+        },
+        sipCoffee: () => {
+          tone(330, 0.18, 'sine', 0.07, 440);
+          setTimeout(() => tone(523.25, 0.28, 'triangle', 0.06, 493.88), 110);
+        },
+        opticalHack: () => {
+          if (!enabled) return;
+          tone(920, 0.14, 'sawtooth', 0.16, 140);
+          setTimeout(() => tone(1280, 0.12, 'square', 0.12, 220), 110);
+          setTimeout(() => tone(68, 0.55, 'sawtooth', 0.16, 42), 200);
+        },
+        purr: () => {
+          if (!enabled) return;
+          tone(58, 0.55, 'sawtooth', 0.04, 48);
+          setTimeout(() => tone(64, 0.45, 'sine', 0.05, 52), 240);
+        },
+        sonar: () => {
+          tone(130, 0.85, 'sine', 0.16, 42);
+          setTimeout(() => tone(880, 0.4, 'sine', 0.07, 1320), 220);
+        },
+        thumperSolid: () => tone(95, 0.16, 'triangle', 0.18, 45),
+        thumperHollow: () => {
+          tone(145, 0.42, 'sine', 0.2, 72);
+          setTimeout(() => tone(215, 0.35, 'triangle', 0.1, 140), 120);
+        },
+        zeldaChime: () => [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) =>
+          setTimeout(() => tone(f, 0.32, 'triangle', 0.11), idx * 110)
+        ),
+        heartbeatSpike: () => {
+          tone(72, 0.12, 'sine', 0.22, 42);
+          setTimeout(() => tone(88, 0.1, 'sawtooth', 0.12, 36), 140);
+          setTimeout(() => tone(420, 0.09, 'square', 0.06, 180), 220);
+        },
+        singingBowlLock: () => [220, 329.63, 440, 659.25].forEach((f, i) =>
+          setTimeout(() => tone(f, 1.3, i % 2 ? 'triangle' : 'sine', 0.08), i * 60)
+        ),
+        wakeInhale: () => {
+          if (!enabled) return;
+          const c = init(); if (!c) return;
+          tone(68, 0.2, 'sine', 0.22, 45);
+          setTimeout(() => tone(78, 0.25, 'sine', 0.24, 52), 340);
+          const buf = c.createBuffer(1, c.sampleRate * 1.1, c.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1);
+          const src = c.createBufferSource(); src.buffer = buf;
+          const flt = c.createBiquadFilter();
+          flt.type = 'bandpass';
+          flt.frequency.setValueAtTime(300, c.currentTime + 0.3);
+          flt.frequency.exponentialRampToValueAtTime(3400, c.currentTime + 1.3);
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.001, c.currentTime + 0.3);
+          g.gain.linearRampToValueAtTime(0.14, c.currentTime + 1.15);
+          g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 1.4);
+          src.connect(flt).connect(g).connect(c.destination);
+          src.start(c.currentTime + 0.3);
+        },
+        memoryGlitch: () => [320, 480, 710, 1020].forEach((f, i) =>
+          setTimeout(() => tone(f, 0.28, 'sawtooth', 0.06, f * 1.25), i * 85)
+        ),
+        tunerPing: (closeness) => tone(220 + closeness * 440, 0.07, closeness > 0.92 ? 'sine' : 'sawtooth', 0.05)
+      };
+    })();
+
+    // =========================================================================
+    // 2. GAME STATE
+    // =========================================================================
+    const state = {
+      scene: 'SANCTUARY',
+      sanctuaryCycle: 'NIGHT',
+      memoryLoss: 0,
+      deletedMemories: [],
+      clues: new Map(),
+      flags: new Set(),
+      scrapsFound: new Set(),
+      tileRotations: [90, 180, 270, 90],
+      safeInput: '',
+      sonarActive: false,
+      thumperMode: false,
+      tunerTarget: null,
+      caseFiled: false,
+      caseChoice: null,
+      hintTier: 1,
+      lastHintStage: '',
+      texts: [],
+      unreadTexts: 0
+    };
+
+    const SCENES = [
+      { id: 'SANCTUARY', label: 'Noen’s Home', unlocked: () => true },
+      { id: 'ALLEY', label: 'Zone 14 Alley', unlocked: () => state.flags.has('UNLOCK_Z14') },
+      { id: 'CLINIC', label: 'Mateo’s Shop', unlocked: () => state.flags.has('UNLOCK_Z14') },
+      { id: 'ALCOVE', label: 'Mina', unlocked: () => state.flags.has('UNLOCK_Z14') },
+      { id: 'CLOSET', label: 'Hidden Room', unlocked: () => state.flags.has('CLOSET_OPEN') }
+    ];
+
+    function syncScrapCounters() {
+      document.querySelectorAll('.scrap-count').forEach(el => el.textContent = state.scrapsFound.size);
+    }
+
+    function scrollDialogueIntoViewOnMobile() {
+      if (window.innerWidth < 1024) {
+        const el = document.getElementById('dialogue-anchor');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    // =========================================================================
+    // 3. PORTRAITS
+    // =========================================================================
+    function portraitSVG(speaker) {
+      if (speaker === 'NOEN') {
+        const hollow = state.memoryLoss >= 25;
+        return `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <rect width="64" height="64" fill="#0b1120"/>
+          <path d="M8 64 L14 42 L32 48 L50 42 L56 64 Z" fill="#111827" stroke="${hollow ? '#f43f5e' : '#22d3ee'}" stroke-width="1.5"/>
+          <path d="M23 44 L32 54 L41 44 L38 64 L26 64 Z" fill="#f8fafc"/>
+          <circle cx="32" cy="27" r="13" fill="#8d5524"/>
+          <path d="M18 24 Q20 11 32 11 Q44 11 46 24 L44 30 L42 22 L38 19 L32 17 L26 19 L22 22 L20 30 Z" fill="#166534"/>
+          <path d="M22 14 L20 28 M27 12 L25 25 M32 11 L32 23 M37 12 L39 25 M42 14 L44 28" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="27" cy="28" r="1.5" fill="${hollow ? '#fb7185' : '#fef08a'}"/>
+          <circle cx="37" cy="28" r="1.5" fill="${hollow ? '#fb7185' : '#fef08a'}"/>
+          <circle cx="22" cy="39" r="1.7" fill="#22d3ee"/><circle cx="42" cy="39" r="1.7" fill="#22d3ee"/>
+        </svg>`;
+      }
+      if (speaker === 'SOMBRA') {
+        const alert = state.memoryLoss >= 15;
+        return `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <rect width="64" height="64" fill="#090d1a"/>
+          <polygon points="18,26 22,12 29,22" fill="#0f172a" stroke="#334155"/>
+          <polygon points="46,26 42,12 35,22" fill="#0f172a" stroke="#334155"/>
+          <ellipse cx="32" cy="34" rx="15" ry="13" fill="#0f172a" stroke="#334155"/>
+          <ellipse cx="26" cy="33" rx="2.4" ry="3" fill="${alert ? '#f43f5e' : '#38bdf8'}"/>
+          <ellipse cx="38" cy="33" rx="2.4" ry="3" fill="${alert ? '#f43f5e' : '#38bdf8'}"/>
+          <rect x="20" y="45" width="24" height="4" rx="2" fill="${alert ? '#fb7185' : '#22d3ee'}"/>
+          <circle cx="32" cy="49" r="2.2" fill="#fde047"/>
+        </svg>`;
+      }
+      if (speaker === 'DET. MARCO') {
+        return `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <rect width="64" height="64" fill="#0f172a"/>
+          <path d="M10 64 L16 44 L48 44 L54 64 Z" fill="#1e293b" stroke="#64748b"/>
+          <circle cx="32" cy="26" r="12" fill="#d4a373"/>
+          <path d="M20 24 Q22 12 32 13 Q42 12 44 24 Z" fill="#1e293b"/>
+          <rect x="25" y="25" width="4" height="2" fill="#0f172a"/><rect x="35" y="25" width="4" height="2" fill="#0f172a"/>
+          <rect x="40" y="48" width="10" height="12" fill="#fef3c7" stroke="#92400e"/>
+        </svg>`;
+      }
+      if (speaker === 'MINA') {
+        return `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <rect width="64" height="64" fill="#1c1917"/>
+          <path d="M12 64 L18 42 L46 42 L52 64 Z" fill="#991b1b" stroke="#f59e0b"/>
+          <circle cx="32" cy="27" r="12" fill="#c68642"/>
+          <path d="M18 32 Q18 11 32 11 Q46 11 46 32 L42 24 L22 24 Z" fill="#1c1917"/>
+          <circle cx="27" cy="27" r="1.6" fill="#0f172a"/><circle cx="37" cy="27" r="1.6" fill="#0f172a"/>
+        </svg>`;
+      }
+      if (speaker === 'UNIT-7') {
+        return `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <rect width="64" height="64" fill="#020617"/>
+          <rect x="16" y="14" width="32" height="36" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+          <line x1="20" y1="28" x2="44" y2="28" stroke="#38bdf8" stroke-width="3"/>
+          <circle cx="32" cy="28" r="4" fill="#e0f2fe"/>
+          <path d="M22 40 L26 36 L30 43 L34 35 L38 42 L42 39" fill="none" stroke="#c084fc" stroke-width="2"/>
+        </svg>`;
+      }
+      if (speaker === 'VAEL') {
+        return `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <rect width="64" height="64" fill="#090314"/>
+          <path d="M16 64 L18 24 Q20 8 32 8 Q44 8 46 24 L48 64 Z" fill="#7e22ce" opacity="0.85"/>
+          <ellipse cx="32" cy="27" rx="9" ry="11" fill="#e9d5ff"/>
+          <circle cx="28" cy="26" r="1.6" fill="#581c87"/><circle cx="36" cy="26" r="1.6" fill="#581c87"/>
+          <path d="M32 34 L24 44 L18 54" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="3 2"/>
+        </svg>`;
+      }
+      if (speaker === 'UNKNOWN') {
+        return `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <rect width="64" height="64" fill="#1a040c"/>
+          <path d="M12 64 L18 40 Q32 34 46 40 L52 64 Z" fill="#09090b" stroke="#fb7185" stroke-width="1.5"/>
+          <circle cx="32" cy="25" r="11" fill="#09090b" stroke="#f43f5e" stroke-width="1.5"/>
+          <line x1="16" y1="22" x2="48" y2="22" stroke="#fb7185" stroke-width="2" stroke-dasharray="5 3"/>
+          <line x1="20" y1="28" x2="44" y2="28" stroke="#fda4af" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <text x="32" y="55" text-anchor="middle" fill="#fb7185" font-size="9" font-family="monospace">ERR</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#020617"/><polygon points="32,10 52,32 32,54 12,32" fill="none" stroke="#22d3ee" stroke-width="2"/></svg>`;
+    }
+
+    // =========================================================================
+    // 4. HELPERS
+    // =========================================================================
+    function addClue(id, title, cat, detail) {
+      if (!state.clues.has(id)) {
+        state.clues.set(id, { id, title, cat, detail });
+        document.getElementById('clue-count').textContent = state.clues.size;
+        if (state.clues.size === 3) SFX.adaptiveChime();
+        renderArchive();
+        updateReadyBadges();
+      }
+    }
+
+    function addText(id, sender, time, body, accent = 'cyan') {
+      if (state.texts.some(t => t.id === id)) return;
+      state.texts.unshift({ id, sender, time, body, accent });
+      state.unreadTexts++;
+      SFX.textPing();
+      renderTexts();
+    }
+
+    function renderTexts() {
+      const list = document.getElementById('texts-list');
+      const badge = document.getElementById('texts-badge');
+      if (badge) {
+        if (state.unreadTexts > 0) {
+          badge.textContent = String(state.unreadTexts);
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+      if (!list) return;
+      if (state.texts.length === 0) {
+        list.innerHTML = '<div class="text-sm italic text-[var(--muted-foreground)]">No messages yet. Det. Marco and witnesses will text you as Case 01 unfolds.</div>';
+        return;
+      }
+      list.innerHTML = state.texts.map(t => {
+        const border = t.accent === 'rose' ? 'border-rose-500/60 bg-rose-500/10'
+          : t.accent === 'violet' ? 'border-violet-500/60 bg-violet-500/10'
+          : t.accent === 'amber' ? 'border-amber-500/60 bg-amber-500/10'
+          : 'border-cyan-500/40 bg-[var(--background)]';
+        return `
+          <div class="p-3 rounded-xl border ${border} space-y-1">
+            <div class="flex items-center justify-between gap-2 text-xs font-mono">
+              <span class="font-bold text-cyan-300">${t.sender}</span>
+              <span class="text-[var(--muted-foreground)]">${t.time}</span>
+            </div>
+            <p class="text-sm leading-snug">${t.body}</p>
+          </div>`;
+      }).join('');
+    }
+
+    function triggerTitleDrop() {
+      if (state.flags.has('TITLE_DROPPED')) return;
+      state.flags.add('TITLE_DROPPED');
+      SFX.titleDrop();
+      const el = document.getElementById('title-drop-overlay');
+      if (!el) return;
+      el.classList.remove('hidden', 'title-drop-anim');
+      void el.offsetWidth;
+      el.classList.add('title-drop-anim');
+      setTimeout(() => el.classList.add('hidden'), 2650);
+    }
+
+    function updateReadyBadges() {
+      const runesReady = state.flags.has('FOUND_WIST') && state.flags.has('FOUND_REN') && !state.flags.has('RUNES_VALIDATED');
+      const solveReady = state.flags.has('VAEL_HEARD') && !state.caseFiled;
+      document.querySelectorAll('.ready-runes').forEach(el => el.classList.toggle('hidden', !runesReady));
+      document.querySelectorAll('.ready-solve').forEach(el => el.classList.toggle('hidden', !solveReady));
+    }
+
+    function addMemoryLoss(delta, deletedText) {
+      state.memoryLoss = Math.min(100, state.memoryLoss + delta);
+      if (deletedText) {
+        state.deletedMemories.push(deletedText);
+        document.getElementById('memory-toast-text').textContent = deletedText;
+        document.getElementById('memory-toast').classList.remove('hidden');
+        SFX.memoryGlitch();
+      }
+      SFX.updateMood(state.memoryLoss);
+      updateStrainUI();
+      if (state.scene === 'SANCTUARY') renderScene();
+    }
+
+    function updateStrainUI() {
+      const bar = document.getElementById('strain-bar');
+      const lbl = document.getElementById('strain-label');
+      bar.style.width = `${state.memoryLoss}%`;
+      let stage = 'CLEAR', color = 'text-cyan-400', barCls = 'bg-cyan-400';
+      if (state.memoryLoss >= 80) { stage = 'HOLLOW'; color = 'text-rose-400'; barCls = 'bg-rose-500'; }
+      else if (state.memoryLoss >= 25) { stage = 'GLITCHING'; color = 'text-amber-400'; barCls = 'bg-amber-400'; }
+      else if (state.memoryLoss >= 10) { stage = 'FADING'; color = 'text-violet-400'; barCls = 'bg-violet-400'; }
+      bar.className = `h-full transition-all duration-500 ${barCls}`;
+      lbl.className = `font-mono font-bold tabular-nums truncate ${color}`;
+      lbl.textContent = `${state.memoryLoss}% ${stage}`;
+    }
+
+    function setCaption(txt) { document.getElementById('caption-bar').textContent = txt; }
+
+    function setDialogue(speaker, mood, text, choices = [], stressSpike = false, autoScroll = true) {
+      document.getElementById('speaker-portrait').innerHTML = portraitSVG(speaker);
+      const nameEl = document.getElementById('speaker-name');
+      nameEl.textContent = speaker;
+      nameEl.className = `text-sm font-mono font-bold tracking-wider uppercase ${
+        speaker === 'UNKNOWN' ? 'text-rose-400' : speaker === 'VAEL' ? 'text-violet-400' : 'text-cyan-400'
+      }`;
+      document.getElementById('speaker-mood').textContent = mood;
+      document.getElementById('dialogue-text').innerHTML = text;
+
+      const stressBox = document.getElementById('vocal-stress-box');
+      if (stressSpike) {
+        stressBox.classList.remove('hidden');
+        SFX.heartbeatSpike();
+        startStressWaveform();
+      } else {
+        stressBox.classList.add('hidden');
+      }
+
+      const cBox = document.getElementById('choices-container');
+      cBox.innerHTML = '';
+      choices.forEach(ch => {
+        const btn = document.createElement('button');
+        const accent = ch.style === 'violet'
+          ? 'border-violet-500/60 bg-violet-500/15 hover:bg-violet-500/25 text-violet-300'
+          : ch.style === 'amber'
+          ? 'border-amber-500/60 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300'
+          : ch.style === 'crimson'
+          ? 'border-rose-500/60 bg-rose-500/15 hover:bg-rose-500/25 text-rose-300'
+          : ch.style === 'emerald'
+          ? 'border-emerald-500/60 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300'
+          : 'border-[var(--border)] bg-[var(--background)] hover:border-cyan-400/70';
+        btn.className = `w-full min-h-[48px] text-left px-3.5 py-2.5 rounded-xl border text-sm font-medium leading-snug transition ${accent}`;
+        btn.innerHTML = ch.label;
+        btn.onclick = () => { SFX.click(); ch.action(); };
+        cBox.appendChild(btn);
+      });
+
+      showSideTab('log');
+      updateObjective();
+      if (autoScroll) scrollDialogueIntoViewOnMobile();
+    }
+
+    function getCurrentHintPack() {
+      if (!state.flags.has('UNLOCK_Z14')) {
+        return {
+          stage: 'HOME',
+          question: 'Before the night begins: inspect your keepsakes, pet Sombra, and see why Det. Marco is calling at 2 AM.',
+          tiers: [
+            'Take a second to check your Sanctuary keepsakes (Photo, Lantern Ticket, Vinyl, Coffee) — then answer Det. Marco.',
+            'Tap card #5 ("Answer Det. Marco") below the scene to take the Zone 14 case.',
+            'Answer Det. Marco’s call and choose to head to Zone 14 Alley.'
+          ]
+        };
+      }
+      if (!state.flags.has('PHOTO_SOLVED')) {
+        return {
+          stage: 'PHOTO',
+          question: `If Mateo worked alone, why are two coffee mugs still warm — and what was ripped off the coffee poster? (${state.scrapsFound.size}/4 scraps)`,
+          tiers: [
+            'Check both the Alley coffee poster and Mateo’s Shop workbench for torn pieces — and tune the buzzing neon sign.',
+            'Grab 1 scrap from the Alley Poster + 3 scraps from Mateo’s Shop workbench, then tap PHOTO to rotate all 4 upright.',
+            'Rotate all 4 tiles until the Jaguar-QR photo snaps together (revealing safe code 7-4-1-9 and Mina’s contradiction).'
+          ]
+        };
+      }
+      if (!state.flags.has('CLOSET_OPEN')) {
+        return {
+          stage: 'WALL',
+          question: 'Mina genuinely believes Mateo was alone — what is hiding behind the fresh plaster wall in Mateo’s Shop?',
+          tiers: [
+            'Look closely at the walls inside Mateo’s Shop. One patch of plaster doesn’t match the old brick.',
+            'Turn on WALL TAP (✋) in your tool bar, then tap the Patched Wall inside Mateo’s Shop.',
+            'Tap WALL TAP → tap Patched Wall → enter the Hidden Room and inspect the Spy Monitor!'
+          ]
+        };
+      }
+      if (!state.flags.has('RUNES_VALIDATED')) {
+        return {
+          stage: 'RUNES',
+          question: 'Two glowing runes (ᚹ and ᚱ) were left at the crime scene. What plain-English words do they mean?',
+          tiers: [
+            'Make sure you tuned the buzzing Alley sign (432.5 Hz) AND opened Mateo’s Wall Safe to read his notebook.',
+            'The safe opens cleanly with 7-4-1-9 (0% loss) or OPEN (+10%). Then open RUNES: ᚹ sat by a memory chip, ᚱ froze clocks.',
+            'In RUNES, set ᚹ = MEMORY and ᚱ = TIME, then click LOCK IN TRANSLATION to unlock WAKE!'
+          ]
+        };
+      }
+      if (!state.flags.has('VAEL_HEARD')) {
+        return {
+          stage: 'WAKE',
+          question: 'Whose voice poured out of every speaker in Mateo’s Shop and fried Unit-7?',
+          tiers: [
+            'You unlocked WAKE (ᚹᚱ). Head back to the fried Unit-7 bot in Mateo’s Shop.',
+            'Tap Unit-7 (or open RUNES) to cast WAKE (+15% Memory Loss), then tune the hidden static frequency.',
+            'Cast WAKE on Unit-7 → tune the Sound Tuner to 618.0 Hz to hear Vael’s live voice!'
+          ]
+        };
+      }
+      if (!state.caseFiled) {
+        return {
+          stage: 'SOLVE',
+          question: 'All clues are in. Will you shatter Mina’s peace with the truth, protect her illusion, or hand everything to Marco?',
+          tiers: [
+            'You have every clue needed to close Case 01! Open SOLVE (Case Board) in your tool bar.',
+            'Connect the blue-suit cleaner + Vael’s voice (Q1) and the hidden memory-wipe machine (Q2), then pick Mina’s fate.',
+            'Open SOLVE → pick "Man in blue suit + Vael’s voice", "Hidden machine rewrote her memory", choose Mina’s fate, and STAMP!'
+          ]
+        };
+      }
+      return {
+        stage: 'DONE',
+        question: 'Case 01 closed — return home to Sombra, check your TEXTS and CLUES, and see what followed you back.',
+        tiers: [
+          'Visit Noen’s Home to see your keepsakes, Sombra’s collar, Vael’s hologram outside, and your new TEXTS!',
+          'Check your CLUES tab too — something inside your own archive just rewrote itself...',
+          'You’ve completed Case 01! Try replaying with 0% vs. 25% Memory Loss or choosing a different fate for Mina.'
+        ]
+      };
+    }
+
+    function updateObjective() {
+      const pack = getCurrentHintPack();
+      if (state.lastHintStage !== pack.stage) {
+        state.lastHintStage = pack.stage;
+        state.hintTier = 1;
+      }
+      document.getElementById('objective-text').textContent = pack.question;
+      renderHintBanner();
+      updateReadyBadges();
+    }
+
+    function renderHintBanner() {
+      const pack = getCurrentHintPack();
+      const idx = Math.min(2, state.hintTier - 1);
+      const labels = ['CLEO • LEVEL 1 NUDGE', 'CLEO • LEVEL 2 CLUE CONNECTION', 'CLEO • LEVEL 3 DIRECT ANSWER'];
+      document.getElementById('assist-tier-label').textContent = labels[idx];
+      document.getElementById('assist-text').textContent = pack.tiers[idx];
+      const moreBtn = document.getElementById('btn-more-hint');
+      if (moreBtn) {
+        if (state.hintTier >= 3) {
+          moreBtn.textContent = 'MAX HINT SHOWN';
+          moreBtn.disabled = true;
+          moreBtn.classList.add('opacity-45');
+        } else {
+          moreBtn.textContent = state.hintTier === 1 ? 'SHOW CLUE CONNECTION →' : 'SHOW DIRECT ANSWER →';
+          moreBtn.disabled = false;
+          moreBtn.classList.remove('opacity-45');
+        }
+      }
+    }
+
+    function stepUpHint() {
+      SFX.click();
+      if (state.hintTier < 3) {
+        state.hintTier++;
+        renderHintBanner();
+      }
+    }
+
+    function renderArchive() {
+      const el = document.getElementById('archive-list');
+      if (state.clues.size === 0 && !state.caseFiled) {
+        el.innerHTML = '<div class="text-sm italic text-[var(--muted-foreground)]">No clues yet. Tap cards below the scene or tap SCAN.</div>';
+        return;
+      }
+      el.innerHTML = '';
+      // Alan Wake 2 "Breaking Your Safe Space" Twist after Case 01
+      if (state.caseFiled) {
+        const glitchCard = document.createElement('div');
+        glitchCard.className = 'p-3 rounded-xl bg-violet-950/60 border border-violet-400/70 space-y-1 glitch-flicker';
+        glitchCard.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-violet-300">ᚹ [ARCHIVE OVERWRITTEN]</span>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-violet-500/30 text-violet-200 shrink-0">618.0 Hz</span>
+          </div>
+          <p class="text-sm text-violet-100 leading-snug italic">“I can still read your notes, Noen. Don’t come to the Memory Chapel alone.”</p>`;
+        el.appendChild(glitchCard);
+      }
+      for (const c of state.clues.values()) {
+        const card = document.createElement('div');
+        card.className = 'p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-cyan-400">${c.title}</span>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 shrink-0">${c.cat}</span>
+          </div>
+          <p class="text-sm text-[var(--muted-foreground)] leading-snug">${c.detail}</p>`;
+        el.appendChild(card);
+      }
+    }
+
+    function openClueDrawer() {
+      SFX.click();
+      showSideTab('archive');
+      scrollDialogueIntoViewOnMobile();
+    }
+
+    // =========================================================================
+    // 5. SCENES
+    // =========================================================================
+    function renderNav() {
+      const nav = document.getElementById('scene-nav');
+      nav.innerHTML = '';
+      SCENES.forEach(s => {
+        const unlocked = s.unlocked();
+        const active = state.scene === s.id;
+        const btn = document.createElement('button');
+        btn.disabled = !unlocked;
+        btn.className = `min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono border transition shrink-0 ${
+          active
+            ? 'border-cyan-400 bg-cyan-500/20 text-cyan-300 font-bold'
+            : unlocked
+            ? 'border-[var(--border)] bg-[var(--card)] hover:border-cyan-400/50 font-semibold'
+            : 'border-[var(--border)] bg-[var(--card)] opacity-35 cursor-not-allowed'
+        }`;
+        btn.textContent = unlocked ? s.label : `🔒 ${s.label}`;
+        btn.onclick = () => {
+          SFX.click();
+          state.scene = s.id;
+          state.thumperMode = false;
+          updateThumperButtons();
+          renderScene();
+        };
+        nav.appendChild(btn);
+      });
+    }
+
+    function updateThumperButtons() {
+      ['desk-thumper', 'mob-thumper'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (state.thumperMode) el.classList.add('border-amber-400', 'bg-amber-500/25', 'text-amber-300');
+        else el.classList.remove('border-amber-400', 'bg-amber-500/25', 'text-amber-300');
+      });
+    }
+
+    function renderScene() {
+      renderNav();
+      syncScrapCounters();
+      const art = document.getElementById('scene-art');
+      const pins = document.getElementById('pins-layer');
+      const cards = document.getElementById('action-cards');
+      const badge = document.getElementById('scene-badge');
+      const modeBadge = document.getElementById('mode-badge');
+      pins.innerHTML = ''; cards.innerHTML = '';
+
+      if (state.thumperMode) {
+        modeBadge.textContent = '✋ WALL TAP ON';
+        modeBadge.classList.remove('hidden');
+      } else if (state.sonarActive) {
+        modeBadge.textContent = '📡 SCANNER ON';
+        modeBadge.classList.remove('hidden');
+      } else {
+        modeBadge.classList.add('hidden');
+      }
+
+      const cycleBtn = document.getElementById('btn-cycle');
+      if (cycleBtn) cycleBtn.classList.toggle('hidden', state.scene !== 'SANCTUARY');
+
+      const items = [];
+      const addInteract = (item) => items.push(item);
+
+      // SCENE 0: NOEN'S HOME
+      if (state.scene === 'SANCTUARY') {
+        const palettes = {
+          NIGHT:  { label: '🌙 NIGHT',  sky: ['#09071a', '#170f2e', '#0a1628'], bldA: '#0f172a', bldB: '#111827', rim: '#38bdf8' },
+          SUNSET: { label: '🌇 SUNSET', sky: ['#2e1038', '#9a3412', '#1e1b4b'], bldA: '#1c1024', bldB: '#27142b', rim: '#fb923c' },
+          DAY:    { label: '☁️ DAY',    sky: ['#1e3a5f', '#475569', '#1e293b'], bldA: '#1e293b', bldB: '#334155', rim: '#94a3b8' }
+        };
+        const pal = palettes[state.sanctuaryCycle] || palettes.NIGHT;
+        if (cycleBtn) cycleBtn.textContent = pal.label;
+        badge.textContent = `NOEN’S APARTMENT • ${state.sanctuaryCycle}`;
+        const glitchedPhoto = state.memoryLoss >= 15;
+        const catCollar = glitchedPhoto ? '#fb7185' : '#22d3ee';
+        const vaelOutside = state.flags.has('VAEL_HEARD');
+        art.innerHTML = `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${pal.sky[0]}"/><stop offset="60%" stop-color="${pal.sky[1]}"/><stop offset="100%" stop-color="${pal.sky[2]}"/></linearGradient></defs>
+            <rect width="800" height="450" fill="url(#sky)"/>
+            <rect x="40" y="95" width="65" height="225" fill="${pal.bldA}"/><rect x="130" y="60" width="85" height="260" fill="${pal.bldB}"/>
+            <rect x="240" y="115" width="70" height="205" fill="${pal.bldA}"/><rect x="490" y="75" width="90" height="245" fill="${pal.bldB}"/>
+            <rect x="610" y="50" width="75" height="270" fill="${pal.bldA}"/><rect x="705" y="105" width="60" height="215" fill="${pal.bldB}"/>
+            <rect x="148" y="80" width="48" height="7" fill="#ec4899" opacity="0.85"/>
+            <rect x="505" y="100" width="55" height="7" fill="#22d3ee" opacity="0.85"/>
+            <rect x="625" y="84" width="40" height="5" fill="#a855f7" opacity="0.85"/>
+            ${vaelOutside ? `
+              <g opacity="0.55" class="glitch-flicker">
+                <path d="M335 320 L345 140 Q365 72 405 72 Q445 72 465 140 L475 320 Z" fill="#a855f7" opacity="0.5"/>
+                <ellipse cx="405" cy="145" rx="34" ry="42" fill="#e9d5ff" opacity="0.65"/>
+                <path d="M408 175 L465 198 M405 182 L478 214 M412 188 L455 228" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5 3"/>
+                <text x="458" y="176" fill="#22d3ee" font-size="11" font-family="monospace">618.0 Hz • ᚹ</text>
+              </g>
+            ` : ''}
+            <line x1="265" y1="0" x2="265" y2="320" stroke="#1e293b" stroke-width="6"/>
+            <line x1="535" y1="0" x2="535" y2="320" stroke="#1e293b" stroke-width="6"/>
+            <rect x="65" y="165" width="165" height="100" rx="6" fill="#082f49" fill-opacity="0.5" stroke="#22d3ee" stroke-dasharray="4 3"/>
+            <line x1="90" y1="195" x2="148" y2="235" stroke="#f43f5e" stroke-width="2"/>
+            <line x1="148" y1="235" x2="205" y2="192" stroke="#22d3ee" stroke-width="2"/>
+            <polygon points="0,320 800,320 800,450 0,450" fill="#0b1120"/>
+            <line x1="0" y1="320" x2="800" y2="320" stroke="${pal.rim}" stroke-width="2" opacity="0.55"/>
+            <path d="M374 274 Q371 262 377 254 M383 274 Q386 262 380 252" fill="none" stroke="#bae6fd" stroke-width="1.5" opacity="0.6"/>
+            <rect x="365" y="280" width="28" height="34" rx="4" fill="#2563eb" stroke="#93c5fd"/>
+            <path d="M393 286 C402 286 402 306 393 306" fill="none" stroke="#93c5fd" stroke-width="2.5"/>
+            <rect x="240" y="260" width="60" height="54" rx="4" fill="${glitchedPhoto ? '#1e0921' : '#1e293b'}" stroke="${glitchedPhoto ? '#f43f5e' : '#94a3b8'}" stroke-width="2.5"/>
+            ${glitchedPhoto
+              ? `<text x="270" y="286" text-anchor="middle" fill="#fb7185" font-size="16" font-family="monospace">ᚹ</text><text x="270" y="304" text-anchor="middle" fill="#c084fc" font-size="11" font-family="monospace">GONE</text>`
+              : `<circle cx="260" cy="281" r="7" fill="#8d5524"/><circle cx="280" cy="281" r="7" fill="#e9d5ff"/><text x="270" y="305" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">VAEL</text>`
+            }
+            <!-- Memory Shelf: Paper Lantern Ticket + Scratched Vinyl + Elyria Radio -->
+            <rect x="430" y="276" width="44" height="36" rx="4" fill="${state.flags.has('USED_OPEN_RUNE') ? '#1e0921' : '#7c2d12'}" stroke="${state.flags.has('USED_OPEN_RUNE') ? '#f43f5e' : '#fbbf24'}" stroke-width="2"/>
+            <text x="452" y="299" text-anchor="middle" fill="${state.flags.has('USED_OPEN_RUNE') ? '#fb7185' : '#fef08a'}" font-size="12" font-family="monospace">${state.flags.has('USED_OPEN_RUNE') ? 'ᚱᚷ' : '🏮'}</text>
+            <circle cx="515" cy="296" r="20" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="515" cy="296" r="6" fill="#ec4899"/>
+            <rect x="82" y="278" width="76" height="36" rx="5" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
+            <line x1="94" y1="296" x2="146" y2="296" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="575" y="245" width="125" height="80" rx="6" fill="#111827" stroke="#334155"/>
+            <circle cx="593" cy="264" r="3.5" fill="#22d3ee"/><circle cx="607" cy="264" r="3.5" fill="#a855f7"/>
+            <ellipse cx="638" cy="230" rx="30" ry="16" fill="#020617" stroke="#334155"/>
+            <circle cx="615" cy="217" r="12" fill="#020617" stroke="#334155"/>
+            <polygon points="605,210 608,198 615,208" fill="#020617"/><polygon points="617,208 623,198 626,210" fill="#020617"/>
+            <circle cx="611" cy="216" r="2" fill="${catCollar}"/><circle cx="620" cy="216" r="2" fill="${catCollar}"/>
+            <rect x="605" y="227" width="20" height="4" rx="2" fill="${catCollar}"/>
+          </svg>`;
+
+        addInteract({
+          x: 79, y: 49, icon: '🐈', title: 'Pet Sombra', sub: glitchedPhoto ? 'Collar glowing red...' : 'Your black cat on the server',
+          color: glitchedPhoto ? 'crimson' : 'cyan',
+          onClick: () => {
+            SFX.purr();
+            setCaption('[HOME] Sombra purrs softly beside the window');
+            if (state.memoryLoss >= 15) {
+              setDialogue('SOMBRA', 'UNEASY', 'Sombra’s ears flatten and her collar blinks red. She stares at Vael’s photo — she can tell part of your memory is missing.', [
+                { label: 'Go back to Zone 14 Alley', action: () => { state.scene = 'ALLEY'; renderScene(); } }
+              ]);
+            } else {
+              setDialogue('SOMBRA', 'PURR', 'Sombra leans into your hand and purrs against the rain on the glass. As long as your mind stays clear, she’s calm.', [
+                { label: 'Answer Det. Marco’s Call', style: 'emerald', action: triggerMarcoCall }
+              ]);
+            }
+          }
+        });
+
+        addInteract({
+          x: 48, y: 66, icon: '☕', title: 'Sip Zone 14 Coffee', sub: 'Blue spiral mug • La Tostadora roast',
+          color: 'cyan',
+          onClick: () => {
+            SFX.sipCoffee();
+            setCaption('[HOME] Warm bitter espresso • La Tostadora roast');
+            if (state.caseFiled) {
+              setDialogue('NOEN', 'QUIET', 'Cold now. Same dark roast Mateo brewed in his backroom. Tomorrow I head for the Memory Chapel.', []);
+            } else {
+              setDialogue('NOEN', 'CALM', 'Dark Colombian roast from <b>La Tostadora</b> down in Zone 14 — the only real coffee left in Elyria that doesn’t taste like burnt plastic.', [
+                { label: 'Answer Det. Marco’s Call', style: 'emerald', action: triggerMarcoCall }
+              ]);
+            }
+          }
+        });
+
+        addInteract({
+          x: 34, y: 63, icon: glitchedPhoto ? '⚠️' : '🔍', title: glitchedPhoto ? 'Erased Photo of Vael' : 'Photo of Vael',
+          sub: glitchedPhoto ? 'Overwritten by rune ᚹ' : 'Memory Keepsake #1 • Sector 4 rain', color: glitchedPhoto ? 'crimson' : 'amber',
+          onClick: () => {
+            addClue('CLUE_VAEL_PHOTO', 'Photo of Vael', 'Personal', 'Printed photo of Noen and Vael in the rain. Paper resists corporate edits — not Memory Loss.');
+            if (glitchedPhoto) {
+              setDialogue('NOEN', 'FADING', 'Where Vael’s face used to be, I only see the glowing rune <b>ᚹ</b>. Using <b>WAKE</b> took the sound of her laugh right off my desk.', []);
+            } else {
+              setDialogue('NOEN', 'QUIET', 'Two years since Vael vanished. Digital files get rewritten — so I keep her in paper and ink.', [
+                { label: 'Answer Det. Marco’s Call', style: 'emerald', action: triggerMarcoCall }
+              ]);
+            }
+          }
+        });
+
+        const lanternBurned = state.flags.has('USED_OPEN_RUNE');
+        addInteract({
+          x: 56, y: 65, icon: lanternBurned ? '🔥' : '🏮', title: lanternBurned ? 'Burned Lantern Ticket' : '10th-Birthday Ticket',
+          sub: lanternBurned ? 'Erased by OPEN rune (ᚱᚷ)' : 'Memory Keepsake #2 • Childhood',
+          color: lanternBurned ? 'crimson' : 'amber',
+          onClick: () => {
+            if (lanternBurned) {
+              SFX.memoryGlitch();
+              setDialogue('NOEN', 'FADING', 'I hold the paper ticket in my hand, but I can’t remember whose birthday it was — only the rune <b>ᚱᚷ</b> humming in my ears.', []);
+            } else {
+              setDialogue('NOEN', 'WARM', 'Folded paper lantern ticket from my 10th birthday — roof glowing amber over the old canal before the towers went up. Worth keeping intact.', [
+                { label: 'Answer Det. Marco’s Call', style: 'emerald', action: triggerMarcoCall }
+              ]);
+            }
+          }
+        });
+
+        addInteract({
+          x: 65, y: 66, icon: '🎵', title: 'Play Scratched Vinyl', sub: 'Memory Keepsake #3 • Noen & Vael’s song',
+          color: 'violet',
+          onClick: () => {
+            SFX.playVinylRiff();
+            setCaption('[VINYL] Spinning Track 02 — Rain Over Sector 4...');
+            setDialogue('NOEN', 'NOSTALGIC', 'Vael used to play this scratched side-B track every rainy Friday after shift. Five seconds of warm analog noise before the needle skips.', []);
+          }
+        });
+
+        addInteract({
+          x: 15, y: 65, icon: '📻', title: 'Elyria Rain Radio', sub: state.caseFiled ? 'Breaking news: Your Case 01 fallout' : 'City bulletin • 2045',
+          color: 'cyan',
+          onClick: () => {
+            setCaption('[RADIO] 88.4 FM • Elyria Rain Radio');
+            if (!state.caseFiled) {
+              setDialogue('CLEO', 'RADIO FEED', '<i>“…Power flickers reported across Zone 14 tonight. City officials remind residents that unlicensed memory shields remain strictly illegal…”</i>', []);
+            } else if (state.caseChoice === 'PRECINCT') {
+              setDialogue('CLEO', 'BREAKING NEWS', '<i>“…Precinct tactical units swept Zone 14’s La Tostadora alley before dawn following an anonymous detective report. Residents report missing locals…”</i>', []);
+            } else if (state.caseChoice === 'TRUTH') {
+              setDialogue('CLEO', 'BREAKING NEWS', '<i>“…Anonymous flyers warning of hidden corporate memory-wipe rigs are spreading across Zone 14 walls tonight. Police have declined to comment…”</i>', []);
+            } else {
+              setDialogue('CLEO', 'RADIO FEED', '<i>“…Police closed a Zone 14 backroom death as an accidental implant failure. Locals say the alley is eerily quiet tonight…”</i>', []);
+            }
+          }
+        });
+
+        addInteract({
+          x: 19, y: 44, icon: '📡', title: state.flags.has('UNLOCK_Z14') ? 'Go to Zone 14 Alley' : 'Answer Det. Marco',
+          sub: state.flags.has('UNLOCK_Z14') ? 'Head to the crime scene' : 'Incoming police call',
+          color: 'emerald', pulse: !state.flags.has('UNLOCK_Z14'),
+          onClick: () => {
+            if (!state.flags.has('UNLOCK_Z14')) triggerMarcoCall();
+            else { state.scene = 'ALLEY'; renderScene(); }
+          }
+        });
+      }
+
+      // SCENE 1: ALLEY
+      else if (state.scene === 'ALLEY') {
+        badge.textContent = 'ZONE 14 • LA TOSTADORA ALLEY';
+        const thermalOn = state.sonarActive;
+        art.innerHTML = `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <rect width="800" height="450" fill="#070b14"/>
+            <rect x="0" y="0" width="240" height="350" fill="#17131d"/><rect x="540" y="0" width="260" height="350" fill="#111827"/>
+            <polygon points="0,350 800,350 800,450 0,450" fill="#0a1220"/>
+            <rect x="560" y="65" width="195" height="76" rx="8" fill="#1e0a24" stroke="#ec4899" stroke-width="2.5"/>
+            <text x="657" y="99" text-anchor="middle" fill="#f472b6" font-size="18" font-family="monospace" font-weight="bold">LA TOSTADORA</text>
+            <text x="657" y="126" text-anchor="middle" fill="${thermalOn ? '#fb7185' : '#64748b'}" font-size="17" font-family="monospace" class="${thermalOn ? 'glitch-flicker' : ''}">ᚹ • 432.5 Hz</text>
+            <!-- Coffee Poster -->
+            <rect x="42" y="78" width="150" height="210" rx="4" fill="#dc2626" stroke="#22c55e" stroke-width="6"/>
+            <rect x="54" y="90" width="126" height="145" fill="#111827"/>
+            <circle cx="84" cy="118" r="14" fill="#ef4444" stroke="#fbbf24" stroke-width="2"/>
+            <rect x="106" y="136" width="54" height="40" rx="4" fill="#ea580c"/>
+            <rect x="122" y="144" width="22" height="22" fill="#f8fafc"/>
+            <rect x="125" y="147" width="6" height="6" fill="#0f172a"/><rect x="135" y="147" width="6" height="6" fill="#0f172a"/>
+            <rect x="125" y="157" width="6" height="6" fill="#0f172a"/><rect x="133" y="155" width="8" height="8" fill="#0f172a"/>
+            <rect x="68" y="164" width="22" height="26" rx="3" fill="#2563eb"/>
+            <text x="117" y="264" text-anchor="middle" fill="#fef08a" font-size="14" font-family="monospace" font-weight="bold">CAFE COLOMBIA</text>
+            <rect x="330" y="165" width="130" height="185" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="395" y="255" text-anchor="middle" fill="#38bdf8" font-size="13" font-family="monospace" font-weight="bold">MATEO’S SHOP</text>
+            ${thermalOn ? `
+              <ellipse cx="320" cy="400" rx="16" ry="7" fill="#f59e0b" opacity="0.9"/><ellipse cx="365" cy="380" rx="16" ry="7" fill="#f59e0b" opacity="0.85"/>
+              <ellipse cx="450" cy="395" rx="14" ry="6" fill="#fb923c" opacity="0.85"/><ellipse cx="525" cy="385" rx="14" ry="6" fill="#fb923c" opacity="0.8"/>
+            ` : ''}
+          </svg>`;
+
+        addInteract({
+          x: 15, y: 42, icon: '🎨', title: state.scrapsFound.has(0) ? 'Coffee Poster (Checked)' : 'Coffee Poster (+Scrap #1)',
+          sub: 'Jaguar mural with hidden code', color: 'emerald', pulse: !state.scrapsFound.has(0),
+          onClick: () => {
+            addClue('CLUE_POSTER', 'Jaguar Coffee Poster', 'Puzzle', 'Hand-painted Zone 14 poster hiding a QR code inside the Jaguar. Found Torn Photo Scrap #1 behind it.');
+            if (!state.scrapsFound.has(0)) {
+              state.scrapsFound.add(0); syncScrapCounters(); SFX.zeldaChime();
+            }
+            setDialogue('NOEN', 'FOCUSED', 'Bright crimson paint — a Jaguar with a hidden code in its chest. Corporate drones ignore folk art. Behind the torn corner: <b>Photo Scrap #1 of 4</b>.', [
+              { label: 'Open Photo Puzzle', style: 'emerald', action: openPuzzleModal }
+            ]);
+            renderScene();
+          }
+        });
+
+        addInteract({
+          x: 82, y: 24, icon: '📡', title: state.flags.has('FOUND_WIST') ? 'Neon Rune ᚹ (Saved)' : 'Tune Buzzing Neon Sign',
+          sub: 'Hidden voice in the static', color: 'crimson', pulse: !state.flags.has('FOUND_WIST'),
+          onClick: () => openFrequencyTuner({
+            title: 'Buzzing Neon Sign',
+            targetHz: 432.5,
+            resultTitle: 'VOICE LOCKED (432.5 Hz) — RUNE: ᚹ',
+            resultText: 'A faint whisper cuts through the rain: "Hold onto what you remember..." Beneath the neon glows the rune ᚹ next to a memory chip.',
+            onLock: () => {
+              state.flags.add('FOUND_WIST');
+              addClue('CLUE_RUNE_MEM', 'Alley Rune ᚹ (432.5 Hz)', 'Rune', 'Whispered "Hold onto what you remember..." beside a glowing ᚹ symbol and a memory chip.');
+              document.getElementById('hint-wist').textContent = 'Clue: Found beside a memory chip with a whisper about remembering.';
+              renderScene();
+            }
+          })
+        });
+
+        addInteract({
+          x: 49, y: 57, icon: '🚪', title: 'Enter Mateo’s Shop', sub: 'Crime scene, safe & Unit-7', color: 'cyan',
+          onClick: () => { state.scene = 'CLINIC'; renderScene(); }
+        });
+
+        addInteract({
+          x: 78, y: 72, icon: '🕵️', title: 'Talk to Det. Marco', sub: 'Case details & witness lead', color: 'cyan',
+          onClick: () => {
+            setDialogue('DET. MARCO', 'SERIOUS', 'Victim is Mateo Cruz. Locked from the inside, and Mina down the alley swears he was alone. Promise me you’ll skip the runes today, Noen — they’re eating your memory.', [
+              { label: 'Go talk to Mina', style: 'amber', action: () => { state.scene = 'ALCOVE'; renderScene(); } },
+              { label: 'Go inside Mateo’s Shop', action: () => { state.scene = 'CLINIC'; renderScene(); } }
+            ]);
+          }
+        });
+
+        if (thermalOn) {
+          addInteract({
+            x: 46, y: 86, icon: '🔥', title: 'Warm Footprints', sub: 'Two trails under 20 min old', color: 'amber',
+            onClick: () => {
+              addClue('CLUE_TRACKS', 'Warm Footprints', 'Scan', 'Heavy boots walked into Mateo’s shop; a second smaller pair ran straight to Mina’s corner.');
+              setDialogue('NOEN', 'FOCUSED', 'Two warm trails under twenty minutes old. Heavy boots went into Mateo’s shop — and someone smaller ran to Mina’s alcove.', []);
+            }
+          });
+        }
+      }
+
+      // SCENE 2: MATEO'S SHOP
+      else if (state.scene === 'CLINIC') {
+        badge.textContent = 'ZONE 14 • MATEO’S SHOP';
+        const thermalOn = state.sonarActive;
+        const closetOpen = state.flags.has('CLOSET_OPEN');
+        art.innerHTML = `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <rect width="800" height="450" fill="#0d111a"/>
+            <rect x="45" y="65" width="165" height="255" rx="4" fill="${closetOpen ? '#020617' : '#1e2433'}" stroke="${state.thumperMode ? '#f59e0b' : '#334155'}" stroke-width="${state.thumperMode ? 4 : 2}" stroke-dasharray="${closetOpen ? 'none' : '6 4'}"/>
+            <text x="127" y="185" text-anchor="middle" fill="${closetOpen ? '#f43f5e' : '#94a3b8'}" font-size="13" font-family="monospace" font-weight="bold">${closetOpen ? 'HIDDEN ROOM' : 'PATCHED WALL'}</text>
+            <rect x="275" y="85" width="115" height="95" rx="6" fill="#111827" stroke="${thermalOn ? '#f59e0b' : '#475569'}" stroke-width="2.5"/>
+            <rect x="345" y="112" width="28" height="38" rx="2" fill="#020617" stroke="${thermalOn ? '#fbbf24' : '#334155'}"/>
+            <text x="312" y="136" text-anchor="middle" fill="${state.flags.has('SAFE_OPEN') ? '#4ade80' : '#94a3b8'}" font-size="12" font-family="monospace">${state.flags.has('SAFE_OPEN') ? 'OPEN' : 'SAFE'}</text>
+            <rect x="245" y="255" width="265" height="105" fill="#18181b" stroke="#3f3f46"/>
+            <rect x="318" y="216" width="28" height="34" rx="4" fill="#2563eb" stroke="${thermalOn ? '#f97316' : '#93c5fd'}" stroke-width="2"/>
+            ${thermalOn ? `<text x="332" y="205" text-anchor="middle" fill="#fb923c" font-size="12" font-family="monospace" font-weight="bold">STILL HOT!</text>` : ''}
+            <rect x="575" y="145" width="155" height="205" rx="14" fill="#111827" stroke="${state.flags.has('VAEL_HEARD') ? '#c084fc' : '#38bdf8'}" stroke-width="2.5"/>
+            <circle cx="652" cy="202" r="26" fill="#020617" stroke="${state.flags.has('VAEL_HEARD') ? '#f43f5e' : '#38bdf8'}" stroke-width="2"/>
+            <line x1="634" y1="202" x2="670" y2="202" stroke="${state.flags.has('VAEL_HEARD') ? '#fb7185' : '#22d3ee'}" stroke-width="4"/>
+            <text x="652" y="280" text-anchor="middle" fill="#94a3b8" font-size="14" font-family="monospace">UNIT-7</text>
+            <text x="652" y="302" text-anchor="middle" fill="#c084fc" font-size="12" font-family="monospace">${state.flags.has('VAEL_HEARD') ? '618.0 Hz ECHO' : 'FRIED BOT'}</text>
+          </svg>`;
+
+        addInteract({
+          x: 16, y: 42, icon: closetOpen ? '🚪' : (state.thumperMode ? '✋' : '🧱'),
+          title: closetOpen ? 'Enter Hidden Room' : (state.thumperMode ? 'TAP Patched Wall!' : 'Patched Wall'),
+          sub: closetOpen ? 'Secret surveillance room' : (state.thumperMode ? 'Tap to test if hollow' : 'Fresh paint on old brick'),
+          color: closetOpen ? 'crimson' : (state.thumperMode ? 'amber' : 'cyan'),
+          pulse: state.thumperMode && !closetOpen,
+          onClick: () => {
+            if (closetOpen) { state.scene = 'CLOSET'; renderScene(); return; }
+            if (state.thumperMode) {
+              SFX.thumperHollow();
+              state.flags.add('CLOSET_OPEN'); state.thumperMode = false; updateThumperButtons();
+              setCaption('[WALL TAP] Hollow echo! Hidden panel slides open.');
+              addClue('CLUE_CLOSET', 'Hidden Spy Room', 'Secret', 'Wall Tap revealed a hidden monitoring room behind Mateo’s fresh drywall.');
+              setDialogue('NOEN', 'TENSE', 'Hollow — completely hollow behind fresh paint. I hit the hidden latch and the wall slides open into a dark spy room.', [
+                { label: 'Step inside the Hidden Room', style: 'amber', action: () => { state.scene = 'CLOSET'; renderScene(); } }
+              ]);
+              renderScene();
+            } else {
+              SFX.thumperSolid();
+              setDialogue('NOEN', 'CURIOUS', 'Fresh plaster over old brick. Turn on <b>WALL TAP</b> to see if there’s a hidden room behind it.', [
+                { label: 'Turn On Wall Tap Now', style: 'amber', action: toggleThumper }
+              ]);
+            }
+          }
+        });
+
+        addInteract({
+          x: 41, y: 29, icon: '🔐', title: state.flags.has('SAFE_OPEN') ? 'Wall Safe (Open)' : 'Wall Safe',
+          sub: state.flags.has('SAFE_OPEN') ? 'Notebook w/ rune ᚱ' : 'Locked safe on wall',
+          color: thermalOn ? 'amber' : 'cyan',
+          onClick: () => {
+            if (state.flags.has('SAFE_OPEN')) {
+              setDialogue('NOEN', 'FOCUSED', 'Mateo’s notebook lists Mina’s name — and notes the rune <b>ᚱ</b> made every clock in the room freeze right before he died.', [
+                { label: 'Open RUNES to Translate', style: 'violet', action: () => openModal('modal-grimoire') }
+              ]);
+              return;
+            }
+            if (thermalOn) {
+              addClue('CLUE_KEYPAD', 'Warm Safe Keys', 'Scan', 'Warm fingerprints glow on keys 1, 4, 7, and 9.');
+              document.getElementById('safe-thermal-note').innerHTML = '🔥 <b>SCANNER:</b> Warm prints on <b>1, 4, 7, 9</b>. Finish the Photo Puzzle for the exact order — or use the OPEN rune.';
+            }
+            openModal('modal-safe');
+          }
+        });
+
+        addInteract({
+          x: 42, y: 54, icon: '☕', title: 'Hot Coffee Mug', sub: thermalOn ? 'Still hot! Two mugs poured' : 'Blue spiral mug on desk',
+          color: thermalOn ? 'amber' : 'cyan',
+          onClick: () => {
+            addClue('CLUE_MUG', 'Hot Blue Coffee Mug', 'Scan', 'Two fresh cups of La Tostadora coffee — one still hot. Mateo was NOT alone.');
+            setDialogue('NOEN', 'FOCUSED', 'Two blue coffee mugs, still hot. Whoever says Mateo was alone tonight is wrong.', []);
+          }
+        });
+
+        const missingClinicScraps = [1, 2, 3].filter(i => !state.scrapsFound.has(i));
+        if (missingClinicScraps.length > 0) {
+          addInteract({
+            x: 52, y: 74, icon: '🧩', title: `Grab Photo Scraps (+${missingClinicScraps.length})`,
+            sub: 'Torn pieces on workbench', color: 'emerald', pulse: true,
+            onClick: () => {
+              missingClinicScraps.forEach(i => state.scrapsFound.add(i));
+              syncScrapCounters(); SFX.zeldaChime();
+              setDialogue('NOEN', 'FOCUSED', `Grabbed the torn photo scraps. You now have <b>${state.scrapsFound.size}/4 pieces</b> — tap <b>PHOTO</b> to put it back together!`, [
+                { label: 'Open Photo Puzzle', style: 'emerald', action: openPuzzleModal }
+              ]);
+              renderScene();
+            }
+          });
+        }
+
+        addInteract({
+          x: 81, y: 56, icon: '🤖', title: state.flags.has('VAEL_HEARD') ? 'Unit-7 (Vael Found)' : 'Fried Unit-7 Bot',
+          sub: state.flags.has('RUNES_VALIDATED') ? 'Ready to cast WAKE!' : 'Dead bot — needs runes',
+          color: 'violet', pulse: state.flags.has('RUNES_VALIDATED') && !state.flags.has('VAEL_HEARD'),
+          onClick: () => {
+            if (state.flags.has('VAEL_HEARD')) {
+              setDialogue('UNIT-7', 'DEAD', 'Cold metal again. Vael’s voice at 618.0 Hz pointed straight to the Memory Chapel.', [
+                { label: 'Tap SOLVE to File Your Report', style: 'amber', action: () => openModal('modal-board') }
+              ]);
+            } else if (state.flags.has('RUNES_VALIDATED')) {
+              setDialogue('NOEN', 'TENSE', 'You unlocked <b>ᚹᚱ (WAKE)</b>. Speak it to bring Unit-7 back for 60 seconds — at the permanent cost of <b>+15% Memory Loss</b>.', [
+                { label: 'Speak WAKE on Unit-7 (+15% Memory Loss)', style: 'violet', action: castWake },
+                { label: 'Wait a second', action: () => {} }
+              ]);
+            } else {
+              setDialogue('NOEN', 'FOCUSED', 'Unit-7 is fried solid. Translate both runes (<b>ᚹ</b> and <b>ᚱ</b>) in <b>RUNES</b> to wake its last memory.', [
+                { label: 'Open RUNES', style: 'violet', action: () => openModal('modal-grimoire') }
+              ]);
+            }
+          }
+        });
+      }
+
+      // SCENE 3: MINA
+      else if (state.scene === 'ALCOVE') {
+        badge.textContent = 'ZONE 14 • MINA’S ALCOVE';
+        art.innerHTML = `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <rect width="800" height="450" fill="#0b0d15"/>
+            <circle cx="400" cy="225" r="160" fill="#7c2d12" opacity="0.24"/>
+            <path d="M325 450 L345 270 L455 270 L475 450 Z" fill="#991b1b" stroke="#f59e0b" stroke-width="2"/>
+            <circle cx="400" cy="210" r="46" fill="#c68642"/>
+            <path d="M348 225 Q348 145 400 145 Q452 145 452 225 L435 195 L365 195 Z" fill="#1c1917"/>
+            <circle cx="383" cy="210" r="4" fill="#0f172a"/><circle cx="417" cy="210" r="4" fill="#0f172a"/>
+            <path d="M105 150 L175 170 L145 202 L165 228 L120 206 Z" fill="#0d9488" opacity="0.75"/>
+            <text x="140" y="260" text-anchor="middle" fill="#5eead4" font-size="12" font-family="monospace">ZONE 14</text>
+          </svg>`;
+
+        addInteract({
+          x: 50, y: 52, icon: '💬', title: 'Talk to Mina', sub: 'Watch her Heartbeat Monitor',
+          color: 'amber', pulse: !state.flags.has('MINA_CRACKED'),
+          onClick: startMinaTalk
+        });
+      }
+
+      // SCENE 4: HIDDEN ROOM
+      else if (state.scene === 'CLOSET') {
+        badge.textContent = 'HIDDEN SURVEILLANCE ROOM';
+        art.innerHTML = `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <rect width="800" height="450" fill="#05060b"/>
+            <path d="M40 0 Q120 150 260 190 M760 0 Q640 130 540 190" fill="none" stroke="#dc2626" stroke-width="4" opacity="0.85"/>
+            <rect x="195" y="70" width="410" height="235" rx="8" fill="#0f172a" stroke="#f43f5e" stroke-width="2.5"/>
+            <rect x="215" y="90" width="370" height="195" rx="4" fill="#020617"/>
+            <text x="400" y="135" text-anchor="middle" fill="#fb7185" font-size="18" font-family="monospace" font-weight="bold">MEMORY EDIT ACTIVE</text>
+            <text x="400" y="170" text-anchor="middle" fill="#38bdf8" font-size="15" font-family="monospace">TARGET: MINA (18m AGO)</text>
+            <text x="400" y="206" text-anchor="middle" fill="#fbbf24" font-size="13" font-family="monospace">ERASED: MAN IN BLUE SUIT</text>
+            <text x="400" y="242" text-anchor="middle" fill="#c084fc" font-size="13" font-family="monospace">SIGNAL SENT TO: MEMORY CHAPEL</text>
+          </svg>`;
+
+        addInteract({
+          x: 50, y: 45, icon: '🖥️', title: 'Read Spy Monitor', sub: 'Proof Mina’s memory was edited',
+          color: 'crimson', pulse: !state.flags.has('READ_CLOSET_LOG'),
+          onClick: () => {
+            const firstRead = !state.flags.has('READ_CLOSET_LOG');
+            state.flags.add('READ_CLOSET_LOG');
+            addClue('CLUE_CLOSET', 'Memory Edit Screen', 'Secret', 'Someone behind Mateo’s wall erased the man in the blue suit from Mina’s memory 18 minutes ago and sent the signal to the Memory Chapel.');
+            if (firstRead) {
+              SFX.opticalHack();
+              const ov = document.getElementById('hack-overlay');
+              if (ov) {
+                ov.classList.remove('hack-flash');
+                void ov.offsetWidth;
+                ov.classList.add('hack-flash');
+              }
+              setCaption('[⚠ WARNING] UNKNOWN CALLER HIJACKED NOEN’S OPTICS!');
+              setDialogue('UNKNOWN', 'OPTIC OVERRIDE', '<i>“Stop digging, detective. What we erased in Zone 14 stays erased — and Mina sleeps better not knowing. Walk away.”</i>', [
+                {
+                  label: '"Who the hell is this?!"',
+                  style: 'crimson',
+                  action: () => {
+                    SFX.click();
+                    setCaption('[CLEO] Firewall slammed shut • Signal lost');
+                    setDialogue('CLEO', 'ALERT', 'I slammed your firewall shut — whoever that was tapped straight into the <b>Memory Chapel</b> relay. They know you found the wall.', [
+                      { label: 'Go confront Mina with the proof', style: 'amber', action: () => { state.scene = 'ALCOVE'; renderScene(); startMinaTalk(); } },
+                      { label: 'Back to Mateo’s Shop', action: () => { state.scene = 'CLINIC'; renderScene(); } }
+                    ]);
+                  }
+                }
+              ]);
+            } else {
+              setDialogue('NOEN', 'TENSE', 'Eighteen minutes ago, this machine silently erased the man in the blue suit from Mina’s head. The signal leads straight to the <b>Memory Chapel</b>.', [
+                { label: 'Go confront Mina with the proof', style: 'amber', action: () => { state.scene = 'ALCOVE'; renderScene(); startMinaTalk(); } },
+                { label: 'Back to Mateo’s Shop', action: () => { state.scene = 'CLINIC'; renderScene(); } }
+              ]);
+            }
+          }
+        });
+      }
+
+      const colorMap = {
+        cyan: { pin: 'bg-cyan-500 text-slate-950 border-white', card: 'border-cyan-500/50 bg-cyan-500/10 hover:bg-cyan-500/20' },
+        amber: { pin: 'bg-amber-400 text-slate-950 border-white', card: 'border-amber-500/50 bg-amber-500/10 hover:bg-amber-500/20' },
+        crimson: { pin: 'bg-rose-500 text-white border-white', card: 'border-rose-500/60 bg-rose-500/15 hover:bg-rose-500/25' },
+        emerald: { pin: 'bg-emerald-400 text-slate-950 border-white', card: 'border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/20' },
+        violet: { pin: 'bg-violet-500 text-white border-white', card: 'border-violet-500/60 bg-violet-500/15 hover:bg-violet-500/25' }
+      };
+
+      items.forEach((item, idx) => {
+        const num = idx + 1;
+        const theme = colorMap[item.color || 'cyan'];
+
+        const pin = document.createElement('button');
+        pin.className = `pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full border-2 font-mono text-xs font-extrabold flex items-center justify-center shadow-lg transition hover:scale-110 ${theme.pin} ${item.pulse ? 'pin-pulse' : ''}`;
+        pin.style.left = `${Math.min(90, Math.max(10, item.x))}%`;
+        pin.style.top = `${Math.min(86, Math.max(18, item.y))}%`;
+        pin.textContent = String(num);
+        pin.onclick = () => { SFX.click(); item.onClick(); };
+        pins.appendChild(pin);
+
+        const card = document.createElement('button');
+        card.className = `min-h-[56px] text-left px-3 py-2.5 rounded-xl border flex items-center gap-3 transition ${theme.card}`;
+        card.innerHTML = `
+          <span class="w-7 h-7 rounded-full font-mono text-xs font-extrabold flex items-center justify-center shrink-0 border ${theme.pin}">${num}</span>
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-bold leading-tight truncate">${item.icon} ${item.title}</div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${item.sub}</div>
+          </div>`;
+        card.onclick = () => { SFX.click(); item.onClick(); };
+        cards.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 6. STORY BEATS (SHORTER, PUNCHIER NOIR LINES!)
+    // =========================================================================
+    function triggerMarcoCall() {
+      state.flags.add('UNLOCK_Z14');
+      setCaption('[PHONE] Det. Marco Reyes calling from Zone 14');
+      setDialogue('DET. MARCO', 'URGENT', 'Noen, grab your coat. Dead tech fixer behind La Tostadora coffee shop, locked room, and a fried Unit-7 bot humming in the dark. I need your ears here.', [
+        { label: 'Head to Zone 14 Alley', style: 'emerald', action: () => {
+          state.scene = 'ALLEY'; renderScene();
+          triggerTitleDrop();
+          addText('TXT_MARCO_Z14', 'DET. MARCO REYES', '02:14 AM', 'Coffee roaster alley behind 14th. Do me a favor — keep those glowing runes under your sleeve unless you have no choice. —M', 'cyan');
+          setDialogue('NOEN', 'FOCUSED', 'Rain hisses on the neon. Tap <b>SCAN</b> to reveal hidden clues, or tap any card below the scene.', [], false, false);
+        }}
+      ]);
+      renderNav();
+    }
+
+    function startMinaTalk() {
+      addClue('CLUE_MINA_STORY', 'Mina’s Story', 'Witness', 'Swears Mateo hated coffee and was alone all night — but her heartbeat spikes.');
+      const choices = [{
+        label: '[PRESS — Heartbeat Spike] "Your heart just raced when you said nobody came."',
+        style: 'amber',
+        action: () => {
+          setDialogue('MINA', 'NERVOUS', 'I’m just cold, okay? Mateo hated coffee at night — he was alone! Wait... why does my head hurt when I say that?', [
+            ...(state.flags.has('PHOTO_SOLVED') || state.clues.has('CLUE_MUG') ? [{
+              label: '[SHOW PROOF] "Look at the hot mugs and this photo. Someone edited your memory."',
+              style: 'emerald',
+              action: crackMinaMemory
+            }] : [{
+              label: '"Stay put — I’ll check Mateo’s shop for proof."',
+              action: () => { state.scene = 'CLINIC'; renderScene(); }
+            }])
+          ], true);
+        }
+      }];
+      if (state.flags.has('PHOTO_SOLVED')) {
+        choices.unshift({
+          label: '[SHOW PHOTO] "You WERE inside with Mateo — and a man in a blue suit."',
+          style: 'emerald',
+          action: crackMinaMemory
+        });
+      }
+      choices.push({ label: 'Back to Mateo’s Shop', action: () => { state.scene = 'CLINIC'; renderScene(); } });
+      setDialogue('MINA', 'GUARDED', 'I already told the cops — Mateo locked up early, drank tea alone, and nobody came down this alley.', choices, true);
+    }
+
+    function crackMinaMemory() {
+      state.flags.add('MINA_CRACKED');
+      SFX.memoryGlitch();
+      setDialogue('MINA', 'SHAKEN', 'Wait... that’s my jacket! I brought him that coffee! Why did I think he was alone?! Oh god — a <b>woman’s voice poured out of every speaker at once</b>, and Unit-7 just dropped dead.', [
+        { label: '"Stay safe. I’m going to wake Unit-7."', style: 'violet', action: () => { state.scene = 'CLINIC'; renderScene(); } }
+      ]);
+    }
+
+    // =========================================================================
+    // 7. SOUND TUNER
+    // =========================================================================
+    function openFrequencyTuner(cfg) {
+      state.tunerTarget = cfg;
+      document.getElementById('tuner-title').textContent = cfg.title;
+      document.getElementById('tuner-result').classList.add('hidden');
+      document.getElementById('tuner-slider').value = cfg.targetHz > 500 ? 450 : 300;
+      openModal('modal-tuner');
+      updateTuner();
+    }
+
+    function nudgeTuner(delta) {
+      const s = document.getElementById('tuner-slider');
+      s.value = Math.min(700, Math.max(250, parseFloat(s.value) + delta));
+      updateTuner();
+      const cfg = state.tunerTarget;
+      if (cfg) SFX.tunerPing(Math.max(0, 1 - Math.abs(parseFloat(s.value) - cfg.targetHz) / 90));
+    }
+
+    function updateTuner() {
+      const cfg = state.tunerTarget; if (!cfg) return;
+      const val = parseFloat(document.getElementById('tuner-slider').value);
+      document.getElementById('tuner-hz').textContent = val.toFixed(1);
+      const diff = Math.abs(val - cfg.targetHz);
+      const closeness = Math.max(0, 1 - diff / 90);
+      document.getElementById('tuner-lock-pct').textContent = `${Math.round(closeness * 100)}%`;
+
+      const cv = document.getElementById('tuner-canvas');
+      const c = cv.getContext('2d');
+      c.fillStyle = '#020617'; c.fillRect(0, 0, cv.width, cv.height);
+      c.strokeStyle = 'rgba(51,65,85,0.45)';
+      c.beginPath(); c.moveTo(0, 60); c.lineTo(cv.width, 60); c.stroke();
+
+      c.strokeStyle = '#fb7185'; c.lineWidth = 2.2; c.beginPath();
+      for (let x = 0; x < cv.width; x++) {
+        const y = 60 + Math.sin(x * (cfg.targetHz / 9000)) * 34 + (1 - closeness) * (Math.random() - 0.5) * 14;
+        x === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
+      }
+      c.stroke();
+
+      c.strokeStyle = diff <= 5 ? '#4ade80' : '#22d3ee'; c.lineWidth = 2.6; c.beginPath();
+      for (let x = 0; x < cv.width; x++) {
+        const y = 60 + Math.sin(x * (val / 9000)) * 34;
+        x === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
+      }
+      c.stroke();
+
+      const status = document.getElementById('tuner-status');
+      if (diff <= 5.0) {
+        status.textContent = 'LOCKED!';
+        status.className = 'text-emerald-400 font-bold';
+        const res = document.getElementById('tuner-result');
+        if (res.classList.contains('hidden')) {
+          res.classList.remove('hidden');
+          document.getElementById('tuner-result-title').textContent = cfg.resultTitle;
+          document.getElementById('tuner-result-text').textContent = cfg.resultText;
+          SFX.singingBowlLock();
+          cfg.onLock();
+        }
+      } else {
+        status.textContent = closeness > 0.7 ? 'CLOSE...' : 'STATIC...';
+        status.className = 'text-amber-400 font-bold';
+      }
+    }
+
+    document.getElementById('tuner-slider').addEventListener('input', () => {
+      updateTuner();
+      const cfg = state.tunerTarget;
+      if (cfg) SFX.tunerPing(Math.max(0, 1 - Math.abs(parseFloat(document.getElementById('tuner-slider').value) - cfg.targetHz) / 90));
+    });
+
+    // =========================================================================
+    // 8. PHOTO PUZZLE
+    // =========================================================================
+    function openPuzzleModal() { openModal('modal-puzzle'); renderPuzzleGrid(); }
+
+    function renderPuzzleGrid() {
+      const grid = document.getElementById('puzzle-grid');
+      document.getElementById('puzzle-found-num').textContent = state.scrapsFound.size;
+      document.getElementById('puzzle-locked-msg').classList.toggle('hidden', state.scrapsFound.size >= 4);
+      grid.innerHTML = '';
+
+      const tiles = [
+        { svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><rect width="120" height="120" fill="#18121e"/><rect x="6" y="6" width="108" height="108" fill="none" stroke="#22c55e" stroke-width="5"/><circle cx="44" cy="40" r="18" fill="#dc2626" stroke="#fbbf24" stroke-width="2.5"/><rect x="52" y="72" width="32" height="36" rx="4" fill="#2563eb" stroke="#93c5fd"/><text x="16" y="26" fill="#fde047" font-size="13" font-family="monospace" font-weight="bold">TOP-L</text></svg>` },
+        { svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><rect width="120" height="120" fill="#111827"/><rect x="6" y="6" width="108" height="108" fill="none" stroke="#22c55e" stroke-width="5"/><path d="M30 112 L42 62 L84 62 L94 112 Z" fill="#1e293b"/><circle cx="62" cy="40" r="16" fill="#94a3b8"/><circle cx="76" cy="76" r="7" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/><text x="16" y="26" fill="#38bdf8" font-size="13" font-family="monospace" font-weight="bold">TOP-R</text></svg>` },
+        { svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><rect width="120" height="120" fill="#1f1210"/><rect x="6" y="6" width="108" height="108" fill="none" stroke="#ea580c" stroke-width="5"/><rect x="20" y="30" width="80" height="54" rx="5" fill="#ea580c"/><rect x="36" y="40" width="48" height="34" fill="#f8fafc"/><text x="60" y="63" text-anchor="middle" fill="#0f172a" font-size="16" font-family="monospace" font-weight="bold">7 - 4</text><text x="16" y="106" fill="#fdba74" font-size="13" font-family="monospace" font-weight="bold">BOT-L</text></svg>` },
+        { svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><rect width="120" height="120" fill="#1c1414"/><rect x="6" y="6" width="108" height="108" fill="none" stroke="#ea580c" stroke-width="5"/><circle cx="78" cy="42" r="14" fill="#c68642"/><path d="M56 96 L64 60 L92 60 L98 96 Z" fill="#991b1b"/><rect x="14" y="40" width="42" height="34" fill="#f8fafc"/><text x="35" y="63" text-anchor="middle" fill="#0f172a" font-size="16" font-family="monospace" font-weight="bold">1 - 9</text><text x="16" y="106" fill="#fdba74" font-size="13" font-family="monospace" font-weight="bold">BOT-R</text></svg>` }
+      ];
+
+      tiles.forEach((t, idx) => {
+        const hasScrap = state.scrapsFound.has(idx);
+        const rot = state.tileRotations[idx] % 360;
+        const btn = document.createElement('button');
+        btn.disabled = !hasScrap || state.flags.has('PHOTO_SOLVED');
+        btn.className = `relative aspect-square rounded-xl overflow-hidden border-2 transition ${
+          !hasScrap
+            ? 'border-dashed border-slate-700 bg-slate-900/60 flex items-center justify-center text-xs font-mono text-slate-400'
+            : rot === 0 ? 'border-emerald-400 shadow-lg' : 'border-slate-500 active:scale-95'
+        }`;
+        if (!hasScrap) btn.innerHTML = `<span>MISSING<br/>SCRAP #${idx + 1}</span>`;
+        else {
+          btn.innerHTML = `<div class="w-full h-full transition-transform duration-200" style="transform: rotate(${rot}deg);">${t.svg}</div>`;
+          btn.onclick = () => {
+            SFX.click();
+            state.tileRotations[idx] = (state.tileRotations[idx] + 90) % 360;
+            checkPuzzleSolved();
+            renderPuzzleGrid();
+          };
+        }
+        grid.appendChild(btn);
+      });
+
+      document.getElementById('puzzle-solved-banner').classList.toggle('hidden', !state.flags.has('PHOTO_SOLVED'));
+    }
+
+    function checkPuzzleSolved() {
+      if (state.scrapsFound.size === 4 && state.tileRotations.every(r => r % 360 === 0)) {
+        if (!state.flags.has('PHOTO_SOLVED')) {
+          state.flags.add('PHOTO_SOLVED');
+          SFX.zeldaChime();
+          addClue('CLUE_PHOTO_DONE', 'Restored Photo (Code 7-4-1-9)', 'Puzzle', 'Jaguar chest shows safe code 7-4-1-9 AND proves Mina had coffee with Mateo and a man in a blue suit.');
+          setCaption('[SOLVED] Photo Restored! Safe Code: 7-4-1-9');
+          updateObjective();
+        }
+      }
+    }
+
+    // =========================================================================
+    // 9. SAFE KEYPAD
+    // =========================================================================
+    function buildSafeKeypad() {
+      const kp = document.getElementById('safe-keypad');
+      kp.innerHTML = '';
+      for (let n = 1; n <= 9; n++) {
+        const b = document.createElement('button');
+        b.className = 'min-h-[50px] rounded-xl bg-slate-900 hover:bg-slate-800 active:bg-cyan-700 border border-slate-700 font-mono font-bold text-lg text-slate-100';
+        b.textContent = String(n);
+        b.onclick = () => {
+          SFX.click();
+          if (state.safeInput.length < 4) {
+            state.safeInput += String(n);
+            document.getElementById('safe-display').textContent = state.safeInput.padEnd(4, '_').split('').join(' ');
+          }
+        };
+        kp.appendChild(b);
+      }
+    }
+    function clearSafe() { SFX.click(); state.safeInput = ''; document.getElementById('safe-display').textContent = '_ _ _ _'; }
+    function submitSafe() {
+      if (state.safeInput === '7419') unlockSafe(false);
+      else { SFX.thumperSolid(); state.safeInput = ''; document.getElementById('safe-display').textContent = 'ERR'; }
+    }
+    function castOpenOnSafe() { unlockSafe(true); }
+    function unlockSafe(usedRune) {
+      state.flags.add('SAFE_OPEN'); state.flags.add('FOUND_REN');
+      closeModal('modal-safe');
+      addClue('CLUE_LEDGER', 'Mateo’s Notebook & Rune ᚱ', 'Physical', 'Lists Mina’s name and notes the rune ᚱ made every clock in the shop freeze.');
+      document.getElementById('hint-ren').textContent = 'Clue: Mateo wrote that ᚱ made every clock in the room freeze.';
+      if (usedRune) {
+        state.flags.add('USED_OPEN_RUNE');
+        addMemoryLoss(10, 'LOST: [Noen’s 10th Birthday — Paper Lanterns]');
+        setCaption('[RUNE: OPEN] The lock clicks open by itself.');
+        setDialogue('NOEN', 'FADING', 'I whisper <b>OPEN</b>. The steel yields, revealing Mateo’s notebook and the rune <b>ᚱ</b> — while a childhood memory dissolves into static.', [
+          { label: 'Open RUNES to Translate ᚹ & ᚱ', style: 'violet', action: () => openModal('modal-grimoire') }
+        ]);
+      } else {
+        SFX.zeldaChime();
+        setCaption('[CLEAN SOLVE] Safe opened with 0% Memory Loss!');
+        setDialogue('NOEN', 'FOCUSED', '7-4-1-9. Clean click — zero memory lost. Inside: Mateo’s notebook and a note about the rune <b>ᚱ</b> freezing his clocks.', [
+          { label: 'Open RUNES to Translate ᚹ & ᚱ', style: 'violet', action: () => openModal('modal-grimoire') }
+        ]);
+      }
+      renderScene();
+    }
+
+    // =========================================================================
+    // 10. RUNES & WAKE
+    // =========================================================================
+    function validateRunes() {
+      const w = document.getElementById('guess-wist').value;
+      const r = document.getElementById('guess-ren').value;
+      const fb = document.getElementById('rune-feedback');
+      fb.classList.remove('hidden');
+      if (w === 'MEMORY' && r === 'TIME') {
+        state.flags.add('RUNES_VALIDATED');
+        SFX.singingBowlLock();
+        fb.className = 'text-sm font-mono px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
+        fb.textContent = '✦ LOCKED! ᚹ = MEMORY and ᚱ = TIME → Combined word WAKE (ᚹᚱ) unlocked!';
+        document.getElementById('rune-lock-badge').textContent = 'SOLVED ✦';
+        document.getElementById('rune-lock-badge').className = 'text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold';
+        const btn = document.getElementById('btn-cast-wake');
+        btn.disabled = false;
+        btn.textContent = 'SPEAK WAKE ON UNIT-7 (+15% MEMORY LOSS)';
+        setCaption('[RUNES] Singing bowl chord — Power word WAKE unlocked!');
+        renderScene();
+      } else {
+        SFX.thumperSolid();
+        fb.className = 'text-sm font-mono px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-400/50 text-rose-300';
+        fb.textContent = 'Not quite! ᚹ appeared beside a memory chip; ᚱ froze Mateo’s clocks.';
+      }
+    }
+
+    function castWake() {
+      if (!state.flags.has('RUNES_VALIDATED')) return;
+      closeModal('modal-grimoire');
+      state.scene = 'CLINIC';
+      SFX.wakeInhale();
+      addMemoryLoss(15, 'LOST: [Rain on Sector 4 — The Sound of Vael’s Laugh]');
+      setCaption('[RUNE: WAKE] Unit-7 shudders and inhales white static!');
+      setDialogue('UNIT-7', 'STATIC', '[SHARP STATIC INHALE] "It’s not code, Noen... it’s a prayer. They rewrote this street so nobody looks inside the Chapel..."', [
+        {
+          label: 'Tune the hidden voice buried at 618.0 Hz!',
+          style: 'violet',
+          action: () => openFrequencyTuner({
+            title: 'Unit-7 Static — Hidden Voice',
+            targetHz: 618.0,
+            resultTitle: 'VOICE MATCH: VAEL (618.0 Hz)',
+            resultText: '"Noen... do you still remember the rain? Or have the runes taken my laugh from you too? Find me at the Memory Chapel."',
+            onLock: () => {
+              state.flags.add('VAEL_HEARD');
+              addClue('CLUE_VAEL_VOICE', 'Vael’s Voice (618.0 Hz)', 'Memory Link', 'Vael is alive inside the city’s grid and telling Noen to find her at the Memory Chapel.');
+              setDialogue('VAEL', 'ECHOING VOICE', '<i>"Noen... do you still remember the rain? Or have the runes taken my laugh from you too? Find me at the Memory Chapel."</i>', [
+                { label: 'Tap SOLVE (Case Board) to Finish Case 01', style: 'amber', action: () => openModal('modal-board') }
+              ]);
+              renderScene();
+            }
+          })
+        }
+      ]);
+      renderScene();
+    }
+
+    // =========================================================================
+    // 11. SOLVE CASE BOARD
+    // =========================================================================
+    function submitCaseBoard() {
+      const cause = document.getElementById('ded-cause').value;
+      const mina = document.getElementById('ded-mina').value;
+      const choice = document.getElementById('ded-choice').value;
+      if (!cause || !mina || !choice) { SFX.thumperSolid(); alert('Fill all 3 choices first.'); return; }
+      state.caseFiled = true;
+      state.caseChoice = choice;
+      SFX.caseStamp();
+
+      const score = (cause === 'CLEANER_VAEL' ? 1 : 0) + (mina === 'MEMORY_PATCH' ? 1 : 0);
+      const accuracyLabel = score === 2 ? 'SHARP DETECTIVE (2/2 CORRECT)' : score === 1 ? 'PARTIAL TRUTH (1/2 — STORY BRANCHED)' : 'COVER-UP FILED (0/2 — DARKER PATH)';
+      const choiceText = {
+        TRUTH: 'You showed Mina the photo and broke her illusion. Shaken but awake, she goes underground — becoming a loyal ally later.',
+        PEACE: 'You let her fake memory stay and hid her name. She sleeps safely tonight, though Det. Marco suspects you hid evidence.',
+        PRECINCT: 'You handed the full notebook to Det. Marco. Police trust rises — but raids are already hitting La Tostadora alley.'
+      }[choice];
+
+      document.getElementById('board-form').classList.add('hidden');
+      document.getElementById('board-result').classList.remove('hidden');
+
+      const stamp = document.getElementById('case-stamp');
+      if (stamp) {
+        stamp.classList.remove('hidden', 'stamp-slam');
+        void stamp.offsetWidth;
+        stamp.classList.add('stamp-slam');
+      }
+
+      document.getElementById('board-outcome-card').innerHTML = `
+        <div class="text-xs font-mono text-cyan-400 uppercase font-bold">${accuracyLabel}</div>
+        <h3 class="text-base font-bold">Case 01 Complete • Next: The Memory Chapel</h3>
+        <p class="text-sm leading-relaxed text-slate-300">${choiceText}</p>
+        <div class="pt-2 flex flex-wrap gap-2 text-xs font-mono">
+          <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700">MEMORY LOSS: <b class="text-rose-400">${state.memoryLoss}%</b></span>
+          <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700">CLUES: <b class="text-cyan-400">${state.clues.size}/10</b></span>
+        </div>`;
+
+      const usedOpen = state.flags.has('USED_OPEN_RUNE');
+      const foundCloset = state.flags.has('CLOSET_OPEN');
+      const nodes = [
+        {
+          title: 'Wall Safe',
+          val: usedOpen ? 'Used OPEN Rune (+10%)' : 'Clean Code 7-4-1-9 (0%)',
+          stat: usedOpen ? '69% took the rune shortcut' : 'Only 31% solved cleanly!',
+          hit: true
+        },
+        {
+          title: 'Hidden Spy Room',
+          val: foundCloset ? 'Found Spy Monitor' : 'Missed Secret Room',
+          stat: foundCloset ? '44% found the hidden wall' : '56% missed the secret room',
+          hit: foundCloset
+        },
+        {
+          title: 'Mina’s Fate',
+          val: choice === 'TRUTH' ? 'Told Truth (Ally)' : choice === 'PEACE' ? 'Protected Peace' : 'Police Sweep',
+          stat: choice === 'TRUTH' ? '58% told Mina the truth' : choice === 'PEACE' ? '29% protected her peace' : '13% gave Marco the notebook',
+          hit: true
+        }
+      ];
+      document.getElementById('flowchart-nodes').innerHTML = nodes.map(n => `
+        <div class="p-3 rounded-xl border ${n.hit ? 'border-cyan-500/50 bg-cyan-500/10' : 'border-[var(--border)] opacity-60'} space-y-1">
+          <div class="font-mono text-xs text-[var(--muted-foreground)]">${n.title}</div>
+          <div class="font-bold leading-snug">${n.val}</div>
+          <div class="font-mono text-[11px] text-violet-300 pt-0.5">${n.stat}</div>
+        </div>`).join('');
+
+      // Reactive Cyberpunk-style Post-Case Phone Texts
+      if (choice === 'TRUTH') {
+        addText('TXT_MINA_END', 'MINA [BURNER]', '03:42 AM', 'I’m safe in the UnderGrid. Still shaking, but thank you for not letting them keep me asleep. When you hit the Memory Chapel, text me — I owe you one.', 'amber');
+      } else if (choice === 'PEACE') {
+        addText('TXT_MINA_END', 'MINA', '03:45 AM', 'Thanks for checking on Mateo’s shop tonight, detective. I brought you a fresh bag of La Tostadora beans for the morning. Sleep well.', 'cyan');
+        addText('TXT_MARCO_END', 'DET. MARCO REYES', '03:49 AM', 'File feels light, Noen. You left a name out of Mateo’s notebook, didn’t you? Don’t make me regret trusting you.', 'amber');
+      } else {
+        addText('TXT_MARCO_END', 'DET. MARCO REYES', '03:44 AM', 'Clean report. Brass is happy — though Zone 14 isn’t going to forgive us for the sweep tonight. Watch your back.', 'rose');
+      }
+      addText('TXT_VAEL_END', 'UNKNOWN [618.0 Hz]', '03:51 AM', 'ᚹ — Look outside your apartment window, Noen. And check your Clue Notes.', 'violet');
+
+      renderArchive();
+      updateObjective();
+    }
+
+    function returnToSanctuaryAfterDemo() {
+      closeModal('modal-board');
+      state.scene = 'SANCTUARY';
+      renderScene();
+      setDialogue('NOEN', 'FADING', 'Back home, rain hits the glass. Look outside the window, check your keepsakes, listen to the <b>Elyria Rain Radio</b>, and read your new <b>TEXTS</b> &amp; <b>CLUES</b>. <b>End of Case 01 Prototype.</b>', [
+        { label: 'Read New Phone TEXTS', style: 'violet', action: () => showSideTab('texts') },
+        { label: 'Check Your CLUES Archive', style: 'amber', action: () => showSideTab('archive') }
+      ]);
+    }
+
+    // =========================================================================
+    // 12. CONTROLS & BOOT
+    // =========================================================================
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function showSideTab(tab) {
+      const tabs = [
+        { id: 'log', btn: document.getElementById('tab-log'), panel: document.getElementById('panel-log') },
+        { id: 'archive', btn: document.getElementById('tab-archive'), panel: document.getElementById('panel-archive') },
+        { id: 'texts', btn: document.getElementById('tab-texts'), panel: document.getElementById('panel-texts') }
+      ];
+      tabs.forEach(t => {
+        const active = t.id === tab;
+        t.btn.className = active
+          ? 'flex-1 py-3 text-center border-b-2 border-cyan-400 font-bold text-cyan-400'
+          : 'flex-1 py-3 text-center border-b-2 border-transparent text-[var(--muted-foreground)] font-semibold';
+        t.panel.classList.toggle('hidden', !active);
+      });
+      if (tab === 'texts') {
+        state.unreadTexts = 0;
+        renderTexts();
+      }
+    }
+
+    function triggerSonarPulse() {
+      SFX.sonar();
+      state.sonarActive = true; state.thumperMode = false; updateThumperButtons();
+      const ov = document.getElementById('sonar-overlay');
+      const ring = document.createElement('div');
+      ring.className = 'w-48 h-48 rounded-full border-2 border-cyan-400/90 sonar-anim';
+      ov.appendChild(ring);
+      setTimeout(() => ring.remove(), 1400);
+      setCaption('[SCANNER] Blue: Clues • Orange: Heat • Red: Hidden Voices');
+      renderScene();
+    }
+
+    function toggleThumper() {
+      SFX.click();
+      state.thumperMode = !state.thumperMode;
+      updateThumperButtons();
+      setCaption(state.thumperMode ? '[WALL TAP ON] Tap the Patched Wall in Mateo’s Shop!' : '[WALL TAP] Off.');
+      renderScene();
+    }
+
+    function cycleSanctuaryLight() {
+      SFX.click();
+      const order = ['NIGHT', 'SUNSET', 'DAY'];
+      state.sanctuaryCycle = order[(order.indexOf(state.sanctuaryCycle) + 1) % order.length];
+      setCaption(`[SANCTUARY] Lighting preview switched to ${state.sanctuaryCycle} cycle`);
+      renderScene();
+    }
+
+    document.getElementById('btn-inline-sonar').onclick = triggerSonarPulse;
+    document.getElementById('tab-log').onclick = () => { SFX.click(); showSideTab('log'); };
+    document.getElementById('tab-archive').onclick = () => { SFX.click(); showSideTab('archive'); };
+    document.getElementById('tab-texts').onclick = () => { SFX.click(); showSideTab('texts'); };
+    document.getElementById('btn-audio').onclick = () => {
+      const on = SFX.toggle();
+      document.getElementById('btn-audio').textContent = on ? '🔊 ON' : '🔇 MUTE';
+    };
+    document.getElementById('btn-assist').onclick = () => {
+      SFX.click();
+      document.getElementById('assist-banner').classList.toggle('hidden');
+    };
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+      const k = e.key.toLowerCase();
+      if (k === 'q') triggerSonarPulse();
+      else if (k === 't') toggleThumper();
+      else if (k === 'p') openPuzzleModal();
+      else if (k === 'r') openModal('modal-grimoire');
+      else if (k === 'tab') { e.preventDefault(); openModal('modal-board'); }
+      else if (k === 'escape') ['modal-tuner','modal-puzzle','modal-safe','modal-grimoire','modal-board'].forEach(closeModal);
+    });
+
+    (function initRain() {
+      const cv = document.getElementById('rain-canvas');
+      const c = cv.getContext('2d');
+      const drops = Array.from({ length: 46 }, () => ({
+        x: Math.random() * 800, y: Math.random() * 450, l: 10 + Math.random() * 14, s: 4 + Math.random() * 4
+      }));
+      function loop() {
+        if (cv.width !== cv.clientWidth || cv.height !== cv.clientHeight) {
+          cv.width = cv.clientWidth || 800; cv.height = cv.clientHeight || 450;
+        }
+        c.clearRect(0, 0, cv.width, cv.height);
+        c.strokeStyle = 'rgba(148, 210, 245, 0.28)';
+        c.lineWidth = 1; c.beginPath();
+        for (const d of drops) {
+          c.moveTo(d.x, d.y); c.lineTo(d.x - 1.5, d.y + d.l);
+          d.y += d.s;
+          if (d.y > cv.height) { d.y = -15; d.x = Math.random() * cv.width; }
+        }
+        c.stroke();
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    let stressPhase = 0, stressLoopRunning = false;
+    function startStressWaveform() {
+      if (stressLoopRunning) return;
+      stressLoopRunning = true;
+      const cv = document.getElementById('stress-canvas');
+      const c = cv.getContext('2d');
+      function draw() {
+        if (document.getElementById('vocal-stress-box').classList.contains('hidden')) {
+          stressLoopRunning = false; return;
+        }
+        c.fillStyle = '#0f172a'; c.fillRect(0, 0, cv.width, cv.height);
+        c.strokeStyle = '#fb7185'; c.lineWidth = 2.2; c.beginPath();
+        for (let x = 0; x < cv.width; x++) {
+          const t = (x + stressPhase) % 60;
+          let y = 23;
+          if (t > 22 && t < 27) y = 7;
+          else if (t >= 27 && t < 31) y = 37;
+          else if (t >= 31 && t < 35) y = 15;
+          y += (Math.random() - 0.5) * 2.5;
+          x === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
+        }
+        c.stroke();
+        stressPhase += 2.2;
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    // =========================================================================
+    // 13. AUTO-SAVE & CONTINUE LATER (BROWSER LOCALSTORAGE)
+    // =========================================================================
+    const SAVE_KEY = 'noen_elyria_case01_save_v31';
+    let savePillTimer = null;
+
+    function saveProgress() {
+      try {
+        const payload = {
+          scene: state.scene,
+          sanctuaryCycle: state.sanctuaryCycle,
+          memoryLoss: state.memoryLoss,
+          deletedMemories: state.deletedMemories,
+          clues: Array.from(state.clues.entries()),
+          flags: Array.from(state.flags),
+          scrapsFound: Array.from(state.scrapsFound),
+          tileRotations: state.tileRotations,
+          caseFiled: state.caseFiled,
+          caseChoice: state.caseChoice,
+          texts: state.texts,
+          unreadTexts: state.unreadTexts
+        };
+        localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
+        const pill = document.getElementById('save-pill');
+        if (pill) {
+          pill.classList.remove('hidden');
+          clearTimeout(savePillTimer);
+          savePillTimer = setTimeout(() => pill.classList.add('hidden'), 2200);
+        }
+      } catch (e) {
+        // Ignore storage restrictions in private browsing
+      }
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return false;
+        const p = JSON.parse(raw);
+        if (!p || typeof p !== 'object') return false;
+        const hasProgress = (p.flags && p.flags.length > 0) || (p.clues && p.clues.length > 0) || (p.scrapsFound && p.scrapsFound.length > 0);
+        if (!hasProgress) return false;
+
+        state.scene = p.scene || 'SANCTUARY';
+        state.sanctuaryCycle = p.sanctuaryCycle || 'NIGHT';
+        state.memoryLoss = Number(p.memoryLoss || 0);
+        state.deletedMemories = Array.isArray(p.deletedMemories) ? p.deletedMemories : [];
+        state.clues = new Map(Array.isArray(p.clues) ? p.clues : []);
+        state.flags = new Set(Array.isArray(p.flags) ? p.flags : []);
+        state.scrapsFound = new Set(Array.isArray(p.scrapsFound) ? p.scrapsFound : []);
+        state.tileRotations = Array.isArray(p.tileRotations) && p.tileRotations.length === 4 ? p.tileRotations : [90, 180, 270, 90];
+        state.caseFiled = Boolean(p.caseFiled);
+        state.caseChoice = p.caseChoice || null;
+        state.texts = Array.isArray(p.texts) ? p.texts : [];
+        state.unreadTexts = Number(p.unreadTexts || 0);
+
+        document.getElementById('clue-count').textContent = state.clues.size;
+        if (state.flags.has('FOUND_WIST')) {
+          document.getElementById('hint-wist').textContent = 'Clue: Whispered "Hold onto what you remember..." beside a memory chip.';
+        }
+        if (state.flags.has('FOUND_REN')) {
+          document.getElementById('hint-ren').textContent = 'Clue: Mateo wrote that ᚱ made every clock in the room freeze.';
+        }
+        if (state.flags.has('RUNES_VALIDATED')) {
+          document.getElementById('guess-wist').value = 'MEMORY';
+          document.getElementById('guess-ren').value = 'TIME';
+          document.getElementById('rune-lock-badge').textContent = 'SOLVED ✦';
+          document.getElementById('rune-lock-badge').className = 'text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold';
+          const btn = document.getElementById('btn-cast-wake');
+          btn.disabled = false;
+          btn.textContent = 'SPEAK WAKE ON UNIT-7 (+15% MEMORY LOSS)';
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function resetSaveGame(skipConfirm = false) {
+      if (!skipConfirm && !confirm('Start a fresh playthrough of Case 01? Your saved progress will be cleared.')) return;
+      try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+      location.reload();
+    }
+
+    // Auto-save whenever scene or objectives update
+    const _origRenderScene = renderScene;
+    renderScene = function () { _origRenderScene(); saveProgress(); };
+    const _origUpdateObjective = updateObjective;
+    updateObjective = function () { _origUpdateObjective(); saveProgress(); };
+
+    buildSafeKeypad();
+    const restored = loadProgress();
+    renderArchive();
+    renderTexts();
+    updateStrainUI();
+    _origRenderScene();
+    _origUpdateObjective();
+    if (restored) {
+      setCaption('[💾 SAVE RESTORED] Picking up right where you left off in Elyria, 2045.');
+      setDialogue('CLEO', 'SAVE RESTORED', 'Welcome back, detective. Your clues, runes, texts, and Memory Loss are right where you left them. Tap any card below to keep investigating — or hit <b>NEW</b> at the top to replay from the start.', [], false, false);
+    } else {
+      setDialogue('NOEN', 'ELYRIA • 2045', 'Rain streaks across the window. Pet <b>Sombra</b>, explore your <b>Memory Shelf keepsakes</b> (Photo, Lantern Ticket, Vinyl, Coffee), or answer <b>Det. Marco’s call</b> below to start Case 01.', [
+        { label: 'Answer Det. Marco’s Call (Start Case 01)', style: 'emerald', action: triggerMarcoCall }
+      ], false, false);
+    }
+  </script>
+</body>
+</html>

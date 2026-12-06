@@ -9,12 +9,15 @@ description: "SAGAEON CORE — Portfolio and production nexus of Meinaldo Puente
 
 <p data-en="Welcome to the central nexus. I am a 3D artist, animator, and motion designer specializing in interactive worlds, real-time asset mapping, and cinematic lookdev pipelines." data-es="Bienvenido al nexo central. Soy artista 3D, animador y diseñador de movimiento especializado en mundos interactivos, mapeo de activos en tiempo real y flujos de lookdev cinematográfico.">Welcome to the central nexus. I am a 3D artist, animator, and motion designer specializing in interactive worlds, real-time asset mapping, and cinematic lookdev pipelines.</p>
 
-<div class="hero-spotlight" style="margin: 2.5rem auto; max-width: 500px; border: 1px solid var(--neon-cyan); box-shadow: 0 0 25px rgba(0, 255, 204, 0.25); border-radius: 4px; overflow: hidden; background: #0a0a0c;">
-<img src="{{< relurl "images/noen-poster.jpg" >}}" alt="Noen: A Cyberpunk Detective Story" loading="lazy" style="width: 100%; display: block; height: auto;">
+<div class="hero-spotlight" style="margin: 2.5rem auto; max-width: 680px; border: 1px solid var(--neon-cyan); box-shadow: 0 0 25px rgba(0, 255, 204, 0.25); border-radius: 4px; overflow: hidden; background: #0a0a0c;">
+<img src="{{< relurl "images/noen-steam-capsule.jpg" >}}" alt="NOEN: The Gray Noise — Elyria, 2045" loading="lazy" style="width: 100%; display: block; height: auto;">
 <div class="hero-overlay" style="padding: 1.5rem; border-top: 1px solid var(--neon-cyan); background: rgba(10, 10, 12, 0.95);">
-<h3 style="margin: 0 0 0.5rem 0; color: #fff; font-family: monospace;">// ACTIVE PROJECT: NOEN</h3>
-<p data-en="A multimedia cyberpunk detective story built in Unreal Engine 5 focusing on techno-mythology themes and high-contrast digital lookdev." data-es="Una historia detectivesca cyberpunk multimedia creada en Unreal Engine 5 centrada en temas de tecno-mitología y lookdev digital de alto contraste." style="margin: 0 0 1.2rem 0; font-size: 0.9rem; color: #a0a0a5; line-height: 1.5;">A multimedia cyberpunk detective story built in Unreal Engine 5 focusing on techno-mythology themes and high-contrast digital lookdev.</p>
-<a href="{{< relurl "projects/" >}}" class="btn-nexus" data-en="Access Mission Briefing →" data-es="Acceder al Informe →" style="display: inline-block; padding: 0.6rem 1.2rem; border: 1px solid var(--neon-cyan); color: var(--neon-cyan); text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(0, 255, 204, 0.02); transition: all 0.3s ease;">Access Mission Briefing →</a>
+<h3 style="margin: 0 0 0.5rem 0; color: #fff; font-family: monospace;">// ACTIVE PROJECT: NOEN — THE GRAY NOISE (ELYRIA, 2045)</h3>
+<p data-en="A 2.5D cyber-noir detective mystery built for Unreal Engine 5 — acoustic scanning, tactile puzzles, glowing Power Runes, and permanent Memory Loss. Play Case 01 directly in your browser." data-es="Un misterio detectivesco cyber-noir 2.5D para Unreal Engine 5 — escaneo acústico, acertijos visuales, runas de poder y pérdida permanente de memoria. Juega el Caso 01 directo en tu navegador." style="margin: 0 0 1.2rem 0; font-size: 0.9rem; color: #a0a0a5; line-height: 1.5;">A 2.5D cyber-noir detective mystery built for Unreal Engine 5 — acoustic scanning, tactile puzzles, glowing Power Runes, and permanent Memory Loss. Play Case 01 directly in your browser.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+<a href="{{< relurl "noen-demo/" >}}" class="btn-nexus" data-en="▶ Play Case 01 Demo →" data-es="▶ Jugar Demo Caso 01 →" style="display: inline-block; padding: 0.65rem 1.25rem; border: 1px solid var(--neon-cyan); color: #060913; background: var(--neon-cyan); font-weight: 700; text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s ease;">▶ Play Case 01 Demo →</a>
+<a href="{{< relurl "gamedev/" >}}" class="btn-nexus" data-en="Open Gamedev Dossier →" data-es="Abrir Expediente →" style="display: inline-block; padding: 0.65rem 1.2rem; border: 1px solid var(--neon-cyan); color: var(--neon-cyan); text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(0, 255, 204, 0.02); transition: all 0.3s ease;">Open Gamedev Dossier →</a>
+</div>
 </div>
 </div>
 
@@ -73,7 +76,7 @@ description: "SAGAEON CORE — Portfolio and production nexus of Meinaldo Puente
 <div class="project-info">
 <span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); margin-bottom: 0.5rem;">// DEV_INITIATIVE.03</span>
 <h3>Upcoming Gamedev</h3>
-<p style="margin-bottom: 1.2rem;">Unreal Engine 5 real-time character animation, stylized environments, and the flagship cyberpunk detective world Noen (2045 San Diego).</p>
+<p style="margin-bottom: 1.2rem;">Unreal Engine 5 real-time character animation, 2.5D stylized environments, and the flagship cyber-noir detective world NOEN: The Gray Noise (Elyria, 2045).</p>
 <a href="{{< relurl "gamedev/" >}}" style="display: inline-block; font-family: monospace; font-size: 0.85rem; color: var(--neon-cyan); text-decoration: none;">Enter Gamedev Deck →</a>
 </div>
 </div>

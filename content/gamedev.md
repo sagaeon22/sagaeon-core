@@ -2,41 +2,56 @@
 title: "Upcoming Gamedev"
 date: 2026-07-04
 draft: false
-description: "Upcoming Unreal Engine 5 game development initiatives by SAGAEON, spotlighting the original cyberpunk detective world Noen (2045 San Diego), stylized environments, and game-ready rigs."
+description: "Upcoming Unreal Engine 5 & 2.5D game development initiatives by SAGAEON, spotlighting NOEN: The Gray Noise (Elyria, 2045), a playable Case 01 browser demo, stylized environments, and game-ready 3D rigs."
 ---
 
 <div class="homepage-content">
-<span style="display: block; font-family: monospace; font-size: 0.85rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.75rem;">// INTERACTIVE PIPELINE · UNREAL ENGINE 5 · REAL-TIME ANIMATION</span>
+<span style="display: block; font-family: monospace; font-size: 0.85rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.75rem;">// INTERACTIVE PIPELINE · UNREAL ENGINE 5 · 2.5D STYLIZED NOIR</span>
 <h2 style="margin: 0 0 1rem 0; color: #fff; font-family: 'Audiowide', sans-serif; font-size: 1.75rem; letter-spacing: 1px;">Real-Time Worlds &amp; Game Development</h2>
-<p style="margin: 0; color: var(--text-main); line-height: 1.7;">Bridging Autodesk Maya character animation and stylized 3D lookdev with <strong>Unreal Engine 5</strong>. Current initiatives focus on narrative-driven worldbuilding, responsive real-time character rigs, high-contrast neon shading, and explorable interactive environments.</p>
+<p style="margin: 0; color: var(--text-main); line-height: 1.7;">Bridging Autodesk Maya character animation, hand-drawn graphic-novel art, and <strong>Unreal Engine 5</strong>. Current focus: building <strong>NOEN: The Gray Noise</strong> — a pure-investigation cyber-noir detective mystery set in <strong>Elyria, 2045</strong>.</p>
 </div>
 
 <section class="portfolio-container">
 
-<h2 class="section-title">// 01 : FLAGSHIP ORIGINAL WORLD — NOEN</h2>
+<h2 class="section-title">// 01 : FLAGSHIP ORIGINAL WORLD — NOEN: THE GRAY NOISE</h2>
 
-<div class="featured-project-showcase" style="background: rgba(10, 10, 12, 0.6); border: 1px solid #1e293b; border-radius: 6px; padding: 2rem; margin-top: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
-<div class="portfolio-grid" style="align-items: center;">
-<div style="border: 1px solid var(--neon-cyan); border-radius: 4px; overflow: hidden; box-shadow: 0 0 20px rgba(0, 243, 255, 0.15); background: #0a0a0c;">
-<img src="{{< relurl "images/noen-poster.jpg" >}}" alt="Noen: A Cyberpunk Detective Story — 2045 San Diego" loading="lazy" style="width: 100%; display: block; height: auto;">
+<div class="featured-project-showcase" style="background: rgba(10, 10, 12, 0.75); border: 1px solid var(--neon-cyan); border-radius: 6px; padding: 2rem; margin-top: 1.5rem; box-shadow: 0 0 28px rgba(0, 243, 255, 0.14);">
+<div style="border: 1px solid #334155; border-radius: 4px; overflow: hidden; margin-bottom: 1.5rem; background: #060913;">
+<img src="{{< relurl "images/noen-steam-capsule.jpg" >}}" alt="NOEN: The Gray Noise — Official Steam Key Art Concept (Elyria, 2045)" loading="lazy" style="width: 100%; display: block; height: auto;">
 </div>
 <div>
-<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.5rem;">// FLAGSHIP IP IN DEVELOPMENT · UE5</span>
-<h3 style="margin: 0 0 1rem 0; color: #fff; font-family: 'Audiowide', sans-serif; font-size: 1.5rem; letter-spacing: 1px;">NOEN — 2045 San Diego</h3>
-<p style="color: var(--text-main); font-size: 0.95rem; line-height: 1.65; margin: 0 0 1rem 0;">An original <strong>cyberpunk detective narrative set in 2045 San Diego</strong>, following a <strong>green-dreadlocked protagonist</strong> and an enigmatic <strong>companion blob entity (Echo)</strong> navigating neo-noir alleyways, corporate data vaults, and techno-mythological mysteries.</p>
-<p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin: 0 0 1.5rem 0;">Built in <strong>Unreal Engine 5</strong> with high-contrast digital lookdev, stylized shader experiments, and Moebius-inspired line work designed for atmospheric real-time exploration and investigative gameplay.</p>
+<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.5rem;">// PLAYABLE PROTOTYPE LIVE · ELYRIA, 2045 · UE5 / 2.5D HYBRID NOIR</span>
+<h3 style="margin: 0 0 0.85rem 0; color: #fff; font-family: 'Audiowide', sans-serif; font-size: 1.5rem; letter-spacing: 1px;">NOEN: The Gray Noise</h3>
+<p style="color: var(--text-main); font-size: 0.95rem; line-height: 1.65; margin: 0 0 0.9rem 0;">In rain-drenched <strong>Elyria, 2045</strong>, detective <strong>Noen</strong> investigates locked-room cyber crimes and silent memory wipes using acoustic scanning, tactile visual puzzles, and glowing <strong>Elder Futhark Power Runes</strong> that wake dead machines — at the permanent cost of his own memories.</p>
+<p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin: 0 0 1.4rem 0;">Try the interactive <strong>Case 01: Static in Zone 14</strong> browser prototype right now on desktop or phone — featuring sound frequency tuning, a 4-piece Jaguar-QR photo puzzle, hidden wall rooms, rune translation, reactive synth-noir audio, and <strong>automatic browser save &amp; continue</strong>.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
-<a href="{{< relurl "projects/" >}}" class="btn-nexus" style="display: inline-block; padding: 0.6rem 1.2rem; border: 1px solid var(--neon-cyan); color: var(--neon-cyan); text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(0, 255, 204, 0.02);">View Noen Pitch &amp; Lookdev →</a>
-<a href="{{< relurl "contact/" >}}" class="btn-nexus" style="display: inline-block; padding: 0.6rem 1.2rem; border: 1px solid #1e293b; color: var(--text-main); text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(10, 10, 12, 0.6);">Collaborate / Inquire →</a>
-</div>
+<a href="{{< relurl "noen-demo/" >}}" class="btn-nexus" data-en="▶ Play Case 01 Browser Demo →" data-es="▶ Jugar Demo Interactiva (Caso 01) →" style="display: inline-block; padding: 0.75rem 1.35rem; border: 1px solid var(--neon-cyan); color: #060913; background: var(--neon-cyan); font-weight: 700; text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px;">▶ Play Case 01 Browser Demo →</a>
+<a href="{{< relurl "projects/" >}}" class="btn-nexus" style="display: inline-block; padding: 0.75rem 1.2rem; border: 1px solid var(--neon-cyan); color: var(--neon-cyan); text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(0, 255, 204, 0.04);">View Pitch &amp; Lookdev →</a>
+<a href="{{< relurl "contact/" >}}" class="btn-nexus" style="display: inline-block; padding: 0.75rem 1.2rem; border: 1px solid #334155; color: var(--text-main); text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(10, 10, 12, 0.6);">Collaborate / Inquire →</a>
 </div>
 </div>
 </div>
 
 <div class="featured-project-showcase" style="background: rgba(10, 10, 12, 0.6); border: 1px solid #1e293b; border-radius: 6px; padding: 2rem; margin-top: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
-<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.5rem;">// INTERACTIVE 3D CHARACTER ASSET · NOEN COMPANION</span>
+<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.5rem;">// DUAL-CULTURE ART DIRECTION · ELYRIA, 2045</span>
+<h3 style="margin: 0 0 0.75rem 0; color: #fff; font-family: monospace; letter-spacing: 0.5px;">Cold Corporate Glass vs. Zone 14 Folk-Code</h3>
+<p style="color: #a0a0a5; font-size: 0.92rem; margin: 0 0 1.5rem 0; line-height: 1.6;"><em>NOEN: The Gray Noise</em> contrasts Elyria’s sterile corporate rune grid against the warm, defiant hand-printed street art of <strong>Zone 14</strong> — where locals hide analog QR passcodes inside Pre-Columbian geometric jaguar coffee posters that corporate drones overlook.</p>
+<div class="portfolio-grid" style="align-items: start;">
+<div style="border: 1px solid #334155; border-radius: 4px; overflow: hidden; background: #0a0a0c;">
+<img src="{{< relurl "images/noen-poster.jpg" >}}" alt="Noen Original Character Poster — Sagaeon Studio" loading="lazy" style="width: 100%; display: block; height: auto;">
+<div style="padding: 0.75rem 1rem; font-family: monospace; font-size: 0.78rem; color: var(--neon-cyan);">FIG 01 · NOEN — ORIGINAL CHARACTER KEY ART</div>
+</div>
+<div style="border: 1px solid #334155; border-radius: 4px; overflow: hidden; background: #0a0a0c;">
+<img src="{{< relurl "images/zone14-la-tostadora-poster.jpg" >}}" alt="Zone 14 La Tostadora Jaguar-QR Street Poster — Elyria 2045" loading="lazy" style="width: 100%; display: block; height: auto;">
+<div style="padding: 0.75rem 1rem; font-family: monospace; font-size: 0.78rem; color: #fbbf24;">FIG 02 · LA TOSTADORA — ZONE 14 FOLK-CODE POSTER</div>
+</div>
+</div>
+</div>
+
+<div class="featured-project-showcase" style="background: rgba(10, 10, 12, 0.6); border: 1px solid #1e293b; border-radius: 6px; padding: 2rem; margin-top: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.5rem;">// INTERACTIVE 3D CHARACTER ASSET · NOEN UNIVERSE</span>
 <h3 style="margin: 0 0 0.5rem 0; color: #fff; font-family: monospace; letter-spacing: 0.5px;">Echo — Robotic Blob Anomaly</h3>
-<p style="color: #a0a0a5; font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.6;">Inspect <strong>Echo</strong> in real-time 3D — the robotic blob anomaly companion designed for <em>Noen</em>. Orbit, pan, and zoom directly in the interactive viewport.</p>
+<p style="color: #a0a0a5; font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.6;">Inspect <strong>Echo</strong> in real-time 3D — the robotic blob anomaly companion sculpted for the <em>Noen</em> universe. Orbit, pan, and zoom directly in the interactive viewport.</p>
 <div class="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border: 1px solid #334155; border-radius: 4px; background: #000;">
 <iframe title="Echo - Robotic Blob Anomaly" loading="lazy" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/fa5cf77dea3944ab82c245b3fd6be75a/embed?ui_theme=dark&ui_hint=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"></iframe>
 </div>
@@ -48,43 +63,52 @@ description: "Upcoming Unreal Engine 5 game development initiatives by SAGAEON, 
 
 <div class="milestone-deck" id="noen-dossier" style="margin-top: 2rem;">
 <div class="milestone-header">
-<span class="project-controls-label" style="margin: 0;" data-en="// NOEN 2045 : INTERACTIVE CHARACTER & WORLD DOSSIER" data-es="// NOEN 2045 : EXPEDIENTE DE PERSONAJES Y MUNDO">// NOEN 2045 : INTERACTIVE CHARACTER &amp; WORLD DOSSIER</span>
+<span class="project-controls-label" style="margin: 0;" data-en="// ELYRIA 2045 : INTERACTIVE CHARACTER & WORLD DOSSIER" data-es="// ELYRIA 2045 : EXPEDIENTE DE PERSONAJES Y MUNDO">// ELYRIA 2045 : INTERACTIVE CHARACTER &amp; WORLD DOSSIER</span>
 <span class="milestone-pct">CLEARANCE: LEVEL 02</span>
 </div>
-<div class="milestone-steps" role="tablist" aria-label="Noen 2045 character and world files">
+<div class="milestone-steps" role="tablist" aria-label="Elyria 2045 character and world files">
 <button type="button" class="milestone-step is-active" role="tab" aria-selected="true"
   data-badge-en="SUBJECT 01 · PROTAGONIST" data-badge-es="SUJETO 01 · PROTAGONISTA"
-  data-title-en="The Detective (2045 San Diego)" data-title-es="El Detective (San Diego 2045)"
-  data-desc-en="A green-dreadlocked neo-noir detective tracking memory-altering corporate anomalies across the neon-drenched streets of 2045 San Diego. Built for expressive Unreal Engine 5 character locomotion, dramatic silhouette framing, and investigative storytelling."
-  data-desc-es="Un detective neo-noir de rastas verdes que rastrea anomalías corporativas que alteran la memoria en las calles iluminadas con neón de San Diego 2045. Diseñado para locomoción expresiva en Unreal Engine 5 y narrativa investigativa."
-  data-meta="RIG: MAYA → UE5 · VISUAL STYLE: NEO-NOIR / MOEBIUS LINEWORK">
+  data-title-en="Noen — The Detective (Elyria, 2045)" data-title-es="Noen — El Detective (Elyria, 2045)"
+  data-desc-en="A sharp, quiet neo-noir detective with green-tinted braids and a sweeping black trench coat tracking hidden memory wipes across Elyria, 2045. Armed with acoustic scanning and glowing Power Runes that wake dead machines at the permanent cost of his own memories."
+  data-desc-es="Un detective neo-noir con trenzas verdes y gabardina negra que investiga borrados de memoria ocultos en Elyria, 2045. Equipado con escaneo acústico y runas de poder que despiertan máquinas muertas a cambio de sus propios recuerdos."
+  data-meta="PIPELINE: 2.5D HYBRID NOIR + UE5 · CORE MECHANIC: MEMORY LOSS">
 <span class="milestone-tag">FILE 01</span>
-<strong>The Detective</strong>
+<strong>Noen</strong>
 </button>
 <button type="button" class="milestone-step" role="tab" aria-selected="false"
-  data-badge-en="SUBJECT 02 · COMPANION ANOMALY" data-badge-es="SUJETO 02 · ANOMALÍA COMPAÑERA"
-  data-title-en="Echo — Robotic Blob Anomaly" data-title-es="Echo — Anomalía Robótica"
-  data-desc-en="An unclassified robotic blob companion combining expressive visor optics, adaptive squash-and-stretch deformation, and signal-scanning utilities. Acts as both narrative foil and real-time gameplay partner across hazardous sectors."
-  data-desc-es="Un compañero robótico tipo blob que combina visor óptico expresivo, deformación elástica squash-and-stretch y escaneo de señales. Funciona como aliado narrativo y mecánico en tiempo real."
-  data-meta="3D ASSET: LIVE ON SKETCHFAB · ANIMATION: SQUASH &amp; STRETCH + SECONDARY MOTION">
+  data-badge-en="SUBJECT 02 · LOST PARTNER & ANCHOR" data-badge-es="SUJETO 02 · COMPAÑERA PERDIDA Y ANCLA"
+  data-title-en="Vael &amp; Sombra — Echoes in the Rain" data-title-es="Vael y Sombra — Ecos en la Lluvia"
+  data-desc-en="Vael — Noen’s missing partner — lingers as a towering glitching violet hologram whispering through Elyria’s static at 618.0 Hz. Back in Noen’s high-rise apartment, his sleek black cat Sombra watches quietly beside the window, her cyber-collar shifting red whenever Noen sacrifices another memory."
+  data-desc-es="Vael — la compañera desaparecida de Noen — aparece como un holograma violeta gigantesco susurrando entre la estática a 618.0 Hz. En el apartamento de Noen, su gata negra Sombra vigila junto a la ventana mientras su collar brilla rojo cuando Noen pierde recuerdos."
+  data-meta="KEY FREQUENCY: 618.0 Hz · SANCTUARY COMPANION: SOMBRA (PETTABLE)">
 <span class="milestone-tag">FILE 02</span>
-<strong>Echo (Companion)</strong>
+<strong>Vael &amp; Sombra</strong>
+</button>
+<button type="button" class="milestone-step" role="tab" aria-selected="false"
+  data-badge-en="SUBJECT 03 · 3D COMPANION ASSET" data-badge-es="SUJETO 03 · ACTIVO 3D COMPAÑERO"
+  data-title-en="Echo — Robotic Blob Anomaly" data-title-es="Echo — Anomalía Robótica"
+  data-desc-en="An unclassified robotic blob anomaly combining expressive visor optics, adaptive squash-and-stretch deformation, and signal-scanning utilities. Sculpted and rigged as a real-time 3D showcase asset for the Noen universe."
+  data-desc-es="Una anomalía robótica tipo blob que combina visor óptico expresivo, deformación elástica squash-and-stretch y escaneo de señales. Esculpida como activo 3D en tiempo real para el universo de Noen."
+  data-meta="3D ASSET: LIVE ON SKETCHFAB · ANIMATION: SQUASH &amp; STRETCH + SECONDARY MOTION">
+<span class="milestone-tag">FILE 03</span>
+<strong>Echo (3D Asset)</strong>
 </button>
 <button type="button" class="milestone-step" role="tab" aria-selected="false"
   data-badge-en="SECTOR FILE · SETTING" data-badge-es="ARCHIVO DE SECTOR · ESCENARIO"
-  data-title-en="2045 San Diego — Techno-Mythology" data-title-es="San Diego 2045 — Tecno-Mitología"
-  data-desc-en="A coastal cyberpunk metropolis where humid Pacific rainfall meets towering holographic transit lines, hidden data vaults, and Moebius-inspired graphic shadows. Engineered in Unreal Engine 5 for atmospheric lighting and modular exploration."
-  data-desc-es="Una metrópolis cyberpunk costera donde la lluvia del Pacífico se cruza con líneas holográficas de tránsito, bóvedas de datos ocultas y sombras estilizadas inspiradas en Moebius. Construida en Unreal Engine 5."
-  data-meta="ENGINE: UNREAL ENGINE 5 · LOOKDEV: HIGH-CONTRAST NEON SHADERS">
-<span class="milestone-tag">FILE 03</span>
-<strong>2045 San Diego</strong>
+  data-title-en="Elyria, 2045 — Zone 14 &amp; The Gray Noise" data-title-es="Elyria, 2045 — Zona 14 y El Ruido Gris"
+  data-desc-en="A rain-soaked metropolis suspended between cold corporate glass towers and vibrant Zone 14 coffee alleys. Deleted voices never truly vanish here — they cling to neon rain as The Gray Noise."
+  data-desc-es="Una metrópolis bajo la lluvia suspendida entre torres corporativas de vidrio frío y los vibrantes callejones cafeteros de la Zona 14. Las voces borradas nunca desaparecen: flotan en la lluvia de neón como El Ruido Gris."
+  data-meta="ENGINE: UNREAL ENGINE 5 · VISUALS: 2.5D DIORAMAS + DUAL-CULTURE NOIR">
+<span class="milestone-tag">FILE 04</span>
+<strong>Elyria, 2045</strong>
 </button>
 </div>
 <div class="milestone-detail" role="tabpanel" aria-live="polite">
 <span id="noen-dossier-badge" style="display: block; font-family: monospace; font-size: 0.75rem; color: var(--neon-cyan); margin-bottom: 0.35rem;">SUBJECT 01 · PROTAGONIST</span>
-<h3 id="noen-dossier-title" style="margin: 0 0 0.5rem 0; color: #fff; font-family: monospace; font-size: 1.05rem;">The Detective (2045 San Diego)</h3>
-<p id="noen-dossier-desc" style="margin: 0 0 0.85rem 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.6;">A green-dreadlocked neo-noir detective tracking memory-altering corporate anomalies across the neon-drenched streets of 2045 San Diego. Built for expressive Unreal Engine 5 character locomotion, dramatic silhouette framing, and investigative storytelling.</p>
-<span id="noen-dossier-meta" style="display: block; font-family: monospace; font-size: 0.75rem; color: var(--neon-magenta); letter-spacing: 0.6px;">RIG: MAYA → UE5 · VISUAL STYLE: NEO-NOIR / MOEBIUS LINEWORK</span>
+<h3 id="noen-dossier-title" style="margin: 0 0 0.5rem 0; color: #fff; font-family: monospace; font-size: 1.05rem;">Noen — The Detective (Elyria, 2045)</h3>
+<p id="noen-dossier-desc" style="margin: 0 0 0.85rem 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.6;">A sharp, quiet neo-noir detective with green-tinted braids and a sweeping black trench coat tracking hidden memory wipes across Elyria, 2045. Armed with acoustic scanning and glowing Power Runes that wake dead machines at the permanent cost of his own memories.</p>
+<span id="noen-dossier-meta" style="display: block; font-family: monospace; font-size: 0.75rem; color: var(--neon-magenta); letter-spacing: 0.6px;">PIPELINE: 2.5D HYBRID NOIR + UE5 · CORE MECHANIC: MEMORY LOSS</span>
 </div>
 </div>
 
@@ -93,23 +117,23 @@ description: "Upcoming Unreal Engine 5 game development initiatives by SAGAEON, 
 <div class="portfolio-grid">
 <div class="project-card">
 <div class="project-info">
-<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); margin-bottom: 0.5rem;">// PILLAR 01 · REAL-TIME MOTION</span>
-<h3>Real-Time Character Animation</h3>
-<p>Translating Autodesk Maya locomotion, idle-to-run blends, and expressive character acting into Unreal Engine 5 Animation Blueprints and responsive state machines.</p>
+<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); margin-bottom: 0.5rem;">// PILLAR 01 · PURE INVESTIGATION</span>
+<h3>Sound, Runes &amp; Tactile Deduction</h3>
+<p>Zero hand-holding and zero combat bloat — tune hidden voices out of neon static, tap hollow walls to expose secret surveillance rooms, assemble torn photo puzzles, and translate glowing runes from context.</p>
 </div>
 </div>
 <div class="project-card">
 <div class="project-info">
-<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); margin-bottom: 0.5rem;">// PILLAR 02 · WORLD BUILDING</span>
+<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); margin-bottom: 0.5rem;">// PILLAR 02 · 2.5D HYBRID NOIR</span>
 <h3>Interactive Stylized Environments</h3>
-<p>Modular cyberpunk interiors and 2045 San Diego streetscapes pairing clean spatial layouts with custom neon lighting, volumetric atmosphere, and stylized post-process shaders.</p>
+<p>Compact camera-projected 3D dioramas of Elyria, 2045 paired with hand-drawn graphic-novel portraits, Day/Sunset/Night Sanctuary lighting cycles, and Unreal Engine 5 neon atmosphere.</p>
 </div>
 </div>
 <div class="project-card">
 <div class="project-info">
-<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); margin-bottom: 0.5rem;">// PILLAR 03 · TECHNICAL ART</span>
-<h3>Game-Ready Rigs &amp; Companion Dynamics</h3>
-<p>Clean-topology character rigs, secondary hair/dreadlock motion setups, and squishy squash-and-stretch deformation prototypes for the companion blob entity.</p>
+<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); margin-bottom: 0.5rem;">// PILLAR 03 · REAL-TIME MOTION</span>
+<h3>Character Rigs &amp; Technical Art</h3>
+<p>Translating Autodesk Maya locomotion, clean-topology character rigs, secondary braid motion, and squash-and-stretch prototypes (Echo) directly into Unreal Engine 5 Animation Blueprints.</p>
 </div>
 </div>
 </div>
