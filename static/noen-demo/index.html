@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>NOEN: The Gray Noise — Cases 01–03 Playable Demo (v5.0)</title>
+  <title>NOEN: The Gray Noise — Complete 4-Case Edition (v6.0)</title>
   <meta name="description" content="Play the interactive Case 01 browser demo of NOEN: The Gray Noise — a 2.5D cyber-noir detective mystery set in Elyria, 2045 by Sagaeon Studio." />
   <meta property="og:title" content="NOEN: The Gray Noise — Playable Case 01 Demo" />
   <meta property="og:description" content="Investigate a locked-room murder in Zone 14, translate glowing runes, uncover hidden surveillance rooms, and weigh permanent Memory Loss." />
@@ -922,17 +922,135 @@
           </div>
           <div id="flowchart-c3-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm"></div>
         </div>
+        <button onclick="startCase04(false)" class="w-full min-h-[52px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600 via-violet-600 to-cyan-500 hover:brightness-110 text-white text-sm font-mono font-bold tracking-wider shadow-lg">
+          ▶ ENTER CASE 04 FINALE: THE LIVING SCRIPT →
+        </button>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <button onclick="returnToSanctuaryAfterCase03()" class="min-h-[48px] px-4 py-2 rounded-xl bg-cyan-600 text-white text-sm font-mono font-bold">
-            RETURN HOME TO SOMBRA
+          <button onclick="returnToSanctuaryAfterCase03()" class="min-h-[46px] px-4 py-2 rounded-xl bg-cyan-600/80 text-white text-xs font-mono font-bold">
+            VISIT SANCTUARY FIRST
           </button>
-          <button onclick="resetSaveGame(true)" class="min-h-[48px] px-4 py-2 rounded-xl border border-[var(--border)] text-sm font-mono font-bold">
-            NEW 3-CASE RUN
+          <button onclick="resetSaveGame(true)" class="min-h-[46px] px-4 py-2 rounded-xl border border-[var(--border)] text-xs font-mono font-bold">
+            NEW 4-CASE RUN
           </button>
         </div>
       </div>
     </div>
   </div>
+  <!-- MODAL 13: CASE 04 FINALE — VAEL'S 3-LAYER SOUND DUEL -->
+  <div id="modal-sound-duel" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-fuchsia-500/60 rounded-2xl max-w-xl w-full p-4 sm:p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-fuchsia-400 uppercase tracking-widest font-bold">Case 04 Finale • Non-Combat Sound Duel</div>
+          <h2 class="text-base font-bold mt-0.5">Break Through Vael’s 3-Layer Voice Core</h2>
+        </div>
+        <button onclick="closeModal('modal-sound-duel')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+      <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+        Liquid nitrogen hisses across the vault. Tune all <b>3 voice layers</b> into lock (<b class="text-rose-300">Weapon 312 Hz</b> • <b class="text-cyan-300">Runes 528 Hz</b> • <b class="text-fuchsia-300">Human 618 Hz</b>), then answer Vael’s memory check!
+      </p>
+      <div class="space-y-3">
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="text-rose-300 font-bold">LAYER 1 • CORPORATE WEAPON (TARGET: 312 Hz)</span>
+            <span id="duel-val-0" class="text-slate-300 font-bold">260 Hz</span>
+          </div>
+          <input id="duel-in-0" type="range" min="250" max="360" step="2" value="260" oninput="updateDuelLayer(0, this.value)" class="w-full accent-rose-400 h-2.5 rounded-lg cursor-pointer"/>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="text-cyan-300 font-bold">LAYER 2 • LIVING RUNES (TARGET: 528 Hz)</span>
+            <span id="duel-val-1" class="text-slate-300 font-bold">480 Hz</span>
+          </div>
+          <input id="duel-in-1" type="range" min="470" max="580" step="2" value="480" oninput="updateDuelLayer(1, this.value)" class="w-full accent-cyan-400 h-2.5 rounded-lg cursor-pointer"/>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="text-fuchsia-300 font-bold">LAYER 3 • HUMAN MEMORY (TARGET: 618 Hz)</span>
+            <span id="duel-val-2" class="text-slate-300 font-bold">570 Hz</span>
+          </div>
+          <input id="duel-in-2" type="range" min="560" max="660" step="2" value="570" oninput="updateDuelLayer(2, this.value)" class="w-full accent-fuchsia-400 h-2.5 rounded-lg cursor-pointer"/>
+        </div>
+      </div>
+      <div id="duel-status" class="text-xs font-mono px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-300 text-center">
+        0/3 LAYERS LOCKED — Align all three signals to reach Vael’s human voice.
+      </div>
+      <div id="duel-question-box" class="hidden p-4 rounded-xl bg-fuchsia-950/40 border border-fuchsia-400/60 space-y-3">
+        <div class="text-xs font-mono font-bold text-fuchsia-300 uppercase">VAEL (618.0 Hz — CLEAR HUMAN VOICE)</div>
+        <p class="text-sm italic text-fuchsia-100 leading-relaxed">“Noen... do you still remember the rain in Sector 4? Or did the runes take that from you too?”</p>
+        <div id="duel-answers" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 14: CASE 04 FINALE — CLOSING POWER WORD & THREE MAJOR ENDINGS -->
+  <div id="modal-board-c4" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-fuchsia-500/70 rounded-2xl max-w-2xl w-full p-4 sm:p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-fuchsia-400 uppercase tracking-widest font-bold">Case 04 Finale • The Living Script</div>
+          <h2 class="text-base font-bold mt-0.5">Speak Your Closing Power Word</h2>
+        </div>
+        <button onclick="closeModal('modal-board-c4')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+
+      <div id="board-c4-form" class="space-y-3">
+        <p class="text-sm text-slate-300 leading-relaxed">
+          All five Elder Futhark runes (<b class="font-mono text-cyan-300">ᚹ ᚱ ᚷ ᛞ ᚺ</b>) burn along your forearm. Elyria’s grid hangs on a single breath. Choose how <b>NOEN: The Gray Noise</b> ends:
+        </p>
+
+        <button onclick="triggerFinaleEnding('JUSTICIAR')" class="w-full text-left p-4 rounded-xl border border-amber-500/50 bg-amber-500/10 hover:bg-amber-500/20 transition space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-sm font-black text-amber-300">ENDING I • THE JUSTICIAR</span>
+            <span class="font-mono text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-200">SPEAK ᛞ (END)</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-snug">Treat the broadcast weapon as a threat that must stop tonight. Speak <b>END</b> to erase Vael from Elyria’s grid and stabilize the city — at the cost of standing alone in the silence.</p>
+        </button>
+
+        <button onclick="triggerFinaleEnding('MARTYR')" class="w-full text-left p-4 rounded-xl border border-fuchsia-500/50 bg-fuchsia-500/10 hover:bg-fuchsia-500/20 transition space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-sm font-black text-fuchsia-300">ENDING II • THE MARTYR <span id="harmony-hint-badge" class="hidden ml-1 text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-300">✦ SHARED HARMONY ELIGIBLE!</span></span>
+            <span class="font-mono text-xs px-2 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-200">SPEAK ᚹᚱ (WAKE)</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-snug">Refuse to erase Vael. Combine <b>WAKE</b> with the Memory Link to pull her consciousness into your own body so she wakes in flesh and rain. <i>(Under 25% Memory Loss unlocks the rare Shared Harmony variant!)</i></p>
+        </button>
+
+        <button onclick="triggerFinaleEnding('GLITCH')" class="w-full text-left p-4 rounded-xl border border-cyan-500/50 bg-cyan-500/10 hover:bg-cyan-500/20 transition space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-sm font-black text-cyan-300">ENDING III • THE GLITCH</span>
+            <span class="font-mono text-xs px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-200">COMBINE ᚱᚺ (TIME + QUIET)</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-snug">Reject both corporate order and quiet sacrifice. Channel <b>TIME + QUIET</b> through Vael’s core to wipe Elyria’s surveillance towers forever — vanishing together as free ghosts in the Under-Net.</p>
+        </button>
+      </div>
+
+      <div id="board-c4-result" class="hidden space-y-4">
+        <div class="relative">
+          <div id="case4-stamp" class="hidden pointer-events-none absolute top-3 right-3 z-20 px-3 py-1 rounded border-2 border-fuchsia-400 text-fuchsia-300 font-mono text-xs font-black tracking-widest bg-slate-950/90">
+            FINALE COMPLETE
+          </div>
+          <div id="board-c4-outcome-card" class="p-4 sm:p-5 rounded-xl bg-slate-950 border border-fuchsia-500/60 text-slate-100 space-y-2.5"></div>
+        </div>
+        <div id="finale-badges-row" class="flex flex-wrap gap-2"></div>
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold">Complete 4-Case Journey Flowchart (Elyria, 2045)</div>
+            <span class="text-[10px] font-mono text-fuchsia-300">ALL 4 CASES ARCHIVED</span>
+          </div>
+          <div id="flowchart-c4-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button onclick="reopenEndingChoices()" class="min-h-[48px] px-4 py-2 rounded-xl border border-fuchsia-500/50 bg-fuchsia-500/15 text-fuchsia-200 text-xs sm:text-sm font-mono font-bold">
+            TRY ANOTHER ENDING
+          </button>
+          <button onclick="resetSaveGame(true)" class="min-h-[48px] px-4 py-2 rounded-xl bg-cyan-600 text-white text-xs sm:text-sm font-mono font-bold">
+            START NEW 4-CASE RUN
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 
 
 
@@ -1150,7 +1268,10 @@
       wardenNoise: 15,
       wardenLocks: [false, false, false],
       case3Filed: false,
-      case3Choice: null
+      case3Choice: null,
+      duelHz: [260, 480, 570],
+      case4Filed: false,
+      finalEnding: null
     };
 
     const SCENES = [
@@ -1165,7 +1286,9 @@
       { id: 'UNDERGRID_MARKET', label: 'UnderGrid Market', unlocked: () => state.activeCase === 3, caseNum: 3 },
       { id: 'SOLIS_BUNKER', label: 'Solis’s Bunker', unlocked: () => state.flags.has('MOLE_UNMASKED'), caseNum: 3 },
       { id: 'CORP_ATRIUM', label: 'Corporate Core', unlocked: () => state.flags.has('CLEO_RESOLVED'), caseNum: 3 },
-      { id: 'VAEL_LAB', label: 'Vael’s Lab', unlocked: () => state.flags.has('WARDEN_PASSED'), caseNum: 3 }
+      { id: 'VAEL_LAB', label: 'Vael’s Lab', unlocked: () => state.flags.has('WARDEN_PASSED'), caseNum: 3 },
+      { id: 'FRACTURED_CORRIDOR', label: 'Fractured Corridor', unlocked: () => state.activeCase === 4, caseNum: 4 },
+      { id: 'CONTAINMENT_CORE', label: 'Containment Core', unlocked: () => state.flags.has('CORE_DOOR_OPEN'), caseNum: 4 }
     ];
 
     function syncScrapCounters() {
@@ -1336,12 +1459,16 @@
     }
 
     function updateReadyBadges() {
-      const runesReady = state.activeCase === 3
+      const runesReady = state.activeCase === 4
+        ? false
+        : state.activeCase === 3
         ? (state.flags.has('FOUND_QUIET') && !state.flags.has('RUNE_QUIET_SOLVED'))
         : state.activeCase === 2
         ? ((state.flags.has('FOUND_LIGHT') && !state.flags.has('RUNE_LIGHT_SOLVED')) || (state.flags.has('FOUND_END') && !state.flags.has('RUNE_END_SOLVED')))
         : (state.flags.has('FOUND_WIST') && state.flags.has('FOUND_REN') && !state.flags.has('RUNES_VALIDATED'));
-      const solveReady = state.activeCase === 3
+      const solveReady = state.activeCase === 4
+        ? (state.flags.has('SOUND_DUEL_WON') && !state.case4Filed)
+        : state.activeCase === 3
         ? (state.flags.has('READ_NOEN_FILE') && !state.case3Filed)
         : state.activeCase === 2
         ? (state.flags.has('C2_VAEL_MET') && !state.case2Filed)
@@ -1349,7 +1476,7 @@
       document.querySelectorAll('.ready-runes').forEach(el => el.classList.toggle('hidden', !runesReady));
       document.querySelectorAll('.ready-solve').forEach(el => el.classList.toggle('hidden', !solveReady));
       const cm = document.getElementById('clue-max');
-      if (cm) cm.textContent = state.activeCase === 3 ? '21' : state.activeCase === 2 ? '16' : '10';
+      if (cm) cm.textContent = state.activeCase === 4 ? '22' : state.activeCase === 3 ? '21' : state.activeCase === 2 ? '16' : '10';
       syncCaseJumpButton();
     }
 
@@ -1425,6 +1552,50 @@
     }
 
     function getCurrentHintPack() {
+      if (state.activeCase === 4) {
+        if (!state.flags.has('CORE_DOOR_OPEN')) {
+          return {
+            stage: 'C4_CORRIDOR',
+            question: 'Case 04 Finale: Speak with Det. Marco & resolve Cleo’s final link to unseal Vael’s Sub-Zero Containment Core.',
+            tiers: [
+              'Check the Memory Mirror, speak with Det. Marco Reyes, and open the Containment Blast Door via Cleo.',
+              'Tap Cleo’s Intercom in the Fractured Corridor to unseal the liquid-nitrogen Containment Core.',
+              'Tap Cleo’s Intercom → unseal the blast door → step into the Sub-Zero Containment Core!'
+            ]
+          };
+        }
+        if (!state.flags.has('SOUND_DUEL_WON')) {
+          return {
+            stage: 'C4_DUEL',
+            question: 'Case 04 Finale: Face Vael’s 3-Layer Sound Duel inside the Sub-Zero Containment Core.',
+            tiers: [
+              'Tap Vael’s Broadcast Core to begin the 3-Layer Sound Duel.',
+              'Tune all 3 voice layers within ±4 Hz: Weapon = 312 Hz, Living Runes = 528 Hz, Human Memory = 618 Hz.',
+              'Open Vael’s Core → set 312 / 528 / 618 Hz → answer Vael’s memory question to unlock your closing Power Word!'
+            ]
+          };
+        }
+        if (!state.case4Filed) {
+          return {
+            stage: 'C4_END',
+            question: 'Case 04 Finale: Speak your closing Power Word — THE JUSTICIAR (ᛞ), THE MARTYR (ᚹᚱ), or THE GLITCH (ᚱᚺ).',
+            tiers: [
+              'All 5 runes are awake! Tap SOLVE (or the Closing Altar) to choose your permanent ending.',
+              'Review how your cumulative Memory Loss affects THE MARTYR (under 25% unlocks Shared Harmony!).',
+              'Tap SOLVE → pick THE JUSTICIAR, THE MARTYR, or THE GLITCH to finish NOEN: The Gray Noise!'
+            ]
+          };
+        }
+        return {
+          stage: 'C4_DONE',
+          question: 'Congratulations — you completed all 4 cases of NOEN: The Gray Noise! Tap SOLVE to explore alternate endings or NEW to replay.',
+          tiers: [
+            'Tap SOLVE anytime to test all 3 Major Endings (Justiciar, Martyr / Shared Harmony, Glitch).',
+            'Visit Noen’s Home to inspect your keepsakes and Sombra one last time.',
+            'Hit NEW in the top header for a 0% Memory Loss Pure Detective run!'
+          ]
+        };
+      }
       if (state.activeCase === 3) {
         if (!state.flags.has('MOLE_UNMASKED')) {
           return {
@@ -1947,7 +2118,19 @@
           }
         });
 
-        if (state.activeCase === 3) {
+        if (state.activeCase === 4) {
+          addInteract({
+            x: 19, y: 44, icon: '❄️', title: 'Return to Sector 7 Containment Core',
+            sub: 'Case 04 Finale • The Living Script', color: 'violet', pulse: !state.case4Filed,
+            onClick: () => { state.scene = state.flags.has('CORE_DOOR_OPEN') ? 'CONTAINMENT_CORE' : 'FRACTURED_CORRIDOR'; renderScene(); }
+          });
+        } else if (state.activeCase === 3 && state.case3Filed) {
+          addInteract({
+            x: 19, y: 44, icon: '❄️', title: 'Enter Case 04 Finale: Living Script',
+            sub: 'Sector 7 • All 3 Endings await!', color: 'violet', pulse: true,
+            onClick: () => startCase04(false)
+          });
+        } else if (state.activeCase === 3) {
           addInteract({
             x: 19, y: 44, icon: '🚇', title: 'Go to UnderGrid / Corporate Core',
             sub: 'Case 03 • UnderGrid & Sterile Glass', color: 'cyan', pulse: !state.case3Filed,
@@ -2729,6 +2912,155 @@
         });
       }
 
+      // SCENE 12 (CASE 04 FINALE): THE FRACTURED MEMORY CORRIDOR
+      else if (state.scene === 'FRACTURED_CORRIDOR') {
+        badge.textContent = 'CASE 04 FINALE • FRACTURED MEMORY CORRIDOR';
+        const highLoss = state.memoryLoss >= 40;
+        const midLoss = state.memoryLoss >= 15;
+        const doorOpen = state.flags.has('CORE_DOOR_OPEN');
+        const wallStroke = highLoss ? '#f43f5e' : midLoss ? '#c084fc' : '#22d3ee';
+        art.innerHTML = `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <rect width="800" height="450" fill="${highLoss ? '#14040c' : '#050816'}"/>
+            <!-- Perspective Fractured Corridor Lines (Warps with Memory Loss!) -->
+            <polygon points="0,0 245,95 245,325 0,450" fill="#0b1120" stroke="${wallStroke}" stroke-width="2" opacity="0.8"/>
+            <polygon points="800,0 555,95 555,325 800,450" fill="#0b1120" stroke="${wallStroke}" stroke-width="2" opacity="0.8"/>
+            ${midLoss ? `<line x1="120" y1="60" x2="210" y2="290" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="10 6" class="glitch-flicker"/>` : ''}
+            ${highLoss ? `<text x="115" y="195" fill="#fb7185" font-size="30" font-family="monospace" opacity="0.7" class="glitch-flicker">ᚹ ᚱ ᛞ</text>` : ''}
+            <!-- Memory Fracture Mirror (Left Wall) -->
+            <rect x="62" y="135" width="128" height="165" rx="6" fill="#0f172a" stroke="${wallStroke}" stroke-width="2.5"/>
+            <text x="126" y="195" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="monospace" font-weight="bold">MEMORY MIRROR</text>
+            <text x="126" y="222" text-anchor="middle" fill="${wallStroke}" font-size="13" font-family="monospace">${state.memoryLoss}% LOSS</text>
+            <!-- Cleo Sub-Zero Intercom (Right Wall) -->
+            <rect x="615" y="145" width="125" height="145" rx="6" fill="#082f49" stroke="${doorOpen ? '#34d399' : '#38bdf8'}" stroke-width="2.5"/>
+            <text x="677" y="196" text-anchor="middle" fill="#67e8f9" font-size="12" font-family="monospace" font-weight="bold">CLEO INTERCOM</text>
+            <text x="677" y="225" text-anchor="middle" fill="${doorOpen ? '#6ee7b7' : '#fbbf24'}" font-size="11" font-family="monospace">${doorOpen ? 'SEAL OPEN' : 'BLAST LOCK'}</text>
+            <!-- Center Sub-Zero Containment Blast Door -->
+            <rect x="275" y="95" width="250" height="230" rx="8" fill="${doorOpen ? '#1e0836' : '#111827'}" stroke="${doorOpen ? '#e879f9' : '#475569'}" stroke-width="3.5"/>
+            <text x="400" y="185" text-anchor="middle" fill="${doorOpen ? '#f0abfc' : '#94a3b8'}" font-size="15" font-family="monospace" font-weight="bold">${doorOpen ? 'CONTAINMENT CORE' : 'SUB-ZERO BLAST DOOR'}</text>
+            <text x="400" y="216" text-anchor="middle" fill="${doorOpen ? '#67e8f9' : '#64748b'}" font-size="12" font-family="monospace">${doorOpen ? 'VAEL • 618.0 Hz →' : 'LOCKED (-196°C)'}</text>
+            <!-- Liquid Nitrogen Floor Mist -->
+            <polygon points="0,325 800,325 800,450 0,450" fill="#081a2c"/>
+            <line x1="80" y1="368" x2="720" y2="368" stroke="#67e8f9" stroke-width="2" stroke-dasharray="18 10" opacity="0.45"/>
+          </svg>`;
+
+        addInteract({
+          x: 16, y: 48, icon: '🪞', title: 'Inspect Memory Mirror',
+          sub: `Corridor warped by ${state.memoryLoss}% Memory Loss`, color: highLoss ? 'crimson' : 'cyan',
+          onClick: () => {
+            const intact = [
+              state.memoryLoss < 15 ? 'Vael Photo' : null,
+              !state.flags.has('USED_OPEN_RUNE') ? '10th-Birthday Lanterns' : null,
+              !state.flags.has('USED_SEE_RUNE') ? 'Precinct Photo' : null,
+              !state.flags.has('USED_HUSH_RUNE') ? 'Scratched Vinyl' : null
+            ].filter(Boolean);
+            setDialogue('NOEN', highLoss ? 'HOLLOW' : 'CLEAR', intact.length === 4
+              ? 'Every memory still reflects sharp in the frost: <b>Vael’s laugh, the 10th-birthday lanterns, Marco’s badge, and Friday’s vinyl.</b> You walked through Elyria with your soul intact.'
+              : `Frost cracks across the glass. Intact anchors left: <b>${intact.length ? intact.join(', ') : 'None — only pure static'}</b>. Everything else paid for the runes on your arm.`, []);
+          }
+        });
+
+        addInteract({
+          x: 50, y: 65, icon: '🧥', title: 'Speak with Det. Marco Reyes',
+          sub: 'Holding the Sector 7 perimeter', color: 'amber',
+          onClick: () => {
+            const warm = state.caseChoice === 'PRECINCT' || state.caseChoice === 'TRUTH' || state.case3Choice === 'LEAK_FILES';
+            setDialogue('DET. MARCO', warm ? 'LOYAL' : 'STEADY', warm
+              ? 'I’ll hold the surface elevator until sunrise, Noen. No cleaners are coming down behind you. Go settle this with Vael — and come back in one piece.'
+              : 'We didn’t always see eye-to-eye since Zone 14, Noen — but nobody deserves what they did to Vael. Go inside. I’ll keep the brass off your back.', []);
+          }
+        });
+
+        addInteract({
+          x: 85, y: 48, icon: '💠', title: doorOpen ? 'Cleo (Blast Door Open)' : 'Cleo’s Intercom (Open Blast Door)',
+          sub: state.cleoChoice === 'QUARANTINE' ? 'Air-gapped buffer pulsing' : 'Trusted partner standing by', color: doorOpen ? 'emerald' : 'violet', pulse: !doorOpen,
+          onClick: () => {
+            if (doorOpen) {
+              setDialogue('CLEO', 'READY', 'The nitrogen seal is open, Noen. Step inside — all five Elder Futhark runes are synced for the Sound Duel.', [
+                { label: 'Enter the Sub-Zero Containment Core →', style: 'violet', action: () => { state.scene = 'CONTAINMENT_CORE'; renderScene(); } }
+              ]);
+              return;
+            }
+            if (state.cleoChoice === 'QUARANTINE') {
+              setDialogue('CLEO', 'AIR-GAPPED', 'I bypassed the manual thermal lock from outside your firewall, Noen. Do you want to unmute me for the final room — or go in completely dark?', [
+                { label: 'Unmute & Forgive Cleo (Open Core Together)', style: 'cyan', action: () => { state.cleoChoice = 'TRUST'; state.flags.add('CORE_DOOR_OPEN'); SFX.zeldaChime(); renderScene(); setDialogue('CLEO', 'LOYAL', 'Thank you, partner. Blast door is open — let’s bring Vael home.', [{ label: 'Step Into Containment Core →', style: 'violet', action: () => { state.scene = 'CONTAINMENT_CORE'; renderScene(); } }]); } },
+                { label: 'Keep Air-Gap & Open Door Solo', style: 'amber', action: () => { state.flags.add('CORE_DOOR_OPEN'); SFX.thumperHollow(); renderScene(); setDialogue('NOEN', 'QUIET', 'Manual wheel turns with a shriek of frost. The blast door slides open.', [{ label: 'Step Into Containment Core →', style: 'violet', action: () => { state.scene = 'CONTAINMENT_CORE'; renderScene(); } }]); } }
+              ]);
+            } else {
+              state.flags.add('CORE_DOOR_OPEN');
+              SFX.zeldaChime();
+              setDialogue('CLEO', 'LOYAL', 'Corporate override stripped clean. Sub-zero blast doors opening now — whatever Power Word you speak down there, Noen, I’m with you to the last second.', [
+                { label: 'Step Into the Sub-Zero Containment Core →', style: 'violet', action: () => { state.scene = 'CONTAINMENT_CORE'; renderScene(); } }
+              ]);
+              renderScene();
+            }
+          }
+        });
+
+        if (doorOpen) {
+          addInteract({
+            x: 50, y: 38, icon: '❄️', title: 'Enter Sub-Zero Containment Core',
+            sub: 'Final Confrontation • Vael’s Core', color: 'violet', pulse: !state.flags.has('SOUND_DUEL_WON'),
+            onClick: () => { state.scene = 'CONTAINMENT_CORE'; renderScene(); }
+          });
+        }
+      }
+
+      // SCENE 13 (CASE 04 FINALE): SUB-ZERO CONTAINMENT CORE
+      else if (state.scene === 'CONTAINMENT_CORE') {
+        badge.textContent = 'CASE 04 FINALE • SUB-ZERO CONTAINMENT CORE';
+        const duelWon = state.flags.has('SOUND_DUEL_WON');
+        art.innerHTML = `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="coreGlow" cx="50%" cy="44%" r="48%">
+                <stop offset="0%" stop-color="#e879f9" stop-opacity="0.55"/>
+                <stop offset="55%" stop-color="#581c87" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#030712" stop-opacity="1"/>
+              </radialGradient>
+            </defs>
+            <rect width="800" height="450" fill="url(#coreGlow)"/>
+            <!-- Orbiting 5 Elder Futhark Runes -->
+            <text x="155" y="135" fill="#22d3ee" font-size="30" font-family="monospace" opacity="0.85">ᚹ</text>
+            <text x="235" y="82" fill="#38bdf8" font-size="28" font-family="monospace" opacity="0.85">ᚱ</text>
+            <text x="565" y="82" fill="#fbbf24" font-size="28" font-family="monospace" opacity="0.85">ᚷ</text>
+            <text x="640" y="135" fill="#fb7185" font-size="30" font-family="monospace" opacity="0.85">ᛞ</text>
+            <text x="400" y="54" text-anchor="middle" fill="#67e8f9" font-size="28" font-family="monospace" opacity="0.9">ᚺ</text>
+            <!-- Colossal Violet-Gold Vael Core Silhouette -->
+            <g class="${duelWon ? '' : 'glitch-flicker'}">
+              <path d="M295 360 L315 140 Q345 68 400 68 Q455 68 485 140 L505 360 Z" fill="#a855f7" opacity="0.55"/>
+              <ellipse cx="400" cy="148" rx="40" ry="50" fill="#fae8ff" opacity="0.88"/>
+              <circle cx="385" cy="142" r="4" fill="#3b0764"/><circle cx="415" cy="142" r="4" fill="#3b0764"/>
+              <path d="M402 182 L500 202 M398 190 L520 222 M408 198 L485 240" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="6 3"/>
+              <text x="400" y="295" text-anchor="middle" fill="#fde047" font-size="14" font-family="monospace" font-weight="bold">${duelWon ? 'VAEL • 618.0 Hz CLEAR' : 'PROJECT V-AeL BROADCAST CORE'}</text>
+            </g>
+            <!-- Frozen Nitrogen Mist Platform -->
+            <polygon points="0,340 800,340 800,450 0,450" fill="#061224"/>
+            <line x1="0" y1="340" x2="800" y2="340" stroke="#e879f9" stroke-width="3" opacity="0.75"/>
+          </svg>`;
+
+        addInteract({
+          x: 50, y: 40, icon: '🎛️', title: duelWon ? 'Sound Duel Won (Vael Clear)' : 'Begin Vael’s 3-Layer Sound Duel',
+          sub: duelWon ? '312 / 528 / 618 Hz locked!' : 'Break through Corporate Weapon, Runes & Human layers', color: duelWon ? 'emerald' : 'violet', pulse: !duelWon,
+          onClick: openSoundDuelModal
+        });
+
+        addInteract({
+          x: 50, y: 78, icon: '✦', title: state.case4Filed ? `Ending Reached: ${state.finalEnding}` : 'Speak Closing Power Word (Endings)',
+          sub: duelWon ? 'Choose Justiciar, Martyr (Harmony), or Glitch' : 'Win the 3-Layer Sound Duel first!', color: duelWon ? 'amber' : 'crimson', pulse: duelWon && !state.case4Filed,
+          onClick: () => {
+            if (!duelWon) {
+              SFX.thumperSolid();
+              setDialogue('NOEN', 'TENSE', 'The corporate carrier wave is drowning out the runes — win <b>Vael’s 3-Layer Sound Duel</b> first so my closing Power Word lands clean!', [
+                { label: 'Begin 3-Layer Sound Duel →', style: 'violet', action: openSoundDuelModal }
+              ]);
+            } else {
+              openFinaleModal();
+            }
+          }
+        });
+      }
+
       const colorMap = {
         cyan: { pin: 'bg-cyan-500 text-slate-950 border-white', card: 'border-cyan-500/50 bg-cyan-500/10 hover:bg-cyan-500/20' },
         amber: { pin: 'bg-amber-400 text-slate-950 border-white', card: 'border-amber-500/50 bg-amber-500/10 hover:bg-amber-500/20' },
@@ -3359,7 +3691,8 @@
     }
 
     function openSolveBoard() {
-      if (state.activeCase === 3) openModal('modal-board-c3');
+      if (state.activeCase === 4) openFinaleModal();
+      else if (state.activeCase === 3) openModal('modal-board-c3');
       else if (state.activeCase === 2) openModal('modal-board-c2');
       else openModal('modal-board');
     }
@@ -3674,6 +4007,7 @@
     function jumpNextCase() {
       if (state.activeCase === 1) startCase02(true);
       else if (state.activeCase === 2) startCase03(true);
+      else if (state.activeCase === 3) startCase04(true);
     }
 
     function syncCaseJumpButton() {
@@ -3687,6 +4021,10 @@
         jb.classList.remove('hidden');
         jb.textContent = 'CASE 03 →';
         jb.title = 'Jump straight to Case 03: UnderGrid & Sterile Glass';
+      } else if (state.activeCase === 3) {
+        jb.classList.remove('hidden');
+        jb.textContent = 'FINALE 04 →';
+        jb.title = 'Jump straight to Case 04 Finale: The Living Script';
       } else {
         jb.classList.add('hidden');
       }
@@ -4064,16 +4402,242 @@
       state.scene = 'SANCTUARY';
       state.sanctuaryCycle = 'NIGHT';
       renderScene();
-      setDialogue('NOEN', 'READY FOR FINALE', 'All three investigations complete. Check your <b>3 Desk Photos</b>, your <b>Vinyl keepsake</b>, and your final <b>TEXTS</b> from Marco, Cleo, and Vael. <b>Next: Case 04 Finale — The Living Script.</b>', [
-        { label: 'Read Final Case 03 TEXTS', style: 'cyan', action: () => showSideTab('texts') },
-        { label: 'Inspect Your Keepsake Photos', style: 'amber', action: () => openKeepsakeModal('vael') }
+      setDialogue('NOEN', 'READY FOR FINALE', 'All three investigations complete. Check your <b>3 Desk Photos</b> &amp; <b>Vinyl</b> — then step into the <b>Case 04 Finale: The Living Script</b>!', [
+        { label: '▶ Enter Case 04 Finale: The Living Script →', style: 'violet', action: () => startCase04(false) },
+        { label: 'Read Final Case 03 TEXTS', style: 'cyan', action: () => showSideTab('texts') }
       ]);
     }
 
+
     // =========================================================================
-    // 13. AUTO-SAVE & CONTINUE LATER (BROWSER LOCALSTORAGE — CASES 01–03)
+    // 16. CASE 04 FINALE: THE LIVING SCRIPT (SOUND DUEL + 3 MAJOR ENDINGS)
     // =========================================================================
-    const SAVE_KEY = 'noen_elyria_save_v50';
+    function startCase04(quickJump = false) {
+      closeModal('modal-board-c3');
+      closeModal('modal-board-c2');
+      closeModal('modal-board');
+      if (quickJump) {
+        if (!state.caseFiled) { state.flags.add('UNLOCK_Z14'); state.flags.add('VAEL_HEARD'); state.caseFiled = true; state.caseChoice = state.caseChoice || 'TRUTH'; }
+        if (!state.case2Filed) { state.flags.add('CASE2_STARTED'); state.flags.add('CHOIR_TUNED'); state.flags.add('TIMELINE_SOLVED'); state.flags.add('C2_VAEL_MET'); state.case2Filed = true; state.case2Choice = state.case2Choice || 'RELEASE'; }
+        if (!state.case3Filed) { state.flags.add('CASE3_STARTED'); state.flags.add('MOLE_UNMASKED'); state.flags.add('CLEO_RESOLVED'); state.flags.add('WARDEN_PASSED'); state.flags.add('READ_NOEN_FILE'); state.cleoChoice = state.cleoChoice || 'TRUST'; state.case3Filed = true; state.case3Choice = state.case3Choice || 'LEAK_FILES'; }
+      }
+      state.activeCase = 4;
+      state.flags.add('CASE4_STARTED');
+      state.sanctuaryCycle = 'NIGHT';
+      state.scene = 'FRACTURED_CORRIDOR';
+
+      ['case2-runes-section', 'case3-runes-section'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('hidden');
+      });
+      const hdr = document.getElementById('header-case-label');
+      if (hdr) hdr.textContent = 'Elyria, 2045 • Case 04 Finale: The Living Script';
+      syncCaseJumpButton();
+
+      const ov = document.getElementById('title-drop-overlay');
+      if (ov) {
+        const sub = document.getElementById('title-drop-sub');
+        if (sub) sub.textContent = 'Case 04 Finale • The Living Script';
+        ov.classList.remove('hidden', 'title-drop-anim');
+        void ov.offsetWidth;
+        ov.classList.add('title-drop-anim');
+        SFX.singingBowlLock();
+        setTimeout(() => ov.classList.add('hidden'), 3900);
+      }
+
+      if (!state.flags.has('C4_INTRO_SENT')) {
+        state.flags.add('C4_INTRO_SENT');
+        addText('TXT_C4_VAEL', 'VAEL [CORE • 618.0 Hz]', '03:58 AM', 'I can feel your footsteps on the frost above the vault, Noen. Speak with Marco and Cleo one last time — then come finish our song.', 'violet');
+      }
+
+      renderScene();
+      setCaption('[CASE 04 FINALE • DEEP NIGHT] Sector 7 Sub-Zero Containment Zone.');
+      setDialogue('NOEN', 'SECTOR 7 • FINALE', `Liquid-nitrogen mist coils around the ruins of Sector 7. Cumulative Memory Loss: <b>${state.memoryLoss}%</b>. Architecture fractures at the edges of my vision — speak with <b>Det. Marco</b> and <b>Cleo</b> before opening the blast door to Vael’s Core.`, []);
+    }
+
+    // VAEL'S 3-LAYER SOUND DUEL
+    function openSoundDuelModal() {
+      openModal('modal-sound-duel');
+      [0, 1, 2].forEach(i => {
+        const inp = document.getElementById('duel-in-' + i);
+        const val = document.getElementById('duel-val-' + i);
+        if (inp) inp.value = state.duelHz[i];
+        if (val) val.textContent = state.duelHz[i] + ' Hz';
+      });
+      refreshDuelStatus();
+    }
+
+    function updateDuelLayer(idx, hz) {
+      state.duelHz[idx] = Number(hz);
+      const val = document.getElementById('duel-val-' + idx);
+      if (val) val.textContent = hz + ' Hz';
+      const targets = [312, 528, 618];
+      const closeness = Math.max(0, 1 - Math.abs(Number(hz) - targets[idx]) / 70);
+      SFX.tunerPing(closeness);
+      refreshDuelStatus();
+    }
+
+    function refreshDuelStatus() {
+      const targets = [312, 528, 618];
+      const tol = 4;
+      const locked = state.duelHz.filter((v, i) => Math.abs(v - targets[i]) <= tol).length;
+      const st = document.getElementById('duel-status');
+      const qBox = document.getElementById('duel-question-box');
+      if (!st || !qBox) return;
+
+      if (locked === 3) {
+        st.className = 'text-xs font-mono px-3 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300 text-center font-bold';
+        st.textContent = '✦ ALL 3 VOICE LAYERS LOCKED! Corporate override shattered — Vael’s human voice is clear.';
+        qBox.classList.remove('hidden');
+        renderDuelAnswers();
+      } else {
+        st.className = 'text-xs font-mono px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-300 text-center';
+        st.textContent = `${locked}/3 LAYERS LOCKED (within ±4 Hz) — Keep tuning until all three align.`;
+        qBox.classList.add('hidden');
+      }
+    }
+
+    function renderDuelAnswers() {
+      const box = document.getElementById('duel-answers');
+      if (!box) return;
+      const keptVael = state.memoryLoss < 15;
+      const keptVinyl = !state.flags.has('USED_HUSH_RUNE');
+      const options = [];
+      if (keptVael && keptVinyl) {
+        options.push({
+          tag: 'INTACT MEMORY ANCHOR',
+          cls: 'border-emerald-400/60 bg-emerald-500/15 text-emerald-200',
+          line: '“I remember every drop — the clear umbrella in Sector 4, your laugh, and Track 02 on Friday nights. I didn’t let the runes take you.”'
+        });
+      }
+      options.push({
+        tag: state.memoryLoss >= 25 ? 'FADING MEMORY' : 'QUIET TRUTH',
+        cls: 'border-fuchsia-400/60 bg-fuchsia-500/15 text-fuchsia-200',
+        line: '“I can’t picture your face anymore, Vael... only the exact frequency of your voice. The rest is just noise now.”'
+      });
+      options.push({
+        tag: 'DETECTIVE PROTOCOL',
+        cls: 'border-amber-400/60 bg-amber-500/15 text-amber-200',
+        line: '“Whether I remember or not, Project V-AeL ends in this vault tonight. Nobody else in Elyria gets erased.”'
+      });
+
+      box.innerHTML = options.map((o, i) => `
+        <button onclick="completeSoundDuel(${i})" class="w-full text-left p-3 rounded-xl border ${o.cls} hover:brightness-110 transition space-y-1">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-wider opacity-85">${o.tag}</div>
+          <div class="text-xs sm:text-sm leading-snug">${o.line}</div>
+        </button>`).join('');
+    }
+
+    function completeSoundDuel(ansIdx) {
+      state.flags.add('SOUND_DUEL_WON');
+      SFX.singingBowlLock();
+      closeModal('modal-sound-duel');
+      addClue('CLUE_LIVING_SCRIPT', 'The Living Script — Vael’s Core Unlocked', 'Finale', 'Broke through Vael’s 3-layer broadcast core (312 / 528 / 618 Hz). All 5 Elder Futhark runes await your final Power Word.');
+      setCaption('[SOUND DUEL COMPLETE] The Living Script awaits your closing Power Word.');
+      setDialogue('VAEL', 'HUMAN VOICE', '<i>"Thank you for coming down into the cold, Noen. Look at your forearm — all five runes are awake. Speak the closing word, and let’s end the Gray Noise."</i>', [
+        { label: '✦ SPEAK YOUR CLOSING POWER WORD (CHOOSE ENDING) →', style: 'violet', action: openFinaleModal }
+      ]);
+      renderScene();
+    }
+
+    function openFinaleModal() {
+      const hb = document.getElementById('harmony-hint-badge');
+      if (hb) hb.classList.toggle('hidden', state.memoryLoss >= 25);
+      openModal('modal-board-c4');
+    }
+
+    function reopenEndingChoices() {
+      document.getElementById('board-c4-result').classList.add('hidden');
+      document.getElementById('board-c4-form').classList.remove('hidden');
+    }
+
+    function triggerFinaleEnding(endingKey) {
+      state.case4Filed = true;
+      state.finalEnding = endingKey;
+      SFX.caseStamp();
+
+      const marcoLoyal = state.caseChoice === 'PRECINCT' || state.caseChoice === 'TRUTH' || state.case3Choice === 'LEAK_FILES';
+      const sharedHarmony = endingKey === 'MARTYR' && state.memoryLoss < 25;
+
+      let title = '', subtitle = '', body = '', epilogue = '', accent = 'cyan';
+      if (endingKey === 'JUSTICIAR') {
+        accent = 'amber';
+        title = 'ENDING I • THE JUSTICIAR';
+        subtitle = 'FINAL POWER WORD: ᛞ (END) • JUSTICE & DUTY';
+        body = 'Noen speaks <b>END (ᛞ)</b> into the sub-zero mist. Vael’s towering violet silhouette smiles one last time before dissolving into pure silence. Across Elyria, the static stops and every hijacked screen goes dark — Project V-AeL is dead forever.';
+        epilogue = marcoLoyal
+          ? 'The megacorporations try to bury the ruins under praise — but outside Sector 7, <b>Det. Marco Reyes</b> hands Noen a paper notebook and a warm cup of La Tostadora coffee. "We’re not done digging, partner."'
+          : 'Back in his silent apartment, Noen stares at the empty rain on the glass beside <b>Sombra</b>. Elyria sleeps peacefully — never knowing the ghost he erased to keep them safe.';
+      } else if (endingKey === 'MARTYR') {
+        accent = 'fuchsia';
+        title = sharedHarmony ? 'ENDING II • THE MARTYR (✦ SHARED HARMONY VARIANT)' : 'ENDING II • THE MARTYR';
+        subtitle = sharedHarmony ? 'FINAL POWER WORD: ᚹᚱ (WAKE) • LOW MEMORY LOSS SECRET ENDING' : 'FINAL POWER WORD: ᚹᚱ (WAKE) • LOYALTY & SACRIFICE';
+        body = sharedHarmony
+          ? 'Because you guarded Noen’s memories cleanly across all four cases (<25% Memory Loss), <b>WAKE (ᚹᚱ)</b> does not erase him. Vael steps back into flesh and rain — and Noen’s voice remains warm and whole beside hers inside the quiet.'
+          : 'Noen refuses to delete her. Speaking <b>WAKE (ᚹᚱ)</b>, he opens his own mind as a vessel and gives the rest of his memories to make room. Vael wakes breathing in the neon rain wearing Noen’s black trench coat — while Noen lingers as a gentle echo inside the mind he saved.';
+        epilogue = 'Up in the high-rise Sanctuary, <b>Sombra</b> leaps onto the warm server rack, her cyber-collar glowing steady cyan as morning light breaks across Elyria, 2045.';
+      } else {
+        accent = 'cyan';
+        title = 'ENDING III • THE GLITCH';
+        subtitle = 'FINAL POWER WORD: ᚱᚺ (TIME + QUIET) • FREEDOM & RESET';
+        body = 'Rejecting both corporate order and lonely sacrifice, Noen weaves <b>TIME (ᚱ)</b> and <b>QUIET (ᚺ)</b> straight through Vael’s core. A silent turquoise shockwave rolls across Elyria — shutting down every surveillance tower and shattering neural locks across Zone 14.';
+        epilogue = 'Caught inside the surge, Noen and Vael shed their physical shadows and vanish together into the Under-Net as intertwined, free ghosts. Back in Zone 14, <b>Mina</b> looks up at the clear rain and smiles — the Gray Noise is finally gone.';
+      }
+
+      document.getElementById('board-c4-form').classList.add('hidden');
+      document.getElementById('board-c4-result').classList.remove('hidden');
+
+      const stamp = document.getElementById('case4-stamp');
+      if (stamp) {
+        stamp.classList.remove('hidden', 'stamp-slam');
+        void stamp.offsetWidth;
+        stamp.classList.add('stamp-slam');
+      }
+
+      document.getElementById('board-c4-outcome-card').innerHTML = `
+        <div class="text-xs font-mono text-${accent}-400 uppercase font-bold tracking-wider">${subtitle}</div>
+        <h3 class="text-lg sm:text-xl font-black text-white">${title}</h3>
+        <p class="text-sm leading-relaxed text-slate-200">${body}</p>
+        <p class="text-sm leading-relaxed text-slate-300 italic border-l-2 border-${accent}-400/70 pl-3">${epilogue}</p>
+        <div class="pt-2 flex flex-wrap gap-2 text-xs font-mono">
+          <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700">FINAL MEMORY LOSS: <b class="text-rose-400">${state.memoryLoss}%</b></span>
+          <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700">TOTAL CLUES: <b class="text-cyan-400">${state.clues.size}</b></span>
+        </div>`;
+
+      // Unlockable Achievement Badges!
+      const badges = ['🏆 FULL 4-CASE ARC COMPLETE'];
+      if (state.memoryLoss === 0) badges.push('💎 0% MEMORY LOSS — PURE DETECTIVE');
+      if (sharedHarmony) badges.push('✦ SECRET ENDING: SHARED HARMONY');
+      if (state.flags.has('RUNE_QUIET_SOLVED') && state.flags.has('RUNE_LIGHT_SOLVED')) badges.push('ᚹᚱᚷᛞᚺ ALL 5 RUNES TRANSLATED');
+      if (state.cleoChoice === 'TRUST') badges.push('🤝 CLEO LOYALTY PRESERVED');
+      if (state.caseChoice === 'TRUTH') badges.push('🔥 ZONE 14 ALLY (MINA)');
+
+      document.getElementById('finale-badges-row').innerHTML = badges.map(b =>
+        `<span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-full border border-cyan-400/50 bg-cyan-500/15 text-cyan-200">${b}</span>`
+      ).join('');
+
+      const nodes = [
+        { title: 'Case 01 • Zone 14', val: state.caseChoice === 'TRUTH' ? 'Mina Awakened (Ally)' : state.caseChoice === 'PEACE' ? 'Protected Peace' : 'Precinct Sweep', stat: state.flags.has('USED_OPEN_RUNE') ? 'OPEN Rune (+10%)' : 'Clean Safe (0%)' },
+        { title: 'Case 02 • Memory Chapel', val: state.case2Choice === 'RELEASE' ? 'Archive Released' : state.case2Choice === 'SEAL' ? 'Chapel Sealed' : 'Choir Silenced w/ ᛞ', stat: state.flags.has('USED_SEE_RUNE') ? 'SEE Rune (+8%)' : 'Clean Plaque (0%)' },
+        { title: 'Case 03 • UnderGrid & Core', val: `${state.cleoChoice === 'QUARANTINE' ? 'Cleo Quarantined' : 'Cleo Trusted'} • ${state.case3Choice === 'LEAK_FILES' ? 'Leaked Files' : 'Went Dark'}`, stat: state.flags.has('USED_HUSH_RUNE') ? 'HUSH Rune (+8%)' : 'Clean Warden (0%)' },
+        { title: 'Case 04 • The Living Script', val: title, stat: `Final Memory Loss: ${state.memoryLoss}%` }
+      ];
+      document.getElementById('flowchart-c4-nodes').innerHTML = nodes.map(n => `
+        <div class="p-3 rounded-xl border border-fuchsia-500/40 bg-fuchsia-500/10 space-y-1">
+          <div class="font-mono text-xs text-[var(--muted-foreground)]">${n.title}</div>
+          <div class="font-bold leading-snug">${n.val}</div>
+          <div class="font-mono text-[11px] text-cyan-300 pt-0.5">${n.stat}</div>
+        </div>`).join('');
+
+      updateObjective();
+      saveProgress();
+    }
+
+    // =========================================================================
+    // 13. AUTO-SAVE & CONTINUE LATER (BROWSER LOCALSTORAGE — COMPLETE 4-CASE ARC)
+    // =========================================================================
+    const SAVE_KEY = 'noen_elyria_save_v60';
+    const LEGACY_SAVE_V50 = 'noen_elyria_save_v50';
     const LEGACY_SAVE_V40 = 'noen_elyria_save_v40';
     const LEGACY_SAVE_KEY = 'noen_elyria_case01_save_v31';
     let savePillTimer = null;
@@ -4102,7 +4666,10 @@
           wardenNoise: state.wardenNoise,
           wardenLocks: state.wardenLocks,
           case3Filed: state.case3Filed,
-          case3Choice: state.case3Choice
+          case3Choice: state.case3Choice,
+          duelHz: state.duelHz,
+          case4Filed: state.case4Filed,
+          finalEnding: state.finalEnding
         };
         localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
         const pill = document.getElementById('save-pill');
@@ -4118,7 +4685,7 @@
 
     function loadProgress() {
       try {
-        const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem(LEGACY_SAVE_V40) || localStorage.getItem(LEGACY_SAVE_KEY);
+        const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem(LEGACY_SAVE_V50) || localStorage.getItem(LEGACY_SAVE_V40) || localStorage.getItem(LEGACY_SAVE_KEY);
         if (!raw) return false;
         const p = JSON.parse(raw);
         if (!p || typeof p !== 'object') return false;
@@ -4147,14 +4714,17 @@
         state.wardenLocks = Array.isArray(p.wardenLocks) && p.wardenLocks.length === 3 ? p.wardenLocks : [false, false, false];
         state.case3Filed = Boolean(p.case3Filed);
         state.case3Choice = p.case3Choice || null;
+        state.duelHz = Array.isArray(p.duelHz) && p.duelHz.length === 3 ? p.duelHz : [260, 480, 570];
+        state.case4Filed = Boolean(p.case4Filed);
+        state.finalEnding = p.finalEnding || null;
 
         if (state.activeCase >= 2) {
           const c2r = document.getElementById('case2-runes-section');
           if (c2r) c2r.classList.remove('hidden');
           const hdr = document.getElementById('header-case-label');
-          if (hdr) hdr.textContent = state.activeCase === 3 ? 'Elyria, 2045 • Case 03: UnderGrid & Sterile Glass' : 'Elyria, 2045 • Case 02: The Memory Chapel';
+          if (hdr) hdr.textContent = state.activeCase === 4 ? 'Elyria, 2045 • Case 04 Finale: The Living Script' : state.activeCase === 3 ? 'Elyria, 2045 • Case 03: UnderGrid & Sterile Glass' : 'Elyria, 2045 • Case 02: The Memory Chapel';
         }
-        if (state.activeCase === 3) {
+        if (state.activeCase >= 3) {
           const c3r = document.getElementById('case3-runes-section');
           if (c3r) c3r.classList.remove('hidden');
         }
@@ -4197,7 +4767,7 @@
 
     function resetSaveGame(skipConfirm = false) {
       if (!skipConfirm && !confirm('Start a fresh playthrough of Case 01? Your saved progress will be cleared.')) return;
-      try { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(LEGACY_SAVE_V40); localStorage.removeItem(LEGACY_SAVE_KEY); } catch (e) {}
+      try { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(LEGACY_SAVE_V50); localStorage.removeItem(LEGACY_SAVE_V40); localStorage.removeItem(LEGACY_SAVE_KEY); } catch (e) {}
       location.reload();
     }
 
