@@ -61,6 +61,56 @@ description: "Upcoming Unreal Engine 5 & 2.5D game development initiatives by SA
 </div>
 </div>
 
+<div class="featured-project-showcase" style="background: rgba(10, 10, 12, 0.65); border: 1px solid #1e293b; border-radius: 6px; padding: 2rem; margin-top: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.5rem;">// CASE 01 : GRAPHIC-NOVEL CHARACTER PORTRAITS · ELYRIA, 2045</span>
+<h3 style="margin: 0 0 0.6rem 0; color: #fff; font-family: monospace; letter-spacing: 0.5px;">The Cast of <em>Static in Zone 14</em></h3>
+<p style="color: #a0a0a5; font-size: 0.9rem; margin: 0 0 1.4rem 0; line-height: 1.6;">2D stylized cel-shaded portraits built for dialogue cards, memory-loss state shifts, and the playable Case 01 demo.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+<div style="border: 1px solid #334155; border-radius: 6px; overflow: hidden; background: #070b14;">
+<img src="{{< relurl "images/portraits/noen.jpg" >}}" alt="Noen — Detective Portrait (Elyria, 2045)" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;">
+<div style="padding: 0.65rem 0.75rem;">
+<div style="font-family: monospace; font-size: 0.82rem; font-weight: 700; color: var(--neon-cyan);">NOEN</div>
+<div style="font-size: 0.74rem; color: #94a3b8; margin-top: 2px;">Detective · Rune-Seeker</div>
+</div>
+</div>
+<div style="border: 1px solid #334155; border-radius: 6px; overflow: hidden; background: #070b14;">
+<img src="{{< relurl "images/portraits/vael.jpg" >}}" alt="Vael — Hologram Echo Portrait" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;">
+<div style="padding: 0.65rem 0.75rem;">
+<div style="font-family: monospace; font-size: 0.82rem; font-weight: 700; color: #e879f9;">VAEL</div>
+<div style="font-size: 0.74rem; color: #94a3b8; margin-top: 2px;">Missing Partner · 618.0 Hz</div>
+</div>
+</div>
+<div style="border: 1px solid #334155; border-radius: 6px; overflow: hidden; background: #070b14;">
+<img src="{{< relurl "images/portraits/sombra.jpg" >}}" alt="Sombra — Sanctuary Black Cat Portrait" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;">
+<div style="padding: 0.65rem 0.75rem;">
+<div style="font-family: monospace; font-size: 0.82rem; font-weight: 700; color: #38bdf8;">SOMBRA</div>
+<div style="font-size: 0.74rem; color: #94a3b8; margin-top: 2px;">Sanctuary Anchor · Cat</div>
+</div>
+</div>
+<div style="border: 1px solid #334155; border-radius: 6px; overflow: hidden; background: #070b14;">
+<img src="{{< relurl "images/portraits/marco.jpg" >}}" alt="Det. Marco Reyes — Precinct Partner Portrait" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;">
+<div style="padding: 0.65rem 0.75rem;">
+<div style="font-family: monospace; font-size: 0.82rem; font-weight: 700; color: #fbbf24;">DET. MARCO</div>
+<div style="font-size: 0.74rem; color: #94a3b8; margin-top: 2px;">Precinct Partner</div>
+</div>
+</div>
+<div style="border: 1px solid #334155; border-radius: 6px; overflow: hidden; background: #070b14;">
+<img src="{{< relurl "images/portraits/mina.jpg" >}}" alt="Mina — Zone 14 Courier Portrait" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;">
+<div style="padding: 0.65rem 0.75rem;">
+<div style="font-family: monospace; font-size: 0.82rem; font-weight: 700; color: #fb923c;">MINA</div>
+<div style="font-size: 0.74rem; color: #94a3b8; margin-top: 2px;">Zone 14 Courier</div>
+</div>
+</div>
+<div style="border: 1px solid #334155; border-radius: 6px; overflow: hidden; background: #070b14;">
+<img src="{{< relurl "images/portraits/unit7.jpg" >}}" alt="Unit-7 — Fried Security Bot Portrait" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;">
+<div style="padding: 0.65rem 0.75rem;">
+<div style="font-family: monospace; font-size: 0.82rem; font-weight: 700; color: #67e8f9;">UNIT-7</div>
+<div style="font-size: 0.74rem; color: #94a3b8; margin-top: 2px;">Fried Security Bot</div>
+</div>
+</div>
+</div>
+</div>
+
 <div class="milestone-deck" id="noen-dossier" style="margin-top: 2rem;">
 <div class="milestone-header">
 <span class="project-controls-label" style="margin: 0;" data-en="// ELYRIA 2045 : INTERACTIVE CHARACTER & WORLD DOSSIER" data-es="// ELYRIA 2045 : EXPEDIENTE DE PERSONAJES Y MUNDO">// ELYRIA 2045 : INTERACTIVE CHARACTER &amp; WORLD DOSSIER</span>

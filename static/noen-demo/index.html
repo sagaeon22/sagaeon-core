@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>NOEN: The Gray Noise — Case 01 Demo (v3.1 Auto-Save)</title>
+  <title>NOEN: The Gray Noise — Case 01 Demo (v3.2 Portraits + Auto-Save)</title>
   <meta name="description" content="Play the interactive Case 01 browser demo of NOEN: The Gray Noise — a 2.5D cyber-noir detective mystery set in Elyria, 2045 by Sagaeon Studio." />
   <meta property="og:title" content="NOEN: The Gray Noise — Playable Case 01 Demo" />
   <meta property="og:description" content="Investigate a locked-room murder in Zone 14, translate glowing runes, uncover hidden surveillance rooms, and weigh permanent Memory Loss." />
@@ -251,7 +251,7 @@
         <!-- TAB 1: DIALOGUE -->
         <div id="panel-log" class="p-4 space-y-3.5">
           <div class="flex items-start gap-3">
-            <div id="speaker-portrait" class="w-16 h-16 rounded-xl overflow-hidden shrink-0 border-2 border-slate-700 bg-slate-900"></div>
+            <div id="speaker-portrait" class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden shrink-0 border-2 border-slate-700 bg-slate-900 shadow-lg shadow-black/50"></div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
                 <span id="speaker-name" class="text-sm font-mono font-bold tracking-wider uppercase text-cyan-400">NOEN</span>
@@ -796,70 +796,65 @@
     // =========================================================================
     // 3. PORTRAITS
     // =========================================================================
+    const PORTRAIT_ASSETS = {
+        'noen': '/images/portraits/noen.jpg',
+        'vael': '/images/portraits/vael.jpg',
+        'sombra': '/images/portraits/sombra.jpg',
+        'marco': '/images/portraits/marco.jpg',
+        'mina': '/images/portraits/mina.jpg',
+        'unit7': '/images/portraits/unit7.jpg'
+    };
+
     function portraitSVG(speaker) {
+      const renderImg = (src, alt, ringClass, filterStyle = '', overlay = '') => `
+        <div class="relative w-full h-full ${ringClass}">
+          <img src="${src}" alt="${alt}" class="w-full h-full object-cover block" style="${filterStyle}" />
+          ${overlay}
+        </div>`;
+
       if (speaker === 'NOEN') {
         const hollow = state.memoryLoss >= 25;
-        return `<svg viewBox="0 0 64 64" class="w-full h-full">
-          <rect width="64" height="64" fill="#0b1120"/>
-          <path d="M8 64 L14 42 L32 48 L50 42 L56 64 Z" fill="#111827" stroke="${hollow ? '#f43f5e' : '#22d3ee'}" stroke-width="1.5"/>
-          <path d="M23 44 L32 54 L41 44 L38 64 L26 64 Z" fill="#f8fafc"/>
-          <circle cx="32" cy="27" r="13" fill="#8d5524"/>
-          <path d="M18 24 Q20 11 32 11 Q44 11 46 24 L44 30 L42 22 L38 19 L32 17 L26 19 L22 22 L20 30 Z" fill="#166534"/>
-          <path d="M22 14 L20 28 M27 12 L25 25 M32 11 L32 23 M37 12 L39 25 M42 14 L44 28" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round"/>
-          <circle cx="27" cy="28" r="1.5" fill="${hollow ? '#fb7185' : '#fef08a'}"/>
-          <circle cx="37" cy="28" r="1.5" fill="${hollow ? '#fb7185' : '#fef08a'}"/>
-          <circle cx="22" cy="39" r="1.7" fill="#22d3ee"/><circle cx="42" cy="39" r="1.7" fill="#22d3ee"/>
-        </svg>`;
+        return renderImg(
+          PORTRAIT_ASSETS.noen,
+          'Noen',
+          hollow ? 'ring-2 ring-inset ring-rose-500/90' : 'ring-1 ring-inset ring-cyan-400/50',
+          hollow ? 'filter: contrast(1.15) saturate(0.75);' : '',
+          hollow ? '<div class="absolute inset-0 pointer-events-none" style="background:repeating-linear-gradient(0deg,rgba(244,63,94,0.16) 0 2px,transparent 2px 5px)"></div>' : ''
+        );
       }
       if (speaker === 'SOMBRA') {
         const alert = state.memoryLoss >= 15;
-        return `<svg viewBox="0 0 64 64" class="w-full h-full">
-          <rect width="64" height="64" fill="#090d1a"/>
-          <polygon points="18,26 22,12 29,22" fill="#0f172a" stroke="#334155"/>
-          <polygon points="46,26 42,12 35,22" fill="#0f172a" stroke="#334155"/>
-          <ellipse cx="32" cy="34" rx="15" ry="13" fill="#0f172a" stroke="#334155"/>
-          <ellipse cx="26" cy="33" rx="2.4" ry="3" fill="${alert ? '#f43f5e' : '#38bdf8'}"/>
-          <ellipse cx="38" cy="33" rx="2.4" ry="3" fill="${alert ? '#f43f5e' : '#38bdf8'}"/>
-          <rect x="20" y="45" width="24" height="4" rx="2" fill="${alert ? '#fb7185' : '#22d3ee'}"/>
-          <circle cx="32" cy="49" r="2.2" fill="#fde047"/>
-        </svg>`;
+        return renderImg(
+          PORTRAIT_ASSETS.sombra,
+          'Sombra',
+          alert ? 'ring-2 ring-inset ring-rose-500' : 'ring-1 ring-inset ring-cyan-400/50',
+          alert ? 'filter: hue-rotate(140deg) saturate(1.25);' : '',
+          alert ? '<div class="absolute inset-0 pointer-events-none" style="box-shadow:inset 0 0 18px rgba(244,63,94,0.75)"></div><span class="absolute bottom-0.5 right-0.5 text-[8px] font-mono font-bold px-1 rounded bg-rose-950/90 text-rose-300 border border-rose-500/60">ALERT</span>' : ''
+        );
       }
       if (speaker === 'DET. MARCO') {
-        return `<svg viewBox="0 0 64 64" class="w-full h-full">
-          <rect width="64" height="64" fill="#0f172a"/>
-          <path d="M10 64 L16 44 L48 44 L54 64 Z" fill="#1e293b" stroke="#64748b"/>
-          <circle cx="32" cy="26" r="12" fill="#d4a373"/>
-          <path d="M20 24 Q22 12 32 13 Q42 12 44 24 Z" fill="#1e293b"/>
-          <rect x="25" y="25" width="4" height="2" fill="#0f172a"/><rect x="35" y="25" width="4" height="2" fill="#0f172a"/>
-          <rect x="40" y="48" width="10" height="12" fill="#fef3c7" stroke="#92400e"/>
-        </svg>`;
+        return renderImg(PORTRAIT_ASSETS.marco, 'Det. Marco Reyes', 'ring-1 ring-inset ring-amber-400/40');
       }
       if (speaker === 'MINA') {
-        return `<svg viewBox="0 0 64 64" class="w-full h-full">
-          <rect width="64" height="64" fill="#1c1917"/>
-          <path d="M12 64 L18 42 L46 42 L52 64 Z" fill="#991b1b" stroke="#f59e0b"/>
-          <circle cx="32" cy="27" r="12" fill="#c68642"/>
-          <path d="M18 32 Q18 11 32 11 Q46 11 46 32 L42 24 L22 24 Z" fill="#1c1917"/>
-          <circle cx="27" cy="27" r="1.6" fill="#0f172a"/><circle cx="37" cy="27" r="1.6" fill="#0f172a"/>
-        </svg>`;
+        return renderImg(PORTRAIT_ASSETS.mina, 'Mina', 'ring-1 ring-inset ring-amber-500/50');
       }
       if (speaker === 'UNIT-7') {
-        return `<svg viewBox="0 0 64 64" class="w-full h-full">
-          <rect width="64" height="64" fill="#020617"/>
-          <rect x="16" y="14" width="32" height="36" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
-          <line x1="20" y1="28" x2="44" y2="28" stroke="#38bdf8" stroke-width="3"/>
-          <circle cx="32" cy="28" r="4" fill="#e0f2fe"/>
-          <path d="M22 40 L26 36 L30 43 L34 35 L38 42 L42 39" fill="none" stroke="#c084fc" stroke-width="2"/>
-        </svg>`;
+        return renderImg(
+          PORTRAIT_ASSETS.unit7,
+          'Unit-7',
+          'ring-1 ring-inset ring-cyan-400/60',
+          '',
+          '<div class="absolute inset-0 pointer-events-none" style="background:repeating-linear-gradient(0deg,rgba(34,211,238,0.08) 0 1px,transparent 1px 4px)"></div>'
+        );
       }
       if (speaker === 'VAEL') {
-        return `<svg viewBox="0 0 64 64" class="w-full h-full">
-          <rect width="64" height="64" fill="#090314"/>
-          <path d="M16 64 L18 24 Q20 8 32 8 Q44 8 46 24 L48 64 Z" fill="#7e22ce" opacity="0.85"/>
-          <ellipse cx="32" cy="27" rx="9" ry="11" fill="#e9d5ff"/>
-          <circle cx="28" cy="26" r="1.6" fill="#581c87"/><circle cx="36" cy="26" r="1.6" fill="#581c87"/>
-          <path d="M32 34 L24 44 L18 54" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="3 2"/>
-        </svg>`;
+        return renderImg(
+          PORTRAIT_ASSETS.vael,
+          'Vael',
+          'ring-1 ring-inset ring-fuchsia-400/70',
+          '',
+          '<div class="absolute inset-0 pointer-events-none" style="background:repeating-linear-gradient(0deg,rgba(192,132,252,0.14) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 16px rgba(192,132,252,0.45)"></div>'
+        );
       }
       if (speaker === 'UNKNOWN') {
         return `<svg viewBox="0 0 64 64" class="w-full h-full">
@@ -1415,16 +1410,10 @@
             <rect x="560" y="65" width="195" height="76" rx="8" fill="#1e0a24" stroke="#ec4899" stroke-width="2.5"/>
             <text x="657" y="99" text-anchor="middle" fill="#f472b6" font-size="18" font-family="monospace" font-weight="bold">LA TOSTADORA</text>
             <text x="657" y="126" text-anchor="middle" fill="${thermalOn ? '#fb7185' : '#64748b'}" font-size="17" font-family="monospace" class="${thermalOn ? 'glitch-flicker' : ''}">ᚹ • 432.5 Hz</text>
-            <!-- Coffee Poster -->
-            <rect x="42" y="78" width="150" height="210" rx="4" fill="#dc2626" stroke="#22c55e" stroke-width="6"/>
-            <rect x="54" y="90" width="126" height="145" fill="#111827"/>
-            <circle cx="84" cy="118" r="14" fill="#ef4444" stroke="#fbbf24" stroke-width="2"/>
-            <rect x="106" y="136" width="54" height="40" rx="4" fill="#ea580c"/>
-            <rect x="122" y="144" width="22" height="22" fill="#f8fafc"/>
-            <rect x="125" y="147" width="6" height="6" fill="#0f172a"/><rect x="135" y="147" width="6" height="6" fill="#0f172a"/>
-            <rect x="125" y="157" width="6" height="6" fill="#0f172a"/><rect x="133" y="155" width="8" height="8" fill="#0f172a"/>
-            <rect x="68" y="164" width="22" height="26" rx="3" fill="#2563eb"/>
-            <text x="117" y="264" text-anchor="middle" fill="#fef08a" font-size="14" font-family="monospace" font-weight="bold">CAFE COLOMBIA</text>
+            <!-- Coffee Poster (Real Zone 14 La Tostadora Artwork) -->
+            <defs><clipPath id="alley-poster-clip"><rect x="42" y="74" width="152" height="216" rx="4"/></clipPath></defs>
+            <image href="/images/zone14-la-tostadora-poster.jpg" x="42" y="74" width="152" height="216" preserveAspectRatio="xMidYMid slice" clip-path="url(#alley-poster-clip)"/>
+            <rect x="42" y="74" width="152" height="216" rx="4" fill="none" stroke="#22c55e" stroke-width="3.5" opacity="0.85"/>
             <rect x="330" y="165" width="130" height="185" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
             <text x="395" y="255" text-anchor="middle" fill="#38bdf8" font-size="13" font-family="monospace" font-weight="bold">MATEO’S SHOP</text>
             ${thermalOn ? `
