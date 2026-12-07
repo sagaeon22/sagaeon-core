@@ -111,6 +111,38 @@ description: "Upcoming Unreal Engine 5 & 2.5D game development initiatives by SA
 </div>
 </div>
 
+<div class="featured-project-showcase" style="background: rgba(10, 10, 12, 0.65); border: 1px solid #1e293b; border-radius: 6px; padding: 2rem; margin-top: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.5rem;">// ILLUSTRATED 2.5D ENVIRONMENTS · LIVE IN PLAYABLE v8.0</span>
+<h3 style="margin: 0 0 0.6rem 0; color: #fff; font-family: monospace; letter-spacing: 0.5px;">World Regions &amp; Cityscapes of <em>Elyria, 2045</em></h3>
+<p style="color: #a0a0a5; font-size: 0.9rem; margin: 0 0 1.4rem 0; line-height: 1.6;">Painted 16:9 graphic-novel backdrops powering every scene in the playable browser edition and serving as 2.5D camera-projected plates for Unreal Engine 5.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+<div style="border: 1px solid #334155; border-radius: 6px; overflow: hidden; background: #070b14;">
+<img src="{{< relurl "images/scenes/sanctuary.jpg" >}}" alt="Noen's High-Rise Sanctuary overlooking Elyria 2045" loading="lazy" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+<div style="padding: 0.6rem 0.75rem; font-family: monospace; font-size: 0.78rem; color: var(--neon-cyan);">ELYRIA CORE · NOEN’S SANCTUARY</div>
+</div>
+<div style="border: 1px solid #334155; border-radius: 6px; overflow: hidden; background: #070b14;">
+<img src="{{< relurl "images/scenes/alley.jpg" >}}" alt="La Candelaria neon street alley" loading="lazy" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+<div style="padding: 0.6rem 0.75rem; font-family: monospace; font-size: 0.78rem; color: #f472b6;">LA CANDELARIA · FOLK-CODE ALLEY</div>
+</div>
+<div style="border: 1px solid #334155; border-radius: 6px; overflow: hidden; background: #070b14;">
+<img src="{{< relurl "images/scenes/badlands.jpg" >}}" alt="Salton Flats Nomad camp and Corporate Border Wall" loading="lazy" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+<div style="padding: 0.6rem 0.75rem; font-family: monospace; font-size: 0.78rem; color: #fb923c;">SALTON FLATS · NOMAD BORDER WALL</div>
+</div>
+<div style="border: 1px solid #334155; border-radius: 6px; overflow: hidden; background: #070b14;">
+<img src="{{< relurl "images/scenes/aurelia_spire.jpg" >}}" alt="La Jolla Crest billionaire sky-terrace" loading="lazy" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+<div style="padding: 0.6rem 0.75rem; font-family: monospace; font-size: 0.78rem; color: #fde047;">LA JOLLA CREST · LUX-VERITAS HEIGHTS</div>
+</div>
+<div style="border: 1px solid #334155; border-radius: 6px; overflow: hidden; background: #070b14;">
+<img src="{{< relurl "images/scenes/veridian_harbor.jpg" >}}" alt="Cartagena Pier 9 foggy smuggler port" loading="lazy" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+<div style="padding: 0.6rem 0.75rem; font-family: monospace; font-size: 0.78rem; color: #67e8f9;">CARTAGENA PIER 9 · ECHO QUARANTINE</div>
+</div>
+<div style="border: 1px solid #334155; border-radius: 6px; overflow: hidden; background: #070b14;">
+<img src="{{< relurl "images/scenes/blackwall.jpg" >}}" alt="Beyond The Blackwall crimson rogue-AI frontier" loading="lazy" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+<div style="padding: 0.6rem 0.75rem; font-family: monospace; font-size: 0.78rem; color: #fb7185;">BEYOND THE BLACKWALL · ROGUE AIs</div>
+</div>
+</div>
+</div>
+
 <div class="milestone-deck" id="noen-dossier" style="margin-top: 2rem;">
 <div class="milestone-header">
 <span class="project-controls-label" style="margin: 0;" data-en="// ELYRIA 2045 : INTERACTIVE CHARACTER & WORLD DOSSIER" data-es="// ELYRIA 2045 : EXPEDIENTE DE PERSONAJES Y MUNDO">// ELYRIA 2045 : INTERACTIVE CHARACTER &amp; WORLD DOSSIER</span>

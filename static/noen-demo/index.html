@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>NOEN: The Gray Noise — Expanded World + Blackwall Edition (v7.0)</title>
+  <title>NOEN: The Gray Noise — Full Illustrated 2.5D City Edition (v8.0)</title>
   <meta name="description" content="Play the interactive Case 01 browser demo of NOEN: The Gray Noise — a 2.5D cyber-noir detective mystery set in Elyria, 2045 by Sagaeon Studio." />
   <meta property="og:title" content="NOEN: The Gray Noise — Playable Case 01 Demo" />
   <meta property="og:description" content="Investigate a locked-room murder in La Candelaria, translate glowing runes, uncover hidden surveillance rooms, and weigh permanent Memory Loss." />
@@ -171,7 +171,7 @@
 
         <!-- 2.5D VIEWPORT -->
         <div id="viewport" class="relative rounded-xl border border-[var(--border)] overflow-hidden bg-slate-950 select-none aspect-[16/10] sm:aspect-[16/9]">
-          <canvas id="rain-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
+          <canvas id="rain-canvas" class="absolute inset-0 z-10 w-full h-full pointer-events-none opacity-50"></canvas>
           <div id="sonar-overlay" class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"></div>
           <div id="hack-overlay" class="pointer-events-none absolute inset-0 z-40 opacity-0 bg-gradient-to-br from-rose-600/75 via-fuchsia-950/60 to-slate-950/80 flex items-center justify-center">
             <div class="font-mono text-xs sm:text-sm font-extrabold tracking-widest text-rose-100 px-3 py-1.5 rounded border border-rose-300/80 bg-rose-950/90">
@@ -187,7 +187,7 @@
             <div class="w-24 h-px bg-gradient-to-r from-transparent via-violet-400 to-transparent my-2.5"></div>
             <div id="title-drop-sub" class="font-mono text-[11px] uppercase tracking-widest text-slate-300">Case 01 • Static in La Candelaria</div>
           </div>
-          <div id="scene-art" class="relative z-10 w-full h-full"></div>
+          <div id="scene-art" class="relative z-0 w-full h-full"></div>
           <div id="pins-layer" class="absolute inset-0 z-20 pointer-events-none"></div>
 
           <div class="absolute top-2.5 left-2.5 right-2.5 z-30 flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
@@ -5133,14 +5133,22 @@
       ];
 
       grid.innerHTML = regions.map(r => `
-        <button onclick="travelRegion('${r.id}')" class="text-left p-3.5 rounded-xl border ${r.done ? 'border-emerald-400/60 bg-emerald-500/10' : r.locked ? 'border-slate-800 bg-slate-950/60 opacity-65' : 'border-slate-700 bg-slate-950 hover:border-cyan-400/60'} transition space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
+        <button onclick="travelRegion('${r.id}')" class="text-left overflow-hidden rounded-xl border ${r.done ? 'border-emerald-400/60 bg-emerald-500/10' : r.locked ? 'border-slate-800 bg-slate-950/60 opacity-65' : 'border-slate-700 bg-slate-950 hover:border-cyan-400/60'} transition flex flex-col">
+          <div class="relative w-full aspect-[16/7] bg-slate-900 overflow-hidden border-b border-slate-800">
+            <img src="${SCENE_PLATES[r.id] || SCENE_PLATES.SANCTUARY}" alt="${r.title}" class="w-full h-full object-cover block ${r.locked ? 'grayscale brightness-50' : ''}" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
+            <span class="absolute bottom-1.5 left-2.5 font-mono text-[10px] font-bold tracking-wider text-cyan-300">${r.tag}</span>
+            ${r.done ? '<span class="absolute top-1.5 right-2 font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-950/90 border border-emerald-400/60 text-emerald-300 font-bold">✦ CLEARED</span>' : r.locked ? '<span class="absolute top-1.5 right-2 font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-950/90 text-rose-400">🔒 LOCKED</span>' : '<span class="absolute top-1.5 right-2 font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-950/85 text-amber-300">TRAVEL →</span>'}
+          </div>
+          <div class="p-3 space-y-1">
+          <div class="hidden">
             <span class="font-mono text-[10px] font-bold tracking-wider text-cyan-400">${r.tag}</span>
             ${r.done ? '<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">✦ CLEARED</span>' : r.locked ? '<span class="font-mono text-[10px] text-rose-400">🔒 LOCKED</span>' : '<span class="font-mono text-[10px] text-amber-300">ACTIVE →</span>'}
           </div>
           <div class="font-bold text-sm text-white">${r.title}</div>
           <div class="font-mono text-[10px] text-rose-300/90">CORP / THREAT: ${r.corp}</div>
           <p class="text-xs text-slate-300 leading-snug">${r.desc}</p>
+          </div>
         </button>`).join('');
     }
 
@@ -5345,6 +5353,86 @@
       }
     }
 
+
+    // =========================================================================
+    // 18. V8.0 FULL ILLUSTRATED 2.5D PAINTED CITY & ENVIRONMENT PLATES
+    // =========================================================================
+    const SCENE_PLATES = {
+        'SANCTUARY': '/images/scenes/sanctuary.jpg',
+        'ALLEY': '/images/scenes/alley.jpg',
+        'CLINIC': '/images/scenes/clinic.jpg',
+        'ALCOVE': '/images/scenes/alcove.jpg',
+        'CHAPEL_NAVE': '/images/scenes/chapel_nave.jpg',
+        'CRYPT_ARCHIVE': '/images/scenes/crypt_archive.jpg',
+        'CHAPEL_BALCONY': '/images/scenes/chapel_balcony.jpg',
+        'UNDERGRID_MARKET': '/images/scenes/undergrid_market.jpg',
+        'SOLIS_BUNKER': '/images/scenes/solis_bunker.jpg',
+        'CORP_ATRIUM': '/images/scenes/corp_atrium.jpg',
+        'VAEL_LAB': '/images/scenes/vael_lab.jpg',
+        'CONTAINMENT_CORE': '/images/scenes/containment_core.jpg',
+        'BADLANDS': '/images/scenes/badlands.jpg',
+        'AURELIA_SPIRE': '/images/scenes/aurelia_spire.jpg',
+        'VERIDIAN_HARBOR': '/images/scenes/veridian_harbor.jpg',
+        'BLACKWALL': '/images/scenes/blackwall.jpg',
+        'CLOSET': '/images/scenes/solis_bunker.jpg',
+        'FRACTURED_CORRIDOR': '/images/scenes/containment_core.jpg'
+    };
+
+    function applyPaintedScenePlate() {
+      const art = document.getElementById('scene-art');
+      const src = SCENE_PLATES[state.scene];
+      if (!art || !src) return;
+
+      // Dynamic lighting & mood filter per scene/cycle/memory state
+      let filter = 'contrast(1.04) saturate(1.06)';
+      let tint = 'linear-gradient(to top, rgba(3,7,18,0.62) 0%, rgba(3,7,18,0.08) 45%, rgba(3,7,18,0.32) 100%)';
+      let extraOverlay = '';
+
+      if (state.scene === 'SANCTUARY') {
+        if (state.sanctuaryCycle === 'SUNSET') {
+          filter = 'sepia(0.28) saturate(1.32) hue-rotate(-14deg) brightness(1.02)';
+          tint = 'linear-gradient(135deg, rgba(251,146,60,0.22) 0%, rgba(15,23,42,0.18) 60%, rgba(3,7,18,0.58) 100%)';
+        } else if (state.sanctuaryCycle === 'DAY') {
+          filter = 'brightness(1.16) saturate(0.82) contrast(0.96)';
+          tint = 'linear-gradient(to top, rgba(15,23,42,0.52) 0%, rgba(148,163,184,0.14) 55%, rgba(30,58,95,0.22) 100%)';
+        }
+        if (state.flags.has('VAEL_HEARD')) {
+          extraOverlay += `<div class="absolute inset-0 pointer-events-none flex items-center justify-center"><div class="px-2.5 py-1 rounded-full bg-fuchsia-950/75 border border-fuchsia-400/70 text-[11px] font-mono text-fuchsia-200 glitch-flicker -mt-12">👻 VAEL SIGNAL OUTSIDE • 618.0 Hz</div></div>`;
+        }
+        if (state.flags.has('ECHO_RESCUED')) {
+          extraOverlay += `<div class="absolute bottom-10 right-3 pointer-events-none px-2 py-1 rounded-lg bg-slate-950/85 border border-cyan-400/70 text-[10px] font-mono text-cyan-300 shadow-lg">🤖 ECHO + 🐈 SOMBRA</div>`;
+        }
+      } else if (state.scene === 'CLOSET') {
+        filter = 'hue-rotate(-45deg) saturate(1.45) contrast(1.22) brightness(0.76)';
+        tint = 'radial-gradient(circle at 50% 45%, rgba(225,29,72,0.24) 0%, rgba(2,6,23,0.78) 100%)';
+        extraOverlay += `<div class="absolute top-12 right-3 pointer-events-none px-2 py-0.5 rounded bg-rose-950/85 border border-rose-500/70 text-[10px] font-mono text-rose-200 glitch-flicker">REC ● MEMORY EDIT RIG</div>`;
+      } else if (state.scene === 'FRACTURED_CORRIDOR') {
+        const high = state.memoryLoss >= 40;
+        filter = high ? 'hue-rotate(115deg) contrast(1.35) saturate(1.4) brightness(0.82)' : 'brightness(0.92) contrast(1.12) saturate(1.15)';
+        tint = high
+          ? 'radial-gradient(circle at 50% 50%, rgba(244,63,94,0.26) 0%, rgba(2,6,23,0.75) 100%)'
+          : 'linear-gradient(to top, rgba(6,18,36,0.68) 0%, rgba(34,211,238,0.1) 50%, rgba(2,6,23,0.45) 100%)';
+      }
+
+      // Tactical Scanner visual HUD overlay when SCAN [Q] is active!
+      if (state.sonarActive) {
+        extraOverlay += `<div class="absolute inset-0 pointer-events-none" style="background:repeating-linear-gradient(0deg,rgba(34,211,238,0.09) 0 1px,transparent 1px 6px);box-shadow:inset 0 0 38px rgba(34,211,238,0.45)"></div>`;
+      }
+      if (state.thumperMode) {
+        extraOverlay += `<div class="absolute inset-0 pointer-events-none" style="box-shadow:inset 0 0 36px rgba(251,191,36,0.45)"></div>`;
+      }
+      if (state.memoryLoss >= 25) {
+        extraOverlay += `<div class="absolute inset-0 pointer-events-none" style="box-shadow:inset 0 0 28px rgba(244,63,94,0.35)"></div>`;
+      }
+
+      art.innerHTML = `
+        <div class="relative w-full h-full overflow-hidden bg-slate-950">
+          <img src="${src}" alt="${state.scene}" class="w-full h-full object-cover block transition-all duration-500" style="filter:${filter};" />
+          <div class="absolute inset-0 pointer-events-none" style="background:${tint};"></div>
+          ${extraOverlay}
+        </div>`;
+    }
+
     // =========================================================================
     // 13. AUTO-SAVE & CONTINUE LATER (BROWSER LOCALSTORAGE — V7.0 EXPANDED WORLD)
     // =========================================================================
@@ -5490,7 +5578,7 @@
 
     // Auto-save whenever scene or objectives update
     const _origRenderScene = renderScene;
-    renderScene = function () { _origRenderScene(); saveProgress(); };
+    renderScene = function () { _origRenderScene(); applyPaintedScenePlate(); saveProgress(); };
     const _origUpdateObjective = updateObjective;
     updateObjective = function () { _origUpdateObjective(); saveProgress(); };
 
@@ -5500,6 +5588,7 @@
     renderTexts();
     updateStrainUI();
     _origRenderScene();
+    applyPaintedScenePlate();
     _origUpdateObjective();
     if (restored) {
       setCaption('[💾 SAVE RESTORED] Picking up right where you left off in Elyria, 2045.');
