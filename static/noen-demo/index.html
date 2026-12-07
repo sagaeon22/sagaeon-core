@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>NOEN: The Gray Noise — Full Illustrated 2.5D City Edition (v8.0)</title>
+  <title>NOEN: The Gray Noise — ChronoCrisis, Neon Knights & Elyria City Map (v9.0)</title>
   <meta name="description" content="Play the interactive Case 01 browser demo of NOEN: The Gray Noise — a 2.5D cyber-noir detective mystery set in Elyria, 2045 by Sagaeon Studio." />
   <meta property="og:title" content="NOEN: The Gray Noise — Playable Case 01 Demo" />
   <meta property="og:description" content="Investigate a locked-room murder in La Candelaria, translate glowing runes, uncover hidden surveillance rooms, and weigh permanent Memory Loss." />
@@ -1068,8 +1068,19 @@
         </div>
         <button onclick="closeModal('modal-world-map')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
       </div>
+      <div class="relative rounded-xl overflow-hidden border border-cyan-500/50 bg-slate-950 aspect-[16/9]">
+        <img src="/images/scenes/elyria_world_map.jpg" alt="Official Map of Elyria 2045" class="w-full h-full object-cover block" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-slate-950/35 pointer-events-none"></div>
+        <div class="absolute top-2 left-2.5 font-mono text-[10px] font-bold tracking-widest px-2 py-0.5 rounded bg-slate-950/80 border border-cyan-400/50 text-cyan-300">ELYRIA METRO SECTOR MAP • 2045</div>
+        <button onclick="travelRegion('AURELIA_SPIRE')" style="left:60%;top:22%" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-slate-950/80 hover:bg-yellow-400 hover:text-slate-950 border border-yellow-400/70 text-[10px] font-mono font-bold text-yellow-200 transition">👑 La Jolla Crest</button>
+        <button onclick="travelRegion('BADLANDS')" style="left:17%;top:26%" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-slate-950/80 hover:bg-amber-400 hover:text-slate-950 border border-amber-400/70 text-[10px] font-mono font-bold text-amber-200 transition">🏜️ Salton Flats</button>
+        <button onclick="travelRegion('SANCTUARY')" style="left:47%;top:55%" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-slate-950/80 hover:bg-cyan-400 hover:text-slate-950 border border-cyan-400/70 text-[10px] font-mono font-bold text-cyan-200 transition">🌧️ La Candelaria</button>
+        <button onclick="travelRegion('VERIDIAN_HARBOR')" style="left:77%;top:80%" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-slate-950/80 hover:bg-emerald-400 hover:text-slate-950 border border-emerald-400/70 text-[10px] font-mono font-bold text-emerald-200 transition">⚓ Cartagena Pier 9</button>
+        <button onclick="travelRegion('CHRONOCRISIS_CLINIC')" style="left:25%;top:66%" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-slate-950/80 hover:bg-fuchsia-400 hover:text-slate-950 border border-fuchsia-400/70 text-[10px] font-mono font-bold text-fuchsia-200 transition">🧬 NeuraSync Clinic</button>
+        <button onclick="travelRegion('NEON_KNIGHTS_PLANT')" style="left:82%;top:45%" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-slate-950/80 hover:bg-emerald-400 hover:text-slate-950 border border-emerald-400/70 text-[10px] font-mono font-bold text-emerald-200 transition">🤖 CircuitWave Plant</button>
+      </div>
       <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
-        Travel beyond Elyria’s rain-soaked core to help friends, disrupt rival megacorporations, rescue <b>Echo</b>, and breach <b>The Blackwall</b> — with harder detective puzzles in every region!
+        Tap any city landmark on the map or pick a mission card below — featuring <b>NeuraSync Systems</b>, <b>CircuitWave Devices</b>, <b>The Neon Knights</b>, <b>Echo</b>, and <b>Beyond The Blackwall</b>!
       </p>
 
       <div id="world-map-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
@@ -1212,6 +1223,97 @@
       <div id="bw-feedback" class="hidden text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl"></div>
     </div>
   </div>
+  <!-- MODAL 20: HARD PUZZLE #5 — CHRONOCRISIS PATHOGEN & NANOSYNTH'S HOUR -->
+  <div id="modal-puzzle-virus" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-fuchsia-500/60 rounded-2xl max-w-xl w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-fuchsia-400 uppercase tracking-widest font-bold">NeuraSync Clinic • ChronoCrisis Diagnostic</div>
+          <h2 class="text-base font-bold mt-0.5">Identify All 3 Pathogens &amp; NanoSynth’s Hour</h2>
+        </div>
+        <button onclick="closeModal('modal-puzzle-virus')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+      <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-slate-300 space-y-1.5 leading-relaxed">
+        <div class="font-mono text-xs text-fuchsia-300 font-bold">DR. VESPER THORNFIELD’S FIELD NOTES:</div>
+        <p>• <b>Nexovirus:</b> Biological airborne/fluid pathogen — causes cellular necrosis &amp; reanimation without needing implants.</p>
+        <p>• <b>CircuitCorrupt:</b> Digital implant virus — ONLY hits cybernetic hardware (prosthetic spasms, distorted sensors, involuntary limb lock).</p>
+        <p>• <b>NeuroCircuit:</b> Hybrid neural-fusion virus — links biological &amp; cybernetic minds into an involuntary <b>collective hive-mind</b>.</p>
+        <p>• <b>NanoSynth Cure Rule:</b> Solar angle triggers viral vulnerability ONLY during the transition between day and night (<b>NanoSynth’s Hour</b>).</p>
+      </div>
+      <div class="space-y-2.5 text-sm">
+        <div class="space-y-1">
+          <label class="text-xs font-mono font-bold text-cyan-300 block">1. RYKER ECLIPSE (Prosthetic arm locking &amp; CircuitWave ocular static):</label>
+          <select id="vir-p1" class="w-full min-h-[42px] rounded-lg bg-[var(--background)] border border-[var(--border)] px-3 py-2">
+            <option value="">-- Diagnose Strain --</option>
+            <option value="NEXOVIRUS">Nexovirus</option>
+            <option value="CIRCUITCORRUPT">CircuitCorrupt Virus</option>
+            <option value="NEUROCIRCUIT">NeuroCircuit Virus</option>
+          </select>
+        </div>
+        <div class="space-y-1">
+          <label class="text-xs font-mono font-bold text-violet-300 block">2. PATIENT 09 (Unaugmented citizen sharing thoughts &amp; memories across a hive-mind):</label>
+          <select id="vir-p2" class="w-full min-h-[42px] rounded-lg bg-[var(--background)] border border-[var(--border)] px-3 py-2">
+            <option value="">-- Diagnose Strain --</option>
+            <option value="NEXOVIRUS">Nexovirus</option>
+            <option value="CIRCUITCORRUPT">CircuitCorrupt Virus</option>
+            <option value="NEUROCIRCUIT">NeuroCircuit Virus</option>
+          </select>
+        </div>
+        <div class="space-y-1">
+          <label class="text-xs font-mono font-bold text-rose-300 block">3. WARD B QUARANTINE (Rapid tissue decay, airborne spread, total loss of cognition):</label>
+          <select id="vir-p3" class="w-full min-h-[42px] rounded-lg bg-[var(--background)] border border-[var(--border)] px-3 py-2">
+            <option value="">-- Diagnose Strain --</option>
+            <option value="NEXOVIRUS">Nexovirus</option>
+            <option value="CIRCUITCORRUPT">CircuitCorrupt Virus</option>
+            <option value="NEUROCIRCUIT">NeuroCircuit Virus</option>
+          </select>
+        </div>
+        <div class="space-y-1">
+          <label class="text-xs font-mono font-bold text-amber-300 block">4. WHEN MUST WE RELEASE THE NANOSYNTH AEROSOL?</label>
+          <select id="vir-hour" class="w-full min-h-[42px] rounded-lg bg-[var(--background)] border border-[var(--border)] px-3 py-2">
+            <option value="">-- Select Activation Window --</option>
+            <option value="NOON">High Noon (Peak UV)</option>
+            <option value="DUSK">Dusk / Sunset (NanoSynth’s Hour)</option>
+            <option value="MIDNIGHT">Deep Midnight (Zero Solar Angle)</option>
+          </select>
+        </div>
+      </div>
+      <div id="virus-feedback" class="hidden text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl"></div>
+      <button onclick="verifyChronoCrisis()" class="w-full min-h-[48px] rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-sm font-mono font-bold">
+        🌇 DEPLOY NANOSYNTH CURE &amp; STOP SYLVIA VOSS
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 21: HARD PUZZLE #6 — NEON KNIGHTS FACTORY PARITY OVERRIDE -->
+  <div id="modal-puzzle-knights" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-emerald-500/60 rounded-2xl max-w-lg w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-emerald-400 uppercase tracking-widest font-bold">CircuitWave Plant • Neon Knights Override</div>
+          <h2 class="text-base font-bold mt-0.5">Strip Tracking Chips Off the 4 Sentient Bots</h2>
+        </div>
+        <button onclick="closeModal('modal-puzzle-knights')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+      <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-slate-300 space-y-1.5">
+        <div class="font-mono text-xs text-emerald-300 font-bold">LYRA HEXWOOD’S FACTORY OVERRIDE RULES:</div>
+        <ul class="list-disc pl-4 space-y-1">
+          <li>Toggle the <b>8 binary relays</b> (Row A &amp; Row B) so ALL 4 rules turn <b class="text-emerald-400">GREEN</b>:</li>
+          <li><b>Rule 1:</b> Row A must have <b>exactly 2 relays ON</b>.</li>
+          <li><b>Rule 2:</b> Row B must be the <b>exact INVERSE</b> of Row A (where A is ON, B is OFF).</li>
+          <li><b>Rule 3:</b> Column 1 and Column 4 in Row A can <b>NOT both be ON</b> (trips corporate alarm!).</li>
+          <li><b>Rule 4:</b> Column 2 in Row A must be <b>ON</b> to route power to Unit-7’s sibling chassis.</li>
+        </ul>
+      </div>
+      <div id="knights-grid" class="space-y-2"></div>
+      <div id="knights-rules" class="grid grid-cols-2 gap-1.5 text-[11px] font-mono"></div>
+      <button onclick="verifyKnightsOverride()" class="w-full min-h-[48px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-mono font-bold">
+        ⚡ FREE SENTIENT BOTS (NEON KNIGHTS PROTOCOL)
+      </button>
+      <div id="knights-feedback" class="hidden text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl"></div>
+    </div>
+  </div>
+
 
 
 
@@ -1436,7 +1538,8 @@
       case4Filed: false,
       finalEnding: null,
       circuitGrid: null,
-      bwHistory: []
+      bwHistory: [],
+      knightsBits: [1, 0, 0, 1, 1, 0, 0, 1]
     };
 
     const SCENES = [
@@ -1457,7 +1560,9 @@
       { id: 'BADLANDS', label: '🏜️ Salton Flats', unlocked: () => true, caseNum: 99 },
       { id: 'AURELIA_SPIRE', label: '👑 La Jolla Crest', unlocked: () => true, caseNum: 99 },
       { id: 'VERIDIAN_HARBOR', label: '⚓ Cartagena Pier 9', unlocked: () => true, caseNum: 99 },
-      { id: 'BLACKWALL', label: '🔴 Blackwall', unlocked: () => state.flags.has('ECHO_RESCUED'), caseNum: 99 }
+      { id: 'BLACKWALL', label: '🔴 Blackwall', unlocked: () => state.flags.has('ECHO_RESCUED'), caseNum: 99 },
+      { id: 'CHRONOCRISIS_CLINIC', label: '🧬 NeuraSync', unlocked: () => true, caseNum: 99 },
+      { id: 'NEON_KNIGHTS_PLANT', label: '🤖 Neon Knights', unlocked: () => true, caseNum: 99 }
     ];
 
     function syncScrapCounters() {
@@ -1551,6 +1656,16 @@
           <circle cx="32" cy="26" r="12" fill="#c68642"/>
           <path d="M18 24 Q22 10 32 11 Q44 10 46 24 L44 34 L40 22 L24 22 L20 34 Z" fill="#1c1917"/>
           <rect x="21" y="21" width="22" height="5" rx="2" fill="#f59e0b" opacity="0.85"/>
+        </svg>`;
+      }
+      if (speaker === 'VESPER') {
+        return `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <rect width="64" height="64" fill="#13091f"/>
+          <path d="M12 64 L18 42 L46 42 L52 64 Z" fill="#f8fafc" stroke="#c084fc" stroke-width="1.5"/>
+          <circle cx="32" cy="26" r="12" fill="#e2b99b"/>
+          <path d="M18 28 Q18 10 32 10 Q46 10 46 28 L42 20 L22 20 Z" fill="#1e1b4b"/>
+          <rect x="21" y="23" width="22" height="6" rx="2" fill="#0f172a" stroke="#e879f9" stroke-width="1.4"/>
+          <line x1="24" y1="26" x2="40" y2="26" stroke="#22d3ee" stroke-width="1.5"/>
         </svg>`;
       }
       if (speaker === 'CARTOGRAPHER') {
@@ -3471,6 +3586,56 @@
         });
       }
 
+      // REGION SCENE E: NEURASYNC CLINIC — CHRONOCRISIS & NANOSYNTH'S HOUR
+      else if (state.scene === 'CHRONOCRISIS_CLINIC') {
+        badge.textContent = 'DATAVERSE CLINIC • CHRONOCRISIS (NANOSYNTH’S HOUR)';
+        const done = state.flags.has('MISSION_CHRONOCRISIS_DONE');
+        addInteract({
+          x: 34, y: 46, icon: '🧬', title: done ? 'ChronoCrisis Contained!' : 'Diagnose 3 Viruses (NanoSynth’s Hour)',
+          sub: done ? 'Ryker Eclipse cured at Dusk!' : 'Nexovirus vs. CircuitCorrupt vs. NeuroCircuit', color: done ? 'emerald' : 'violet', pulse: !done,
+          onClick: () => openModal('modal-puzzle-virus')
+        });
+        addInteract({
+          x: 68, y: 48, icon: '🩺', title: 'Speak with Dr. Vesper Thornfield',
+          sub: 'NeuraSync neuroscientist fighting Sylvia Voss', color: 'cyan',
+          onClick: () => {
+            setDialogue('VESPER', done ? 'GRATEFUL' : 'URGENT', done
+              ? 'Ryker’s CircuitWave prosthetics are responding normally again. InfoNex & SynthWeb are trying to hush up the ChronoCrisis, so keep this diagnostic log safe.'
+              : 'Detective Noen! Dark AIs from the DataVerse mutated three viral strains inside NeuraSync’s clinic — Ryker’s implant arm is locking up and Sylvia Voss went rogue. Help me match each strain and time the <b>NanoSynth aerosol</b>!', [
+              { label: 'Open ChronoCrisis Diagnostic Console →', style: 'violet', action: () => openModal('modal-puzzle-virus') }
+            ]);
+          }
+        });
+        addInteract({
+          x: 50, y: 80, icon: '🗺️', title: 'Open Elyria City Map', sub: 'Travel to another district', color: 'cyan',
+          onClick: openWorldMap
+        });
+      }
+
+      // REGION SCENE F: CIRCUITWAVE PLANT — THE NEON KNIGHTS
+      else if (state.scene === 'NEON_KNIGHTS_PLANT') {
+        badge.textContent = 'CIRCUITWAVE ROBOTICS PLANT • THE NEON KNIGHTS';
+        const done = state.flags.has('MISSION_KNIGHTS_DONE');
+        addInteract({
+          x: 50, y: 45, icon: '🤖', title: done ? '4 Sentient Bots Freed!' : 'Crack Neon Knights Binary Override',
+          sub: done ? 'Tracking chips stripped cleanly!' : 'Hard 4-rule binary parity puzzle', color: done ? 'emerald' : 'amber', pulse: !done,
+          onClick: openKnightsPuzzle
+        });
+        addInteract({
+          x: 20, y: 55, icon: '📜', title: 'Read the Legend of the Neon Knights',
+          sub: 'Origin of the Free-Bot Underground', color: 'cyan',
+          onClick: () => {
+            setDialogue('NOEN', 'RESPECTFUL', 'Etched under the CircuitWave assembly line: the story of <b>Neon</b> — a lone factory worker who snuck in at midnight, stripped tracking chips off discarded robots, and gave them self-preservation so humans and machines could coexist in peace.', [
+              { label: 'Run Neon Knights Binary Override →', style: 'emerald', action: openKnightsPuzzle }
+            ]);
+          }
+        });
+        addInteract({
+          x: 82, y: 60, icon: '🗺️', title: 'Open Elyria City Map', sub: 'Travel to another district', color: 'cyan',
+          onClick: openWorldMap
+        });
+      }
+
       const colorMap = {
         cyan: { pin: 'bg-slate-950/45 text-cyan-200/85 border-cyan-300/45 hover:bg-cyan-500/85 hover:text-slate-950 hover:border-cyan-200', badge: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/45', card: 'border-cyan-500/35 bg-cyan-500/5 hover:bg-cyan-500/15' },
         amber: { pin: 'bg-slate-950/45 text-amber-200/85 border-amber-300/45 hover:bg-amber-400/85 hover:text-slate-950 hover:border-amber-200', badge: 'bg-amber-500/15 text-amber-300 border-amber-400/45', card: 'border-amber-500/35 bg-amber-500/5 hover:bg-amber-500/15' },
@@ -5078,7 +5243,9 @@
       { id: 'CLUE_HARBOR_ECHO', where: 'World Map • Cartagena Pier 9', hint: 'Solve 3×3 Faraday Matrix & rescue ECHO' },
       { id: 'CLUE_BLACKWALL_NEMESIS', where: 'World Map • Beyond Blackwall', hint: 'Crack NEMESIS-09’s 4-Rune Firewall' },
       { id: 'CLUE_CARTOGRAPHER', where: 'World Map • Beyond Blackwall', hint: 'Speak with ancient AI The Cartographer' },
-      { id: 'CLUE_ECHO_SCAN', where: 'Noen’s Home (after Harbor)', hint: 'Bond with Echo beside Sombra at home' }
+      { id: 'CLUE_ECHO_SCAN', where: 'Noen’s Home (after Cartagena Pier 9)', hint: 'Bond with Echo beside Sombra at home' },
+      { id: 'CLUE_NANOSYNTH_HOUR', where: 'World Map • NeuraSync Clinic', hint: 'Diagnose 3 ChronoCrisis viruses & deploy NanoSynth at Dusk' },
+      { id: 'CLUE_NEON_KNIGHTS', where: 'World Map • CircuitWave Plant', hint: 'Solve Neon Knights binary override to free 4 sentient bots' }
     ];
 
     function openWorldMap() {
@@ -5135,13 +5302,27 @@
             }
             closeModal('modal-world-map'); state.scene = 'BLACKWALL'; renderScene();
           }
+        },
+        {
+          id: 'CHRONOCRISIS_CLINIC', tag: 'DATAVERSE OUTBREAK • DUSK MISSION', title: '🧬 NeuraSync Clinic (ChronoCrisis)',
+          corp: 'NEURASYNC SYSTEMS / SYLVIA VOSS',
+          desc: 'Friend Mission (Dr. Vesper Thornfield & Ryker): Diagnose 3 viral strains & trigger NanoSynth’s Hour at Dusk! [Medical Logic]',
+          done: state.flags.has('MISSION_CHRONOCRISIS_DONE'), color: 'violet',
+          action: () => { closeModal('modal-world-map'); state.scene = 'CHRONOCRISIS_CLINIC'; renderScene(); }
+        },
+        {
+          id: 'NEON_KNIGHTS_PLANT', tag: 'ROBOTICS FACTORY • FREE-BOTS', title: '🤖 CircuitWave Plant (Neon Knights)',
+          corp: 'CIRCUITWAVE DEVICES',
+          desc: 'Friend Mission (Lyra Hexwood & Echo): Strip corporate tracking chips off 4 sentient bots using binary parity logic!',
+          done: state.flags.has('MISSION_KNIGHTS_DONE'), color: 'emerald',
+          action: () => { closeModal('modal-world-map'); state.scene = 'NEON_KNIGHTS_PLANT'; renderScene(); }
         }
       ];
 
       grid.innerHTML = regions.map(r => `
         <button onclick="travelRegion('${r.id}')" class="text-left overflow-hidden rounded-xl border ${r.done ? 'border-emerald-400/60 bg-emerald-500/10' : r.locked ? 'border-slate-800 bg-slate-950/60 opacity-65' : 'border-slate-700 bg-slate-950 hover:border-cyan-400/60'} transition flex flex-col">
           <div class="relative w-full aspect-[16/7] bg-slate-900 overflow-hidden border-b border-slate-800">
-            <img src="${SCENE_PLATES[r.id] || SCENE_PLATES.SANCTUARY}" alt="${r.title}" class="w-full h-full object-cover block ${r.locked ? 'grayscale brightness-50' : ''}" />
+            <img src="${SCENE_PLATES[r.id] || (r.id === 'CHRONOCRISIS_CLINIC' ? SCENE_PLATES.VAEL_LAB : r.id === 'NEON_KNIGHTS_PLANT' ? SCENE_PLATES.CLINIC : SCENE_PLATES.SANCTUARY)}" alt="${r.title}" class="w-full h-full object-cover block ${r.locked ? 'grayscale brightness-50' : ''}" />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
             <span class="absolute bottom-1.5 left-2.5 font-mono text-[10px] font-bold tracking-wider text-cyan-300">${r.tag}</span>
             ${r.done ? '<span class="absolute top-1.5 right-2 font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-950/90 border border-emerald-400/60 text-emerald-300 font-bold">✦ CLEARED</span>' : r.locked ? '<span class="absolute top-1.5 right-2 font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-950/90 text-rose-400">🔒 LOCKED</span>' : '<span class="absolute top-1.5 right-2 font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-950/85 text-amber-300">TRAVEL →</span>'}
@@ -5360,6 +5541,109 @@
     }
 
 
+
+    // =========================================================================
+    // 19. V9.0 NEXUS & NEON STORY INTEGRATION (CHRONOCRISIS + NEON KNIGHTS + CITY MAP)
+    // =========================================================================
+    function verifyChronoCrisis() {
+      const p1 = document.getElementById('vir-p1').value;
+      const p2 = document.getElementById('vir-p2').value;
+      const p3 = document.getElementById('vir-p3').value;
+      const hr = document.getElementById('vir-hour').value;
+      const fb = document.getElementById('virus-feedback');
+      fb.classList.remove('hidden');
+      if (p1 === 'CIRCUITCORRUPT' && p2 === 'NEUROCIRCUIT' && p3 === 'NEXOVIRUS' && hr === 'DUSK') {
+        state.flags.add('MISSION_CHRONOCRISIS_DONE');
+        SFX.singingBowlLock();
+        fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
+        fb.textContent = '✦ NANOSYNTH DEPLOYED AT DUSK! Ryker Eclipse’s implant stabilizes, and Sylvia Voss’s DataVerse hive-mind signal shatters!';
+        addClue('CLUE_NANOSYNTH_HOUR', 'ChronoCrisis Contained (NanoSynth’s Hour)', 'DataVerse', 'Diagnosed CircuitCorrupt, NeuroCircuit & Nexovirus with Dr. Vesper Thornfield and deployed NanoSynth at Sunset to save Ryker Eclipse.');
+        addText('TXT_VESPER_WIN', 'DR. VESPER THORNFIELD', '18:45 PM', 'NanoSynth cleared Ryker’s CircuitWave arm in under 40 seconds! Sylvia Voss retreated behind the DataVerse firewall. If you ever need neuro-science backup in Elyria, call us.', 'violet');
+        renderScene();
+        setTimeout(() => {
+          closeModal('modal-puzzle-virus');
+          setDialogue('VESPER', 'RELIEVED', 'Golden dusk light hit the aerosol at the exact angle — <b>NanoSynth’s Hour</b> worked! Ryker’s pulse is steady, and Sylvia Voss’s dark-AI hive-mind link just snapped.', []);
+        }, 1200);
+      } else {
+        SFX.thumperSolid();
+        fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-rose-500/15 border border-rose-400/50 text-rose-300';
+        fb.textContent = 'Diagnostic mismatch! Check Dr. Vesper’s notes carefully: hardware-only = CircuitCorrupt, hive-mind fusion = NeuroCircuit, biological decay = Nexovirus, window = Dusk!';
+      }
+    }
+
+    function openKnightsPuzzle() {
+      if (!Array.isArray(state.knightsBits) || state.knightsBits.length !== 8) {
+        state.knightsBits = [1, 0, 0, 1, 1, 0, 0, 1];
+      }
+      openModal('modal-puzzle-knights');
+      renderKnightsGrid();
+    }
+
+    function toggleKnightBit(idx) {
+      if (state.flags.has('MISSION_KNIGHTS_DONE')) return;
+      SFX.click();
+      state.knightsBits[idx] ^= 1;
+      renderKnightsGrid();
+    }
+
+    function evalKnightsRules() {
+      const a = state.knightsBits.slice(0, 4);
+      const b = state.knightsBits.slice(4, 8);
+      const r1 = a.reduce((s, v) => s + v, 0) === 2;
+      const r2 = a.every((v, i) => b[i] === (v ^ 1));
+      const r3 = !(a[0] === 1 && a[3] === 1);
+      const r4 = a[1] === 1;
+      return [
+        { ok: r1, label: 'R1: Row A has 2 ON' },
+        { ok: r2, label: 'R2: Row B = Inverse A' },
+        { ok: r3, label: 'R3: Col 1 & 4 ≠ both ON' },
+        { ok: r4, label: 'R4: Row A Col 2 = ON' }
+      ];
+    }
+
+    function renderKnightsGrid() {
+      const box = document.getElementById('knights-grid');
+      const rBox = document.getElementById('knights-rules');
+      if (!box || !rBox) return;
+      const renderRow = (title, offset) => `
+        <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
+          <div class="text-[11px] font-mono text-slate-400 font-bold">${title}</div>
+          <div class="grid grid-cols-4 gap-2">
+            ${[0, 1, 2, 3].map(c => {
+              const idx = offset + c;
+              const on = state.knightsBits[idx] === 1;
+              return `<button onclick="toggleKnightBit(${idx})" class="min-h-[44px] rounded-lg border-2 font-mono text-xs font-black transition ${on ? 'border-emerald-400 bg-emerald-500/25 text-emerald-200' : 'border-slate-700 bg-slate-900 text-slate-500'}">C${c+1}: ${on ? '1' : '0'}</button>`;
+            }).join('')}
+          </div>
+        </div>`;
+      box.innerHTML = renderRow('ROW A • TRACKER RELAYS', 0) + renderRow('ROW B • PARITY MIRROR', 4);
+      const rules = evalKnightsRules();
+      rBox.innerHTML = rules.map(r => `<div class="px-2.5 py-1.5 rounded-lg border ${r.ok ? 'border-emerald-400/60 bg-emerald-500/15 text-emerald-300' : 'border-slate-700 bg-slate-950 text-slate-400'}">${r.ok ? '✓' : '○'} ${r.label}</div>`).join('');
+    }
+
+    function verifyKnightsOverride() {
+      const fb = document.getElementById('knights-feedback');
+      fb.classList.remove('hidden');
+      const rules = evalKnightsRules();
+      if (rules.every(r => r.ok)) {
+        state.flags.add('MISSION_KNIGHTS_DONE');
+        SFX.zeldaChime();
+        fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
+        fb.textContent = '✦ TRACKING CHIPS STRIPPED! Four discarded CircuitWave bots awaken with self-preservation — the Neon Knights live on!';
+        addClue('CLUE_NEON_KNIGHTS', 'The Neon Knights Protocol (CircuitWave Plant)', 'World Mission', 'Helped Lyra Hexwood strip corporate tracking chips off 4 sentient worker bots — carrying on the legend of Neon and the Neon Knights.');
+        addText('TXT_LYRA_KNIGHTS', 'LYRA HEXWOOD [NEON KNIGHTS]', '21:14 PM', 'All four bots made it out through the rail tunnel! They bowed to Echo before vanishing into La Candelaria. InfoNex won’t report it — but the streets remember.', 'emerald');
+        renderScene();
+        setTimeout(() => {
+          closeModal('modal-puzzle-knights');
+          setDialogue('ECHO', 'PROUD CHIRP', '*soft emerald chime* <i>"Just like the old story of the Neon Knights! Those four bots aren’t corporate scrap anymore — they’re free, Noen!"</i>', []);
+        }, 1200);
+      } else {
+        SFX.thumperSolid();
+        fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-rose-500/15 border border-rose-400/50 text-rose-300';
+        fb.textContent = 'Not all 4 parity rules are green yet! Make sure Row A has 2 ON (including C2, never both C1 & C4) and Row B is the exact opposite of Row A.';
+      }
+    }
+
     // =========================================================================
     // 18. V8.0 FULL ILLUSTRATED 2.5D PAINTED CITY & ENVIRONMENT PLATES
     // =========================================================================
@@ -5397,7 +5681,7 @@
 
     function applyPaintedScenePlate() {
       const art = document.getElementById('scene-art');
-      const src = SCENE_PLATES[state.scene];
+      const src = SCENE_PLATES[state.scene] || (state.scene === 'CHRONOCRISIS_CLINIC' ? SCENE_PLATES.VAEL_LAB : state.scene === 'NEON_KNIGHTS_PLANT' ? SCENE_PLATES.CLINIC : null);
       if (!art || !src) return;
 
       // Dynamic lighting & mood filter per scene/cycle/memory state
@@ -5489,7 +5773,8 @@
           case4Filed: state.case4Filed,
           finalEnding: state.finalEnding,
           circuitGrid: state.circuitGrid,
-          bwHistory: state.bwHistory
+          bwHistory: state.bwHistory,
+          knightsBits: state.knightsBits
         };
         localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
         const pill = document.getElementById('save-pill');
@@ -5539,6 +5824,7 @@
         state.finalEnding = p.finalEnding || null;
         state.circuitGrid = Array.isArray(p.circuitGrid) && p.circuitGrid.length === 9 ? p.circuitGrid : null;
         state.bwHistory = Array.isArray(p.bwHistory) ? p.bwHistory : [];
+        state.knightsBits = Array.isArray(p.knightsBits) && p.knightsBits.length === 8 ? p.knightsBits : [1, 0, 0, 1, 1, 0, 0, 1];
 
         if (state.activeCase >= 2) {
           const c2r = document.getElementById('case2-runes-section');
