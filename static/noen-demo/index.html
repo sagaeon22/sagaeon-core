@@ -1717,7 +1717,11 @@
         'elena': '/images/portraits/elena.jpg',
         'vesper': '/images/portraits/vesper.jpg',
         'cartographer': '/images/portraits/cartographer.jpg',
-        'cleo': '/images/portraits/cleo.jpg'
+        'cleo': '/images/portraits/cleo.jpg',
+        'ryker': '/images/portraits/ryker.jpg',
+        'lyra': '/images/portraits/lyra.jpg',
+        'sylvia': '/images/portraits/sylvia.jpg',
+        'nemesis09': '/images/portraits/nemesis09.jpg'
     };
 
     function portraitSVG(speaker) {
@@ -1803,6 +1807,30 @@
       }
       if (speaker === 'DR. SOLIS') {
         return renderImg(PORTRAIT_ASSETS.solis, 'Dr. Victor Solis', 'ring-1 ring-inset ring-violet-400/60');
+      }
+      if (speaker === 'RYKER') {
+        return renderImg(PORTRAIT_ASSETS.ryker, 'Ryker Eclipse', 'ring-1 ring-inset ring-cyan-400/60');
+      }
+      if (speaker === 'LYRA') {
+        return renderImg(PORTRAIT_ASSETS.lyra, 'Lyra Hexwood', 'ring-1 ring-inset ring-emerald-400/70');
+      }
+      if (speaker === 'SYLVIA') {
+        return renderImg(
+          PORTRAIT_ASSETS.sylvia,
+          'Sylvia Voss',
+          'ring-1 ring-inset ring-fuchsia-500/70',
+          '',
+          '<div class="absolute inset-0 pointer-events-none" style="box-shadow:inset 0 0 12px rgba(217,70,239,0.28)"></div>'
+        );
+      }
+      if (speaker === 'NEMESIS-09') {
+        return renderImg(
+          PORTRAIT_ASSETS.nemesis09,
+          'NEMESIS-09 — Rogue Blackwall AI',
+          'ring-2 ring-inset ring-rose-500/90',
+          '',
+          '<div class="absolute inset-0 pointer-events-none" style="background:repeating-linear-gradient(0deg,rgba(244,63,94,0.16) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 18px rgba(244,63,94,0.55)"></div>'
+        );
       }
       if (speaker === 'UNKNOWN') {
         return `<svg viewBox="0 0 64 64" class="w-full h-full">
@@ -3685,9 +3713,15 @@
           </svg>`;
 
         addInteract({
-          x: 50, y: 42, icon: '🔥', title: purged ? 'NEMESIS-09 Contained!' : 'Crack NEMESIS-09 (4-Rune Mastermind)',
+          x: 50, y: 42, icon: '🔥', title: purged ? 'NEMESIS-09 Contained!' : 'Confront NEMESIS-09 (4-Rune Mastermind)',
           sub: purged ? 'Firewall code ᚱ ᚺ ᚹ ᚷ locked' : 'Hard 6-try Elder Futhark deduction duel!', color: purged ? 'emerald' : 'crimson', pulse: !purged,
-          onClick: openBlackwallPuzzle
+          onClick: () => {
+            setDialogue('NEMESIS-09', purged ? 'CONTAINED' : 'ROGUE PREDATOR AI', purged
+              ? '<i>"Four runes... sealed my signal... behind crimson glass... You think Elyria’s corporations will thank you, detective?"</i>'
+              : '<i>"Another flesh-mind crawling through the crimson crack. Four ancient runes guard my firewall. Fail six times, detective, and I rewrite your memories into static."</i>', [
+              { label: purged ? 'Inspect Locked Firewall Console →' : 'Breach NEMESIS-09 Firewall (4-Rune Mastermind) →', style: 'crimson', action: openBlackwallPuzzle }
+            ]);
+          }
         });
 
         addInteract({
@@ -3727,6 +3761,28 @@
           }
         });
         addInteract({
+          x: 18, y: 54, icon: '🦾', title: 'Check on Ryker Eclipse',
+          sub: done ? 'Prosthetic stabilized & grateful' : 'CircuitWave implant arm locking up!', color: done ? 'emerald' : 'cyan',
+          onClick: () => {
+            setDialogue('RYKER', done ? 'RECOVERING' : 'IN PAIN', done
+              ? 'Feels like I’ve got my own arm back, Noen. Dr. Vesper’s dusk aerosol cleared the CircuitCorrupt strain in seconds — owe you one out in the rain.'
+              : 'My CircuitWave arm keeps snapping into lock-up and my ocular feed is bleeding purple static... Vesper says if we miss the <b>Dusk window</b>, the strain goes permanent.', [
+              { label: 'Open ChronoCrisis Diagnostic Console →', style: 'violet', action: () => openModal('modal-puzzle-virus') }
+            ]);
+          }
+        });
+        addInteract({
+          x: 84, y: 34, icon: '📡', title: 'Intercept Sylvia Voss’s Corporate Feed',
+          sub: done ? 'DataVerse hive-mind severed!' : 'Rogue NeuraSync executive broadcast', color: 'crimson',
+          onClick: () => {
+            setDialogue('SYLVIA', done ? 'SIGNAL LOST' : 'EXECUTIVE OVERRIDE', done
+              ? '<i>"You meddled in a billion-credit neural evolution, detective. InfoNex & SynthWeb won’t forget the name Noen."</i>'
+              : '<i>"Dr. Thornfield calls it an outbreak; I call it synchronization. Let the DataVerse strains merge at Dusk and Elyria’s chaos ends forever."</i>', [
+              { label: 'Counter Sylvia Voss (NanoSynth Cure) →', style: 'violet', action: () => openModal('modal-puzzle-virus') }
+            ]);
+          }
+        });
+        addInteract({
           x: 50, y: 80, icon: '🗺️', title: 'Open Elyria City Map', sub: 'Travel to another district', color: 'cyan',
           onClick: openWorldMap
         });
@@ -3742,7 +3798,18 @@
           onClick: openKnightsPuzzle
         });
         addInteract({
-          x: 20, y: 55, icon: '📜', title: 'Read the Legend of the Neon Knights',
+          x: 24, y: 50, icon: '⚡', title: 'Speak with Lyra Hexwood',
+          sub: done ? 'Neon Knights leader · Bots safe!' : 'Leader of The Neon Knights', color: 'emerald',
+          onClick: () => {
+            setDialogue('LYRA', done ? 'VICTORIOUS' : 'FOCUSED', done
+              ? 'All four bots slipped cleanly through the rail tunnel with zero tracking pings! Echo’s got four new siblings out there — the Neon Knights owe you big, detective.'
+              : 'Welcome to the belly of CircuitWave, detective. Four sentient units are queued for memory-wipe at midnight. Flip the 8 binary relays to satisfy all 4 parity rules and we strip their corporate trackers for good!', [
+              { label: 'Run Neon Knights Binary Override →', style: 'emerald', action: openKnightsPuzzle }
+            ]);
+          }
+        });
+        addInteract({
+          x: 78, y: 40, icon: '📜', title: 'Read the Legend of the Neon Knights',
           sub: 'Origin of the Free-Bot Underground', color: 'cyan',
           onClick: () => {
             setDialogue('NOEN', 'RESPECTFUL', 'Etched under the CircuitWave assembly line: the story of <b>Neon</b> — a lone factory worker who snuck in at midnight, stripped tracking chips off discarded robots, and gave them self-preservation so humans and machines could coexist in peace.', [
@@ -6676,8 +6743,12 @@
           { img: '/images/portraits/cleo.jpg', name: 'Cleo', role: 'Precinct AI · Telemetry Link', color: 'teal', desc: 'Noen’s loyal acoustic-scanner AI companion — until Mission 03 reveals a hidden corporate telemetry mirror buried deep in her code.' },
           { img: '/images/portraits/solis.jpg', name: 'Dr. Victor Solis', role: 'Project V-AeL Defector · UnderGrid', color: 'violet', desc: 'Haunted lead neuroscientist who fled to UnderGrid Market after realizing the Corporation weaponized Vael’s voice and erased Noen’s past.' },
           { img: '/images/portraits/elena.jpg', name: 'Elena Vargas', role: 'Salton Flats Nomad Leader · Ally', color: 'amber', desc: 'Fierce Nomad convoy leader patrolling the desert border wall outside Elyria. Calls on Noen to unmask a corporate saboteur threatening her crew.' },
-          { img: '/images/portraits/vesper.jpg', name: 'Dr. Vesper Thornfield', role: 'NeuraSync Clinic · ChronoCrisis', color: 'fuchsia', desc: 'Brilliant neurologist fighting the NanoSynth outbreak alongside Ryker Eclipse and rebel leader Lyra Hexwood across Elyria’s outer sectors.' },
-          { img: '/images/portraits/cartographer.jpg', name: 'The Cartographer', role: 'Ancient AI · Beyond The Blackwall', color: 'rose', desc: 'A neutral ancient construct charting deleted consciousness beyond the crimson firewall — guarding the truth against rogue AI NEMESIS-09.' }
+          { img: '/images/portraits/vesper.jpg', name: 'Dr. Vesper Thornfield', role: 'NeuraSync Clinic · ChronoCrisis', color: 'fuchsia', desc: 'Brilliant neurologist racing against the dusk window to deploy the NanoSynth cure and halt Sylvia Voss’s DataVerse outbreak.' },
+          { img: '/images/portraits/ryker.jpg', name: 'Ryker Eclipse', role: 'Street Medic & Courier · NeuraSync', color: 'cyan', desc: 'Tough Elyria street courier infected by the CircuitCorrupt strain after smuggling neural meds across district borders.' },
+          { img: '/images/portraits/lyra.jpg', name: 'Lyra Hexwood', role: 'Leader · The Neon Knights', color: 'emerald', desc: 'Fierce hacker-engineer leading the free-bot underground at CircuitWave Plant, stripping corporate trackers off sentient machines.' },
+          { img: '/images/portraits/sylvia.jpg', name: 'Sylvia Voss', role: 'Rogue Biotech Exec · NeuraSync', color: 'fuchsia', desc: 'Calculating InfoNex/NeuraSync executive orchestrating the DataVerse hive-mind experiment behind the ChronoCrisis outbreak.' },
+          { img: '/images/portraits/cartographer.jpg', name: 'The Cartographer', role: 'Ancient AI · Beyond The Blackwall', color: 'rose', desc: 'A neutral ancient construct charting deleted consciousness beyond the crimson firewall — guarding the truth against rogue AI NEMESIS-09.' },
+          { img: '/images/portraits/nemesis09.jpg', name: 'NEMESIS-09', role: 'Predator Rogue AI · The Blackwall', color: 'rose', desc: 'A lethal sentient virus stalking the crimson digital abyss beyond The Blackwall, defended by a 4-rune Elder Futhark firewall.' }
         ];
         body.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${cast.map(c => `
           <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-start gap-3">
