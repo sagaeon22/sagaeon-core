@@ -1711,7 +1711,13 @@
         'sombra': '/images/portraits/sombra.jpg',
         'marco': '/images/portraits/marco.jpg',
         'mina': '/images/portraits/mina.jpg',
-        'unit7': '/images/portraits/unit7.jpg'
+        'unit7': '/images/portraits/unit7.jpg',
+        'echo': '/images/portraits/echo.jpg',
+        'solis': '/images/portraits/solis.jpg',
+        'elena': '/images/portraits/elena.jpg',
+        'vesper': '/images/portraits/vesper.jpg',
+        'cartographer': '/images/portraits/cartographer.jpg',
+        'cleo': '/images/portraits/cleo.jpg'
     };
 
     function portraitSVG(speaker) {
@@ -1766,56 +1772,37 @@
         );
       }
       if (speaker === 'ECHO') {
-        return `<svg viewBox="0 0 64 64" class="w-full h-full">
-          <rect width="64" height="64" fill="#050b18"/>
-          <circle cx="32" cy="14" r="3.5" fill="#22d3ee"/><line x1="32" y1="17" x2="32" y2="23" stroke="#38bdf8" stroke-width="2"/>
-          <path d="M14 44 Q12 22 32 22 Q52 22 50 44 Q48 56 32 56 Q16 56 14 44 Z" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
-          <rect x="20" y="30" width="24" height="14" rx="7" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>
-          <circle cx="27" cy="37" r="3" fill="#67e8f9"/><circle cx="37" cy="37" r="3" fill="#67e8f9"/>
-          <path d="M29 41 Q32 43 35 41" fill="none" stroke="#22d3ee" stroke-width="1.5"/>
-        </svg>`;
+        return renderImg(
+          PORTRAIT_ASSETS.echo,
+          'Echo — Robotic Blob Anomaly',
+          'ring-1 ring-inset ring-cyan-400/70',
+          '',
+          '<div class="absolute inset-0 pointer-events-none" style="box-shadow:inset 0 0 14px rgba(34,211,238,0.35)"></div>'
+        );
       }
       if (speaker === 'ELENA') {
-        return `<svg viewBox="0 0 64 64" class="w-full h-full">
-          <rect width="64" height="64" fill="#1c110a"/>
-          <path d="M10 64 L16 42 L48 42 L54 64 Z" fill="#9a3412" stroke="#fbbf24" stroke-width="1.5"/>
-          <circle cx="32" cy="26" r="12" fill="#c68642"/>
-          <path d="M18 24 Q22 10 32 11 Q44 10 46 24 L44 34 L40 22 L24 22 L20 34 Z" fill="#1c1917"/>
-          <rect x="21" y="21" width="22" height="5" rx="2" fill="#f59e0b" opacity="0.85"/>
-        </svg>`;
+        return renderImg(PORTRAIT_ASSETS.elena, 'Elena Vargas', 'ring-1 ring-inset ring-orange-400/60');
       }
       if (speaker === 'VESPER') {
-        return `<svg viewBox="0 0 64 64" class="w-full h-full">
-          <rect width="64" height="64" fill="#13091f"/>
-          <path d="M12 64 L18 42 L46 42 L52 64 Z" fill="#f8fafc" stroke="#c084fc" stroke-width="1.5"/>
-          <circle cx="32" cy="26" r="12" fill="#e2b99b"/>
-          <path d="M18 28 Q18 10 32 10 Q46 10 46 28 L42 20 L22 20 Z" fill="#1e1b4b"/>
-          <rect x="21" y="23" width="22" height="6" rx="2" fill="#0f172a" stroke="#e879f9" stroke-width="1.4"/>
-          <line x1="24" y1="26" x2="40" y2="26" stroke="#22d3ee" stroke-width="1.5"/>
-        </svg>`;
+        return renderImg(
+          PORTRAIT_ASSETS.vesper,
+          'Dr. Vesper Thornfield',
+          'ring-1 ring-inset ring-fuchsia-400/60',
+          '',
+          '<div class="absolute inset-0 pointer-events-none" style="box-shadow:inset 0 0 12px rgba(217,70,239,0.28)"></div>'
+        );
       }
       if (speaker === 'CARTOGRAPHER') {
-        return `<svg viewBox="0 0 64 64" class="w-full h-full">
-          <rect width="64" height="64" fill="#1a030a"/>
-          <polygon points="32,8 54,32 32,56 10,32" fill="none" stroke="#f43f5e" stroke-width="2"/>
-          <circle cx="32" cy="32" r="10" fill="none" stroke="#fb7185" stroke-width="2" stroke-dasharray="4 3"/>
-          <circle cx="32" cy="32" r="3.5" fill="#fda4af"/>
-        </svg>`;
+        return renderImg(
+          PORTRAIT_ASSETS.cartographer,
+          'The Cartographer',
+          'ring-1 ring-inset ring-rose-500/80',
+          '',
+          '<div class="absolute inset-0 pointer-events-none" style="background:repeating-linear-gradient(0deg,rgba(244,63,94,0.12) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 16px rgba(244,63,94,0.45)"></div>'
+        );
       }
       if (speaker === 'DR. SOLIS') {
-        return `<svg viewBox="0 0 64 64" class="w-full h-full">
-          <rect width="64" height="64" fill="#090d1a"/>
-          <path d="M10 64 L16 42 L48 42 L54 64 Z" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
-          <path d="M24 42 L32 54 L40 42 Z" fill="#e2e8f0"/>
-          <circle cx="32" cy="26" r="12" fill="#d4a373"/>
-          <path d="M19 24 Q20 11 32 12 Q44 11 45 24 L42 18 L22 18 Z" fill="#334155"/>
-          <path d="M22 14 L25 18 M39 14 L42 18" stroke="#cbd5e1" stroke-width="1.6"/>
-          <rect x="21" y="23" width="9" height="5" rx="1" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
-          <rect x="34" y="23" width="9" height="5" rx="1" fill="#0f172a" stroke="#c084fc" stroke-width="1.2"/>
-          <line x1="30" y1="25" x2="34" y2="25" stroke="#94a3b8" stroke-width="1.2"/>
-          <line x1="23" y1="25.5" x2="28" y2="25.5" stroke="#22d3ee" stroke-width="1"/>
-          <line x1="36" y1="25.5" x2="41" y2="25.5" stroke="#e879f9" stroke-width="1"/>
-        </svg>`;
+        return renderImg(PORTRAIT_ASSETS.solis, 'Dr. Victor Solis', 'ring-1 ring-inset ring-violet-400/60');
       }
       if (speaker === 'UNKNOWN') {
         return `<svg viewBox="0 0 64 64" class="w-full h-full">
@@ -1827,7 +1814,13 @@
           <text x="32" y="55" text-anchor="middle" fill="#fb7185" font-size="9" font-family="monospace">ERR</text>
         </svg>`;
       }
-      return `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#020617"/><polygon points="32,10 52,32 32,54 12,32" fill="none" stroke="#22d3ee" stroke-width="2"/></svg>`;
+      return renderImg(
+        PORTRAIT_ASSETS.cleo,
+        'Cleo — Precinct AI',
+        'ring-1 ring-inset ring-cyan-400/65',
+        '',
+        '<div class="absolute inset-0 pointer-events-none" style="background:repeating-linear-gradient(0deg,rgba(34,211,238,0.1) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 14px rgba(34,211,238,0.35)"></div>'
+      );
     }
 
     // =========================================================================
@@ -6676,12 +6669,15 @@
           { img: '/images/portraits/noen.jpg', name: 'Noen', role: 'Protagonist · Cyber-Noir Detective', color: 'cyan', desc: 'Quiet, observant detective with green-tinted braids and a black trench coat. Wields acoustic scanning and Elder Futhark Runes at the cost of his own memories.' },
           { img: '/images/portraits/vael.jpg', name: 'Vael', role: 'Missing Partner · 618.0 Hz Ghost', color: 'fuchsia', desc: 'Noen’s vanished partner, extracted as Project V-AeL’s Subject 00. Appears as a towering violet hologram whispering through Elyria’s neon rain.' },
           { img: '/images/portraits/sombra.jpg', name: 'Sombra', role: 'Sanctuary Black Cat · Anchor', color: 'sky', desc: 'Noen’s loyal cat perched on the warm server rack at home. Her cyber-collar glows cyan when Noen’s mind is whole — and shifts red when memories are erased.' },
+          { img: '/images/portraits/echo.jpg', name: 'ECHO', role: 'Robotic Blob Anomaly · Companion', color: 'cyan', desc: 'A playful, expressive robotic blob held captive at Cartagena Pier 9. Once rescued, Echo moves in beside Sombra and opens safe passage past The Blackwall.' },
           { img: '/images/portraits/marco.jpg', name: 'Det. Marco Reyes', role: 'Precinct Partner · Ally', color: 'amber', desc: 'Noen’s straight-talking precinct partner who brings him into La Candelaria and stands by him when corporate conspiracies close in.' },
           { img: '/images/portraits/mina.jpg', name: 'Mina', role: 'La Candelaria Courier · Witness', color: 'orange', desc: 'Warm, fiercely protective La Candelaria courier whose memory was tampered with on the night of Mateo’s murder. Your Mission 01 choice decides her fate.' },
           { img: '/images/portraits/unit7.jpg', name: 'Unit-7', role: 'Fried Security Bot · Key Witness', color: 'cyan', desc: 'Mateo’s shattered shop security bot whose fried memory core holds the first live echo of Vael’s 618.0 Hz signal.' },
-          { emoji: '🤖', name: 'ECHO', role: 'Robotic Blob Anomaly · Companion', color: 'emerald', desc: 'A playful, expressive robotic blob held captive at Cartagena Pier 9. Once rescued, Echo moves in beside Sombra and opens safe passage past The Blackwall.' },
-          { emoji: '🧠', name: 'Cleo (AI) & Dr. Victor Solis', role: 'Partner AI & Project V-AeL Architect', color: 'violet', desc: 'Cleo guides Noen’s scanner and hints — until Dr. Victor Solis reveals a corporate telemetry mirror hidden in her code during Mission 03.' },
-          { emoji: '🩺', name: 'Dr. Vesper, Ryker & Lyra Hexwood', role: 'Elyria World Allies', color: 'emerald', desc: 'Allies across Elyria’s outer districts: Dr. Vesper Thornfield & Ryker Eclipse fight the ChronoCrisis outbreak, while Lyra Hexwood leads The Neon Knights.' }
+          { img: '/images/portraits/cleo.jpg', name: 'Cleo', role: 'Precinct AI · Telemetry Link', color: 'teal', desc: 'Noen’s loyal acoustic-scanner AI companion — until Mission 03 reveals a hidden corporate telemetry mirror buried deep in her code.' },
+          { img: '/images/portraits/solis.jpg', name: 'Dr. Victor Solis', role: 'Project V-AeL Defector · UnderGrid', color: 'violet', desc: 'Haunted lead neuroscientist who fled to UnderGrid Market after realizing the Corporation weaponized Vael’s voice and erased Noen’s past.' },
+          { img: '/images/portraits/elena.jpg', name: 'Elena Vargas', role: 'Salton Flats Nomad Leader · Ally', color: 'amber', desc: 'Fierce Nomad convoy leader patrolling the desert border wall outside Elyria. Calls on Noen to unmask a corporate saboteur threatening her crew.' },
+          { img: '/images/portraits/vesper.jpg', name: 'Dr. Vesper Thornfield', role: 'NeuraSync Clinic · ChronoCrisis', color: 'fuchsia', desc: 'Brilliant neurologist fighting the NanoSynth outbreak alongside Ryker Eclipse and rebel leader Lyra Hexwood across Elyria’s outer sectors.' },
+          { img: '/images/portraits/cartographer.jpg', name: 'The Cartographer', role: 'Ancient AI · Beyond The Blackwall', color: 'rose', desc: 'A neutral ancient construct charting deleted consciousness beyond the crimson firewall — guarding the truth against rogue AI NEMESIS-09.' }
         ];
         body.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${cast.map(c => `
           <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-start gap-3">
