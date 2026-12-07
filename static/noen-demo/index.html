@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>NOEN: The Gray Noise — ChronoCrisis, Neon Knights & Elyria City Map (v9.0)</title>
-  <meta name="description" content="Play the interactive Case 01 browser demo of NOEN: The Gray Noise — a 2.5D cyber-noir detective mystery set in Elyria, 2045 by Sagaeon Studio." />
-  <meta property="og:title" content="NOEN: The Gray Noise — Playable Case 01 Demo" />
-  <meta property="og:description" content="Investigate a locked-room murder in La Candelaria, translate glowing runes, uncover hidden surveillance rooms, and weigh permanent Memory Loss." />
+  <title>NOEN: The Gray Noise — Elyria, 2045 (v10.0 • Missions, Lore & Achievements)</title>
+  <meta name="description" content="Play NOEN: The Gray Noise (v10.0) — a 2.5D cyber-noir detective mystery set in Elyria, 2045 with 4 Main Missions, 6 World Map Missions, Lore Codex, Mission Tracker, and 20 Achievements." />
+  <meta property="og:title" content="NOEN: The Gray Noise — Full Playable Edition (Elyria, 2045)" />
+  <meta property="og:description" content="Investigate all 4 Main Missions + 6 Elyria World Map missions with Lore Codex, step-by-step Mission Tracker, acoustic scanning, Elder Futhark runes, and 20 Achievements." />
   <meta property="og:image" content="https://www.sagaeon.com/images/noen-steam-capsule.jpg" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -130,6 +130,54 @@
         </button>
       </div>
     </header>
+
+    <!-- V10.0 CLEAR MISSION FOCUS BAR (MISSIONS 1-4 · LORE · ACHIEVEMENTS) -->
+    <section id="mission-focus-bar" class="rounded-xl border border-cyan-500/45 bg-gradient-to-r from-slate-950 via-[#0b1326] to-slate-950 px-3.5 py-2.5 space-y-2 shadow-lg shadow-cyan-950/20">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0 flex-wrap">
+          <span id="mf-mission-pill" class="text-[11px] font-mono font-extrabold tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/60 text-cyan-300 uppercase">
+            MISSION 01 / 04 · LA CANDELARIA
+          </span>
+          <span id="mf-step-pill" class="text-[11px] font-mono font-bold text-slate-300 tabular-nums">
+            STEP 1 / 6
+          </span>
+          <div class="w-20 sm:w-24 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+            <div id="mf-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-500" style="width: 16%;"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button onclick="openMissionsModal('active')" title="View Mission 1-4 Roadmap & Step Checklist [M]" class="min-h-[34px] px-2.5 py-1 rounded-lg border border-cyan-400/50 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 text-[11px] font-mono font-bold transition">
+            🎯 MISSIONS
+          </button>
+          <button onclick="openLoreModal('start')" title="Read Story Lore, How to Play, Factions, Cast & Runes [L]" class="min-h-[34px] px-2.5 py-1 rounded-lg border border-violet-400/50 bg-violet-500/15 hover:bg-violet-500/25 text-violet-200 text-[11px] font-mono font-bold transition">
+            📖 LORE
+          </button>
+          <button onclick="openAchievementsModal()" title="View Unlockable Achievements & Trophies [A]" class="min-h-[34px] px-2.5 py-1 rounded-lg border border-amber-400/50 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 text-[11px] font-mono font-bold transition">
+            🏆 <span id="ach-pill-count">0/20</span>
+          </button>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1.5 border-t border-slate-800/90">
+        <div class="flex items-start gap-2 min-w-0">
+          <span class="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 shrink-0 mt-0.5">FOCUS</span>
+          <p id="mf-focus-text" class="text-xs sm:text-[13px] text-slate-100 leading-snug"></p>
+        </div>
+        <div id="mf-actions" class="flex items-center gap-1.5 shrink-0"></div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENT UNLOCK TOAST -->
+    <div id="achievement-toast" class="hidden fixed top-3 inset-x-3 sm:inset-x-auto sm:top-auto sm:bottom-5 sm:right-5 z-[60] max-w-sm rounded-xl border-2 border-amber-400/80 bg-slate-950/95 backdrop-blur-md p-3.5 shadow-2xl shadow-amber-950/50 modal-spring">
+      <div class="flex items-start gap-3">
+        <div id="ach-toast-icon" class="w-10 h-10 rounded-lg bg-amber-500/20 border border-amber-400/60 flex items-center justify-center text-xl shrink-0">🏆</div>
+        <div class="min-w-0 flex-1">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-extrabold">✦ Achievement Unlocked</div>
+          <div id="ach-toast-title" class="text-sm font-bold text-white leading-tight mt-0.5"></div>
+          <div id="ach-toast-desc" class="text-xs text-slate-300 leading-snug mt-0.5"></div>
+        </div>
+        <button onclick="dismissAchievementToast()" class="text-xs font-mono text-slate-400 hover:text-white px-1.5 py-0.5">×</button>
+      </div>
+    </div>
 
     <!-- MEMORY LOST TOAST -->
     <div id="memory-toast" class="hidden rounded-xl border-2 border-rose-500/70 bg-slate-950 text-rose-100 p-3.5 flex items-start justify-between gap-3 shadow-lg">
@@ -1319,6 +1367,84 @@
 
 
 
+  <!-- MODAL 22: MISSION GUIDE & STEP-BY-STEP FOCUS (MISSION 01-04 + WORLD MISSIONS A-F) -->
+  <div id="modal-missions" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-cyan-500/60 rounded-2xl max-w-2xl w-full p-4 sm:p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-cyan-400 uppercase tracking-widest font-bold">Detective Briefing • Mission Tracker</div>
+          <h2 class="text-base sm:text-lg font-bold mt-0.5">What to Focus On — Missions 01 to 04 &amp; Side Cases</h2>
+        </div>
+        <button onclick="closeModal('modal-missions')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-cyan-400/60">CLOSE</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono">
+        <button id="mtab-active" onclick="switchMissionsTab('active')" class="py-2 px-2 rounded-lg font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/50">1. CURRENT FOCUS</button>
+        <button id="mtab-main" onclick="switchMissionsTab('main')" class="py-2 px-2 rounded-lg font-semibold text-slate-400 hover:text-white border border-transparent">2. MISSIONS 1–4</button>
+        <button id="mtab-world" onclick="switchMissionsTab('world')" class="py-2 px-2 rounded-lg font-semibold text-slate-400 hover:text-white border border-transparent">3. WORLD (A–F)</button>
+      </div>
+
+      <div id="missions-body" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 23: LORE & WORLD CODEX (STORY, HOW TO PLAY, FACTIONS, CAST, 5 RUNES) -->
+  <div id="modal-lore" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-violet-500/60 rounded-2xl max-w-2xl w-full p-4 sm:p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-violet-400 uppercase tracking-widest font-bold">Elyria, 2045 • Official Lore Codex</div>
+          <h2 class="text-base sm:text-lg font-bold mt-0.5">Story Primer, World Guide &amp; Characters</h2>
+        </div>
+        <button onclick="closeModal('modal-lore')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-violet-400/60">CLOSE</button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono">
+        <button id="ltab-start" onclick="switchLoreTab('start')" class="py-2 px-2 rounded-lg font-bold bg-violet-500/20 text-violet-200 border border-violet-400/50">START HERE</button>
+        <button id="ltab-world" onclick="switchLoreTab('world')" class="py-2 px-2 rounded-lg font-semibold text-slate-400 hover:text-white border border-transparent">WORLD &amp; CORPS</button>
+        <button id="ltab-cast" onclick="switchLoreTab('cast')" class="py-2 px-2 rounded-lg font-semibold text-slate-400 hover:text-white border border-transparent">CAST &amp; ALLIES</button>
+        <button id="ltab-runes" onclick="switchLoreTab('runes')" class="py-2 px-2 rounded-lg font-semibold text-slate-400 hover:text-white border border-transparent">THE 5 RUNES</button>
+      </div>
+
+      <div id="lore-body" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 24: ACHIEVEMENTS & TROPHIES (20 PERSISTENT MILESTONES) -->
+  <div id="modal-achievements" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-amber-500/60 rounded-2xl max-w-2xl w-full p-4 sm:p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-amber-400 uppercase tracking-widest font-bold">SAGAEON Record • Trophies &amp; Milestones</div>
+          <h2 class="text-base sm:text-lg font-bold mt-0.5">Detective Achievements (<span id="ach-modal-count" class="text-amber-300">0/20</span>)</h2>
+        </div>
+        <button onclick="closeModal('modal-achievements')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-amber-400/60">CLOSE</button>
+      </div>
+
+      <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-2">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-slate-300">OVERALL COMPLETION</span>
+          <span id="ach-modal-pct" class="text-amber-300 font-bold tabular-nums">0%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+          <div id="ach-modal-bar" class="h-full bg-gradient-to-r from-amber-400 via-yellow-300 to-emerald-400 transition-all duration-500" style="width: 0%;"></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+            <button onclick="setAchFilter('ALL')" id="achf-ALL" class="px-2 py-1 rounded-md bg-amber-500/20 border border-amber-400/60 text-amber-200 font-bold">ALL</button>
+            <button onclick="setAchFilter('STORY')" id="achf-STORY" class="px-2 py-1 rounded-md bg-slate-900 border border-slate-700 text-slate-400">STORY</button>
+            <button onclick="setAchFilter('WORLD')" id="achf-WORLD" class="px-2 py-1 rounded-md bg-slate-900 border border-slate-700 text-slate-400">WORLD</button>
+            <button onclick="setAchFilter('MASTERY')" id="achf-MASTERY" class="px-2 py-1 rounded-md bg-slate-900 border border-slate-700 text-slate-400">MASTERY</button>
+            <button onclick="setAchFilter('SECRETS')" id="achf-SECRETS" class="px-2 py-1 rounded-md bg-slate-900 border border-slate-700 text-slate-400">SECRETS</button>
+          </div>
+          <button onclick="resetAchievements()" class="text-[10px] font-mono text-slate-500 hover:text-rose-400 underline">Reset Trophies</button>
+        </div>
+      </div>
+
+      <div id="achievements-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 1. SYNTHESIZED SOUND ENGINE
@@ -2354,6 +2480,7 @@
           x: 79, y: 49, icon: '🐈', title: 'Pet Sombra', sub: glitchedPhoto ? 'Collar glowing red...' : 'Your black cat on the server',
           color: glitchedPhoto ? 'crimson' : 'cyan',
           onClick: () => {
+            state.flags.add('PET_SOMBRA');
             SFX.purr();
             setCaption('[HOME] Sombra purrs softly beside the window');
             if (state.memoryLoss >= 15) {
@@ -4120,14 +4247,22 @@
     };
 
     window.addEventListener('keydown', (e) => {
-      if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+      if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
       const k = e.key.toLowerCase();
       if (k === 'q') triggerSonarPulse();
       else if (k === 't') toggleThumper();
       else if (k === 'p') openPuzzleModal();
       else if (k === 'r') openModal('modal-grimoire');
-      else if (k === 'tab') { e.preventDefault(); openModal('modal-board'); }
-      else if (k === 'escape') ['modal-tuner','modal-puzzle','modal-safe','modal-grimoire','modal-board'].forEach(closeModal);
+      else if (k === 'm') openMissionsModal('active');
+      else if (k === 'l') openLoreModal('start');
+      else if (k === 'a') openAchievementsModal();
+      else if (k === 'tab') { e.preventDefault(); openSolveBoard(); }
+      else if (k === 'escape') {
+        ['modal-tuner','modal-puzzle','modal-safe','modal-grimoire','modal-board','modal-board-c2','modal-board-c3','modal-board-c4','modal-keepsake','modal-choir','modal-timeline','modal-brokers','modal-warden','modal-sound-duel','modal-world-map','modal-puzzle-logic','modal-puzzle-cipher','modal-puzzle-circuit','modal-puzzle-blackwall','modal-puzzle-virus','modal-puzzle-knights','modal-missions','modal-lore','modal-achievements'].forEach(id => {
+          const m = document.getElementById(id);
+          if (m) m.classList.add('hidden');
+        });
+      }
     });
 
     (function initRain() {
@@ -5879,12 +6014,776 @@
       location.reload();
     }
 
-    // Auto-save whenever scene or objectives update
-    const _origRenderScene = renderScene;
-    renderScene = function () { _origRenderScene(); applyPaintedScenePlate(); saveProgress(); };
-    const _origUpdateObjective = updateObjective;
-    updateObjective = function () { _origUpdateObjective(); saveProgress(); };
+    // =========================================================================
+    // 18. V10.0 MISSION TRACKER (1-4 + A-F), LORE CODEX & 20 ACHIEVEMENTS
+    // =========================================================================
+    const ACH_STORAGE_KEY = 'noen_elyria_achievements_v10';
+    let unlockedAchievements = new Set();
+    let achFilter = 'ALL';
+    let activeMissionsTab = 'active';
+    let activeLoreTab = 'start';
+    let achToastQueue = [];
+    let achToastActive = false;
+    let achToastTimer = null;
 
+    function loadAchievements() {
+      try {
+        const raw = localStorage.getItem(ACH_STORAGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) unlockedAchievements = new Set(arr);
+        }
+      } catch (e) {}
+    }
+
+    function saveAchievements() {
+      try {
+        localStorage.setItem(ACH_STORAGE_KEY, JSON.stringify(Array.from(unlockedAchievements)));
+      } catch (e) {}
+    }
+
+    const MAIN_MISSIONS = [
+      {
+        num: 1,
+        code: 'MISSION 01',
+        title: 'Static in La Candelaria',
+        short: 'LA CANDELARIA',
+        summary: 'Investigate Mateo’s locked-room murder in La Candelaria, assemble the torn Jaguar-QR poster, expose a hidden surveillance room, translate Runes ᚹ & ᚱ, and hear Vael’s voice at 618.0 Hz.',
+        isComplete: () => state.caseFiled,
+        steps: [
+          {
+            id: 'M1_S1',
+            title: 'Answer Det. Marco’s 2 AM Call',
+            where: 'Noen’s Home',
+            sceneId: 'SANCTUARY',
+            tool: 'Tap Card #5 (Marco)',
+            focus: 'Optional: pet Sombra & check your desk keepsakes first, then answer Det. Marco’s call to unlock La Candelaria.',
+            done: () => state.flags.has('UNLOCK_Z14')
+          },
+          {
+            id: 'M1_S2',
+            title: 'Collect 4 Torn Photo Scraps & Restore Poster',
+            where: 'La Candelaria Alley + Mateo’s Shop',
+            sceneId: 'ALLEY',
+            tool: '🧩 PHOTO [P]',
+            focus: 'Grab Scrap #1 from the Alley coffee poster and Scraps #2–4 inside Mateo’s Shop, then open PHOTO [P] and rotate all 4 upright.',
+            done: () => state.flags.has('PHOTO_SOLVED')
+          },
+          {
+            id: 'M1_S3',
+            title: 'Expose the Hidden Surveillance Room',
+            where: 'Mateo’s Shop',
+            sceneId: 'CLINIC',
+            tool: '✋ WALL TAP [T]',
+            focus: 'Inside Mateo’s Shop, turn on WALL TAP [T] and tap the Patched Wall to break into the Hidden Room & inspect the Spy Monitor.',
+            done: () => state.flags.has('CLOSET_OPEN')
+          },
+          {
+            id: 'M1_S4',
+            title: 'Open Mateo’s Safe & Translate Runes ᚹ + ᚱ',
+            where: 'La Candelaria Alley + Mateo’s Shop',
+            sceneId: 'CLINIC',
+            tool: 'ᚹ RUNES [R]',
+            focus: 'Tune the Alley neon sign (432.5 Hz) for ᚹ, unlock Mateo’s Safe (code 7-4-1-9 for 0% loss) for ᚱ, then translate both in RUNES [R].',
+            done: () => state.flags.has('RUNES_VALIDATED')
+          },
+          {
+            id: 'M1_S5',
+            title: 'Wake Dead Unit-7 & Lock Onto 618.0 Hz',
+            where: 'Mateo’s Shop',
+            sceneId: 'CLINIC',
+            tool: '📡 TUNER (618 Hz)',
+            focus: 'Tap fried Unit-7 in Mateo’s Shop to speak WAKE (ᚹᚱ), then tune the static signal to 618.0 Hz to hear Vael.',
+            done: () => state.flags.has('VAEL_HEARD')
+          },
+          {
+            id: 'M1_S6',
+            title: 'File Mission 01 Report & Decide Mina’s Fate',
+            where: 'Any Room',
+            sceneId: 'CLINIC',
+            tool: '📋 SOLVE [TAB]',
+            focus: 'All Mission 01 evidence is in! Tap SOLVE [TAB] to connect the clues and choose Mina’s permanent fate.',
+            done: () => state.caseFiled,
+            openTool: () => openSolveBoard()
+          }
+        ]
+      },
+      {
+        num: 2,
+        code: 'MISSION 02',
+        title: 'The Memory Chapel',
+        short: 'MEMORY CHAPEL',
+        summary: 'Follow Vael’s 618.0 Hz broadcast to the neon Memory Chapel, harmonize The Choir’s three acoustic pillars, reconstruct Project V-AeL’s 5-step timeline, and meet Vael face-to-face.',
+        isComplete: () => state.case2Filed,
+        steps: [
+          {
+            id: 'M2_S1',
+            title: 'Calm The Choir Pillars (220 / 330 / 440 Hz)',
+            where: 'Memory Chapel',
+            sceneId: 'CHAPEL_NAVE',
+            tool: '📡 SCAN [Q] + Console',
+            focus: 'In the Memory Chapel, scan the stained glass (ᚷ), tap the Choir Pillars Console, and tune them to 220 / 330 / 440 Hz to unseal the Crypt.',
+            done: () => state.flags.has('CHOIR_TUNED')
+          },
+          {
+            id: 'M2_S2',
+            title: 'Decrypt Plaque & Order 5-Step Crypt Timeline',
+            where: 'Flooded Crypt',
+            sceneId: 'CRYPT_ARCHIVE',
+            tool: 'Timeline Terminal',
+            focus: 'Inside the Flooded Crypt, inspect the Redacted Plaque and arrange the 5 Project V-AeL logs in chronological order.',
+            done: () => state.flags.has('TIMELINE_SOLVED')
+          },
+          {
+            id: 'M2_S3',
+            title: 'Tune Vael’s Hologram to 618.0 Hz',
+            where: 'Glass Balcony',
+            sceneId: 'CHAPEL_BALCONY',
+            tool: '📡 TUNER (618 Hz)',
+            focus: 'Step onto the Shattered Glass Balcony, inspect Vael’s towering violet hologram, and lock the Sound Tuner onto 618.0 Hz.',
+            done: () => state.flags.has('C2_VAEL_MET')
+          },
+          {
+            id: 'M2_S4',
+            title: 'File Mission 02 Report & Decide The Choir’s Fate',
+            where: 'Glass Balcony',
+            sceneId: 'CHAPEL_BALCONY',
+            tool: '📋 SOLVE [TAB]',
+            focus: 'Tap SOLVE [TAB] to name the architect behind Project V-AeL and choose whether to Release, Seal, or Silence The Choir.',
+            done: () => state.case2Filed,
+            openTool: () => openSolveBoard()
+          }
+        ]
+      },
+      {
+        num: 3,
+        code: 'MISSION 03',
+        title: 'UnderGrid & Sterile Glass',
+        short: 'UNDERGRID',
+        summary: 'Descend into Elyria’s UnderGrid Market to expose a corporate mole, learn the truth about Cleo’s telemetry link, outsmart The Warden’s acoustic vault, and uncover FILE_NOEN_00.',
+        isComplete: () => state.case3Filed,
+        steps: [
+          {
+            id: 'M3_S1',
+            title: 'Inspect Silent Booth (ᚺ) & Unmask the Mole',
+            where: 'UnderGrid Market',
+            sceneId: 'UNDERGRID_MARKET',
+            tool: 'Heartbeat Monitor',
+            focus: 'Check the 0 dB Silent Booth for final rune ᚺ, then question the 3 UnderGrid Brokers and accuse the one with a lie-suppressor spike.',
+            done: () => state.flags.has('MOLE_UNMASKED')
+          },
+          {
+            id: 'M3_S2',
+            title: 'Confront Dr. Victor Solis & Decide Cleo’s Fate',
+            where: 'Solis’s Bunker',
+            sceneId: 'SOLIS_BUNKER',
+            tool: '✋ WALL TAP + Choice',
+            focus: 'Use WALL TAP on the hollow copper pipe for Vael’s echo, then confront Dr. Solis and decide whether to Quarantine or Trust Cleo.',
+            done: () => state.flags.has('CLEO_RESOLVED')
+          },
+          {
+            id: 'M3_S3',
+            title: 'Bypass The Warden’s Acoustic Vault (<100 dB)',
+            where: 'Corporate Core',
+            sceneId: 'CORP_ATRIUM',
+            tool: 'Vault Stealth / ᚺ HUSH',
+            focus: 'Enter the Corporate Core and clear all 3 Warden acoustic rings under 100 dB (0% loss) — or translate ᚺ = QUIET and cast HUSH.',
+            done: () => state.flags.has('WARDEN_PASSED')
+          },
+          {
+            id: 'M3_S4',
+            title: 'Open Your Deleted File (FILE_NOEN_00)',
+            where: 'Vael’s Lab',
+            sceneId: 'VAEL_LAB',
+            tool: 'Executive Screen',
+            focus: 'Inside Vael’s Executive Lab, tap FILE_NOEN_00 on the floating screen to learn what was erased from your own past.',
+            done: () => state.flags.has('READ_NOEN_FILE')
+          },
+          {
+            id: 'M3_S5',
+            title: 'File Mission 03 Report (Leak vs. Go Dark)',
+            where: 'Vael’s Lab',
+            sceneId: 'VAEL_LAB',
+            tool: '📋 SOLVE [TAB]',
+            focus: 'Tap SOLVE [TAB] to lock in your Mission 03 findings and choose whether to leak Project V-AeL citywide or slip into Sector 7 dark.',
+            done: () => state.case3Filed,
+            openTool: () => openSolveBoard()
+          }
+        ]
+      },
+      {
+        num: 4,
+        code: 'MISSION 04',
+        title: 'The Living Script (Finale)',
+        short: 'FINALE',
+        summary: 'Breach Sector 7’s Sub-Zero Containment Core, win Vael’s 3-Layer Sound Duel, and speak your closing Power Word to unlock one of 3 Major Endings (plus the secret Shared Harmony variant).',
+        isComplete: () => state.case4Filed,
+        steps: [
+          {
+            id: 'M4_S1',
+            title: 'Speak with Det. Marco & Unseal the Blast Door',
+            where: 'Fractured Corridor',
+            sceneId: 'FRACTURED_CORRIDOR',
+            tool: 'Cleo’s Intercom',
+            focus: 'Check the Memory Mirror, speak with Det. Marco Reyes, and tap Cleo’s Intercom to unseal the Sub-Zero Containment Core.',
+            done: () => state.flags.has('CORE_DOOR_OPEN')
+          },
+          {
+            id: 'M4_S2',
+            title: 'Win Vael’s 3-Layer Sound Duel (312 / 528 / 618 Hz)',
+            where: 'Containment Core',
+            sceneId: 'CONTAINMENT_CORE',
+            tool: 'Vael’s Broadcast Core',
+            focus: 'Tap Vael’s Broadcast Core, align all 3 voice layers (312 / 528 / 618 Hz), and answer Vael’s final memory question.',
+            done: () => state.flags.has('SOUND_DUEL_WON')
+          },
+          {
+            id: 'M4_S3',
+            title: 'Speak Your Final Power Word (Choose Ending)',
+            where: 'Containment Core',
+            sceneId: 'CONTAINMENT_CORE',
+            tool: '📋 SOLVE [TAB]',
+            focus: 'Tap SOLVE [TAB] to speak THE JUSTICIAR (ᛞ), THE MARTYR (ᚹᚱ — <25% Loss unlocks Shared Harmony!), or THE GLITCH (ᚱᚺ).',
+            done: () => state.case4Filed,
+            openTool: () => openSolveBoard()
+          }
+        ]
+      }
+    ];
+
+    const WORLD_MISSIONS = [
+      {
+        letter: 'A',
+        sceneId: 'VERIDIAN_HARBOR',
+        title: 'Cartagena Pier 9 — Rescue ECHO',
+        badge: 'RECOMMENDED FIRST',
+        corp: 'Synapse Logistics',
+        reward: 'Recruits ECHO companion + unlocks Beyond The Blackwall',
+        focus: 'Solve the 3×3 Faraday circuit matrix (turn all 9 relays ON) to free Echo from dissection.',
+        done: () => state.flags.has('ECHO_RESCUED'),
+        locked: () => false
+      },
+      {
+        letter: 'B',
+        sceneId: 'BADLANDS',
+        title: 'Salton Flats — Nomad Convoy',
+        badge: 'FRIEND MISSION · MINA',
+        corp: 'Vespera Bio-Neural',
+        reward: 'Saves the Nomad convoy + logic mastery clue',
+        focus: 'Use the 4 field clues in the Hard Logic Grid to identify the neural puppet and frequency channel.',
+        done: () => state.flags.has('MISSION_BADLANDS_DONE'),
+        locked: () => false
+      },
+      {
+        letter: 'C',
+        sceneId: 'AURELIA_SPIRE',
+        title: 'La Jolla Crest — Sky Cage',
+        badge: 'FRIEND MISSION · MARCO',
+        corp: 'Lux-Veritas Holdings',
+        reward: 'Frees Det. Marco from the billionaire sky-tower trap',
+        focus: 'Crack the Lux-Veritas cryptographic cipher using the key clues at La Jolla Crest.',
+        done: () => state.flags.has('MISSION_SPIRE_DONE'),
+        locked: () => false
+      },
+      {
+        letter: 'D',
+        sceneId: 'CHRONOCRISIS_CLINIC',
+        title: 'NeuraSync Clinic — ChronoCrisis',
+        badge: 'OUTBREAK · DR. VESPER',
+        corp: 'NeuraSync Systems / Sylvia Voss',
+        reward: 'Cures Ryker Eclipse & exposes InfoNex / SynthWeb',
+        focus: 'Diagnose Nexovirus, CircuitCorrupt, and NeuroCircuit correctly and deploy NanoSynth at Dusk.',
+        done: () => state.flags.has('MISSION_CHRONOCRISIS_DONE'),
+        locked: () => false
+      },
+      {
+        letter: 'E',
+        sceneId: 'NEON_KNIGHTS_PLANT',
+        title: 'CircuitWave Plant — The Neon Knights',
+        badge: 'FREE-BOTS · LYRA & ECHO',
+        corp: 'CircuitWave Devices',
+        reward: 'Strips corporate tracking chips off 4 sentient bots',
+        focus: 'Toggle the 8 binary relays (Rows A & B) until all 4 Neon Knights parity rules turn green.',
+        done: () => state.flags.has('MISSION_KNIGHTS_DONE'),
+        locked: () => false
+      },
+      {
+        letter: 'F',
+        sceneId: 'BLACKWALL',
+        title: 'Beyond The Blackwall — NEMESIS-09',
+        badge: 'REQUIRES ECHO (MISSION A)',
+        corp: 'Rogue AIs (NEMESIS-09 & The Cartographer)',
+        reward: 'Reveals the true origin of the 5 Elder Futhark Runes',
+        focus: 'Defeat NEMESIS-09 in a 4-Rune Mastermind code-breaking duel and speak with The Cartographer.',
+        done: () => state.flags.has('MISSION_BLACKWALL_DONE'),
+        locked: () => !state.flags.has('ECHO_RESCUED')
+      }
+    ];
+
+    const ACHIEVEMENTS_CATALOG = [
+      { id: 'FIRST_CALL', cat: 'STORY', icon: '📞', title: 'Into the Static', desc: 'Answer Det. Marco’s 2 AM call and start Mission 01.', check: () => state.flags.has('UNLOCK_Z14') },
+      { id: 'CAT_LOVER', cat: 'MASTERY', icon: '🐈', title: 'Sanctuary Anchor', desc: 'Pet Sombra in Noen’s high-rise apartment.', check: () => state.flags.has('PET_SOMBRA') },
+      { id: 'PHOTO_RESTORED', cat: 'STORY', icon: '🧩', title: 'Jaguar’s Secret', desc: 'Collect all 4 torn scraps and restore the La Tostadora photo.', check: () => state.flags.has('PHOTO_SOLVED') },
+      { id: 'HOLLOW_WALL', cat: 'MASTERY', icon: '✋', title: 'Behind the Plaster', desc: 'Use Wall Tap to expose Mateo’s Hidden Surveillance Room.', check: () => state.flags.has('CLOSET_OPEN') },
+      { id: 'CLEAN_SAFE', cat: 'MASTERY', icon: '🔐', title: 'Clean Hands', desc: 'Unlock Mateo’s Wall Safe using code 7-4-1-9 with 0% Memory Loss.', check: () => state.flags.has('SAFE_OPEN') && !state.flags.has('USED_OPEN_RUNE') },
+      { id: 'VOICE_618', cat: 'STORY', icon: '📡', title: 'Ghost at 618.0 Hz', desc: 'Translate Runes ᚹ & ᚱ and hear Vael’s voice through Unit-7.', check: () => state.flags.has('VAEL_HEARD') },
+      { id: 'CASE_01_CLEAR', cat: 'STORY', icon: '📁', title: 'Mission 01 Cleared', desc: 'Close Static in La Candelaria and decide Mina’s fate.', check: () => state.caseFiled },
+      { id: 'CASE_02_CLEAR', cat: 'STORY', icon: '⛪', title: 'Mission 02 Cleared', desc: 'Calm The Choir, solve the Crypt Timeline & close The Memory Chapel.', check: () => state.case2Filed },
+      { id: 'CASE_03_CLEAR', cat: 'STORY', icon: '🏢', title: 'Mission 03 Cleared', desc: 'Unmask the UnderGrid mole, pass The Warden & read FILE_NOEN_00.', check: () => state.case3Filed },
+      { id: 'CASE_04_CLEAR', cat: 'STORY', icon: '🏆', title: 'The Living Script', desc: 'Complete all 4 Main Missions of NOEN: The Gray Noise.', check: () => state.case4Filed },
+      { id: 'ECHO_FRIEND', cat: 'WORLD', icon: '🤖', title: 'Blob Anomaly Freed', desc: 'Crack the Cartagena Pier 9 3×3 matrix and rescue ECHO.', check: () => state.flags.has('ECHO_RESCUED') },
+      { id: 'BADLANDS_HERO', cat: 'WORLD', icon: '🏜️', title: 'Salton Flats Protector', desc: 'Solve the Nomad Logic Grid and save the migrant convoy.', check: () => state.flags.has('MISSION_BADLANDS_DONE') },
+      { id: 'SPIRE_BREAKER', cat: 'WORLD', icon: '👑', title: 'Crown Breaker', desc: 'Break the Lux-Veritas Cipher in La Jolla Crest and free Marco.', check: () => state.flags.has('MISSION_SPIRE_DONE') },
+      { id: 'CHRONOCRISIS_CURED', cat: 'WORLD', icon: '🧬', title: 'NanoSynth’s Hour', desc: 'Diagnose all 3 viruses at NeuraSync Clinic and cure Ryker at Dusk.', check: () => state.flags.has('MISSION_CHRONOCRISIS_DONE') },
+      { id: 'NEON_KNIGHTS_ALLY', cat: 'WORLD', icon: '⚡', title: 'Free-Bot Liberator', desc: 'Complete Lyra Hexwood’s binary override for The Neon Knights.', check: () => state.flags.has('MISSION_KNIGHTS_DONE') },
+      { id: 'BLACKWALL_VICTOR', cat: 'WORLD', icon: '🔴', title: 'Ghost Beyond the Wall', desc: 'Defeat rogue AI NEMESIS-09 beyond The Blackwall.', check: () => state.flags.has('MISSION_BLACKWALL_DONE') },
+      { id: 'LEXICON_MASTER', cat: 'MASTERY', icon: 'ᚹ', title: 'Master of Five Runes', desc: 'Translate all 5 Elder Futhark Runes (ᚹ ᚱ ᚷ ᛞ ᚺ).', check: () => state.flags.has('RUNES_VALIDATED') && state.flags.has('RUNE_LIGHT_SOLVED') && state.flags.has('RUNE_END_SOLVED') && state.flags.has('RUNE_QUIET_SOLVED') },
+      { id: 'MASTER_SLEUTH', cat: 'MASTERY', icon: '🔎', title: 'Elyria Archivist', desc: 'Collect at least 15 clues across Elyria’s cases and regions.', check: () => state.clues.size >= 15 },
+      { id: 'WORLD_CHAMPION', cat: 'SECRETS', icon: '🗺️', title: 'Savior of Elyria', desc: 'Clear all 6 World Map side missions (A through F).', check: () => state.flags.has('ECHO_RESCUED') && state.flags.has('MISSION_BADLANDS_DONE') && state.flags.has('MISSION_SPIRE_DONE') && state.flags.has('MISSION_CHRONOCRISIS_DONE') && state.flags.has('MISSION_KNIGHTS_DONE') && state.flags.has('MISSION_BLACKWALL_DONE') },
+      { id: 'SHARED_HARMONY', cat: 'SECRETS', icon: '✦', title: 'Shared Harmony (Secret Ending)', desc: 'Finish Mission 04 via THE MARTYR with less than 25% Memory Loss.', secretHint: 'Keep Memory Loss low across all 4 missions and choose THE MARTYR in the finale.', check: () => state.case4Filed && state.finalEnding === 'MARTYR' && state.memoryLoss < 25 }
+    ];
+
+    function showNextAchievementToast() {
+      if (achToastActive || achToastQueue.length === 0) return;
+      achToastActive = true;
+      const ach = achToastQueue.shift();
+      const toast = document.getElementById('achievement-toast');
+      if (!toast) { achToastActive = false; return; }
+      document.getElementById('ach-toast-icon').textContent = ach.icon;
+      document.getElementById('ach-toast-title').textContent = ach.title;
+      document.getElementById('ach-toast-desc').textContent = ach.desc;
+      toast.classList.remove('hidden');
+      SFX.zeldaChime();
+      clearTimeout(achToastTimer);
+      achToastTimer = setTimeout(dismissAchievementToast, 4600);
+    }
+
+    function dismissAchievementToast() {
+      clearTimeout(achToastTimer);
+      const toast = document.getElementById('achievement-toast');
+      if (toast) toast.classList.add('hidden');
+      achToastActive = false;
+      if (achToastQueue.length > 0) setTimeout(showNextAchievementToast, 220);
+    }
+
+    function checkAchievements(silent = false) {
+      let newlyUnlocked = 0;
+      ACHIEVEMENTS_CATALOG.forEach(a => {
+        if (!unlockedAchievements.has(a.id) && a.check()) {
+          unlockedAchievements.add(a.id);
+          newlyUnlocked++;
+          if (!silent) achToastQueue.push(a);
+        }
+      });
+      if (newlyUnlocked > 0) saveAchievements();
+      updateAchievementCounters();
+      if (!silent && achToastQueue.length > 0) showNextAchievementToast();
+    }
+
+    function updateAchievementCounters() {
+      const count = unlockedAchievements.size;
+      const total = ACHIEVEMENTS_CATALOG.length;
+      const pct = Math.round((count / total) * 100);
+      const pill = document.getElementById('ach-pill-count');
+      if (pill) pill.textContent = `${count}/${total}`;
+      const mc = document.getElementById('ach-modal-count');
+      if (mc) mc.textContent = `${count}/${total}`;
+      const mp = document.getElementById('ach-modal-pct');
+      if (mp) mp.textContent = `${pct}%`;
+      const mb = document.getElementById('ach-modal-bar');
+      if (mb) mb.style.width = `${pct}%`;
+    }
+
+    function goToMissionTarget(sceneId, missionNum) {
+      SFX.click();
+      closeModal('modal-missions');
+      if (missionNum && state.activeCase !== missionNum) {
+        jumpToChapter(missionNum);
+      }
+      const sc = SCENES.find(s => s.id === sceneId);
+      if (sc && sc.unlocked()) {
+        state.scene = sceneId;
+        state.thumperMode = false;
+        updateThumperButtons();
+        renderScene();
+      }
+    }
+
+    function updateMissionFocusBar() {
+      const mPill = document.getElementById('mf-mission-pill');
+      const sPill = document.getElementById('mf-step-pill');
+      const bar = document.getElementById('mf-progress-bar');
+      const fText = document.getElementById('mf-focus-text');
+      const fActs = document.getElementById('mf-actions');
+      if (!mPill || !fText) return;
+
+      const worldHit = WORLD_MISSIONS.find(w => w.sceneId === state.scene);
+      const mission = MAIN_MISSIONS.find(m => m.num === state.activeCase) || MAIN_MISSIONS[0];
+      const doneSteps = mission.steps.filter(s => s.done()).length;
+      const totalSteps = mission.steps.length;
+      const nextStep = mission.steps.find(s => !s.done());
+
+      if (worldHit) {
+        const cleared = worldHit.done();
+        mPill.textContent = `SIDE MISSION ${worldHit.letter} · ${worldHit.title.split('—')[0].trim().toUpperCase()}`;
+        mPill.className = 'text-[11px] font-mono font-extrabold tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-300 uppercase';
+        sPill.textContent = cleared ? 'CLEARED ✦' : 'WORLD CASE';
+        bar.style.width = cleared ? '100%' : '50%';
+        fText.innerHTML = cleared
+          ? `<b class="text-emerald-300">Side Mission ${worldHit.letter} Cleared!</b> Return to <b>Mission 0${mission.num}</b> or pick another region on the World Map.`
+          : `<b>${worldHit.title}:</b> ${worldHit.focus}`;
+        const mainScene = nextStep ? nextStep.sceneId : 'SANCTUARY';
+        fActs.innerHTML = `<button onclick="goToMissionTarget('${mainScene}', ${mission.num})" class="min-h-[32px] px-2.5 py-1 rounded-lg border border-cyan-400/60 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 text-[11px] font-mono font-bold">↩ BACK TO MISSION 0${mission.num}</button>`;
+        return;
+      }
+
+      const pct = Math.round((doneSteps / totalSteps) * 100);
+      mPill.textContent = `${mission.code} / 04 · ${mission.short}`;
+      mPill.className = mission.isComplete()
+        ? 'text-[11px] font-mono font-extrabold tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/60 text-emerald-300 uppercase'
+        : 'text-[11px] font-mono font-extrabold tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/60 text-cyan-300 uppercase';
+      sPill.textContent = mission.isComplete() ? `CLEARED (${totalSteps}/${totalSteps})` : `STEP ${doneSteps + 1} / ${totalSteps}`;
+      bar.style.width = `${Math.max(8, pct)}%`;
+
+      if (nextStep) {
+        fText.innerHTML = `<b class="text-cyan-300">${nextStep.title}</b> <span class="text-slate-400">(${nextStep.where})</span> — ${nextStep.focus}`;
+        let btns = '';
+        const scObj = SCENES.find(s => s.id === nextStep.sceneId);
+        if (nextStep.openTool) {
+          btns += `<button onclick="openSolveBoard()" class="min-h-[32px] px-2.5 py-1 rounded-lg border border-rose-400/70 bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 text-[11px] font-mono font-bold">📋 OPEN SOLVE →</button>`;
+        } else if (scObj && scObj.unlocked() && state.scene !== nextStep.sceneId) {
+          btns += `<button onclick="goToMissionTarget('${nextStep.sceneId}', ${mission.num})" class="min-h-[32px] px-2.5 py-1 rounded-lg border border-emerald-400/70 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 text-[11px] font-mono font-bold">GO TO ${scObj.label.toUpperCase()} →</button>`;
+        }
+        fActs.innerHTML = btns;
+      } else if (mission.num < 4) {
+        fText.innerHTML = `<b class="text-emerald-300">${mission.code} Complete!</b> Check your Sanctuary keepsakes & TEXTS, then start <b>Mission 0${mission.num + 1}</b> (or rescue Echo at Cartagena Pier 9!).`;
+        fActs.innerHTML = `<button onclick="jumpToChapter(${mission.num + 1})" class="min-h-[32px] px-2.5 py-1 rounded-lg border border-violet-400/70 bg-violet-500/25 hover:bg-violet-500/35 text-violet-200 text-[11px] font-mono font-bold">START MISSION 0${mission.num + 1} →</button>`;
+      } else {
+        fText.innerHTML = `<b class="text-amber-300">All 4 Main Missions Complete!</b> Replay endings in <b>SOLVE</b>, clear remaining <b>World Missions (A–F)</b>, or hunt all <b>20 Achievements</b>.`;
+        fActs.innerHTML = `<button onclick="openMissionsModal('world')" class="min-h-[32px] px-2.5 py-1 rounded-lg border border-amber-400/70 bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-[11px] font-mono font-bold">WORLD MISSIONS →</button>`;
+      }
+    }
+
+    function openMissionsModal(tab = 'active') {
+      SFX.click();
+      activeMissionsTab = tab;
+      renderMissionsModal();
+      openModal('modal-missions');
+    }
+
+    function switchMissionsTab(tab) {
+      SFX.click();
+      activeMissionsTab = tab;
+      renderMissionsModal();
+    }
+
+    function renderMissionsModal() {
+      ['active', 'main', 'world'].forEach(t => {
+        const b = document.getElementById('mtab-' + t);
+        if (!b) return;
+        b.className = t === activeMissionsTab
+          ? 'py-2 px-2 rounded-lg font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/50'
+          : 'py-2 px-2 rounded-lg font-semibold text-slate-400 hover:text-white border border-transparent';
+      });
+      const body = document.getElementById('missions-body');
+      if (!body) return;
+
+      if (activeMissionsTab === 'active') {
+        const mission = MAIN_MISSIONS.find(m => m.num === state.activeCase) || MAIN_MISSIONS[0];
+        const nextIdx = mission.steps.findIndex(s => !s.done());
+        const doneCount = mission.steps.filter(s => s.done()).length;
+        body.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-slate-950 border border-cyan-500/40 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-mono font-bold text-cyan-400">${mission.code} OF 04</span>
+              <span class="text-xs font-mono font-bold ${mission.isComplete() ? 'text-emerald-400' : 'text-amber-300'}">${doneCount}/${mission.steps.length} STEPS DONE</span>
+            </div>
+            <h3 class="text-base font-bold text-white">${mission.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${mission.summary}</p>
+          </div>
+          <div class="space-y-2">
+            ${mission.steps.map((st, idx) => {
+              const isDone = st.done();
+              const isCurrent = idx === nextIdx;
+              const sc = SCENES.find(s => s.id === st.sceneId);
+              const canJump = sc && sc.unlocked();
+              return `
+                <div class="p-3 rounded-xl border ${isDone ? 'border-emerald-500/40 bg-emerald-500/10' : isCurrent ? 'border-cyan-400 bg-cyan-500/15 shadow-md shadow-cyan-950/30' : 'border-slate-800 bg-slate-950/70 opacity-75'} space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-6 h-6 rounded-full text-xs font-mono font-bold flex items-center justify-center shrink-0 ${isDone ? 'bg-emerald-500 text-slate-950' : isCurrent ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-400'}">${isDone ? '✓' : idx + 1}</span>
+                      <span class="text-sm font-bold ${isDone ? 'text-emerald-200 line-through' : 'text-white'}">${st.title}</span>
+                    </div>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded shrink-0 ${isDone ? 'bg-emerald-500/20 text-emerald-300' : isCurrent ? 'bg-cyan-400/25 text-cyan-200 font-bold' : 'bg-slate-900 text-slate-400'}">${isDone ? 'DONE' : isCurrent ? '▶ FOCUS NOW' : 'NEXT'}</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-400 pl-8">
+                    <span>📍 ${st.where}</span>
+                    <span>•</span>
+                    <span class="text-cyan-300">🛠 ${st.tool}</span>
+                  </div>
+                  ${isCurrent ? `
+                    <p class="text-xs sm:text-sm text-slate-200 leading-snug pl-8">${st.focus}</p>
+                    <div class="pl-8 pt-1 flex flex-wrap gap-2">
+                      ${st.openTool ? `<button onclick="closeModal('modal-missions'); openSolveBoard();" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-mono font-bold">📋 OPEN SOLVE BOARD →</button>` : ''}
+                      ${canJump ? `<button onclick="goToMissionTarget('${st.sceneId}', ${mission.num})" class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-mono font-bold">GO TO ${sc.label.toUpperCase()} →</button>` : ''}
+                    </div>
+                  ` : ''}
+                </div>`;
+            }).join('')}
+          </div>
+          ${mission.isComplete() && mission.num < 4 ? `
+            <button onclick="closeModal('modal-missions'); jumpToChapter(${mission.num + 1});" class="w-full min-h-[46px] rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-mono font-bold">
+              PROCEED TO MISSION 0${mission.num + 1}: ${MAIN_MISSIONS[mission.num].title.toUpperCase()} →
+            </button>
+          ` : ''}
+        `;
+      } else if (activeMissionsTab === 'main') {
+        body.innerHTML = `
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Follow <b>Mission 01 → 02 → 03 → 04</b> for the full main story of <b>NOEN: The Gray Noise</b>. Your clues, runes, and Memory Loss carry over across every mission!
+          </p>
+          <div class="space-y-2.5">
+            ${MAIN_MISSIONS.map(m => {
+              const done = m.isComplete();
+              const active = state.activeCase === m.num;
+              const dCount = m.steps.filter(s => s.done()).length;
+              return `
+                <div class="p-3.5 rounded-xl border ${done ? 'border-emerald-400/60 bg-emerald-500/10' : active ? 'border-cyan-400 bg-cyan-500/15' : 'border-slate-700 bg-slate-950'} space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <span class="text-[11px] font-mono font-bold ${done ? 'text-emerald-300' : active ? 'text-cyan-300' : 'text-slate-400'}">${m.code} • ${dCount}/${m.steps.length} STEPS</span>
+                      <h3 class="text-sm sm:text-base font-bold text-white">${m.title}</h3>
+                    </div>
+                    <button onclick="closeModal('modal-missions'); jumpToChapter(${m.num});" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold shrink-0 ${active ? 'bg-cyan-500 text-slate-950' : done ? 'border border-emerald-400/60 text-emerald-300 hover:bg-emerald-500/20' : 'border border-cyan-400/50 text-cyan-200 hover:bg-cyan-500/20'}">
+                      ${active ? 'ACTIVE' : done ? 'REVISIT →' : 'PLAY →'}
+                    </button>
+                  </div>
+                  <p class="text-xs text-slate-300 leading-relaxed">${m.summary}</p>
+                </div>`;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        const clearedCount = WORLD_MISSIONS.filter(w => w.done()).length;
+        body.innerHTML = `
+          <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/40 text-xs sm:text-sm text-amber-100 leading-relaxed">
+            <b>Recommended Order (${clearedCount}/6 Cleared):</b> Start with <b>Side Mission A (Cartagena Pier 9)</b> to rescue <b>ECHO</b> — Echo becomes your companion and unlocks <b>Side Mission F (Beyond The Blackwall)</b>!
+          </div>
+          <div class="space-y-2.5">
+            ${WORLD_MISSIONS.map(w => {
+              const done = w.done();
+              const locked = w.locked();
+              return `
+                <div class="p-3.5 rounded-xl border ${done ? 'border-emerald-400/60 bg-emerald-500/10' : locked ? 'border-slate-800 bg-slate-950/60 opacity-70' : 'border-slate-700 bg-slate-950'} space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <span class="text-[10px] font-mono font-bold text-cyan-400">SIDE MISSION ${w.letter} • ${w.badge}</span>
+                      <h3 class="text-sm font-bold text-white">${w.title}</h3>
+                    </div>
+                    <button onclick="closeModal('modal-missions'); travelRegion('${w.sceneId}');" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold shrink-0 ${done ? 'bg-emerald-500/20 border border-emerald-400/60 text-emerald-300' : locked ? 'bg-slate-900 border border-slate-700 text-rose-400' : 'bg-cyan-500/20 border border-cyan-400/60 text-cyan-200 hover:bg-cyan-500/30'}">
+                      ${done ? '✦ CLEARED' : locked ? '🔒 LOCKED' : 'TRAVEL →'}
+                    </button>
+                  </div>
+                  <p class="text-xs text-slate-300 leading-snug"><b>Focus:</b> ${w.focus}</p>
+                  <div class="text-[11px] font-mono text-amber-300/90">🎁 Reward: ${w.reward}</div>
+                </div>`;
+            }).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function openLoreModal(tab = 'start') {
+      SFX.click();
+      activeLoreTab = tab;
+      renderLoreModal();
+      openModal('modal-lore');
+    }
+
+    function switchLoreTab(tab) {
+      SFX.click();
+      activeLoreTab = tab;
+      renderLoreModal();
+    }
+
+    function renderLoreModal() {
+      ['start', 'world', 'cast', 'runes'].forEach(t => {
+        const b = document.getElementById('ltab-' + t);
+        if (!b) return;
+        b.className = t === activeLoreTab
+          ? 'py-2 px-2 rounded-lg font-bold bg-violet-500/20 text-violet-200 border border-violet-400/50'
+          : 'py-2 px-2 rounded-lg font-semibold text-slate-400 hover:text-white border border-transparent';
+      });
+      const body = document.getElementById('lore-body');
+      if (!body) return;
+
+      if (activeLoreTab === 'start') {
+        body.innerHTML = `
+          <div class="p-4 rounded-xl bg-slate-950 border border-violet-500/40 space-y-2">
+            <div class="text-xs font-mono text-violet-400 font-bold">WHAT IS NOEN: THE GRAY NOISE?</div>
+            <p class="text-sm text-slate-200 leading-relaxed">
+              Welcome to <b>Elyria, 2045</b> — a rain-soaked cyberpunk metropolis split between cold megacorporate glass towers and the warm, rebellious street culture of <b>La Candelaria</b>.
+            </p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              You play as <b>Noen</b>, a quiet neo-noir detective investigating memory-wipe crimes after his partner <b>Vael</b> vanished two years ago. In Elyria, erased human memories never truly die — they linger inside neon static at <b>618.0 Hz</b> as <b>The Gray Noise</b>.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950 border border-rose-500/40 space-y-2">
+            <div class="text-xs font-mono text-rose-400 font-bold">THE CORE RULE: POWER RUNES vs. MEMORY LOSS</div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Noen can speak glowing <b>Elder Futhark Power Runes</b> (like <b>OPEN</b>, <b>WAKE</b>, <b>SEE</b>, <b>HUSH</b>) to force locks or wake dead machines — <b>but every rune permanently burns one of Noen’s own memories</b> (visually scarring his keepsakes back home and shifting Sombra’s collar red).
+            </p>
+            <p class="text-xs font-mono text-emerald-300">
+              ✦ PRO TIP: Solve puzzles cleanly to keep Memory Loss low — finishing Mission 04 under 25% Memory Loss unlocks the secret <b>Shared Harmony</b> ending!
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950 border border-cyan-500/40 space-y-2.5">
+            <div class="text-xs font-mono text-cyan-400 font-bold">YOUR 5 DETECTIVE TOOLS</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800"><b class="text-cyan-300">📡 SCAN [Q]</b><br/>Reveals warm footprints, hidden thermal keys, and glowing runes in a room.</div>
+              <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800"><b class="text-amber-300">✋ WALL TAP [T]</b><br/>Toggle ON, then tap suspicious walls or pipes to find hollow secret rooms.</div>
+              <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800"><b class="text-emerald-300">🧩 PHOTO [P]</b><br/>Rotate torn scraps upright to restore photos & uncover hidden passcodes.</div>
+              <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800"><b class="text-violet-300">ᚹ RUNES [R]</b><br/>Translate discovered runes into plain English to unlock Power Words.</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900 border border-rose-500/30 text-xs">
+              <b class="text-rose-300">📋 SOLVE [TAB]</b> — When a mission’s clues are ready, open the Case Board to make your deduction and lock in permanent story choices!
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-cyan-500/10 border border-cyan-400/40 text-xs text-cyan-100 leading-relaxed">
+            <b>Recommended Path:</b> Play <b>Mission 01</b> → <b>Mission 02</b> → open <b>🗺️ MAP</b> to rescue <b>Echo</b> at <b>Cartagena Pier 9</b> → play <b>Mission 03</b> → try the remaining World Missions → finish with <b>Mission 04: The Living Script</b>.
+          </div>
+        `;
+      } else if (activeLoreTab === 'world') {
+        const zones = [
+          { tag: 'MAIN HUB • DUAL CULTURE', name: 'Elyria Core & La Candelaria', color: 'cyan', desc: 'Sterile corporate glass towers loom over La Candelaria — a vibrant district of coffee roasters (La Tostadora), murals, and Folk-Code Jaguar-QR posters hiding analog secrets from surveillance drones.' },
+          { tag: 'MAIN CONSPIRACY', name: 'Project V-AeL (Omni-Glass / Aegis Corp)', color: 'violet', desc: 'A covert corporate program built by Dr. Victor Solis to extract human memories into acoustic frequencies — turning missing detective Vael into Subject 00 and trapping witnesses as The Choir.' },
+          { tag: 'WORLD REGION • SIDE MISSION A', name: 'Cartagena Pier 9 (Synapse Logistics)', color: 'emerald', desc: 'A foggy smuggler dock where Synapse Logistics traps anomalies inside Faraday cages — including ECHO, a friendly robotic blob anomaly capable of crossing The Blackwall.' },
+          { tag: 'WORLD REGION • SIDE MISSION B', name: 'Salton Flats (Vespera Bio-Neural)', color: 'amber', desc: 'Sun-scorched Nomad territory outside the Corporate Border Wall where Vespera Bio-Neural tests remote neural puppetry on migrant convoys.' },
+          { tag: 'WORLD REGION • SIDE MISSION C', name: 'La Jolla Crest (Lux-Veritas Holdings)', color: 'yellow', desc: 'An ultra-wealthy sky district floating above the acid clouds, guarded by cryptographic memory-wipe cages.' },
+          { tag: 'WORLD REGION • SIDE MISSION D', name: 'NeuraSync Clinic (ChronoCrisis)', color: 'fuchsia', desc: 'Site of a DataVerse viral outbreak (Nexovirus, CircuitCorrupt, NeuroCircuit) engineered by rogue operative Sylvia Voss while InfoNex & SynthWeb try to cover it up.' },
+          { tag: 'WORLD REGION • SIDE MISSION E', name: 'CircuitWave Plant (The Neon Knights)', color: 'emerald', desc: 'Robotics factory haunted by the legend of Neon — a midnight worker who freed discarded bots from corporate tracking chips, inspiring Lyra Hexwood’s Free-Bot Underground.' },
+          { tag: 'WORLD REGION • SIDE MISSION F', name: 'Beyond The Blackwall (Rogue AIs)', color: 'rose', desc: 'The crimson digital frontier beyond human firewalls, home to hostile AI NEMESIS-09 and the ancient neutral AI known as The Cartographer, who guards the true origin of the 5 Runes.' }
+        ];
+        body.innerHTML = zones.map(z => `
+          <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+            <div class="text-[10px] font-mono font-bold text-${z.color}-400">${z.tag}</div>
+            <div class="text-sm font-bold text-white">${z.name}</div>
+            <p class="text-xs text-slate-300 leading-relaxed">${z.desc}</p>
+          </div>
+        `).join('');
+      } else if (activeLoreTab === 'cast') {
+        const cast = [
+          { img: '/images/portraits/noen.jpg', name: 'Noen', role: 'Protagonist · Cyber-Noir Detective', color: 'cyan', desc: 'Quiet, observant detective with green-tinted braids and a black trench coat. Wields acoustic scanning and Elder Futhark Runes at the cost of his own memories.' },
+          { img: '/images/portraits/vael.jpg', name: 'Vael', role: 'Missing Partner · 618.0 Hz Ghost', color: 'fuchsia', desc: 'Noen’s vanished partner, extracted as Project V-AeL’s Subject 00. Appears as a towering violet hologram whispering through Elyria’s neon rain.' },
+          { img: '/images/portraits/sombra.jpg', name: 'Sombra', role: 'Sanctuary Black Cat · Anchor', color: 'sky', desc: 'Noen’s loyal cat perched on the warm server rack at home. Her cyber-collar glows cyan when Noen’s mind is whole — and shifts red when memories are erased.' },
+          { img: '/images/portraits/marco.jpg', name: 'Det. Marco Reyes', role: 'Precinct Partner · Ally', color: 'amber', desc: 'Noen’s straight-talking precinct partner who brings him into La Candelaria and stands by him when corporate conspiracies close in.' },
+          { img: '/images/portraits/mina.jpg', name: 'Mina', role: 'La Candelaria Courier · Witness', color: 'orange', desc: 'Warm, fiercely protective La Candelaria courier whose memory was tampered with on the night of Mateo’s murder. Your Mission 01 choice decides her fate.' },
+          { img: '/images/portraits/unit7.jpg', name: 'Unit-7', role: 'Fried Security Bot · Key Witness', color: 'cyan', desc: 'Mateo’s shattered shop security bot whose fried memory core holds the first live echo of Vael’s 618.0 Hz signal.' },
+          { emoji: '🤖', name: 'ECHO', role: 'Robotic Blob Anomaly · Companion', color: 'emerald', desc: 'A playful, expressive robotic blob held captive at Cartagena Pier 9. Once rescued, Echo moves in beside Sombra and opens safe passage past The Blackwall.' },
+          { emoji: '🧠', name: 'Cleo (AI) & Dr. Victor Solis', role: 'Partner AI & Project V-AeL Architect', color: 'violet', desc: 'Cleo guides Noen’s scanner and hints — until Dr. Victor Solis reveals a corporate telemetry mirror hidden in her code during Mission 03.' },
+          { emoji: '🩺', name: 'Dr. Vesper, Ryker & Lyra Hexwood', role: 'Elyria World Allies', color: 'emerald', desc: 'Allies across Elyria’s outer districts: Dr. Vesper Thornfield & Ryker Eclipse fight the ChronoCrisis outbreak, while Lyra Hexwood leads The Neon Knights.' }
+        ];
+        body.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${cast.map(c => `
+          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-start gap-3">
+            ${c.img
+              ? `<img src="${c.img}" alt="${c.name}" class="w-14 h-14 rounded-lg object-cover border border-slate-700 shrink-0" />`
+              : `<div class="w-14 h-14 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-2xl shrink-0">${c.emoji}</div>`}
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-white leading-tight">${c.name}</div>
+              <div class="text-[10px] font-mono text-${c.color}-400 font-bold mt-0.5">${c.role}</div>
+              <p class="text-xs text-slate-300 leading-snug mt-1">${c.desc}</p>
+            </div>
+          </div>
+        `).join('')}</div>`;
+      } else {
+        const runes = [
+          { sym: 'ᚹ', found: state.flags.has('RUNES_VALIDATED'), meaning: 'MEMORY', power: 'Used in WAKE (ᚹᚱ) — Wakes dead machines (+15% Memory Loss)', where: 'Mission 01 · Tune the buzzing neon sign in La Candelaria Alley (432.5 Hz).' },
+          { sym: 'ᚱ', found: state.flags.has('RUNES_VALIDATED'), meaning: 'TIME', power: 'Used in OPEN (ᚱᚷ) & WAKE (ᚹᚱ) & THE GLITCH (ᚱᚺ)', where: 'Mission 01 · Open Mateo’s Wall Safe to read his notebook.' },
+          { sym: 'ᚷ', found: state.flags.has('RUNE_LIGHT_SOLVED'), meaning: 'LIGHT', power: 'SEE (ᚷ) — Burns through redacted corporate plaques (+8% Memory Loss)', where: 'Mission 02 · Scan the stained-glass mural in the Memory Chapel.' },
+          { sym: 'ᛞ', found: state.flags.has('RUNE_END_SOLVED'), meaning: 'END', power: 'END (ᛞ) — Silences The Choir or ends Project V-AeL (The Justiciar)', where: 'Mission 02 · Solve the 5-step Timeline inside the Flooded Crypt.' },
+          { sym: 'ᚺ', found: state.flags.has('RUNE_QUIET_SOLVED'), meaning: 'QUIET', power: 'HUSH (ᚺ) — Drops The Warden’s sensors to 0 dB (+8% Memory Loss)', where: 'Mission 03 · Inspect the 0 dB Silent Booth in UnderGrid Market.' }
+        ];
+        const unlockedCount = runes.filter(r => r.found).length;
+        body.innerHTML = `
+          <div class="p-3 rounded-xl bg-violet-500/10 border border-violet-400/40 text-xs text-violet-100 leading-relaxed">
+            <b>Elder Futhark Lexicon (${unlockedCount}/5 Translated):</b> Originally forged to protect human memories before corporations weaponized them. Translate runes inside <b>ᚹ RUNES [R]</b> to reveal them here.
+          </div>
+          <div class="space-y-2">
+            ${runes.map(r => `
+              <div class="p-3 rounded-xl border ${r.found ? 'border-violet-400/60 bg-violet-500/10' : 'border-slate-800 bg-slate-950'} flex items-start gap-3">
+                <div class="w-12 h-12 rounded-xl bg-slate-900 border ${r.found ? 'border-violet-400 text-violet-300' : 'border-slate-700 text-slate-500'} flex items-center justify-center font-mono text-2xl font-bold shrink-0">${r.sym}</div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-sm font-bold ${r.found ? 'text-white' : 'text-slate-400'}">${r.found ? r.meaning : '??? (UNTRANSLATED)'}</span>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded ${r.found ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">${r.found ? 'DECODED ✦' : 'LOCKED'}</span>
+                  </div>
+                  <p class="text-xs text-slate-300 mt-1">${r.found ? r.power : `How to find: ${r.where}`}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function openAchievementsModal() {
+      SFX.click();
+      checkAchievements(true);
+      renderAchievementsModal();
+      openModal('modal-achievements');
+    }
+
+    function setAchFilter(cat) {
+      SFX.click();
+      achFilter = cat;
+      renderAchievementsModal();
+    }
+
+    function renderAchievementsModal() {
+      updateAchievementCounters();
+      ['ALL', 'STORY', 'WORLD', 'MASTERY', 'SECRETS'].forEach(c => {
+        const btn = document.getElementById('achf-' + c);
+        if (!btn) return;
+        btn.className = c === achFilter
+          ? 'px-2 py-1 rounded-md bg-amber-500/20 border border-amber-400/60 text-amber-200 font-bold'
+          : 'px-2 py-1 rounded-md bg-slate-900 border border-slate-700 text-slate-400 hover:text-white';
+      });
+      const grid = document.getElementById('achievements-grid');
+      if (!grid) return;
+      const list = achFilter === 'ALL' ? ACHIEVEMENTS_CATALOG : ACHIEVEMENTS_CATALOG.filter(a => a.cat === achFilter);
+      grid.innerHTML = list.map(a => {
+        const got = unlockedAchievements.has(a.id);
+        return `
+          <div class="p-3 rounded-xl border ${got ? 'border-amber-400/70 bg-amber-500/10' : 'border-slate-800 bg-slate-950/75 opacity-80'} flex items-start gap-2.5">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center text-lg shrink-0 border ${got ? 'bg-amber-500/20 border-amber-400/60' : 'bg-slate-900 border-slate-800 grayscale opacity-60'}">${a.icon}</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[10px] font-mono font-bold ${got ? 'text-amber-300' : 'text-slate-500'}">${a.cat}</span>
+                <span class="text-[10px] font-mono font-bold ${got ? 'text-emerald-300' : 'text-slate-500'}">${got ? '✦ UNLOCKED' : 'LOCKED'}</span>
+              </div>
+              <div class="text-sm font-bold ${got ? 'text-white' : 'text-slate-300'} leading-tight mt-0.5">${a.title}</div>
+              <p class="text-xs text-slate-400 leading-snug mt-0.5">${got || !a.secretHint ? a.desc : a.secretHint}</p>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function resetAchievements() {
+      if (!confirm('Reset all 20 unlocked trophies? (Your story save will stay intact.)')) return;
+      unlockedAchievements = new Set();
+      saveAchievements();
+      renderAchievementsModal();
+    }
+
+    // Auto-save, sync Mission Focus Bar & check Achievements whenever state updates
+    const _origRenderScene = renderScene;
+    renderScene = function () { _origRenderScene(); applyPaintedScenePlate(); updateMissionFocusBar(); checkAchievements(false); saveProgress(); };
+    const _origUpdateObjective = updateObjective;
+    updateObjective = function () { _origUpdateObjective(); updateMissionFocusBar(); checkAchievements(false); saveProgress(); };
+    const _origAddClue = addClue;
+    addClue = function (id, title, cat, detail) { _origAddClue(id, title, cat, detail); checkAchievements(false); };
+
+    loadAchievements();
     buildSafeKeypad();
     const restored = loadProgress();
     renderArchive();
@@ -5893,12 +6792,19 @@
     _origRenderScene();
     applyPaintedScenePlate();
     _origUpdateObjective();
+    checkAchievements(true);
+    updateMissionFocusBar();
     if (restored) {
       setCaption('[💾 SAVE RESTORED] Picking up right where you left off in Elyria, 2045.');
-      setDialogue('CLEO', 'SAVE RESTORED', 'Welcome back, detective. Your clues, runes, texts, and Memory Loss are right where you left them. Tap any card below to keep investigating — or hit <b>NEW</b> at the top to replay from the start.', [], false, false);
+      setDialogue('CLEO', 'SAVE RESTORED', 'Welcome back, detective. Your clues, runes, texts, and Memory Loss are right where you left them. Check the <b>FOCUS</b> bar above to see your exact next step — or open <b>🎯 MISSIONS</b>, <b>📖 LORE</b>, or <b>🏆 TROPHIES</b> anytime.', [
+        { label: '🎯 Open Mission Tracker', style: 'cyan', action: () => openMissionsModal('active') },
+        { label: '📖 Read Lore Codex', style: 'violet', action: () => openLoreModal('start') }
+      ], false, false);
     } else {
-      setDialogue('NOEN', 'ELYRIA • 2045', 'Rain streaks across the window. Pet <b>Sombra</b>, explore your <b>Memory Shelf keepsakes</b> (Photo, Lantern Ticket, Vinyl, Coffee), or answer <b>Det. Marco’s call</b> below to start Case 01.', [
-        { label: 'Answer Det. Marco’s Call (Start Case 01)', style: 'emerald', action: triggerMarcoCall }
+      setDialogue('NOEN', 'ELYRIA • 2045', 'Rain streaks across the window. New to <b>Elyria, 2045</b>? Open <b>📖 LORE</b> for the 30-second story &amp; controls guide, pet <b>Sombra</b>, or answer <b>Det. Marco’s call</b> to begin <b>Mission 01</b>.', [
+        { label: 'Answer Det. Marco’s Call (Start Mission 01)', style: 'emerald', action: triggerMarcoCall },
+        { label: '📖 Read Story & Lore First', style: 'violet', action: () => openLoreModal('start') },
+        { label: '🎯 View Mission 1–4 Roadmap', style: 'cyan', action: () => openMissionsModal('main') }
       ], false, false);
     }
   </script>

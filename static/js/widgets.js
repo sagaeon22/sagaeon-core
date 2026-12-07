@@ -201,11 +201,11 @@ document.addEventListener("DOMContentLoaded", () => {
           },
           {
             id: "noen",
-            label: "NOEN: The Gray Noise (Demo)",
+            label: "NOEN: The Gray Noise (Play)",
             answer:
-              "NOEN: The Gray Noise is SAGAEON's flagship 2.5D cyber-noir detective mystery set in Elyria, 2045 — featuring Noen, his lost partner Vael (618.0 Hz), his black cat Sombra, glowing Power Runes, permanent Memory Loss, and Echo's live 3D sculpt. You can play Case 01 right now in your browser (with auto-save)!",
+              "NOEN: The Gray Noise (v10.0) is SAGAEON's flagship 2.5D cyber-noir detective mystery set in Elyria, 2045 — featuring all 4 Main Missions, 6 World Map side cases (ChronoCrisis, Neon Knights, Echo rescue & Beyond The Blackwall), a built-in Lore Codex, step-by-step Mission Focus Tracker, and 20 Achievements playable right in your browser!",
             links: [
-              { label: "▶ Play Case 01 Demo →", href: routes.demo },
+              { label: "▶ Play NOEN v10.0 →", href: routes.demo },
               { label: "Upcoming Gamedev →", href: routes.gamedev },
               { label: "Pitch Archive →", href: routes.projects },
             ],
@@ -255,11 +255,11 @@ document.addEventListener("DOMContentLoaded", () => {
           },
           {
             id: "noen",
-            label: "NOEN: The Gray Noise (Demo)",
+            label: "NOEN: The Gray Noise (Jugar)",
             answer:
-              "NOEN: The Gray Noise es el misterio detectivesco cyber-noir 2.5D de SAGAEON ambientado en Elyria, 2045 — protagonizado por Noen, su compañera perdida Vael (618.0 Hz), su gata negra Sombra, runas de poder, pérdida permanente de memoria y el modelo 3D interactivo de Echo. ¡Puedes jugar el Caso 01 ahora mismo en tu navegador (con autoguardado)!",
+              "NOEN: The Gray Noise (v10.0) es el misterio detectivesco cyber-noir 2.5D de SAGAEON ambientado en Elyria, 2045 — incluye las 4 Misiones Principales, 6 misiones del Mapa Mundial (ChronoCrisis, Neon Knights, rescate de Echo y Beyond The Blackwall), Códice de Lore, Guía de Misiones paso a paso y 20 Logros jugables directo en tu navegador.",
             links: [
-              { label: "▶ Jugar Demo Caso 01 →", href: routes.demo },
+              { label: "▶ Jugar NOEN v10.0 →", href: routes.demo },
               { label: "Upcoming Gamedev →", href: routes.gamedev },
               { label: "Ver Archivo Pitch →", href: routes.projects },
             ],
@@ -705,7 +705,7 @@ document.addEventListener("DOMContentLoaded", () => {
       { label: "Home — SAGAEON Core", cat: "Page", keywords: "home index main start", run: () => (window.location.href = u.home) },
       { label: "Projects Archive (Noen, Eternal Drive, Maya)", cat: "Page", keywords: "projects archive slides lookdev", run: () => (window.location.href = u.projects) },
       { label: "Learning Animation (Animation Mentor & Maya)", cat: "Page", keywords: "animation mentor maya simi study", run: () => (window.location.href = u.animation) },
-      { label: "▶ Play NOEN: The Gray Noise — Case 01 Demo", cat: "Play", keywords: "play demo noen gray noise elyria case 01 game browser", run: () => (window.location.href = u.demo) },
+      { label: "▶ Play NOEN: The Gray Noise — Full Edition (v10.0)", cat: "Play", keywords: "play demo noen gray noise elyria mission lore achievements game browser", run: () => (window.location.href = u.demo) },
       { label: "Upcoming Gamedev (NOEN Elyria 2045 & Echo 3D)", cat: "Page", keywords: "gamedev ue5 unreal noen elyria vael sombra echo blob", run: () => (window.location.href = u.gamedev) },
       { label: "Bio — Meinaldo Puente Batista", cat: "Page", keywords: "bio resume cv maryland arcgis bowie", run: () => (window.location.href = u.bio) },
       { label: "About Studio", cat: "Page", keywords: "about studio pipelines", run: () => (window.location.href = u.about) },
