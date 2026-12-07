@@ -6,9 +6,9 @@ description: "Upcoming Unreal Engine 5 & 2.5D game development initiatives by SA
 ---
 
 <div class="homepage-content">
-<span style="display: block; font-family: monospace; font-size: 0.85rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.75rem;">// INTERACTIVE PIPELINE · UNREAL ENGINE 5 · 2.5D STYLIZED NOIR</span>
+<span style="display: block; font-family: monospace; font-size: 0.85rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.75rem;">// INTERACTIVE PIPELINE · UNITY 6 (URP 2.5D) · AUTODESK MAYA · UNREAL ENGINE 5</span>
 <h2 style="margin: 0 0 1rem 0; color: #fff; font-family: 'Audiowide', sans-serif; font-size: 1.75rem; letter-spacing: 1px;">Real-Time Worlds &amp; Game Development</h2>
-<p style="margin: 0; color: var(--text-main); line-height: 1.7;">Bridging Autodesk Maya character animation, hand-drawn graphic-novel art, and <strong>Unreal Engine 5</strong>. Current focus: building <strong>NOEN: The Gray Noise</strong> — a pure-investigation cyber-noir detective mystery set in <strong>Elyria, 2045</strong>.</p>
+<p style="margin: 0; color: var(--text-main); line-height: 1.7;">Bridging Autodesk Maya character animation, hand-drawn graphic-novel art, and real-time engines (<strong>Unity 6 URP</strong> &amp; <strong>Unreal Engine 5</strong>). Current focus: building <strong>NOEN: The Gray Noise</strong> in <strong>Unity 6 (2.5D URP)</strong> — a pure-investigation cyber-noir detective mystery set in <strong>Elyria, 2045</strong>.</p>
 </div>
 
 <section class="portfolio-container">
