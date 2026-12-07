@@ -164,6 +164,9 @@
           <button onclick="openForensicHub()" title="Play Criminal Case-style Timed Crime-Scene Sweeps, Dust Lab & Suspect Lineups [F]" class="min-h-[34px] px-2.5 py-1 rounded-lg border border-rose-400/60 bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 text-[11px] font-mono font-bold transition">
             ⏱ FORENSICS
           </button>
+          <button onclick="openAugsModal()" title="Equip Detective Augmentations & Neural Builds at the UnderGrid Clinic [G]" class="min-h-[34px] px-2.5 py-1 rounded-lg border border-emerald-400/60 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 text-[11px] font-mono font-bold transition">
+            🦾 AUGS · <span id="credits-pill">₡150</span>
+          </button>
         </div>
       </div>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1.5 border-t border-slate-800/90">
@@ -1517,6 +1520,36 @@
     </div>
   </div>
 
+  <!-- MODAL 26: V13.0 UNDERGRID AUGMENTATION CLINIC (3-SLOT DETECTIVE CYBERWARE & PERKS) -->
+  <div id="modal-augs" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-emerald-500/65 rounded-2xl max-w-2xl w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[93vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-emerald-400 uppercase tracking-widest font-bold">UnderGrid Augmentation Clinic • 3-Slot Detective Build</div>
+          <h2 class="text-base sm:text-lg font-bold mt-0.5">Install Neural Mods &amp; Investigation Perks</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/50 text-amber-300 font-mono text-xs font-black">CREDITS: <span id="augs-credits-val">₡150</span></span>
+          <button onclick="closeModal('modal-augs')" class="min-h-[36px] text-xs font-mono font-bold px-3 py-1 rounded-lg border border-[var(--border)] hover:border-emerald-400/60">CLOSE</button>
+        </div>
+      </div>
+
+      <div class="relative rounded-xl overflow-hidden border border-slate-700 aspect-[16/5] bg-slate-950">
+        <img src="/images/scenes/forensic_cyber_blackmarket.jpg" alt="UnderGrid Augmentation Black Market" class="w-full h-full object-cover block opacity-75" />
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/55 to-transparent flex items-center px-4">
+          <div class="space-y-1">
+            <div class="text-[10px] font-mono text-emerald-300 uppercase font-bold">ACTIVE DETECTIVE ARCHETYPE</div>
+            <div id="augs-build-title" class="text-base sm:text-lg font-black text-white tracking-wide">Unaugmented Purist (0/3 Slots)</div>
+            <div class="text-[11px] text-slate-300">Earn <b>Street Credits (₡)</b> from <b>⏱ FORENSICS</b> sweeps (+₡100–250) &amp; Story Clues (+₡20).</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="augs-slots-summary" class="grid grid-cols-3 gap-2 text-center font-mono text-[11px]"></div>
+      <div id="augs-catalog" class="space-y-3"></div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 1. SYNTHESIZED SOUND ENGINE
@@ -2046,7 +2079,13 @@
     }
 
     function addMemoryLoss(delta, deletedText) {
-      state.memoryLoss = Math.min(100, state.memoryLoss + delta);
+      let actualDelta = delta;
+      if (typeof hasAug === 'function' && hasAug('CORTEX_MEMORY_BUFFER') && delta > 0) {
+        actualDelta = Math.max(1, Math.round(delta * 0.65));
+        const saved = delta - actualDelta;
+        if (saved > 0) setCaption(`[ᚹ MEMORY BUFFER CHIP] Absorbed -${saved}% neural strain! (${actualDelta}% loss instead of ${delta}%)`);
+      }
+      state.memoryLoss = Math.min(100, state.memoryLoss + actualDelta);
       if (deletedText) {
         state.deletedMemories.push(deletedText);
         document.getElementById('memory-toast-text').textContent = deletedText;
@@ -5844,7 +5883,7 @@
           closeModal('modal-puzzle-blackwall');
           setDialogue('ECHO', 'VICTORY CHIRP', '*triumphant glowing pulse* <i>"NULL-09 locked back behind the crimson wall! Look — the ancient neutral AI <b>The Cartographer</b> is waving at us from the red fog!"</i>', []);
         }, 1200);
-      } else if (state.bwHistory.length >= 6) {
+      } else if (state.bwHistory.length >= (typeof getMaxBlackwallTries === 'function' ? getMaxBlackwallTries() : 6)) {
         SFX.memoryGlitch();
         state.bwHistory = [];
         fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-rose-500/15 border border-rose-400/60 text-rose-300';
@@ -7229,11 +7268,17 @@
       forensicState.score = 0;
       forensicState.streak = 0;
       forensicState.lastFindAt = Date.now();
-      forensicState.timeLeft = c.timeLimit;
+      forensicState.timeLeft = c.timeLimit + (typeof hasAug === 'function' && hasAug('OPTICS_UV_IRIS') ? 15 : 0);
+      forensicState.freeUvUsed = false;
       forensicState.hintedItemId = null;
       forensicState.labTilesWiped = new Set();
       forensicState.crossedSuspects = new Set();
       forensicState.wrongArrests = 0;
+      if (typeof hasAug === 'function' && hasAug('CORTEX_ECHO_BRIDGE') && c.items.length > 0) {
+        forensicState.foundIds.add(c.items[0].id);
+        forensicState.score += 100;
+        if (SFX && SFX.echoChirp) SFX.echoChirp();
+      }
       if (!forensicState.relaxed) startForensicTimer();
       renderForensicModal();
     }
@@ -7277,7 +7322,8 @@
       if (ev.target && ev.target.closest && ev.target.closest('[data-fitem]')) return;
       SFX.thumperSolid();
       forensicState.streak = 0;
-      if (!forensicState.relaxed) {
+      const noPen = typeof hasAug === 'function' && hasAug('SIGNAL_STEADY_HAND');
+      if (!forensicState.relaxed && !noPen) {
         forensicState.timeLeft = Math.max(1, forensicState.timeLeft - 2);
       }
       const box = document.getElementById('forensic-scene-box');
@@ -7287,7 +7333,7 @@
         box.classList.add('forensic-miss');
       }
       const st = document.getElementById('forensic-streak-pill');
-      if (st) st.textContent = forensicState.relaxed ? 'MISS' : 'MISS (-2s)';
+      if (st) st.textContent = (forensicState.relaxed || (typeof hasAug === 'function' && hasAug('SIGNAL_STEADY_HAND'))) ? 'STEADY (0s)' : 'MISS (-2s)';
       const tEl = document.getElementById('forensic-timer-val');
       if (tEl && !forensicState.relaxed) tEl.textContent = forensicState.timeLeft + 's';
     }
@@ -7300,9 +7346,11 @@
       forensicState.hintedItemId = null;
 
       const now = Date.now();
-      forensicState.streak = (now - forensicState.lastFindAt <= 5500) ? Math.min(6, forensicState.streak + 1) : 1;
+      const winMs = (typeof hasAug === 'function' && hasAug('OPTICS_CHRONO_RETICLE')) ? 9500 : 5500;
+      forensicState.streak = (now - forensicState.lastFindAt <= winMs) ? Math.min(6, forensicState.streak + 1) : 1;
       forensicState.lastFindAt = now;
-      const pts = 150 * forensicState.streak;
+      const basePts = (typeof hasAug === 'function' && hasAug('OPTICS_CHRONO_RETICLE')) ? 200 : 150;
+      const pts = basePts * forensicState.streak;
       forensicState.score += pts;
       if (SFX && SFX.hint) SFX.hint();
 
@@ -7328,6 +7376,7 @@
         setTimeout(() => {
           forensicState.stage = 'lab';
           forensicState.timeLeft = 20;
+          if (typeof hasAug === 'function' && hasAug('SIGNAL_VEIL_DECRYPTOR')) { forensicState.labTilesWiped.add(0); forensicState.labTilesWiped.add(5); }
           if (!forensicState.relaxed) startForensicTimer();
           renderForensicModal();
         }, 550);
@@ -7342,7 +7391,9 @@
       const unfound = c.items.find(i => !forensicState.foundIds.has(i.id));
       if (!unfound) return;
       SFX.sonar();
-      if (!forensicState.relaxed) forensicState.timeLeft = Math.max(1, forensicState.timeLeft - 3);
+      const freePulse = typeof hasAug === 'function' && hasAug('OPTICS_UV_IRIS') && !forensicState.freeUvUsed;
+      if (freePulse) { forensicState.freeUvUsed = true; }
+      else if (!forensicState.relaxed) { forensicState.timeLeft = Math.max(1, forensicState.timeLeft - 3); }
       forensicState.hintedItemId = unfound.id;
       renderForensicModal();
       setTimeout(() => {
@@ -7392,6 +7443,9 @@
           stars: Math.max(prev.stars, stars)
         };
         try { localStorage.setItem(FORENSIC_SAVE_KEY, JSON.stringify(forensicRecords)); } catch (_) {}
+        const rewardCr = stars === 3 ? 250 : stars === 2 ? 175 : 100;
+        forensicState.lastRewardCredits = rewardCr;
+        if (typeof addCredits === 'function') addCredits(rewardCr);
         forensicState.stage = 'result';
         renderForensicModal();
       } else {
@@ -7608,8 +7662,10 @@
             <h3 class="text-lg font-bold text-white">Culprit Arrested: ${culprit ? culprit.name : c.culpritId}</h3>
             <p class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">Every forensic trace from <b>${c.title}</b> lined up cleanly with zero Memory Loss!</p>
             <div class="text-2xl font-mono font-black text-cyan-300 tabular-nums">FINAL SCORE: ${forensicState.score}</div>
+            <div class="inline-block px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-400/50 text-amber-300 font-mono text-xs font-bold">+₡${forensicState.lastRewardCredits || 150} STREET CREDITS EARNED!</div>
             <div class="flex flex-wrap justify-center gap-2 pt-2">
               <button onclick="startForensicCase('${c.id}')" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-mono font-bold">↺ REPLAY FOR S-RANK</button>
+              <button onclick="closeForensicModal(); openAugsModal();" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-mono font-bold">🦾 UPGRADE AUGS (₡) →</button>
               <button onclick="openForensicHub()" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-mono font-bold">📁 NEXT CRIME SCENE →</button>
               <button onclick="closeForensicModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-slate-200 text-xs font-mono font-bold">RETURN TO STORY</button>
             </div>
@@ -7623,6 +7679,204 @@
       if (e.target && ['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
       if (e.key.toLowerCase() === 'f') openForensicHub();
     });
+
+
+    // =========================================================================
+    // 20. V13.0 DETECTIVE AUGMENTATIONS, NEURAL BUILDS & STREET CREDITS ECONOMY
+    // =========================================================================
+    const AUGS_SAVE_KEY = 'noen_augs_state_v1';
+    const AUG_CATALOG = [
+      {
+        id: 'OPTICS_UV_IRIS', slot: 'OPTICS', icon: '👁️', cost: 150,
+        name: 'UV-Spectrum Iris Mk.II', archetype: 'Forensic Hound',
+        perk: '+15s on every Timed Crime-Scene Sweep AND your first 💡 UV PULSE in each scene is FREE (0s penalty).'
+      },
+      {
+        id: 'OPTICS_CHRONO_RETICLE', slot: 'OPTICS', icon: '🎯', cost: 280,
+        name: 'Chrono-Focus Reticle', archetype: 'Forensic Hound',
+        perk: 'Extends Forensic combo-streak window from 5.5s → 9.5s and boosts every found trace’s points by +35% for easy S-Ranks.'
+      },
+      {
+        id: 'SIGNAL_STEADY_HAND', slot: 'SIGNAL', icon: '🎧', cost: 150,
+        name: 'Steady-Hand Neural Filter', archetype: 'Static Listener',
+        perk: 'Completely eliminates the -2s miss-click time penalty during Timed Crime-Scene Sweeps.'
+      },
+      {
+        id: 'SIGNAL_VEIL_DECRYPTOR', slot: 'SIGNAL', icon: '📡', cost: 300,
+        name: 'Static Veil Decryptor', archetype: 'Static Listener',
+        perk: 'Grants +2 extra firewall probes vs. NULL-09 (8 tries instead of 6) AND auto-cleans 2/6 soot patches in Forensic Lab Dusting.'
+      },
+      {
+        id: 'CORTEX_MEMORY_BUFFER', slot: 'CORTEX', icon: 'ᚹ', cost: 200,
+        name: 'Memory Buffer Co-Processor', archetype: 'Rune-Scribe',
+        perk: 'Cuts ALL Elder Futhark Power Rune Memory Loss by 35% (WAKE 15%→10%, OPEN 10%→6%, END 25%→16%) — protects Noen’s mind!'
+      },
+      {
+        id: 'CORTEX_ECHO_BRIDGE', slot: 'CORTEX', icon: '🤖', cost: 320,
+        name: 'Echo Neural Bridge', archetype: 'Ghost-Hunter',
+        perk: 'Links Echo to your visor — Echo automatically spots & marks 1 hidden object at the start of every Crime-Scene Sweep (+100 pts)!'
+      }
+    ];
+
+    let augState = {
+      credits: 150,
+      owned: [],
+      equipped: { OPTICS: null, SIGNAL: null, CORTEX: null }
+    };
+
+    function loadAugState() {
+      try {
+        const raw = localStorage.getItem(AUGS_SAVE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.credits === 'number') {
+            augState.credits = parsed.credits;
+            augState.owned = Array.isArray(parsed.owned) ? parsed.owned : [];
+            augState.equipped = Object.assign({ OPTICS: null, SIGNAL: null, CORTEX: null }, parsed.equipped || {});
+          }
+        }
+      } catch (_) {}
+      syncCreditsUI();
+    }
+
+    function saveAugState() {
+      try { localStorage.setItem(AUGS_SAVE_KEY, JSON.stringify(augState)); } catch (_) {}
+      syncCreditsUI();
+    }
+
+    function syncCreditsUI() {
+      const p = document.getElementById('credits-pill');
+      if (p) p.textContent = '₡' + augState.credits;
+      const m = document.getElementById('augs-credits-val');
+      if (m) m.textContent = '₡' + augState.credits;
+    }
+
+    function addCredits(amount) {
+      if (!amount || amount <= 0) return;
+      augState.credits += amount;
+      saveAugState();
+    }
+
+    function hasAug(augId) {
+      return Object.values(augState.equipped).includes(augId);
+    }
+
+    function getMaxBlackwallTries() {
+      return hasAug('SIGNAL_VEIL_DECRYPTOR') ? 8 : 6;
+    }
+
+    function getDetectiveBuildTitle() {
+      const eq = Object.values(augState.equipped).filter(Boolean);
+      if (eq.length === 0) return 'Unaugmented Purist (0/3 Slots)';
+      if (eq.length === 3) return 'Full Chrome Detective (3/3 Slots)';
+      const first = AUG_CATALOG.find(a => a.id === eq[0]);
+      return `The ${first ? first.archetype : 'Augmented'} (${eq.length}/3 Slots)`;
+    }
+
+    function openAugsModal() {
+      SFX.click();
+      openModal('modal-augs');
+      renderAugsModal();
+    }
+
+    function buyOrToggleAug(augId) {
+      const item = AUG_CATALOG.find(a => a.id === augId);
+      if (!item) return;
+      const owned = augState.owned.includes(augId);
+      if (!owned) {
+        if (augState.credits < item.cost) {
+          SFX.thumperSolid();
+          return;
+        }
+        augState.credits -= item.cost;
+        augState.owned.push(augId);
+        augState.equipped[item.slot] = augId;
+        SFX.discoveryChime();
+      } else {
+        SFX.click();
+        augState.equipped[item.slot] = (augState.equipped[item.slot] === augId) ? null : augId;
+      }
+      saveAugState();
+      renderAugsModal();
+    }
+
+    function renderAugsModal() {
+      syncCreditsUI();
+      const titleEl = document.getElementById('augs-build-title');
+      if (titleEl) titleEl.textContent = getDetectiveBuildTitle();
+
+      const slotsEl = document.getElementById('augs-slots-summary');
+      if (slotsEl) {
+        const meta = [
+          { key: 'OPTICS', label: '👁️ OPTICS SLOT', col: 'cyan' },
+          { key: 'SIGNAL', label: '🎧 SIGNAL SLOT', col: 'violet' },
+          { key: 'CORTEX', label: 'ᚹ CORTEX SLOT', col: 'emerald' }
+        ];
+        slotsEl.innerHTML = meta.map(s => {
+          const eqId = augState.equipped[s.key];
+          const eqObj = AUG_CATALOG.find(a => a.id === eqId);
+          return `
+            <div class="p-2 rounded-xl border ${eqObj ? `border-${s.col}-400/70 bg-${s.col}-500/15` : 'border-slate-800 bg-slate-950'}">
+              <div class="text-[10px] text-${s.col}-300 font-bold">${s.label}</div>
+              <div class="text-[11px] text-white font-bold truncate mt-0.5">${eqObj ? eqObj.name : '— EMPTY —'}</div>
+            </div>`;
+        }).join('');
+      }
+
+      const catEl = document.getElementById('augs-catalog');
+      if (!catEl) return;
+      const slots = ['OPTICS', 'SIGNAL', 'CORTEX'];
+      catEl.innerHTML = slots.map(slot => {
+        const items = AUG_CATALOG.filter(a => a.slot === slot);
+        return `
+          <div class="space-y-2">
+            <div class="text-[11px] font-mono font-bold text-slate-400 tracking-wider uppercase">${slot} IMPLANTS (EQUIP 1)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${items.map(item => {
+                const owned = augState.owned.includes(item.id);
+                const equipped = augState.equipped[item.slot] === item.id;
+                const canAfford = augState.credits >= item.cost;
+                return `
+                  <div class="p-3 rounded-xl border ${equipped ? 'border-emerald-400 bg-emerald-500/15 shadow-md shadow-emerald-950/30' : owned ? 'border-cyan-500/40 bg-slate-950' : 'border-slate-800 bg-slate-950/80'} flex flex-col justify-between gap-2">
+                    <div>
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-sm font-bold text-white">${item.icon} ${item.name}</span>
+                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded ${equipped ? 'bg-emerald-500 text-slate-950 font-black' : owned ? 'bg-cyan-500/20 text-cyan-300' : 'bg-amber-500/15 text-amber-300 font-bold'}">
+                          ${equipped ? 'ACTIVE ✦' : owned ? 'OWNED' : '₡' + item.cost}
+                        </span>
+                      </div>
+                      <p class="text-xs text-slate-300 leading-snug mt-1.5">${item.perk}</p>
+                    </div>
+                    <button onclick="buyOrToggleAug('${item.id}')" class="w-full min-h-[36px] rounded-lg font-mono text-xs font-bold transition ${
+                      equipped
+                        ? 'border border-slate-600 bg-slate-900 hover:bg-slate-800 text-slate-200'
+                        : owned
+                        ? 'bg-cyan-600 hover:bg-cyan-500 text-white'
+                        : canAfford
+                        ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
+                        : 'bg-slate-900 border border-slate-800 text-slate-500 cursor-not-allowed'
+                    }">
+                      ${equipped ? 'UNEQUIP' : owned ? 'INSTALL IMPLANT' : canAfford ? `BUY &amp; INSTALL (₡${item.cost})` : `NEED ₡${item.cost - augState.credits} MORE`}
+                    </button>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // Hook story clues (+₡20 bounty!) & keyboard shortcut [G] for Augs Clinic
+    const _origAddClueForAugs = addClue;
+    addClue = function (id, title, cat, detail) {
+      const existed = state.clues.some(c => c.id === id);
+      _origAddClueForAugs(id, title, cat, detail);
+      if (!existed) addCredits(20);
+    };
+    document.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
+      if (e.key.toLowerCase() === 'g') openAugsModal();
+    });
+    loadAugState();
 
   </script>
 </body>
