@@ -36,7 +36,7 @@ description: "SAGAEON project archive featuring Noen (Unreal Engine 5 cyberpunk 
 <span class="project-tag">Lookdev</span>
 </div>
 <h3 style="margin-top: 0;">01 // NOEN: The Gray Noise — Elyria, 2045</h3>
-<p><strong>NOEN: The Gray Noise</strong> — A 2.5D cyber-noir detective mystery set in <strong>Elyria, 2045</strong>, featuring acoustic scanning, tactile Zone 14 folk-art puzzles, glowing Power Runes, and permanent Memory Loss. Below is the original concept pitch deck archive — or jump straight into the live playable browser demo.</p>
+<p><strong>NOEN: The Gray Noise</strong> — A 2.5D cyber-noir detective mystery set in <strong>Elyria, 2045</strong>, featuring acoustic scanning, tactile La Candelaria folk-art puzzles, glowing Power Runes, and permanent Memory Loss. Below is the original concept pitch deck archive — or jump straight into the live playable browser demo.</p>
 <div style="margin: 0 0 1.25rem 0; display: flex; flex-wrap: wrap; gap: 0.75rem;">
 <a href="{{< relurl "noen-demo/" >}}" class="btn-nexus" style="display: inline-block; padding: 0.65rem 1.2rem; border: 1px solid var(--neon-cyan); color: #060913; background: var(--neon-cyan); font-weight: 700; text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px;">▶ Play Case 01 Browser Demo →</a>
 <a href="{{< relurl "gamedev/" >}}" class="btn-nexus" style="display: inline-block; padding: 0.65rem 1.2rem; border: 1px solid var(--neon-cyan); color: var(--neon-cyan); text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(0, 255, 204, 0.04);">Open Gamedev Showcase →</a>

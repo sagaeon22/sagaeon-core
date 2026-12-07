@@ -23,7 +23,7 @@ description: "Upcoming Unreal Engine 5 & 2.5D game development initiatives by SA
 <span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.5rem;">// PLAYABLE PROTOTYPE v7.0 · EXPANDED WORLD + BLACKWALL LIVE · ELYRIA, 2045</span>
 <h3 style="margin: 0 0 0.85rem 0; color: #fff; font-family: 'Audiowide', sans-serif; font-size: 1.5rem; letter-spacing: 1px;">NOEN: The Gray Noise</h3>
 <p style="color: var(--text-main); font-size: 0.95rem; line-height: 1.65; margin: 0 0 0.9rem 0;">In rain-drenched <strong>Elyria, 2045</strong>, detective <strong>Noen</strong> investigates locked-room cyber crimes, rival megacorporations, and rogue AIs beyond <strong>The Blackwall</strong> using acoustic scanning, challenging detective puzzles, and glowing <strong>Elder Futhark Power Runes</strong> — at the permanent cost of his own memories.</p>
-<p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin: 0 0 1.4rem 0;">Play all <strong>4 Main Cases</strong> plus <strong>5 World Map Regions &amp; Friend Missions</strong> — including <strong>The Cinder Badlands</strong> (Nomad logic grid), <strong>Aurelia Spire</strong> (Lux-Veritas cipher), <strong>Veridian Harbor</strong> (3×3 circuit matrix to rescue <strong>Echo</strong>!), and <strong>Beyond The Blackwall</strong> (4-Rune Mastermind vs. rogue AI <strong>NEMESIS-09</strong>) — with 30 collectible clues, Clue Radar, all 3 Major Endings, and automatic save carryover.</p>
+<p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin: 0 0 1.4rem 0;">Play all <strong>4 Main Cases</strong> plus <strong>5 World Map Regions &amp; Friend Missions</strong> — including <strong>Salton Flats</strong> (Nomad logic grid), <strong>La Jolla Crest</strong> (Lux-Veritas cipher), <strong>Cartagena Pier 9</strong> (3×3 circuit matrix to rescue <strong>Echo</strong>!), and <strong>Beyond The Blackwall</strong> (4-Rune Mastermind vs. rogue AI <strong>NEMESIS-09</strong>) — with 30 collectible clues, Clue Radar, all 3 Major Endings, and automatic save carryover.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
 <a href="{{< relurl "noen-demo/" >}}" class="btn-nexus" data-en="▶ Play Expanded World Edition (v7.0) →" data-es="▶ Jugar Mundo Expandido (v7.0) →" style="display: inline-block; padding: 0.75rem 1.35rem; border: 1px solid var(--neon-cyan); color: #060913; background: var(--neon-cyan); font-weight: 700; text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px;">▶ Play Expanded World Edition (v7.0) →</a>
 <a href="{{< relurl "projects/" >}}" class="btn-nexus" style="display: inline-block; padding: 0.75rem 1.2rem; border: 1px solid var(--neon-cyan); color: var(--neon-cyan); text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(0, 255, 204, 0.04);">View Pitch &amp; Lookdev →</a>
@@ -34,16 +34,16 @@ description: "Upcoming Unreal Engine 5 & 2.5D game development initiatives by SA
 
 <div class="featured-project-showcase" style="background: rgba(10, 10, 12, 0.6); border: 1px solid #1e293b; border-radius: 6px; padding: 2rem; margin-top: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
 <span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.5rem;">// DUAL-CULTURE ART DIRECTION · ELYRIA, 2045</span>
-<h3 style="margin: 0 0 0.75rem 0; color: #fff; font-family: monospace; letter-spacing: 0.5px;">Cold Corporate Glass vs. Zone 14 Folk-Code</h3>
-<p style="color: #a0a0a5; font-size: 0.92rem; margin: 0 0 1.5rem 0; line-height: 1.6;"><em>NOEN: The Gray Noise</em> contrasts Elyria’s sterile corporate rune grid against the warm, defiant hand-printed street art of <strong>Zone 14</strong> — where locals hide analog QR passcodes inside Pre-Columbian geometric jaguar coffee posters that corporate drones overlook.</p>
+<h3 style="margin: 0 0 0.75rem 0; color: #fff; font-family: monospace; letter-spacing: 0.5px;">Cold Corporate Glass vs. La Candelaria Folk-Code</h3>
+<p style="color: #a0a0a5; font-size: 0.92rem; margin: 0 0 1.5rem 0; line-height: 1.6;"><em>NOEN: The Gray Noise</em> contrasts Elyria’s sterile corporate rune grid against the warm, defiant hand-printed street art of <strong>La Candelaria</strong> — where locals hide analog QR passcodes inside Pre-Columbian geometric jaguar coffee posters that corporate drones overlook.</p>
 <div class="portfolio-grid" style="align-items: start;">
 <div style="border: 1px solid #334155; border-radius: 4px; overflow: hidden; background: #0a0a0c;">
 <img src="{{< relurl "images/noen-poster.jpg" >}}" alt="Noen Original Character Poster — Sagaeon Studio" loading="lazy" style="width: 100%; display: block; height: auto;">
 <div style="padding: 0.75rem 1rem; font-family: monospace; font-size: 0.78rem; color: var(--neon-cyan);">FIG 01 · NOEN — ORIGINAL CHARACTER KEY ART</div>
 </div>
 <div style="border: 1px solid #334155; border-radius: 4px; overflow: hidden; background: #0a0a0c;">
-<img src="{{< relurl "images/zone14-la-tostadora-poster.jpg" >}}" alt="Zone 14 La Tostadora Jaguar-QR Street Poster — Elyria 2045" loading="lazy" style="width: 100%; display: block; height: auto;">
-<div style="padding: 0.75rem 1rem; font-family: monospace; font-size: 0.78rem; color: #fbbf24;">FIG 02 · LA TOSTADORA — ZONE 14 FOLK-CODE POSTER</div>
+<img src="{{< relurl "images/zone14-la-tostadora-poster.jpg" >}}" alt="La Candelaria La Tostadora Jaguar-QR Street Poster — Elyria 2045" loading="lazy" style="width: 100%; display: block; height: auto;">
+<div style="padding: 0.75rem 1rem; font-family: monospace; font-size: 0.78rem; color: #fbbf24;">FIG 02 · LA TOSTADORA — LA CANDELARIA FOLK-CODE POSTER</div>
 </div>
 </div>
 </div>
@@ -63,7 +63,7 @@ description: "Upcoming Unreal Engine 5 & 2.5D game development initiatives by SA
 
 <div class="featured-project-showcase" style="background: rgba(10, 10, 12, 0.65); border: 1px solid #1e293b; border-radius: 6px; padding: 2rem; margin-top: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
 <span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.5rem;">// CASE 01 : GRAPHIC-NOVEL CHARACTER PORTRAITS · ELYRIA, 2045</span>
-<h3 style="margin: 0 0 0.6rem 0; color: #fff; font-family: monospace; letter-spacing: 0.5px;">The Cast of <em>Static in Zone 14</em></h3>
+<h3 style="margin: 0 0 0.6rem 0; color: #fff; font-family: monospace; letter-spacing: 0.5px;">The Cast of <em>Static in La Candelaria</em></h3>
 <p style="color: #a0a0a5; font-size: 0.9rem; margin: 0 0 1.4rem 0; line-height: 1.6;">2D stylized cel-shaded portraits built for dialogue cards, memory-loss state shifts, and the playable Case 01 demo.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
 <div style="border: 1px solid #334155; border-radius: 6px; overflow: hidden; background: #070b14;">
@@ -95,10 +95,10 @@ description: "Upcoming Unreal Engine 5 & 2.5D game development initiatives by SA
 </div>
 </div>
 <div style="border: 1px solid #334155; border-radius: 6px; overflow: hidden; background: #070b14;">
-<img src="{{< relurl "images/portraits/mina.jpg" >}}" alt="Mina — Zone 14 Courier Portrait" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;">
+<img src="{{< relurl "images/portraits/mina.jpg" >}}" alt="Mina — La Candelaria Courier Portrait" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;">
 <div style="padding: 0.65rem 0.75rem;">
 <div style="font-family: monospace; font-size: 0.82rem; font-weight: 700; color: #fb923c;">MINA</div>
-<div style="font-size: 0.74rem; color: #94a3b8; margin-top: 2px;">Zone 14 Courier</div>
+<div style="font-size: 0.74rem; color: #94a3b8; margin-top: 2px;">La Candelaria Courier</div>
 </div>
 </div>
 <div style="border: 1px solid #334155; border-radius: 6px; overflow: hidden; background: #070b14;">
@@ -146,9 +146,9 @@ description: "Upcoming Unreal Engine 5 & 2.5D game development initiatives by SA
 </button>
 <button type="button" class="milestone-step" role="tab" aria-selected="false"
   data-badge-en="SECTOR FILE · SETTING" data-badge-es="ARCHIVO DE SECTOR · ESCENARIO"
-  data-title-en="Elyria, 2045 — Zone 14 &amp; The Gray Noise" data-title-es="Elyria, 2045 — Zona 14 y El Ruido Gris"
-  data-desc-en="A rain-soaked metropolis suspended between cold corporate glass towers and vibrant Zone 14 coffee alleys. Deleted voices never truly vanish here — they cling to neon rain as The Gray Noise."
-  data-desc-es="Una metrópolis bajo la lluvia suspendida entre torres corporativas de vidrio frío y los vibrantes callejones cafeteros de la Zona 14. Las voces borradas nunca desaparecen: flotan en la lluvia de neón como El Ruido Gris."
+  data-title-en="Elyria, 2045 — La Candelaria &amp; The Gray Noise" data-title-es="Elyria, 2045 — La Candelaria y El Ruido Gris"
+  data-desc-en="A rain-soaked metropolis suspended between cold corporate glass towers and vibrant La Candelaria coffee alleys. Deleted voices never truly vanish here — they cling to neon rain as The Gray Noise."
+  data-desc-es="Una metrópolis bajo la lluvia suspendida entre torres corporativas de vidrio frío y los vibrantes callejones cafeteros de la La Candelaria. Las voces borradas nunca desaparecen: flotan en la lluvia de neón como El Ruido Gris."
   data-meta="ENGINE: UNREAL ENGINE 5 · VISUALS: 2.5D DIORAMAS + DUAL-CULTURE NOIR">
 <span class="milestone-tag">FILE 04</span>
 <strong>Elyria, 2045</strong>

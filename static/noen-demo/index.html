@@ -6,7 +6,7 @@
   <title>NOEN: The Gray Noise — Expanded World + Blackwall Edition (v7.0)</title>
   <meta name="description" content="Play the interactive Case 01 browser demo of NOEN: The Gray Noise — a 2.5D cyber-noir detective mystery set in Elyria, 2045 by Sagaeon Studio." />
   <meta property="og:title" content="NOEN: The Gray Noise — Playable Case 01 Demo" />
-  <meta property="og:description" content="Investigate a locked-room murder in Zone 14, translate glowing runes, uncover hidden surveillance rooms, and weigh permanent Memory Loss." />
+  <meta property="og:description" content="Investigate a locked-room murder in La Candelaria, translate glowing runes, uncover hidden surveillance rooms, and weigh permanent Memory Loss." />
   <meta property="og:image" content="https://www.sagaeon.com/images/noen-steam-capsule.jpg" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -98,7 +98,7 @@
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="openWorldMap()" title="Travel to Cinder Badlands, Aurelia Spire, Veridian Harbor & The Blackwall" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-cyan-400/70 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 text-xs font-mono font-bold">
+          <button onclick="openWorldMap()" title="Travel to Salton Flats, La Jolla Crest, Cartagena Pier 9 & The Blackwall" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-cyan-400/70 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 text-xs font-mono font-bold">
             🗺️ MAP
           </button>
           <button id="btn-assist" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-amber-500/50 bg-amber-500/10 text-amber-400 text-xs font-mono font-bold">
@@ -185,7 +185,7 @@
             </div>
             <div class="font-mono text-xs sm:text-sm tracking-[0.42em] text-cyan-300 mt-1.5">THE GRAY NOISE</div>
             <div class="w-24 h-px bg-gradient-to-r from-transparent via-violet-400 to-transparent my-2.5"></div>
-            <div id="title-drop-sub" class="font-mono text-[11px] uppercase tracking-widest text-slate-300">Case 01 • Static in Zone 14</div>
+            <div id="title-drop-sub" class="font-mono text-[11px] uppercase tracking-widest text-slate-300">Case 01 • Static in La Candelaria</div>
           </div>
           <div id="scene-art" class="relative z-10 w-full h-full"></div>
           <div id="pins-layer" class="absolute inset-0 z-20 pointer-events-none"></div>
@@ -453,7 +453,7 @@
               <span class="text-3xl font-mono text-violet-400">ᚹ</span>
               <span class="text-xs font-mono text-[var(--muted-foreground)]">ALLEY NEON</span>
             </div>
-            <p id="hint-wist" class="text-sm text-[var(--muted-foreground)] leading-snug">Tune the buzzing neon sign in Zone 14 Alley for a clue.</p>
+            <p id="hint-wist" class="text-sm text-[var(--muted-foreground)] leading-snug">Tune the buzzing neon sign in La Candelaria Alley for a clue.</p>
             <select id="guess-wist" class="w-full min-h-[44px] text-base rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2">
               <option value="">-- Pick Meaning --</option>
               <option value="MEMORY">MEMORY</option>
@@ -616,7 +616,7 @@
             <option value="">-- Choose What To Do --</option>
             <option value="TRUTH">Tell Mina the truth &amp; give her the photo (Scares her, but she becomes a loyal ally later)</option>
             <option value="PEACE">Let her keep the peaceful fake memory &amp; hide her name (Protects her, hurts Marco’s trust)</option>
-            <option value="PRECINCT">Hand the full notebook to Det. Marco Reyes (High police trust, causes raids in Zone 14)</option>
+            <option value="PRECINCT">Hand the full notebook to Det. Marco Reyes (High police trust, causes raids in La Candelaria)</option>
           </select>
         </div>
 
@@ -754,7 +754,7 @@
           <label class="text-xs font-mono font-bold text-cyan-400 block">1. WHO BUILT PROJECT V-AeL INSIDE THE CHAPEL?</label>
           <select id="ded2-architect" class="w-full min-h-[46px] text-base rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2">
             <option value="">-- Pick Your Theory --</option>
-            <option value="SOLIS">Dr. Victor Solis — using Vael (Subject 00) and Zone 14 test subjects</option>
+            <option value="SOLIS">Dr. Victor Solis — using Vael (Subject 00) and La Candelaria test subjects</option>
             <option value="MARCO">Det. Marco Reyes ran the Chapel archive in secret</option>
             <option value="ACCIDENT">An old municipal radio tower that glitched on its own</option>
           </select>
@@ -764,7 +764,7 @@
           <label class="text-xs font-mono font-bold text-cyan-400 block">2. WHAT IS "THE CHOIR" HUMMING INSIDE THE PILLARS?</label>
           <select id="ded2-choir" class="w-full min-h-[46px] text-base rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2">
             <option value="">-- Pick Your Theory --</option>
-            <option value="CITIZENS">Extracted memories of living Zone 14 citizens trapped on loop inside corporate servers</option>
+            <option value="CITIZENS">Extracted memories of living La Candelaria citizens trapped on loop inside corporate servers</option>
             <option value="BOTS">Broken Unit-7 security bots echoing old precinct dispatches</option>
             <option value="STATIC">Harmless acid-rain feedback bouncing off stained glass</option>
           </select>
@@ -1072,7 +1072,7 @@
       <div class="pt-3 border-t border-[var(--border)] space-y-2">
         <div class="text-xs font-mono uppercase tracking-wider text-violet-400 font-bold">Main Story Chapter Select (Elyria Core)</div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <button onclick="jumpToChapter(1)" class="min-h-[40px] px-2 py-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold">CASE 01: ZONE 14</button>
+          <button onclick="jumpToChapter(1)" class="min-h-[40px] px-2 py-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold">CASE 01: LA CANDELARIA</button>
           <button onclick="jumpToChapter(2)" class="min-h-[40px] px-2 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 text-xs font-mono font-bold">CASE 02: CHAPEL</button>
           <button onclick="jumpToChapter(3)" class="min-h-[40px] px-2 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-xs font-mono font-bold">CASE 03: UNDERGRID</button>
           <button onclick="jumpToChapter(4)" class="min-h-[40px] px-2 py-1.5 rounded-lg border border-fuchsia-500/40 bg-fuchsia-500/10 hover:bg-fuchsia-500/20 text-fuchsia-300 text-xs font-mono font-bold">CASE 04: FINALE</button>
@@ -1086,7 +1086,7 @@
     <div class="modal-spring bg-[var(--card)] border border-amber-500/60 rounded-2xl max-w-xl w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2">
         <div>
-          <div class="text-xs font-mono text-amber-400 uppercase tracking-widest font-bold">Cinder Badlands • Hard Logic Deduction</div>
+          <div class="text-xs font-mono text-amber-400 uppercase tracking-widest font-bold">Salton Flats • Hard Logic Deduction</div>
           <h2 class="text-base font-bold mt-0.5">Unmask the Vespera Puppet &amp; Safe Border Frequency</h2>
         </div>
         <button onclick="closeModal('modal-puzzle-logic')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
@@ -1130,12 +1130,12 @@
     </div>
   </div>
 
-  <!-- MODAL 17: CHALLENGING PUZZLE #2 — AURELIA SPIRE CIPHER VAULT -->
+  <!-- MODAL 17: CHALLENGING PUZZLE #2 — LA JOLLA CREST CIPHER VAULT -->
   <div id="modal-puzzle-cipher" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
     <div class="modal-spring bg-[var(--card)] border border-yellow-400/60 rounded-2xl max-w-lg w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2">
         <div>
-          <div class="text-xs font-mono text-yellow-300 uppercase tracking-widest font-bold">Aurelia Spire • Cryptographic Cipher</div>
+          <div class="text-xs font-mono text-yellow-300 uppercase tracking-widest font-bold">La Jolla Crest • Cryptographic Cipher</div>
           <h2 class="text-base font-bold mt-0.5">Break the Lux-Veritas Neural Cage</h2>
         </div>
         <button onclick="closeModal('modal-puzzle-cipher')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
@@ -1160,12 +1160,12 @@
     </div>
   </div>
 
-  <!-- MODAL 18: CHALLENGING PUZZLE #3 — VERIDIAN HARBOR 3x3 CIRCUIT MATRIX (RESCUE ECHO!) -->
+  <!-- MODAL 18: CHALLENGING PUZZLE #3 — CARTAGENA PIER 9 3x3 CIRCUIT MATRIX (RESCUE ECHO!) -->
   <div id="modal-puzzle-circuit" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
     <div class="modal-spring bg-[var(--card)] border border-cyan-400/60 rounded-2xl max-w-md w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2">
         <div>
-          <div class="text-xs font-mono text-cyan-400 uppercase tracking-widest font-bold">Veridian Harbor • 3×3 Faraday Matrix</div>
+          <div class="text-xs font-mono text-cyan-400 uppercase tracking-widest font-bold">Cartagena Pier 9 • 3×3 Faraday Matrix</div>
           <h2 class="text-base font-bold mt-0.5">Unlock Pier 9 Containment to Free ECHO</h2>
         </div>
         <button onclick="closeModal('modal-puzzle-circuit')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
@@ -1436,7 +1436,7 @@
 
     const SCENES = [
       { id: 'SANCTUARY', label: 'Noen’s Home', unlocked: () => true, caseNum: 0 },
-      { id: 'ALLEY', label: 'Zone 14 Alley', unlocked: () => state.flags.has('UNLOCK_Z14'), caseNum: 1 },
+      { id: 'ALLEY', label: 'La Candelaria Alley', unlocked: () => state.flags.has('UNLOCK_Z14'), caseNum: 1 },
       { id: 'CLINIC', label: 'Mateo’s Shop', unlocked: () => state.flags.has('UNLOCK_Z14'), caseNum: 1 },
       { id: 'ALCOVE', label: 'Mina', unlocked: () => state.flags.has('UNLOCK_Z14'), caseNum: 1 },
       { id: 'CLOSET', label: 'Hidden Room', unlocked: () => state.flags.has('CLOSET_OPEN'), caseNum: 1 },
@@ -1449,9 +1449,9 @@
       { id: 'VAEL_LAB', label: 'Vael’s Lab', unlocked: () => state.flags.has('WARDEN_PASSED'), caseNum: 3 },
       { id: 'FRACTURED_CORRIDOR', label: 'Fractured Corridor', unlocked: () => state.activeCase === 4, caseNum: 4 },
       { id: 'CONTAINMENT_CORE', label: 'Containment Core', unlocked: () => state.flags.has('CORE_DOOR_OPEN'), caseNum: 4 },
-      { id: 'BADLANDS', label: '🏜️ Badlands', unlocked: () => true, caseNum: 99 },
-      { id: 'AURELIA_SPIRE', label: '👑 Aurelia Spire', unlocked: () => true, caseNum: 99 },
-      { id: 'VERIDIAN_HARBOR', label: '⚓ Harbor (Echo)', unlocked: () => true, caseNum: 99 },
+      { id: 'BADLANDS', label: '🏜️ Salton Flats', unlocked: () => true, caseNum: 99 },
+      { id: 'AURELIA_SPIRE', label: '👑 La Jolla Crest', unlocked: () => true, caseNum: 99 },
+      { id: 'VERIDIAN_HARBOR', label: '⚓ Cartagena Pier 9', unlocked: () => true, caseNum: 99 },
       { id: 'BLACKWALL', label: '🔴 Blackwall', unlocked: () => state.flags.has('ECHO_RESCUED'), caseNum: 99 }
     ];
 
@@ -1868,10 +1868,10 @@
         if (!state.flags.has('TIMELINE_SOLVED')) {
           return {
             stage: 'C2_TIMELINE',
-            question: 'Case 02: Inside the Flooded Crypt, reconstruct how Dr. Victor Solis built Project V-AeL from Zone 14.',
+            question: 'Case 02: Inside the Flooded Crypt, reconstruct how Dr. Victor Solis built Project V-AeL from La Candelaria.',
             tiers: [
               'Inspect the Redacted Plaque (use Mina’s UnderGrid key or translate ᚷ = LIGHT to cast SEE) and open the 5-Step Timeline Terminal.',
-              'Order the 5 Crypt logs chronologically: Zone 14 recruiting → Vael extracted → 618 Hz weaponized → Mateo’s wall → Choir sealed.',
+              'Order the 5 Crypt logs chronologically: La Candelaria recruiting → Vael extracted → 618 Hz weaponized → Mateo’s wall → Choir sealed.',
               'Tap Memory Timeline → order logs 1→5 → click VERIFY to unlock the Shattered Glass Balcony and rune ᛞ (END)!'
             ]
           };
@@ -1893,8 +1893,8 @@
             question: 'Case 02 Final Choice: Release the Archive to Elyria, Seal the Chapel quietly, or pay +25% Memory Loss to cast END (ᛞ)?',
             tiers: [
               'All Case 02 evidence is ready! Tap SOLVE to open the Case 02 Report (or translate ᛞ = END in RUNES first if you want the mercy ending).',
-              'Identify Dr. Victor Solis (Q1) and trapped Zone 14 citizens (Q2), then choose the permanent fate of the Choir.',
-              'Tap SOLVE → pick Dr. Victor Solis + Trapped Zone 14 Citizens → choose RELEASE, SEAL, or END → STAMP!'
+              'Identify Dr. Victor Solis (Q1) and trapped La Candelaria citizens (Q2), then choose the permanent fate of the Choir.',
+              'Tap SOLVE → pick Dr. Victor Solis + Trapped La Candelaria Citizens → choose RELEASE, SEAL, or END → STAMP!'
             ]
           };
         }
@@ -1914,8 +1914,8 @@
           question: 'Before the night begins: inspect your keepsakes, pet Sombra, and see why Det. Marco is calling at 2 AM.',
           tiers: [
             'Take a second to check your Sanctuary keepsakes (Photo, Lantern Ticket, Vinyl, Coffee) — then answer Det. Marco.',
-            'Tap card #5 ("Answer Det. Marco") below the scene to take the Zone 14 case.',
-            'Answer Det. Marco’s call and choose to head to Zone 14 Alley.'
+            'Tap card #5 ("Answer Det. Marco") below the scene to take the La Candelaria case.',
+            'Answer Det. Marco’s call and choose to head to La Candelaria Alley.'
           ]
         };
       }
@@ -2223,7 +2223,7 @@
               SFX.zeldaChime();
               addClue('CLUE_ECHO_SCAN', 'Echo’s Sanctuary Resonance', 'Companion', 'Echo hums in harmony with Sombra’s collar and stabilizes your acoustic scanner against Blackwall static.');
               setCaption('[HOME] Echo chirps happily and projects a tiny holographic jaguar!');
-              setDialogue('ECHO', 'PLAYFUL BLINK', '*bzz-boing!* <i>"Sombra taught me how to purr at 42 Hz, Noen! Tap <b>🗺️ MAP</b> anytime if you want to explore the Badlands, Aurelia Spire, or dive back past The Blackwall!"</i>', [
+              setDialogue('ECHO', 'PLAYFUL BLINK', '*bzz-boing!* <i>"Sombra taught me how to purr at 42 Hz, Noen! Tap <b>🗺️ MAP</b> anytime if you want to explore Salton Flats, La Jolla Crest, or dive back past The Blackwall!"</i>', [
                 { label: '🗺️ Open World Map', style: 'cyan', action: openWorldMap }
               ]);
             }
@@ -2238,7 +2238,7 @@
             setCaption('[HOME] Sombra purrs softly beside the window');
             if (state.memoryLoss >= 15) {
               setDialogue('SOMBRA', 'UNEASY', 'Sombra’s ears flatten and her collar blinks red. She stares at Vael’s photo — she can tell part of your memory is missing.', [
-                { label: 'Go back to Zone 14 Alley', action: () => { state.scene = 'ALLEY'; renderScene(); } }
+                { label: 'Go back to La Candelaria Alley', action: () => { state.scene = 'ALLEY'; renderScene(); } }
               ]);
             } else {
               setDialogue('SOMBRA', 'PURR', 'Sombra leans into your hand and purrs against the rain on the glass. As long as your mind stays clear, she’s calm.', [
@@ -2249,7 +2249,7 @@
         });
 
         addInteract({
-          x: 48, y: 66, icon: '☕', title: 'Sip Zone 14 Coffee', sub: 'Blue spiral mug • La Tostadora roast',
+          x: 48, y: 66, icon: '☕', title: 'Sip La Candelaria Coffee', sub: 'Blue spiral mug • La Tostadora roast',
           color: 'cyan',
           onClick: () => {
             SFX.sipCoffee();
@@ -2257,7 +2257,7 @@
             if (state.caseFiled) {
               setDialogue('NOEN', 'QUIET', 'Cold now. Same dark roast Mateo brewed in his backroom. Tomorrow I head for the Memory Chapel.', []);
             } else {
-              setDialogue('NOEN', 'CALM', 'Dark Colombian roast from <b>La Tostadora</b> down in Zone 14 — the only real coffee left in Elyria that doesn’t taste like burnt plastic.', [
+              setDialogue('NOEN', 'CALM', 'Dark Colombian roast from <b>La Tostadora</b> down in La Candelaria — the only real coffee left in Elyria that doesn’t taste like burnt plastic.', [
                 { label: 'Answer Det. Marco’s Call', style: 'emerald', action: triggerMarcoCall }
               ]);
             }
@@ -2332,13 +2332,13 @@
           onClick: () => {
             setCaption('[RADIO] 88.4 FM • Elyria Rain Radio');
             if (!state.caseFiled) {
-              setDialogue('CLEO', 'RADIO FEED', '<i>“…Power flickers reported across Zone 14 tonight. City officials remind residents that unlicensed memory shields remain strictly illegal…”</i>', []);
+              setDialogue('CLEO', 'RADIO FEED', '<i>“…Power flickers reported across La Candelaria tonight. City officials remind residents that unlicensed memory shields remain strictly illegal…”</i>', []);
             } else if (state.caseChoice === 'PRECINCT') {
-              setDialogue('CLEO', 'BREAKING NEWS', '<i>“…Precinct tactical units swept Zone 14’s La Tostadora alley before dawn following an anonymous detective report. Residents report missing locals…”</i>', []);
+              setDialogue('CLEO', 'BREAKING NEWS', '<i>“…Precinct tactical units swept La Candelaria’s La Tostadora alley before dawn following an anonymous detective report. Residents report missing locals…”</i>', []);
             } else if (state.caseChoice === 'TRUTH') {
-              setDialogue('CLEO', 'BREAKING NEWS', '<i>“…Anonymous flyers warning of hidden corporate memory-wipe rigs are spreading across Zone 14 walls tonight. Police have declined to comment…”</i>', []);
+              setDialogue('CLEO', 'BREAKING NEWS', '<i>“…Anonymous flyers warning of hidden corporate memory-wipe rigs are spreading across La Candelaria walls tonight. Police have declined to comment…”</i>', []);
             } else {
-              setDialogue('CLEO', 'RADIO FEED', '<i>“…Police closed a Zone 14 backroom death as an accidental implant failure. Locals say the alley is eerily quiet tonight…”</i>', []);
+              setDialogue('CLEO', 'RADIO FEED', '<i>“…Police closed a La Candelaria backroom death as an accidental implant failure. Locals say the alley is eerily quiet tonight…”</i>', []);
             }
           }
         });
@@ -2381,7 +2381,7 @@
           });
         } else {
           addInteract({
-            x: 19, y: 44, icon: '📡', title: state.flags.has('UNLOCK_Z14') ? 'Go to Zone 14 Alley' : 'Answer Det. Marco',
+            x: 19, y: 44, icon: '📡', title: state.flags.has('UNLOCK_Z14') ? 'Go to La Candelaria Alley' : 'Answer Det. Marco',
             sub: state.flags.has('UNLOCK_Z14') ? 'Head to the crime scene' : 'Incoming police call',
             color: 'emerald', pulse: !state.flags.has('UNLOCK_Z14'),
             onClick: () => {
@@ -2394,7 +2394,7 @@
 
       // SCENE 1: ALLEY
       else if (state.scene === 'ALLEY') {
-        badge.textContent = 'ZONE 14 • LA TOSTADORA ALLEY';
+        badge.textContent = 'LA CANDELARIA • LA TOSTADORA ALLEY';
         const thermalOn = state.sonarActive;
         art.innerHTML = `
           <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
@@ -2404,7 +2404,7 @@
             <rect x="560" y="65" width="195" height="76" rx="8" fill="#1e0a24" stroke="#ec4899" stroke-width="2.5"/>
             <text x="657" y="99" text-anchor="middle" fill="#f472b6" font-size="18" font-family="monospace" font-weight="bold">LA TOSTADORA</text>
             <text x="657" y="126" text-anchor="middle" fill="${thermalOn ? '#fb7185' : '#64748b'}" font-size="17" font-family="monospace" class="${thermalOn ? 'glitch-flicker' : ''}">ᚹ • 432.5 Hz</text>
-            <!-- Coffee Poster (Real Zone 14 La Tostadora Artwork) -->
+            <!-- Coffee Poster (Real La Candelaria La Tostadora Artwork) -->
             <defs><clipPath id="alley-poster-clip"><rect x="42" y="74" width="152" height="216" rx="4"/></clipPath></defs>
             <image href="/images/zone14-la-tostadora-poster.jpg" x="42" y="74" width="152" height="216" preserveAspectRatio="xMidYMid slice" clip-path="url(#alley-poster-clip)"/>
             <rect x="42" y="74" width="152" height="216" rx="4" fill="none" stroke="#22c55e" stroke-width="3.5" opacity="0.85"/>
@@ -2420,7 +2420,7 @@
           x: 15, y: 42, icon: '🎨', title: state.scrapsFound.has(0) ? 'Coffee Poster (Checked)' : 'Coffee Poster (+Scrap #1)',
           sub: 'Jaguar mural with hidden code', color: 'emerald', pulse: !state.scrapsFound.has(0),
           onClick: () => {
-            addClue('CLUE_POSTER', 'Jaguar Coffee Poster', 'Puzzle', 'Hand-painted Zone 14 poster hiding a QR code inside the Jaguar. Found Torn Photo Scrap #1 behind it.');
+            addClue('CLUE_POSTER', 'Jaguar Coffee Poster', 'Puzzle', 'Hand-painted La Candelaria poster hiding a QR code inside the Jaguar. Found Torn Photo Scrap #1 behind it.');
             if (!state.scrapsFound.has(0)) {
               state.scrapsFound.add(0); syncScrapCounters(); SFX.zeldaChime();
             }
@@ -2476,7 +2476,7 @@
 
       // SCENE 2: MATEO'S SHOP
       else if (state.scene === 'CLINIC') {
-        badge.textContent = 'ZONE 14 • MATEO’S SHOP';
+        badge.textContent = 'LA CANDELARIA • MATEO’S SHOP';
         const thermalOn = state.sonarActive;
         const closetOpen = state.flags.has('CLOSET_OPEN');
         art.innerHTML = `
@@ -2592,7 +2592,7 @@
 
       // SCENE 3: MINA
       else if (state.scene === 'ALCOVE') {
-        badge.textContent = 'ZONE 14 • MINA’S ALCOVE';
+        badge.textContent = 'LA CANDELARIA • MINA’S ALCOVE';
         art.innerHTML = `
           <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
             <rect width="800" height="450" fill="#0b0d15"/>
@@ -2602,7 +2602,7 @@
             <path d="M348 225 Q348 145 400 145 Q452 145 452 225 L435 195 L365 195 Z" fill="#1c1917"/>
             <circle cx="383" cy="210" r="4" fill="#0f172a"/><circle cx="417" cy="210" r="4" fill="#0f172a"/>
             <path d="M105 150 L175 170 L145 202 L165 228 L120 206 Z" fill="#0d9488" opacity="0.75"/>
-            <text x="140" y="260" text-anchor="middle" fill="#5eead4" font-size="12" font-family="monospace">ZONE 14</text>
+            <text x="140" y="260" text-anchor="middle" fill="#5eead4" font-size="12" font-family="monospace">LA CANDELARIA</text>
           </svg>`;
 
         addInteract({
@@ -2643,7 +2643,7 @@
                 ov.classList.add('hack-flash');
               }
               setCaption('[⚠ WARNING] UNKNOWN CALLER HIJACKED NOEN’S OPTICS!');
-              setDialogue('UNKNOWN', 'OPTIC OVERRIDE', '<i>“Stop digging, detective. What we erased in Zone 14 stays erased — and Mina sleeps better not knowing. Walk away.”</i>', [
+              setDialogue('UNKNOWN', 'OPTIC OVERRIDE', '<i>“Stop digging, detective. What we erased in La Candelaria stays erased — and Mina sleeps better not knowing. Walk away.”</i>', [
                 {
                   label: '"Who the hell is this?!"',
                   style: 'crimson',
@@ -2742,7 +2742,7 @@
               updateThumperButtons();
               const he = document.getElementById('hint-end');
               if (he) he.textContent = 'Clue: Solis whispered that ᛞ is the kill-switch to silence a ghost forever.';
-              addClue('CLUE_SOLIS_TAPE', 'Dr. Victor Solis’s Recorder', 'Audio', 'Hidden behind hollow chapel plaster. Admits Project V-AeL trapped living Zone 14 memories as The Choir and warns of rune ᛞ.');
+              addClue('CLUE_SOLIS_TAPE', 'Dr. Victor Solis’s Recorder', 'Audio', 'Hidden behind hollow chapel plaster. Admits Project V-AeL trapped living La Candelaria memories as The Choir and warns of rune ᛞ.');
               setDialogue('DR. SOLIS', 'AUDIO LOG', '<i>"This is Dr. Victor Solis. They told me we were archiving trauma — not building a city-wide override. I hid the kill-switch rune <b>ᛞ</b> in the Crypt to silence ghosts forever, if I ever lost my nerve..."</i>', [
                 { label: 'Open RUNES to Translate ᚷ & ᛞ', style: 'violet', action: () => openModal('modal-grimoire') }
               ]);
@@ -2892,7 +2892,7 @@
                 state.flags.add('C2_VAEL_MET');
                 addClue('CLUE_VAEL_BALCONY', 'Vael’s Warning on the Balcony', 'Memory Link', 'Vael warns that Project V-AeL is preparing a city-wide broadcast and that Cleo carries a corporate telemetry mirror.');
                 triggerUnknownCallerHack();
-                setDialogue('VAEL', '618.0 Hz', '<i>"Noen... you remembered the rain. They trapped Zone 14’s witnesses inside the Choir so nobody could name them. Decide what becomes of this archive — and watch Cleo."</i>', [
+                setDialogue('VAEL', '618.0 Hz', '<i>"Noen... you remembered the rain. They trapped La Candelaria’s witnesses inside the Choir so nobody could name them. Decide what becomes of this archive — and watch Cleo."</i>', [
                   { label: 'Open Case 02 Report & Choir Decision', style: 'amber', action: () => openModal('modal-board-c2') }
                 ]);
                 renderScene();
@@ -3000,7 +3000,7 @@
               ]);
               return;
             }
-            setDialogue('DR. SOLIS', 'HAUNTED', 'Look at the spike on my scope, Noen. Every clue you scanned since Zone 14 was mirrored straight to the Upper City through <b>Cleo</b>. Decide now — lock her in my firewall, or gamble that she’s still on your side.', [
+            setDialogue('DR. SOLIS', 'HAUNTED', 'Look at the spike on my scope, Noen. Every clue you scanned since La Candelaria was mirrored straight to the Upper City through <b>Cleo</b>. Decide now — lock her in my firewall, or gamble that she’s still on your side.', [
               { label: 'QUARANTINE CLEO (Cuts tracker • Stealth bonus vs. Warden)', style: 'amber', action: () => resolveCleoChoice('QUARANTINE') },
               { label: 'TRUST CLEO (Keep partner online • Cleo spoofs Lock #2)', style: 'cyan', action: () => resolveCleoChoice('TRUST') }
             ]);
@@ -3126,7 +3126,7 @@
             const marcoWarm = state.caseChoice === 'PRECINCT' || state.caseChoice === 'TRUTH';
             setDialogue('DET. MARCO', marcoWarm ? 'LOYAL' : 'GUARDED', marcoWarm
               ? 'Noen — I just pulled the old Sector 4 dispatch log on paper. That signature was forged from the top floor. Whatever you choose on that uplink, I’m backing you when we hit Sector 7.'
-              : 'You’ve been cutting me out since Zone 14, Noen — but I just saw the Sector 4 forge myself. Don’t bury this alone. Tell me what you’re doing with those executive files.', []);
+              : 'You’ve been cutting me out since La Candelaria, Noen — but I just saw the Sector 4 forge myself. Don’t bury this alone. Tell me what you’re doing with those executive files.', []);
           }
         });
 
@@ -3192,7 +3192,7 @@
             const warm = state.caseChoice === 'PRECINCT' || state.caseChoice === 'TRUTH' || state.case3Choice === 'LEAK_FILES';
             setDialogue('DET. MARCO', warm ? 'LOYAL' : 'STEADY', warm
               ? 'I’ll hold the surface elevator until sunrise, Noen. No cleaners are coming down behind you. Go settle this with Vael — and come back in one piece.'
-              : 'We didn’t always see eye-to-eye since Zone 14, Noen — but nobody deserves what they did to Vael. Go inside. I’ll keep the brass off your back.', []);
+              : 'We didn’t always see eye-to-eye since La Candelaria, Noen — but nobody deserves what they did to Vael. Go inside. I’ll keep the brass off your back.', []);
           }
         });
 
@@ -3286,9 +3286,9 @@
         });
       }
 
-      // REGION SCENE A: THE CINDER BADLANDS (NOMAD CONVOY & BORDER WALL)
+      // REGION SCENE A: SALTON FLATS (NOMAD CONVOY & BORDER WALL)
       else if (state.scene === 'BADLANDS') {
-        badge.textContent = 'REGION • THE CINDER BADLANDS (NOMAD CONVOY)';
+        badge.textContent = 'REGION • SALTON FLATS (NOMAD CONVOY)';
         const done = state.flags.has('MISSION_BADLANDS_DONE');
         art.innerHTML = `
           <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
@@ -3313,7 +3313,7 @@
           sub: 'Leading migrants past the border wall', color: 'amber',
           onClick: () => {
             setDialogue('ELENA', done ? 'GRATEFUL' : 'URGENT', done
-              ? 'Our families crossed clean into Zone 14 thanks to you, detective. The Badlands never forget a friend.'
+              ? 'Our families crossed clean into La Candelaria thanks to you, detective. Salton Flats never forget a friend.'
               : 'Vespera Bio-Neural slipped a mind-control chip into one of my crew and jammed our solar beacon! Mina’s cousin is in the third truck — help us deduce who’s puppeted and pick the safe analog border channel!', [
               { label: 'Open Hard Logic Grid Deduction →', style: 'amber', action: () => openModal('modal-puzzle-logic') }
             ]);
@@ -3332,9 +3332,9 @@
         });
       }
 
-      // REGION SCENE B: AURELIA SPIRE (ULTRA-RICH IVORY HEIGHTS — LUX-VERITAS)
+      // REGION SCENE B: LA JOLLA CREST (ULTRA-RICH IVORY HEIGHTS — LUX-VERITAS)
       else if (state.scene === 'AURELIA_SPIRE') {
-        badge.textContent = 'REGION • AURELIA SPIRE (THE IVORY HEIGHTS)';
+        badge.textContent = 'REGION • LA JOLLA CREST';
         const done = state.flags.has('MISSION_SPIRE_DONE');
         art.innerHTML = `
           <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
@@ -3360,7 +3360,7 @@
           x: 18, y: 55, icon: '🏛️', title: 'Inspect Billionaire Plaque',
           sub: 'Founding 2039 → Spire 2042', color: 'cyan',
           onClick: () => {
-            setDialogue('NOEN', 'DISGUSTED', 'Zero rain up here — they keep the acid clouds below floor 120. Gold plaque reads: <b>"Lux-Veritas Holdings — Founded 2039, Ivory Spire Completed 2042."</b> That’s a 3-year gap.', [
+            setDialogue('NOEN', 'DISGUSTED', 'Zero rain up here — they keep the acid clouds below floor 120. Gold plaque reads: <b>"Lux-Veritas Holdings — Founded 2039, La Jolla Crest Completed 2042."</b> That’s a 3-year gap.', [
               { label: 'Crack the Cipher Console →', style: 'amber', action: () => openModal('modal-puzzle-cipher') }
             ]);
           }
@@ -3372,9 +3372,9 @@
         });
       }
 
-      // REGION SCENE C: VERIDIAN HARBOR (SMUGGLER DOCKS — RESCUE ECHO!)
+      // REGION SCENE C: CARTAGENA PIER 9 (SMUGGLER DOCKS — RESCUE ECHO!)
       else if (state.scene === 'VERIDIAN_HARBOR') {
-        badge.textContent = 'REGION • VERIDIAN HARBOR (PIER 9 QUARANTINE)';
+        badge.textContent = 'REGION • CARTAGENA PIER 9 (QUARANTINE)';
         const freed = state.flags.has('ECHO_RESCUED');
         art.innerHTML = `
           <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
@@ -3504,9 +3504,9 @@
     // =========================================================================
     function triggerMarcoCall() {
       state.flags.add('UNLOCK_Z14');
-      setCaption('[PHONE] Det. Marco Reyes calling from Zone 14');
+      setCaption('[PHONE] Det. Marco Reyes calling from La Candelaria');
       setDialogue('DET. MARCO', 'URGENT', 'Noen, grab your coat. Dead tech fixer behind La Tostadora coffee shop, locked room, and a fried Unit-7 bot humming in the dark. I need your ears here.', [
-        { label: 'Head to Zone 14 Alley', style: 'emerald', action: () => {
+        { label: 'Head to La Candelaria Alley', style: 'emerald', action: () => {
           state.scene = 'ALLEY'; renderScene();
           triggerTitleDrop();
           addText('TXT_MARCO_Z14', 'DET. MARCO REYES', '02:14 AM', 'Coffee roaster alley behind 14th. Do me a favor — keep those glowing runes under your sleeve unless you have no choice. —M', 'cyan');
@@ -3864,7 +3864,7 @@
         addText('TXT_MINA_END', 'MINA', '03:45 AM', 'Thanks for checking on Mateo’s shop tonight, detective. I brought you a fresh bag of La Tostadora beans for the morning. Sleep well.', 'cyan');
         addText('TXT_MARCO_END', 'DET. MARCO REYES', '03:49 AM', 'File feels light, Noen. You left a name out of Mateo’s notebook, didn’t you? Don’t make me regret trusting you.', 'amber');
       } else {
-        addText('TXT_MARCO_END', 'DET. MARCO REYES', '03:44 AM', 'Clean report. Brass is happy — though Zone 14 isn’t going to forgive us for the sweep tonight. Watch your back.', 'rose');
+        addText('TXT_MARCO_END', 'DET. MARCO REYES', '03:44 AM', 'Clean report. Brass is happy — though La Candelaria isn’t going to forgive us for the sweep tonight. Watch your back.', 'rose');
       }
       addText('TXT_VAEL_END', 'UNKNOWN [618.0 Hz]', '03:51 AM', 'ᚹ — Look outside your apartment window, Noen. And check your Clue Notes.', 'violet');
 
@@ -4026,7 +4026,7 @@
     };
 
     const TIMELINE_CANONICAL = [
-      { id: 'TL1', code: 'LOG 01', text: 'Corporate scouts quietly recruit insomniac couriers outside Zone 14’s La Tostadora.' },
+      { id: 'TL1', code: 'LOG 01', text: 'Corporate scouts quietly recruit insomniac couriers outside La Candelaria’s La Tostadora.' },
       { id: 'TL2', code: 'LOG 02', text: 'Dr. Victor Solis extracts Subject 00 (Vael) in Sector 4 and folds her voice into the core.' },
       { id: 'TL3', code: 'LOG 03', text: 'Project V-AeL weaponizes the 618.0 Hz static carrier to rewrite witnesses on demand.' },
       { id: 'TL4', code: 'LOG 04', text: 'Mateo Cruz discovers the hidden spy-rig behind his shop wall and tears the proof into 4 scraps.' },
@@ -4126,11 +4126,11 @@
         state.flags.add('C2_INTRO_SENT');
         if (state.caseChoice === 'TRUTH') {
           state.flags.add('MINA_CRYPT_KEY');
-          addText('TXT_C2_MINA', 'MINA [BURNER]', '18:14 PM', 'Heard you’re heading to the Memory Chapel at sunset. I lifted a Zone 14 decryption key for the Crypt plaque — use it so you don’t have to burn another memory on a rune.', 'emerald');
+          addText('TXT_C2_MINA', 'MINA [BURNER]', '18:14 PM', 'Heard you’re heading to the Memory Chapel at sunset. I lifted a La Candelaria decryption key for the Crypt plaque — use it so you don’t have to burn another memory on a rune.', 'emerald');
         } else if (state.caseChoice === 'PEACE') {
           addText('TXT_C2_MARCO', 'DET. MARCO REYES', '18:16 PM', 'I’m watching the old Chapel perimeter, Noen. Whatever you hid in Mateo’s report, don’t let it get you killed inside there.', 'amber');
         } else {
-          addText('TXT_C2_MARCO', 'DET. MARCO REYES', '18:15 PM', 'Precinct drones are sweeping the blocks around the Memory Chapel after our Zone 14 raid. Slip in through the stained-glass Nave before curfew.', 'rose');
+          addText('TXT_C2_MARCO', 'DET. MARCO REYES', '18:15 PM', 'Precinct drones are sweeping the blocks around the Memory Chapel after our La Candelaria raid. Slip in through the stained-glass Nave before curfew.', 'rose');
         }
         addText('TXT_C2_VAEL', 'VAEL [618.0 Hz]', '18:19 PM', 'Sunset light hits the cracked stained glass at 18:30. Listen to the Choir Pillars, Noen — don’t silence them before you know who they are.', 'violet');
       }
@@ -4151,8 +4151,8 @@
       const carryNote = state.caseChoice === 'TRUTH'
         ? 'Mina sent you an UnderGrid Crypt key via <b>TEXTS</b> because you told her the truth.'
         : state.caseChoice === 'PEACE'
-        ? 'Marco is suspicious after your quiet Zone 14 report — check <b>TEXTS</b>.'
-        : 'Police sweeps have Zone 14 on edge after you gave Marco the notebook — check <b>TEXTS</b>.';
+        ? 'Marco is suspicious after your quiet La Candelaria report — check <b>TEXTS</b>.'
+        : 'Police sweeps have La Candelaria on edge after you gave Marco the notebook — check <b>TEXTS</b>.';
       setDialogue('NOEN', 'SUNSET • CASE 02', `Golden sunset cuts across the apartment glass. Current Memory Loss: <b>${state.memoryLoss}%</b>. ${carryNote} Head to <b>The Memory Chapel</b> whenever you’re ready.`, [
         { label: 'Enter The Memory Chapel (Case 02) →', style: 'amber', action: () => { state.scene = 'CHAPEL_NAVE'; renderScene(); } },
         { label: 'Inspect Your 3 Desk Photos First', style: 'cyan', action: () => openKeepsakeModal('precinct') }
@@ -4204,9 +4204,9 @@
         state.flags.add('CHOIR_TUNED');
         SFX.singingBowlLock();
         closeModal('modal-choir');
-        addClue('CLUE_CHOIR_HARMONY', 'The Choir Harmonic Lock', 'Acoustic', 'Tuning the three Chapel pillars to 220/330/440 Hz calmed dozens of trapped Zone 14 voices and unsealed the Flooded Crypt.');
+        addClue('CLUE_CHOIR_HARMONY', 'The Choir Harmonic Lock', 'Acoustic', 'Tuning the three Chapel pillars to 220/330/440 Hz calmed dozens of trapped La Candelaria voices and unsealed the Flooded Crypt.');
         setCaption('[CHOIR CALMED] Stone floor parts — Flooded Crypt Archive unlocked!');
-        setDialogue('NOEN', 'SHAKEN', 'The shrieking static resolves into a soft human chorus — dozens of Zone 14 voices breathing in unison. Beneath the altar, the stone seal parts toward the <b>Flooded Crypt Archive</b>.', [
+        setDialogue('NOEN', 'SHAKEN', 'The shrieking static resolves into a soft human chorus — dozens of La Candelaria voices breathing in unison. Beneath the altar, the stone seal parts toward the <b>Flooded Crypt Archive</b>.', [
           { label: 'Descend into the Flooded Crypt →', style: 'cyan', action: () => { state.scene = 'CRYPT_ARCHIVE'; renderScene(); } }
         ]);
         renderScene();
@@ -4263,7 +4263,7 @@
         fb.textContent = '✦ ARCHIVE TIMELINE LOCKED! Shattered Glass Balcony unsealed — and final rune ᛞ (END) decrypted.';
         const hEnd = document.getElementById('hint-end');
         if (hEnd) hEnd.textContent = 'Clue: Solis carved ᛞ beside the kill-switch labeled "To silence a ghost forever."';
-        addClue('CLUE_TIMELINE', 'Project V-AeL 5-Step Timeline', 'Archive', 'Proves Dr. Victor Solis extracted Vael (Subject 00) and trapped Zone 14 witnesses as The Choir inside the Chapel.');
+        addClue('CLUE_TIMELINE', 'Project V-AeL 5-Step Timeline', 'Archive', 'Proves Dr. Victor Solis extracted Vael (Subject 00) and trapped La Candelaria witnesses as The Choir inside the Chapel.');
         renderTimelineList();
         setCaption('[ARCHIVE VERIFIED] Stairwell to Shattered Glass Balcony unsealed!');
         renderScene();
@@ -4271,7 +4271,7 @@
         const rightCount = state.timelineOrder.filter((id, i) => id === expected[i]).length;
         SFX.thumperSolid();
         fb.className = 'text-sm font-mono px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-400/50 text-rose-300';
-        fb.textContent = `${rightCount}/5 logs in the right slot. Think chronologically: Zone 14 recruiting → Vael extracted → 618 Hz weaponized → Mateo’s wall → Choir sealed.`;
+        fb.textContent = `${rightCount}/5 logs in the right slot. Think chronologically: La Candelaria recruiting → Vael extracted → 618 Hz weaponized → Mateo’s wall → Choir sealed.`;
       }
     }
 
@@ -4352,7 +4352,7 @@
       const accuracyLabel = score === 2 ? 'MASTER INVESTIGATOR (2/2 CORRECT)' : score === 1 ? 'PARTIAL ARCHIVE (1/2)' : 'BURIED SIGNAL (0/2)';
       const choiceCopy = {
         RELEASE: 'You routed the tuned Choir across Elyria’s midnight bands. Thousands hear the truth of Project V-AeL before dawn — sirens echo across the Upper Glass.',
-        SEAL: 'You locked the Flooded Crypt behind reinforced iron. Surviving Zone 14 families keep their fragile peace, and Dr. Solis doesn’t know you’re already tracing him to the UnderGrid.',
+        SEAL: 'You locked the Flooded Crypt behind reinforced iron. Surviving La Candelaria families keep their fragile peace, and Dr. Solis doesn’t know you’re already tracing him to the UnderGrid.',
         END_CHOIR: 'You spoke ᛞ (END) into the glass wind. The trapped Choir sighed once and went mercifully silent — taking a huge piece of your own past with them.'
       }[choice];
 
@@ -4778,7 +4778,7 @@
         </div>`;
 
       const nodes = [
-        { title: 'Case 01 • Zone 14', val: state.caseChoice === 'TRUTH' ? 'Mina Awakened (Ally)' : state.caseChoice === 'PEACE' ? 'Protected Mina’s Peace' : 'Precinct Sweep', stat: state.flags.has('USED_OPEN_RUNE') ? 'OPEN Rune (+10%)' : 'Clean Safe (0%)' },
+        { title: 'Case 01 • La Candelaria', val: state.caseChoice === 'TRUTH' ? 'Mina Awakened (Ally)' : state.caseChoice === 'PEACE' ? 'Protected Mina’s Peace' : 'Precinct Sweep', stat: state.flags.has('USED_OPEN_RUNE') ? 'OPEN Rune (+10%)' : 'Clean Safe (0%)' },
         { title: 'Case 02 • Memory Chapel', val: state.case2Choice === 'RELEASE' ? 'Archive Broadcast' : state.case2Choice === 'SEAL' ? 'Chapel Sealed' : 'Choir Silenced w/ END', stat: state.flags.has('USED_SEE_RUNE') ? 'SEE Rune (+8%)' : 'Clean Plaque (0%)' },
         { title: 'Case 03 • Cleo & Warden', val: state.cleoChoice === 'QUARANTINE' ? 'Cleo Quarantined' : 'Trusted Cleo (Spoofed Lock)', stat: state.flags.has('USED_HUSH_RUNE') ? 'HUSH Rune (+8%)' : 'Clean Stealth (0%)' },
         { title: 'Case 03 • Executive Vault', val: ch === 'LEAK_FILES' ? 'Leaked Files Citywide' : 'Went In Dark', stat: `Path → ${projectedEnding}` }
@@ -4985,8 +4985,8 @@
         accent = 'cyan';
         title = 'ENDING III • THE GLITCH';
         subtitle = 'FINAL POWER WORD: ᚱᚺ (TIME + QUIET) • FREEDOM & RESET';
-        body = 'Rejecting both corporate order and lonely sacrifice, Noen weaves <b>TIME (ᚱ)</b> and <b>QUIET (ᚺ)</b> straight through Vael’s core. A silent turquoise shockwave rolls across Elyria — shutting down every surveillance tower and shattering neural locks across Zone 14.';
-        epilogue = 'Caught inside the surge, Noen and Vael shed their physical shadows and vanish together into the Under-Net as intertwined, free ghosts. Back in Zone 14, <b>Mina</b> looks up at the clear rain and smiles — the Gray Noise is finally gone.';
+        body = 'Rejecting both corporate order and lonely sacrifice, Noen weaves <b>TIME (ᚱ)</b> and <b>QUIET (ᚺ)</b> straight through Vael’s core. A silent turquoise shockwave rolls across Elyria — shutting down every surveillance tower and shattering neural locks across La Candelaria.';
+        epilogue = 'Caught inside the surge, Noen and Vael shed their physical shadows and vanish together into the Under-Net as intertwined, free ghosts. Back in La Candelaria, <b>Mina</b> looks up at the clear rain and smiles — the Gray Noise is finally gone.';
       }
 
       document.getElementById('board-c4-form').classList.add('hidden');
@@ -5015,14 +5015,14 @@
       if (sharedHarmony) badges.push('✦ SECRET ENDING: SHARED HARMONY');
       if (state.flags.has('RUNE_QUIET_SOLVED') && state.flags.has('RUNE_LIGHT_SOLVED')) badges.push('ᚹᚱᚷᛞᚺ ALL 5 RUNES TRANSLATED');
       if (state.cleoChoice === 'TRUST') badges.push('🤝 CLEO LOYALTY PRESERVED');
-      if (state.caseChoice === 'TRUTH') badges.push('🔥 ZONE 14 ALLY (MINA)');
+      if (state.caseChoice === 'TRUTH') badges.push('🔥 LA CANDELARIA ALLY (MINA)');
 
       document.getElementById('finale-badges-row').innerHTML = badges.map(b =>
         `<span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-full border border-cyan-400/50 bg-cyan-500/15 text-cyan-200">${b}</span>`
       ).join('');
 
       const nodes = [
-        { title: 'Case 01 • Zone 14', val: state.caseChoice === 'TRUTH' ? 'Mina Awakened (Ally)' : state.caseChoice === 'PEACE' ? 'Protected Peace' : 'Precinct Sweep', stat: state.flags.has('USED_OPEN_RUNE') ? 'OPEN Rune (+10%)' : 'Clean Safe (0%)' },
+        { title: 'Case 01 • La Candelaria', val: state.caseChoice === 'TRUTH' ? 'Mina Awakened (Ally)' : state.caseChoice === 'PEACE' ? 'Protected Peace' : 'Precinct Sweep', stat: state.flags.has('USED_OPEN_RUNE') ? 'OPEN Rune (+10%)' : 'Clean Safe (0%)' },
         { title: 'Case 02 • Memory Chapel', val: state.case2Choice === 'RELEASE' ? 'Archive Released' : state.case2Choice === 'SEAL' ? 'Chapel Sealed' : 'Choir Silenced w/ ᛞ', stat: state.flags.has('USED_SEE_RUNE') ? 'SEE Rune (+8%)' : 'Clean Plaque (0%)' },
         { title: 'Case 03 • UnderGrid & Core', val: `${state.cleoChoice === 'QUARANTINE' ? 'Cleo Quarantined' : 'Cleo Trusted'} • ${state.case3Choice === 'LEAK_FILES' ? 'Leaked Files' : 'Went Dark'}`, stat: state.flags.has('USED_HUSH_RUNE') ? 'HUSH Rune (+8%)' : 'Clean Warden (0%)' },
         { title: 'Case 04 • The Living Script', val: title, stat: `Final Memory Loss: ${state.memoryLoss}%` }
@@ -5044,9 +5044,9 @@
     // =========================================================================
     const ALL_CLUE_CATALOG = [
       { id: 'CLUE_VAEL_PHOTO', where: 'Noen’s Home', hint: 'Inspect Photo of Vael on desk' },
-      { id: 'CLUE_POSTER', where: 'Case 01 • Zone 14 Alley', hint: 'Inspect Coffee Poster' },
-      { id: 'CLUE_RUNE_MEM', where: 'Case 01 • Zone 14 Alley', hint: 'Tune Buzzing Neon Sign (432.5 Hz)' },
-      { id: 'CLUE_TRACKS', where: 'Case 01 • Zone 14 Alley', hint: 'Tap SCAN [Q] to reveal Warm Footprints' },
+      { id: 'CLUE_POSTER', where: 'Case 01 • La Candelaria Alley', hint: 'Inspect Coffee Poster' },
+      { id: 'CLUE_RUNE_MEM', where: 'Case 01 • La Candelaria Alley', hint: 'Tune Buzzing Neon Sign (432.5 Hz)' },
+      { id: 'CLUE_TRACKS', where: 'Case 01 • La Candelaria Alley', hint: 'Tap SCAN [Q] to reveal Warm Footprints' },
       { id: 'CLUE_KEYPAD', where: 'Case 01 • Mateo’s Shop', hint: 'Tap SCAN [Q] to reveal Warm Safe Keys' },
       { id: 'CLUE_MUG', where: 'Case 01 • Mateo’s Shop', hint: 'Tap SCAN [Q] to spot Hot Blue Mug' },
       { id: 'CLUE_CLOSET', where: 'Case 01 • Hidden Room', hint: 'Use WALL TAP on patched shop wall' },
@@ -5067,9 +5067,9 @@
       { id: 'CLUE_WARDEN_VAULT', where: 'Case 03 • Corporate Core', hint: 'Clear The Warden Acoustic Vault' },
       { id: 'CLUE_NOEN_FILE', where: 'Case 03 • Vael’s Lab', hint: 'Open FILE_NOEN_00' },
       { id: 'CLUE_LIVING_SCRIPT', where: 'Case 04 • Containment Core', hint: 'Win Vael’s 3-Layer Sound Duel' },
-      { id: 'CLUE_BADLANDS_CONVOY', where: 'World Map • Cinder Badlands', hint: 'Solve Nomad Logic Grid & save convoy' },
-      { id: 'CLUE_SPIRE_LUX', where: 'World Map • Aurelia Spire', hint: 'Crack Lux-Veritas Cipher & free Marco' },
-      { id: 'CLUE_HARBOR_ECHO', where: 'World Map • Veridian Harbor', hint: 'Solve 3×3 Faraday Matrix & rescue ECHO' },
+      { id: 'CLUE_BADLANDS_CONVOY', where: 'World Map • Salton Flats', hint: 'Solve Nomad Logic Grid & save convoy' },
+      { id: 'CLUE_SPIRE_LUX', where: 'World Map • La Jolla Crest', hint: 'Crack Lux-Veritas Cipher & free Marco' },
+      { id: 'CLUE_HARBOR_ECHO', where: 'World Map • Cartagena Pier 9', hint: 'Solve 3×3 Faraday Matrix & rescue ECHO' },
       { id: 'CLUE_BLACKWALL_NEMESIS', where: 'World Map • Beyond Blackwall', hint: 'Crack NEMESIS-09’s 4-Rune Firewall' },
       { id: 'CLUE_CARTOGRAPHER', where: 'World Map • Beyond Blackwall', hint: 'Speak with ancient AI The Cartographer' },
       { id: 'CLUE_ECHO_SCAN', where: 'Noen’s Home (after Harbor)', hint: 'Bond with Echo beside Sombra at home' }
@@ -5093,21 +5093,21 @@
           action: () => { closeModal('modal-world-map'); state.scene = 'SANCTUARY'; renderScene(); }
         },
         {
-          id: 'BADLANDS', tag: 'NOMAD TERRITORY • BORDER WALL', title: '🏜️ The Cinder Badlands',
+          id: 'BADLANDS', tag: 'NOMAD TERRITORY • BORDER WALL', title: '🏜️ Salton Flats',
           corp: 'VESPERA BIO-NEURAL',
           desc: 'Friend Mission (Mina & Elena): Unmask a corporate mind-control puppet inside a migrant Nomad convoy. [Hard Logic Grid]',
           done: state.flags.has('MISSION_BADLANDS_DONE'), color: 'amber',
           action: () => { closeModal('modal-world-map'); state.scene = 'BADLANDS'; renderScene(); }
         },
         {
-          id: 'AURELIA_SPIRE', tag: 'ULTRA-RICH SKY DISTRICT', title: '👑 Aurelia Spire (Ivory Heights)',
+          id: 'AURELIA_SPIRE', tag: 'ULTRA-RICH SKY DISTRICT', title: '👑 La Jolla Crest',
           corp: 'LUX-VERITAS HOLDINGS',
           desc: 'Friend Mission (Det. Marco): Break a billionaire memory-wipe cage above the acid clouds. [Cryptographic Cipher]',
           done: state.flags.has('MISSION_SPIRE_DONE'), color: 'yellow',
           action: () => { closeModal('modal-world-map'); state.scene = 'AURELIA_SPIRE'; renderScene(); }
         },
         {
-          id: 'VERIDIAN_HARBOR', tag: 'SMUGGLER PORT • PIER 9', title: '⚓ Veridian Harbor (Rescue ECHO)',
+          id: 'VERIDIAN_HARBOR', tag: 'SMUGGLER PORT • PIER 9', title: '⚓ Cartagena Pier 9 (Rescue ECHO)',
           corp: 'SYNAPSE LOGISTICS',
           desc: 'Companion Mission: Break the 3×3 Faraday circuit matrix to free ECHO — the robotic blob anomaly — from dissection!',
           done: state.flags.has('ECHO_RESCUED'), color: 'emerald',
@@ -5118,13 +5118,13 @@
           corp: 'ROGUE AIs (NEMESIS-09 & CARTOGRAPHER)',
           desc: state.flags.has('ECHO_RESCUED')
             ? 'Friend Mission (Dr. Solis & Echo): Breach the crimson firewall and defeat NEMESIS-09 in a 4-Rune Mastermind duel!'
-            : '🔒 Rescue ECHO at Veridian Harbor first so Echo can open a safe breach past The Blackwall!',
+            : '🔒 Rescue ECHO at Cartagena Pier 9 first so Echo can open a safe breach past The Blackwall!',
           done: state.flags.has('MISSION_BLACKWALL_DONE'), color: 'rose',
           locked: !state.flags.has('ECHO_RESCUED'),
           action: () => {
             if (!state.flags.has('ECHO_RESCUED')) {
               SFX.thumperSolid();
-              alert('Rescue ECHO at Veridian Harbor first — Echo is the only anomaly who can guide you safely past The Blackwall!');
+              alert('Rescue ECHO at Cartagena Pier 9 first — Echo is the only anomaly who can guide you safely past The Blackwall!');
               return;
             }
             closeModal('modal-world-map'); state.scene = 'BLACKWALL'; renderScene();
@@ -5147,7 +5147,7 @@
     function travelRegion(id) {
       if (id === 'BLACKWALL' && !state.flags.has('ECHO_RESCUED')) {
         SFX.thumperSolid();
-        alert('Rescue ECHO at Veridian Harbor first — Echo opens the safe breach past The Blackwall!');
+        alert('Rescue ECHO at Cartagena Pier 9 first — Echo opens the safe breach past The Blackwall!');
         return;
       }
       SFX.click();
@@ -5175,8 +5175,8 @@
         SFX.zeldaChime();
         fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
         fb.textContent = '✦ BRILLIANT DEDUCTION! Dario was alone at the East Generator under Vespera’s puppet chip — and K-7-R (odd digit + ends in R) clears the border drones safely!';
-        addClue('CLUE_BADLANDS_CONVOY', 'Nomad Convoy Saved (Cinder Badlands)', 'World Mission', 'Unmasked Dario’s Vespera Bio-Neural puppet chip and guided Elena’s migrant convoy cleanly through Elyria’s border wall on channel K-7-R.');
-        addText('TXT_ELENA_WIN', 'ELENA VARGAS [NOMADS]', '14:22 PM', 'The convoy crossed the wall safe and unseen, detective. Mina’s cousin sends her love. Whenever Elyria gets too cold, the Badlands have a campfire waiting for you.', 'amber');
+        addClue('CLUE_BADLANDS_CONVOY', 'Nomad Convoy Saved (Salton Flats)', 'World Mission', 'Unmasked Dario’s Vespera Bio-Neural puppet chip and guided Elena’s migrant convoy cleanly through Elyria’s border wall on channel K-7-R.');
+        addText('TXT_ELENA_WIN', 'ELENA VARGAS [NOMADS]', '14:22 PM', 'The convoy crossed the wall safe and unseen, detective. Mina’s cousin sends her love. Whenever Elyria gets too cold, Salton Flats have a campfire waiting for you.', 'amber');
         renderScene();
         setTimeout(() => {
           closeModal('modal-puzzle-logic');
@@ -5189,7 +5189,7 @@
       }
     }
 
-    // CHALLENGING PUZZLE #2: AURELIA SPIRE CIPHER LOCK
+    // CHALLENGING PUZZLE #2: LA JOLLA CREST CIPHER LOCK
     function verifySpireCipher() {
       const raw = (document.getElementById('cipher-input').value || '').trim().toUpperCase();
       const fb = document.getElementById('cipher-feedback');
@@ -5199,12 +5199,12 @@
         SFX.singingBowlLock();
         fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
         fb.textContent = '✦ CIPHER CRACKED (Shift -3: V→S, D→A, J→G, D→A = SAGA)! Lux-Veritas neural cage powers down — Det. Marco is free!';
-        addClue('CLUE_SPIRE_LUX', 'Lux-Veritas Neural Cage Cracked', 'World Mission', 'Decrypted Aurelia Spire’s Caesar-3 cipher (SAGA) to rescue Det. Marco Reyes from billionaire memory-wiping clinic Lux-Veritas.');
+        addClue('CLUE_SPIRE_LUX', 'Lux-Veritas Neural Cage Cracked', 'World Mission', 'Decrypted La Jolla Crest’s Caesar-3 cipher (SAGA) to rescue Det. Marco Reyes from billionaire memory-wiping clinic Lux-Veritas.');
         addText('TXT_MARCO_SPIRE', 'DET. MARCO REYES', '16:05 PM', 'You pulled me out of that white marble chair right before they scrubbed my badge number, Noen. Lux-Veritas is funding Omni-Glass from above the clouds. I owe you my life.', 'amber');
         renderScene();
         setTimeout(() => {
           closeModal('modal-puzzle-cipher');
-          setDialogue('DET. MARCO', 'SHAKEN', 'Damn, Noen — those billionaires in Aurelia Spire buy fresh memories like wine while erasing anyone who asks questions. Thanks for cracking that cage before I forgot who I was.', []);
+          setDialogue('DET. MARCO', 'SHAKEN', 'Damn, Noen — those billionaires in La Jolla Crest buy fresh memories like wine while erasing anyone who asks questions. Thanks for cracking that cage before I forgot who I was.', []);
         }, 1200);
       } else {
         SFX.thumperSolid();
@@ -5213,7 +5213,7 @@
       }
     }
 
-    // CHALLENGING PUZZLE #3: VERIDIAN HARBOR 3x3 CIRCUIT MATRIX (RESCUE ECHO!)
+    // CHALLENGING PUZZLE #3: CARTAGENA PIER 9 3x3 CIRCUIT MATRIX (RESCUE ECHO!)
     function getInitialCircuit() {
       // Start from all-ON (1) and apply 3 deterministic toggles (indices 0, 4, 8) so it is 100% cleanly solvable!
       const g = [1, 1, 1, 1, 1, 1, 1, 1, 1];
@@ -5250,7 +5250,7 @@
       if (state.circuitGrid.every(v => v === 1)) {
         state.flags.add('ECHO_RESCUED');
         SFX.singingBowlLock();
-        addClue('CLUE_HARBOR_ECHO', 'Echo Rescued (Veridian Harbor)', 'Companion', 'Cracked Synapse Logistics’ 3×3 Faraday Matrix at Pier 9 and freed ECHO — a friendly Blackwall anomaly now living beside Sombra!');
+        addClue('CLUE_HARBOR_ECHO', 'Echo Rescued (Cartagena Pier 9)', 'Companion', 'Cracked Synapse Logistics’ 3×3 Faraday Matrix at Pier 9 and freed ECHO — a friendly Blackwall anomaly now living beside Sombra!');
         addText('TXT_ECHO_JOIN', 'ECHO [ANOMALY]', '17:30 PM', '✦ *bzz-chirp!* [OPTIC HAPPY] Thank you, Noen!! Sombra let me sit on the warm server rack! Ready to open The Blackwall whenever you tap the World Map! ◉', 'cyan');
         renderScene();
         setTimeout(() => {
