@@ -239,8 +239,8 @@ description: "Upcoming Unreal Engine 5 & 2.5D game development initiatives by SA
 <button type="button" class="milestone-step" role="tab" aria-selected="false"
   data-badge-en="SUBJECT 02 · LOST PARTNER & ANCHOR" data-badge-es="SUJETO 02 · COMPAÑERA PERDIDA Y ANCLA"
   data-title-en="Vael &amp; Sombra — Echoes in the Rain" data-title-es="Vael y Sombra — Ecos en la Lluvia"
-  data-desc-en="Vael — Noen’s missing partner — lingers as a towering glitching violet hologram whispering through Elyria’s static at 618.0 Hz. Back in Noen’s high-rise apartment, his sleek black cat Sombra watches quietly beside the window, her cyber-collar shifting red whenever Noen sacrifices another memory."
-  data-desc-es="Vael — la compañera desaparecida de Noen — aparece como un holograma violeta gigantesco susurrando entre la estática a 618.0 Hz. En el apartamento de Noen, su gata negra Sombra vigila junto a la ventana mientras su collar brilla rojo cuando Noen pierde recuerdos."
+  data-desc-en="Vael — Noen’s missing partner — lingers as a towering glitching violet hologram whispering through Elyria’s static at 618.0 Hz. Back in Noen’s high-rise apartment, his plush black cat Sombra (with her bright white chest tuft, pale yellow-green eyes, and twin silver-and-gold collar bells) watches quietly beside the window, her reflective collar shifting red whenever Noen sacrifices another memory."
+  data-desc-es="Vael — la compañera desaparecida de Noen — aparece como un holograma violeta gigantesco susurrando entre la estática a 618.0 Hz. En el apartamento de Noen, su gata negra Sombra (con su mechón blanco en el pecho, ojos verde-dorados y cascabeles plateado y dorado) vigila junto a la ventana mientras su collar reflectante brilla rojo cuando Noen pierde recuerdos."
   data-meta="KEY FREQUENCY: 618.0 Hz · SANCTUARY COMPANION: SOMBRA (PETTABLE)">
 <span class="milestone-tag">FILE 02</span>
 <strong>Vael &amp; Sombra</strong>

@@ -1642,8 +1642,11 @@
         },
         purr: () => {
           if (!enabled) return;
-          tone(58, 0.55, 'sawtooth', 0.04, 48);
-          setTimeout(() => tone(64, 0.45, 'sine', 0.05, 52), 240);
+          // Soft twin silver & gold collar bell jingle + warm purr
+          tone(2637, 0.08, 'sine', 0.026);
+          setTimeout(() => tone(3136, 0.1, 'sine', 0.022), 55);
+          setTimeout(() => tone(58, 0.55, 'sawtooth', 0.04, 48), 90);
+          setTimeout(() => tone(64, 0.45, 'sine', 0.05, 52), 320);
         },
         sonar: () => {
           tone(130, 0.85, 'sine', 0.16, 42);
@@ -2574,11 +2577,11 @@
             SFX.purr();
             setCaption('[HOME] Sombra purrs softly beside the window');
             if (state.memoryLoss >= 15) {
-              setDialogue('SOMBRA', 'UNEASY', 'Sombra’s ears flatten and her collar blinks red. She stares at Vael’s photo — she can tell part of your memory is missing.', [
+              setDialogue('SOMBRA', 'UNEASY', 'Sombra’s ears flatten and her reflective collar pulses red, her twin silver-and-gold bells giving a sharp little jingle. Her pale yellow-green eyes lock onto Vael’s scarred photo — she knows part of your memory is missing.', [
                 { label: 'Go back to La Candelaria Alley', action: () => { state.scene = 'ALLEY'; renderScene(); } }
               ]);
             } else {
-              setDialogue('SOMBRA', 'PURR', 'Sombra leans into your hand and purrs against the rain on the glass. As long as your mind stays clear, she’s calm.', [
+              setDialogue('SOMBRA', 'PURR', 'With a soft jingle of her twin silver-and-gold collar bells, Sombra tucks her white chest tuft against your palm and purrs beside the rain-streaked glass. Wise yellow-green eyes half-close — as long as your mind stays clear, she’s calm.', [
                 { label: 'Answer Det. Marco’s Call', style: 'emerald', action: triggerMarcoCall }
               ]);
             }
@@ -6864,7 +6867,7 @@
         const cast = [
           { img: '/images/portraits/noen.jpg', name: 'Noen', role: 'Protagonist · Cyber-Noir Detective', color: 'cyan', desc: 'Quiet, observant detective with green-tinted braids and a black trench coat. Wields acoustic scanning and Elder Futhark Runes at the cost of his own memories.' },
           { img: '/images/portraits/vael.jpg', name: 'Vael', role: 'Missing Partner · 618.0 Hz Ghost', color: 'fuchsia', desc: 'Noen’s vanished partner, extracted as Project V-AeL’s Subject 00. Appears as a towering violet hologram whispering through Elyria’s neon rain.' },
-          { img: '/images/portraits/sombra.jpg', name: 'Sombra', role: 'Sanctuary Black Cat · Anchor', color: 'sky', desc: 'Noen’s loyal cat perched on the warm server rack at home. Her cyber-collar glows cyan when Noen’s mind is whole — and shifts red when memories are erased.' },
+          { img: '/images/portraits/sombra.jpg', name: 'Sombra', role: 'Sanctuary Black Cat · Anchor', color: 'sky', desc: 'Noen’s plush black cat with a bright white chest tuft, luminous pale yellow-green eyes, and twin silver-and-gold bells on her reflective cyber-collar — glowing steady cyan when Noen’s mind is clear and crimson when memories burn.' },
           { img: '/images/portraits/echo.jpg', name: 'ECHO', role: 'Robotic Blob Anomaly · Companion', color: 'cyan', desc: 'A playful, expressive robotic blob held captive at Cartagena Pier 9. Once rescued, Echo moves in beside Sombra and opens safe passage past The Static Veil.' },
           { img: '/images/portraits/marco.jpg', name: 'Det. Marco Reyes', role: 'Precinct Partner · Ally', color: 'amber', desc: 'Noen’s straight-talking precinct partner who brings him into La Candelaria and stands by him when corporate conspiracies close in.' },
           { img: '/images/portraits/mina.jpg', name: 'Mina', role: 'La Candelaria Courier · Witness', color: 'orange', desc: 'Warm, fiercely protective La Candelaria courier whose memory was tampered with on the night of Mateo’s murder. Your Mission 01 choice decides her fate.' },
