@@ -78,6 +78,10 @@
     }
       @keyframes sceneFade { from { opacity: 0.45; transform: scale(1.015); } to { opacity: 1; transform: scale(1); } }
     .scene-plate-anim { animation: sceneFade 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      @keyframes scoreFloat { 0% { opacity: 1; transform: translate(-50%, 0) scale(0.95); } 100% { opacity: 0; transform: translate(-50%, -34px) scale(1.15); } }
+    .score-pop { animation: scoreFloat 0.85s ease-out forwards; pointer-events: none; }
+    @keyframes missFlash { 0%, 100% { box-shadow: inset 0 0 0 rgba(244,63,94,0); } 35% { box-shadow: inset 0 0 42px rgba(244,63,94,0.85); } }
+    .forensic-miss { animation: missFlash 0.38s ease-out; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 pb-24 lg:pb-6">
@@ -156,6 +160,9 @@
           </button>
           <button onclick="openAchievementsModal()" title="View Unlockable Achievements & Trophies [A]" class="min-h-[34px] px-2.5 py-1 rounded-lg border border-amber-400/50 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 text-[11px] font-mono font-bold transition">
             🏆 <span id="ach-pill-count">0/20</span>
+          </button>
+          <button onclick="openForensicHub()" title="Play Criminal Case-style Timed Crime-Scene Sweeps, Dust Lab & Suspect Lineups [F]" class="min-h-[34px] px-2.5 py-1 rounded-lg border border-rose-400/60 bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 text-[11px] font-mono font-bold transition">
+            ⏱ FORENSICS
           </button>
         </div>
       </div>
@@ -1485,6 +1492,28 @@
       </div>
 
       <div id="achievements-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 25: CRIMINAL CASE-INSPIRED TIMED FORENSIC SWEEP + DUST LAB + SUSPECT LINEUP -->
+  <div id="modal-forensic" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-rose-500/65 rounded-2xl max-w-3xl w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[93vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-rose-400 uppercase tracking-widest font-bold">Elyria Forensic Unit • Timed Crime-Scene Mode</div>
+          <h2 id="forensic-modal-title" class="text-base sm:text-lg font-bold mt-0.5">Timed Evidence Sweep, Lab Dusting &amp; Suspect Lineup</h2>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-forensic-mode" onclick="toggleForensicRelaxed()" class="min-h-[36px] text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg border border-cyan-500/50 bg-cyan-500/15 text-cyan-200">
+            ⏱ TIMED RUSH
+          </button>
+          <button onclick="closeForensicModal()" class="min-h-[36px] text-xs font-mono font-bold px-3 py-1 rounded-lg border border-[var(--border)] hover:border-rose-400/60">
+            CLOSE
+          </button>
+        </div>
+      </div>
+
+      <div id="forensic-body" class="space-y-3"></div>
     </div>
   </div>
 
@@ -7017,6 +7046,555 @@
         { label: '🎯 View Mission 1–4 Roadmap', style: 'cyan', action: () => openMissionsModal('main') }
       ], false, false);
     }
+
+    // =========================================================================
+    // 19. V12.0 TIMED FORENSIC SWEEP + LAB DUSTING + SUSPECT LINEUP (CRIMINAL CASE MODE)
+    // =========================================================================
+    const FORENSIC_SAVE_KEY = 'noen_forensic_records_v1';
+    let forensicRecords = {};
+    try { forensicRecords = JSON.parse(localStorage.getItem(FORENSIC_SAVE_KEY) || '{}'); } catch (_) {}
+
+    const FORENSIC_CASES = [
+      {
+        id: 'F_ALLEY',
+        title: 'Case File A — La Candelaria Midnight Sweep',
+        sceneImg: '/images/scenes/alley.jpg',
+        timeLimit: 45,
+        briefing: 'A corporate cleaner slipped through La Candelaria rain at 01:42 AM. Sweep the alley for 6 hidden forensic traces before acid rain washes them away!',
+        items: [
+          { id: 'i1', name: 'Cracked Violet Lens', icon: '👓', x: 24, y: 66 },
+          { id: 'i2', name: 'La Tostadora Cup', icon: '☕', x: 64, y: 74 },
+          { id: 'i3', name: 'Copper Seal Clasp', icon: '⚙️', x: 43, y: 54 },
+          { id: 'i4', name: 'Encrypted Data Chip', icon: '💾', x: 81, y: 42 },
+          { id: 'i5', name: 'Torn Wayuu Thread', icon: '🧵', x: 15, y: 44 },
+          { id: 'i6', name: 'Silver Keycard Stub', icon: '💳', x: 54, y: 31 }
+        ],
+        labItem: 'Soot-Covered Lab Vial Stamp',
+        labReveal: 'TRACE CONFIRMED: Wears rimless violet AR optics + smells of sterile glass ozone!',
+        killerTraits: ['Wears Violet AR Optics', 'Corporate Glass Clearance', 'Left-Handed Grip'],
+        culpritId: 'SYLVIA',
+        suspects: [
+          { id: 'MINA', name: 'Mina', img: '/images/portraits/mina.jpg', traits: ['Drinks La Tostadora Roast', 'Right-Handed Grip', 'Wayuu Street Courier'] },
+          { id: 'MARCO', name: 'Det. Marco', img: '/images/portraits/marco.jpg', traits: ['Precinct Clearance', 'Left-Handed Grip', 'Analog Notebook'] },
+          { id: 'SOLIS', name: 'Dr. Solis', img: '/images/portraits/solis.jpg', traits: ['Wears Dual-Tint Optics', 'Former Lab Clearance', 'Right-Handed Grip'] },
+          { id: 'SYLVIA', name: 'Sylvia Voss', img: '/images/portraits/sylvia.jpg', traits: ['Wears Violet AR Optics', 'Corporate Glass Clearance', 'Left-Handed Grip'] }
+        ]
+      },
+      {
+        id: 'F_PIER9',
+        title: 'Case File B — Cartagena Pier 9 Smuggler Sweep',
+        sceneImg: '/images/scenes/veridian_harbor.jpg',
+        timeLimit: 45,
+        briefing: 'Someone tampered with the Pier 9 Faraday quarantine locker before Echo’s signal spiked. Spot 6 harbor traces before the fog rolls over the dock!',
+        items: [
+          { id: 'p1', name: 'Burned Faraday Fuse', icon: '⚡', x: 31, y: 58 },
+          { id: 'p2', name: 'Saline Bootprint', icon: '🥾', x: 73, y: 79 },
+          { id: 'p3', name: 'Synapse Cargo Tag', icon: '🏷️', x: 19, y: 36 },
+          { id: 'p4', name: 'Emerald Wire Clip', icon: '🔌', x: 56, y: 48 },
+          { id: 'p5', name: 'Harbor Crane Key', icon: '🔑', x: 84, y: 56 },
+          { id: 'p6', name: 'Holo-Visor Scratch', icon: '📟', x: 44, y: 74 }
+        ],
+        labItem: 'Salt-Encrusted Relay Switch',
+        labReveal: 'TRACE CONFIRMED: Emerald circuit residue + custom CircuitWave bypass tool!',
+        killerTraits: ['Carries CircuitWave Bypass', 'Emerald Techwear Seams', 'Knows Pier 9 Rail Tunnel'],
+        culpritId: 'LYRA',
+        suspects: [
+          { id: 'ELENA', name: 'Elena Vargas', img: '/images/portraits/elena.jpg', traits: ['Amber Desert Goggles', 'Hammered Copper Clasp', 'Border Caravan Radio'] },
+          { id: 'RYKER', name: 'Ryker Eclipse', img: '/images/portraits/ryker.jpg', traits: ['Bio-Injector Strap', 'Carries CircuitWave Bypass', 'Cyan Storm Collar'] },
+          { id: 'LYRA', name: 'Lyra Hexwood', img: '/images/portraits/lyra.jpg', traits: ['Carries CircuitWave Bypass', 'Emerald Techwear Seams', 'Knows Pier 9 Rail Tunnel'] },
+          { id: 'VESPER', name: 'Dr. Vesper', img: '/images/portraits/vesper.jpg', traits: ['NeuraSync Lab Coat', 'Knows Pier 9 Rail Tunnel', 'AR Diagnostic Glasses'] }
+        ]
+      },
+      {
+        id: 'F_CLINIC',
+        title: 'Case File C — NeuraSync Dusk Lab Sweep',
+        sceneImg: '/images/scenes/neurasync_clinic.jpg',
+        timeLimit: 45,
+        briefing: 'A mutated Dusk Strain canister was unlocked inside NeuraSync Clinic at sunset. Recover 6 forensic traces before the containment vents cycle!',
+        items: [
+          { id: 'c1', name: 'Cracked Cryo-Vial', icon: '🧪', x: 47, y: 61 },
+          { id: 'c2', name: 'Dusk Timer Chip', icon: '⏱️', x: 26, y: 49 },
+          { id: 'c3', name: 'Cyan Med-Injector', icon: '💉', x: 78, y: 69 },
+          { id: 'c4', name: 'Torn Lab Sleeve', icon: '🥼', x: 63, y: 41 },
+          { id: 'c5', name: 'Biometric Badge', icon: '🪪', x: 16, y: 76 },
+          { id: 'c6', name: 'Neural Cable Splice', icon: '🧬', x: 86, y: 35 }
+        ],
+        labItem: 'Dust-Sealed Bio-Injector Serial',
+        labReveal: 'TRACE CONFIRMED: Street-courier bio-injector + CircuitWave prosthetic grip!',
+        killerTraits: ['Bio-Injector Shoulder Strap', 'CircuitWave Prosthetic Arm', 'Entered Before Dusk'],
+        culpritId: 'RYKER',
+        suspects: [
+          { id: 'VESPER', name: 'Dr. Vesper', img: '/images/portraits/vesper.jpg', traits: ['NeuraSync Lab Coat', 'Entered Before Dusk', 'Violet AR Glasses'] },
+          { id: 'RYKER', name: 'Ryker Eclipse', img: '/images/portraits/ryker.jpg', traits: ['Bio-Injector Shoulder Strap', 'CircuitWave Prosthetic Arm', 'Entered Before Dusk'] },
+          { id: 'SOLIS', name: 'Dr. Solis', img: '/images/portraits/solis.jpg', traits: ['Dual-Tint Cyber Glasses', 'UnderGrid Defector', 'Entered Before Dusk'] },
+          { id: 'SYLVIA', name: 'Sylvia Voss', img: '/images/portraits/sylvia.jpg', traits: ['Corporate Ivory Blazer', 'Violet AR Glasses', 'Executive Override Key'] }
+        ]
+      }
+    ];
+
+    let forensicState = {
+      relaxed: false,
+      activeCase: null,
+      stage: 'hub', // 'hub' | 'sweep' | 'lab' | 'lineup' | 'result'
+      foundIds: new Set(),
+      score: 0,
+      streak: 0,
+      lastFindAt: 0,
+      timeLeft: 45,
+      timerHandle: null,
+      hintedItemId: null,
+      labTilesWiped: new Set(),
+      crossedSuspects: new Set(),
+      wrongArrests: 0
+    };
+
+    function clearForensicTimer() {
+      if (forensicState.timerHandle) {
+        clearInterval(forensicState.timerHandle);
+        forensicState.timerHandle = null;
+      }
+    }
+
+    function openForensicHub() {
+      SFX.click();
+      clearForensicTimer();
+      forensicState.stage = 'hub';
+      forensicState.activeCase = null;
+      openModal('modal-forensic');
+      syncForensicModeBtn();
+      renderForensicModal();
+    }
+
+    function closeForensicModal() {
+      clearForensicTimer();
+      closeModal('modal-forensic');
+    }
+
+    function toggleForensicRelaxed() {
+      SFX.click();
+      forensicState.relaxed = !forensicState.relaxed;
+      syncForensicModeBtn();
+      if (forensicState.stage === 'sweep') {
+        clearForensicTimer();
+        if (!forensicState.relaxed) startForensicTimer();
+        renderForensicModal();
+      }
+    }
+
+    function syncForensicModeBtn() {
+      const b = document.getElementById('btn-forensic-mode');
+      if (!b) return;
+      if (forensicState.relaxed) {
+        b.textContent = '🌧 RELAXED (NO TIMER)';
+        b.className = 'min-h-[36px] text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg border border-emerald-500/50 bg-emerald-500/15 text-emerald-200';
+      } else {
+        b.textContent = '⏱ TIMED RUSH';
+        b.className = 'min-h-[36px] text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg border border-rose-500/50 bg-rose-500/15 text-rose-200';
+      }
+    }
+
+    function startForensicCase(caseId) {
+      const c = FORENSIC_CASES.find(x => x.id === caseId);
+      if (!c) return;
+      SFX.click();
+      clearForensicTimer();
+      forensicState.activeCase = c;
+      forensicState.stage = 'sweep';
+      forensicState.foundIds = new Set();
+      forensicState.score = 0;
+      forensicState.streak = 0;
+      forensicState.lastFindAt = Date.now();
+      forensicState.timeLeft = c.timeLimit;
+      forensicState.hintedItemId = null;
+      forensicState.labTilesWiped = new Set();
+      forensicState.crossedSuspects = new Set();
+      forensicState.wrongArrests = 0;
+      if (!forensicState.relaxed) startForensicTimer();
+      renderForensicModal();
+    }
+
+    function startForensicTimer() {
+      clearForensicTimer();
+      forensicState.timerHandle = setInterval(() => {
+        if (forensicState.stage !== 'sweep' && forensicState.stage !== 'lab') {
+          clearForensicTimer();
+          return;
+        }
+        forensicState.timeLeft = Math.max(0, forensicState.timeLeft - 1);
+        const tEl = document.getElementById('forensic-timer-val');
+        const bar = document.getElementById('forensic-timer-bar');
+        const maxT = forensicState.stage === 'lab' ? 20 : (forensicState.activeCase ? forensicState.activeCase.timeLimit : 45);
+        if (tEl) {
+          tEl.textContent = forensicState.timeLeft + 's';
+          tEl.className = 'font-mono font-black tabular-nums ' + (forensicState.timeLeft <= 10 ? 'text-rose-400 animate-pulse' : 'text-cyan-300');
+        }
+        if (bar) {
+          bar.style.width = Math.max(0, Math.min(100, (forensicState.timeLeft / maxT) * 100)) + '%';
+          bar.className = 'h-full transition-all duration-300 ' + (forensicState.timeLeft <= 10 ? 'bg-rose-500' : 'bg-cyan-400');
+        }
+        if (forensicState.timeLeft <= 0) {
+          clearForensicTimer();
+          if (forensicState.stage === 'sweep') {
+            // Time up in sweep -> still advance with partial score or retry!
+            SFX.thumperSolid();
+            forensicState.stage = 'timeout';
+            renderForensicModal();
+          } else if (forensicState.stage === 'lab') {
+            forensicState.stage = 'lineup';
+            renderForensicModal();
+          }
+        }
+      }, 1000);
+    }
+
+    function forensicClickBackdrop(ev) {
+      if (forensicState.stage !== 'sweep') return;
+      if (ev.target && ev.target.closest && ev.target.closest('[data-fitem]')) return;
+      SFX.thumperSolid();
+      forensicState.streak = 0;
+      if (!forensicState.relaxed) {
+        forensicState.timeLeft = Math.max(1, forensicState.timeLeft - 2);
+      }
+      const box = document.getElementById('forensic-scene-box');
+      if (box) {
+        box.classList.remove('forensic-miss');
+        void box.offsetWidth;
+        box.classList.add('forensic-miss');
+      }
+      const st = document.getElementById('forensic-streak-pill');
+      if (st) st.textContent = forensicState.relaxed ? 'MISS' : 'MISS (-2s)';
+      const tEl = document.getElementById('forensic-timer-val');
+      if (tEl && !forensicState.relaxed) tEl.textContent = forensicState.timeLeft + 's';
+    }
+
+    function forensicFindItem(itemId, ev) {
+      if (ev) ev.stopPropagation();
+      const c = forensicState.activeCase;
+      if (!c || forensicState.foundIds.has(itemId)) return;
+      forensicState.foundIds.add(itemId);
+      forensicState.hintedItemId = null;
+
+      const now = Date.now();
+      forensicState.streak = (now - forensicState.lastFindAt <= 5500) ? Math.min(6, forensicState.streak + 1) : 1;
+      forensicState.lastFindAt = now;
+      const pts = 150 * forensicState.streak;
+      forensicState.score += pts;
+      if (SFX && SFX.hint) SFX.hint();
+
+      // Spawn floating score pop!
+      const item = c.items.find(x => x.id === itemId);
+      const box = document.getElementById('forensic-scene-box');
+      if (box && item) {
+        const pop = document.createElement('div');
+        pop.className = 'score-pop absolute z-30 font-mono text-xs font-black text-emerald-300 bg-slate-950/90 border border-emerald-400/70 px-2 py-0.5 rounded-full shadow-lg';
+        pop.style.left = item.x + '%';
+        pop.style.top = item.y + '%';
+        pop.textContent = `+${pts}` + (forensicState.streak > 1 ? ` ×${forensicState.streak}!` : '');
+        box.appendChild(pop);
+        setTimeout(() => pop.remove(), 850);
+      }
+
+      if (forensicState.foundIds.size >= c.items.length) {
+        // Time bonus + advance to Stage 2: Forensic Lab Dusting!
+        const timeBonus = forensicState.relaxed ? 250 : forensicState.timeLeft * 25;
+        forensicState.score += timeBonus;
+        SFX.discoveryChime();
+        clearForensicTimer();
+        setTimeout(() => {
+          forensicState.stage = 'lab';
+          forensicState.timeLeft = 20;
+          if (!forensicState.relaxed) startForensicTimer();
+          renderForensicModal();
+        }, 550);
+      } else {
+        renderForensicModal();
+      }
+    }
+
+    function forensicPulseHint() {
+      const c = forensicState.activeCase;
+      if (!c || forensicState.stage !== 'sweep') return;
+      const unfound = c.items.find(i => !forensicState.foundIds.has(i.id));
+      if (!unfound) return;
+      SFX.sonar();
+      if (!forensicState.relaxed) forensicState.timeLeft = Math.max(1, forensicState.timeLeft - 3);
+      forensicState.hintedItemId = unfound.id;
+      renderForensicModal();
+      setTimeout(() => {
+        if (forensicState.hintedItemId === unfound.id) {
+          forensicState.hintedItemId = null;
+          if (forensicState.stage === 'sweep') renderForensicModal();
+        }
+      }, 2400);
+    }
+
+    function forensicWipeTile(idx) {
+      if (forensicState.stage !== 'lab' || forensicState.labTilesWiped.has(idx)) return;
+      forensicState.labTilesWiped.add(idx);
+      forensicState.score += 75;
+      SFX.click();
+      if (forensicState.labTilesWiped.size >= 6) {
+        clearForensicTimer();
+        forensicState.score += forensicState.relaxed ? 200 : forensicState.timeLeft * 20;
+        SFX.discoveryChime();
+        setTimeout(() => {
+          forensicState.stage = 'lineup';
+          renderForensicModal();
+        }, 650);
+      } else {
+        renderForensicModal();
+      }
+    }
+
+    function forensicToggleCross(suspectId) {
+      SFX.click();
+      if (forensicState.crossedSuspects.has(suspectId)) forensicState.crossedSuspects.delete(suspectId);
+      else forensicState.crossedSuspects.add(suspectId);
+      renderForensicModal();
+    }
+
+    function forensicArrest(suspectId) {
+      const c = forensicState.activeCase;
+      if (!c) return;
+      if (suspectId === c.culpritId) {
+        SFX.discoveryChime();
+        const accuracyBonus = Math.max(0, 400 - forensicState.wrongArrests * 200);
+        forensicState.score += accuracyBonus;
+        const stars = forensicState.score >= 2200 ? 3 : forensicState.score >= 1500 ? 2 : 1;
+        const prev = forensicRecords[c.id] || { bestScore: 0, stars: 0 };
+        forensicRecords[c.id] = {
+          bestScore: Math.max(prev.bestScore, forensicState.score),
+          stars: Math.max(prev.stars, stars)
+        };
+        try { localStorage.setItem(FORENSIC_SAVE_KEY, JSON.stringify(forensicRecords)); } catch (_) {}
+        forensicState.stage = 'result';
+        renderForensicModal();
+      } else {
+        SFX.thumperSolid();
+        forensicState.wrongArrests++;
+        forensicState.score = Math.max(0, forensicState.score - 150);
+        forensicState.crossedSuspects.add(suspectId);
+        const fb = document.getElementById('forensic-lineup-fb');
+        if (fb) {
+          fb.classList.remove('hidden');
+          fb.textContent = '✕ WRONG SUSPECT (-150 pts)! Check ALL 3 forensic traits above — only one suspect matches every single one!';
+        }
+      }
+    }
+
+    function renderForensicModal() {
+      const body = document.getElementById('forensic-body');
+      const titleEl = document.getElementById('forensic-modal-title');
+      if (!body) return;
+
+      if (forensicState.stage === 'hub') {
+        if (titleEl) titleEl.textContent = 'Timed Crime-Scene Sweeps, Dust Lab & Suspect Lineups';
+        body.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-slate-950 border border-rose-500/35 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <b>Criminal Case-Inspired Test Mode:</b> Pick a crime scene below → spot <b>6 hidden traces</b> fast for <b>×2–×6 combo streaks</b> → dust the key forensic evidence → cross off innocent suspects and <b>arrest the true culprit</b>! Toggle <b>⏱ TIMED RUSH</b> or <b>🌧 RELAXED</b> anytime above.
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${FORENSIC_CASES.map(c => {
+              const rec = forensicRecords[c.id];
+              const starsStr = rec ? '★'.repeat(rec.stars) + '☆'.repeat(3 - rec.stars) : '☆☆☆';
+              return `
+                <button onclick="startForensicCase('${c.id}')" class="text-left overflow-hidden rounded-xl border ${rec ? 'border-emerald-400/60 bg-emerald-500/10' : 'border-slate-700 bg-slate-950 hover:border-rose-400/70'} transition flex flex-col">
+                  <div class="relative aspect-[16/9] w-full bg-slate-900 overflow-hidden">
+                    <img src="${c.sceneImg}" alt="${c.title}" class="w-full h-full object-cover block" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
+                    <span class="absolute top-1.5 right-2 px-2 py-0.5 rounded bg-slate-950/85 border border-amber-400/50 text-amber-300 font-mono text-xs font-bold">${starsStr}</span>
+                    <span class="absolute bottom-1.5 left-2 font-mono text-[10px] font-bold text-rose-300">6 CLUES • ${c.timeLimit}s</span>
+                  </div>
+                  <div class="p-3 space-y-1 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div class="text-xs sm:text-sm font-bold text-white leading-snug">${c.title}</div>
+                      <p class="text-[11px] text-slate-400 mt-1 leading-snug">${c.briefing}</p>
+                    </div>
+                    <div class="pt-2 flex items-center justify-between text-[11px] font-mono">
+                      <span class="text-cyan-300 font-bold">${rec ? 'BEST: ' + rec.bestScore : 'UNPLAYED'}</span>
+                      <span class="text-rose-300 font-bold">START SWEEP →</span>
+                    </div>
+                  </div>
+                </button>`;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      const c = forensicState.activeCase;
+      if (!c) return;
+
+      if (forensicState.stage === 'sweep') {
+        if (titleEl) titleEl.textContent = `Stage 1/3 • ${c.title}`;
+        const pct = Math.max(0, Math.min(100, (forensicState.timeLeft / c.timeLimit) * 100));
+        body.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono">
+            <div class="flex items-center gap-3">
+              <span>FOUND: <b class="text-emerald-400">${forensicState.foundIds.size}/${c.items.length}</b></span>
+              <span>SCORE: <b class="text-amber-300 tabular-nums">${forensicState.score}</b></span>
+              <span id="forensic-streak-pill" class="px-2 py-0.5 rounded bg-violet-500/20 border border-violet-400/50 text-violet-200 font-bold">STREAK ×${Math.max(1, forensicState.streak)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="forensicPulseHint()" class="px-2.5 py-1 rounded-lg border border-cyan-400/60 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 font-bold text-[11px]">
+                💡 UV PULSE ${forensicState.relaxed ? '' : '(-3s)'}
+              </button>
+              <span class="text-slate-400">TIME:</span>
+              <span id="forensic-timer-val" class="font-mono font-black tabular-nums ${!forensicState.relaxed && forensicState.timeLeft <= 10 ? 'text-rose-400 animate-pulse' : 'text-cyan-300'}">${forensicState.relaxed ? '∞' : forensicState.timeLeft + 's'}</span>
+            </div>
+          </div>
+          ${forensicState.relaxed ? '' : `
+          <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div id="forensic-timer-bar" class="h-full transition-all duration-300 ${forensicState.timeLeft <= 10 ? 'bg-rose-500' : 'bg-cyan-400'}" style="width:${pct}%"></div>
+          </div>`}
+          <div id="forensic-scene-box" onclick="forensicClickBackdrop(event)" class="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-slate-700 bg-slate-950 select-none cursor-crosshair">
+            <img src="${c.sceneImg}" alt="${c.title}" class="w-full h-full object-cover block pointer-events-none" />
+            <div class="absolute inset-0 bg-slate-950/15 pointer-events-none"></div>
+            ${c.items.map(item => {
+              const found = forensicState.foundIds.has(item.id);
+              if (found) return '';
+              const hinted = forensicState.hintedItemId === item.id;
+              return `
+                <button data-fitem="${item.id}" onclick="forensicFindItem('${item.id}', event)" title="Inspect forensic trace"
+                  style="left:${item.x}%;top:${item.y}%"
+                  class="absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center transition duration-200 ${
+                    hinted
+                      ? 'bg-cyan-400/40 border-2 border-cyan-300 ring-4 ring-cyan-400/50 scale-125 opacity-100 animate-pulse'
+                      : 'bg-slate-950/35 border border-white/25 opacity-45 hover:opacity-95 hover:scale-110 hover:border-cyan-300/70'
+                  }">
+                  <span class="text-sm drop-shadow">${item.icon}</span>
+                </button>`;
+            }).join('')}
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+            ${c.items.map(item => {
+              const found = forensicState.foundIds.has(item.id);
+              return `
+                <div class="px-2.5 py-1.5 rounded-lg border text-xs font-mono flex items-center gap-1.5 ${
+                  found ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300 line-through opacity-75' : 'border-slate-700 bg-slate-950 text-slate-200'
+                }">
+                  <span>${item.icon}</span>
+                  <span class="truncate">${item.name}</span>
+                </div>`;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      if (forensicState.stage === 'timeout') {
+        if (titleEl) titleEl.textContent = '⏱ Time Expired — Acid Rain Washed the Alley!';
+        body.innerHTML = `
+          <div class="p-5 rounded-xl bg-rose-950/40 border border-rose-500/60 text-center space-y-3">
+            <div class="text-3xl">🌧️</div>
+            <div class="text-base font-bold text-rose-200">You recovered ${forensicState.foundIds.size}/${c.items.length} traces before time ran out!</div>
+            <p class="text-xs text-slate-300">Score: <b>${forensicState.score}</b>. Want to sweep again faster, or switch to <b>🌧 RELAXED (NO TIMER)</b> mode?</p>
+            <div class="flex flex-wrap justify-center gap-2 pt-1">
+              <button onclick="startForensicCase('${c.id}')" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-mono font-bold">↺ RETRY TIMED SWEEP</button>
+              <button onclick="forensicState.relaxed = true; syncForensicModeBtn(); startForensicCase('${c.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-mono font-bold">🌧 TRY RELAXED MODE</button>
+              <button onclick="openForensicHub()" class="px-4 py-2 rounded-xl border border-slate-700 text-slate-200 text-xs font-mono font-bold">← ALL SCENES</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (forensicState.stage === 'lab') {
+        if (titleEl) titleEl.textContent = `Stage 2/3 • Forensic Lab Dusting (${c.labItem})`;
+        const wiped = forensicState.labTilesWiped.size;
+        body.innerHTML = `
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-cyan-500/40 text-xs font-mono">
+            <span class="text-cyan-300 font-bold">🧹 TAP ALL 6 SOOT PATCHES TO DUST EVIDENCE (${wiped}/6)</span>
+            <span id="forensic-timer-val" class="font-black text-cyan-300">${forensicState.relaxed ? '∞' : forensicState.timeLeft + 's'}</span>
+          </div>
+          <div class="relative rounded-2xl border border-violet-500/50 bg-gradient-to-br from-slate-950 via-[#0e152a] to-slate-950 p-4 space-y-3">
+            <div class="text-center font-mono text-xs text-violet-300">EVIDENCE SAMPLE: <b>${c.labItem.toUpperCase()}</b></div>
+            <div class="grid grid-cols-3 gap-2 max-w-md mx-auto">
+              ${[0,1,2,3,4,5].map(idx => {
+                const clean = forensicState.labTilesWiped.has(idx);
+                return `
+                  <button onclick="forensicWipeTile(${idx})" class="h-20 rounded-xl border-2 font-mono text-xs font-bold transition active:scale-95 flex flex-col items-center justify-center gap-1 ${
+                    clean
+                      ? 'border-emerald-400/70 bg-emerald-500/15 text-emerald-200'
+                      : 'border-slate-600 bg-slate-800/90 hover:bg-slate-700 text-slate-300'
+                  }">
+                    <span class="text-lg">${clean ? '✦' : '🌫️'}</span>
+                    <span>${clean ? 'CLEAN' : 'TAP TO DUST'}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+            ${wiped >= 6 ? `<div class="p-3 rounded-xl bg-emerald-500/20 border border-emerald-400/60 text-emerald-200 text-xs font-mono text-center font-bold">${c.labReveal}</div>` : ''}
+          </div>
+        `;
+        return;
+      }
+
+      if (forensicState.stage === 'lineup') {
+        if (titleEl) titleEl.textContent = 'Stage 3/3 • Suspect Lineup & Final Arrest';
+        body.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-slate-950 border border-amber-400/50 space-y-2">
+            <div class="text-xs font-mono font-bold text-amber-300 uppercase">🔬 ALL 3 FORENSIC TRAITS UNLOCKED (CULPRIT MUST MATCH ALL 3):</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${c.killerTraits.map(t => `<span class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-200 text-xs font-mono font-bold">✓ ${t}</span>`).join('')}
+            </div>
+            <p class="text-[11px] text-slate-400">Tap <b>CROSS OFF</b> to eliminate innocent suspects, then hit <b>🔒 ARREST</b> on the one suspect matching all 3 traits!</p>
+          </div>
+          <div id="forensic-lineup-fb" class="hidden text-xs font-mono px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-400/60 text-rose-200"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${c.suspects.map(s => {
+              const crossed = forensicState.crossedSuspects.has(s.id);
+              return `
+                <div class="p-3 rounded-xl border ${crossed ? 'border-slate-800 bg-slate-950/40 opacity-50' : 'border-slate-700 bg-slate-950'} flex items-start gap-3 transition">
+                  <img src="${s.img}" alt="${s.name}" class="w-16 h-16 rounded-lg object-cover border border-slate-600 shrink-0 ${crossed ? 'grayscale' : ''}" />
+                  <div class="min-w-0 flex-1 space-y-1.5">
+                    <div class="text-sm font-bold text-white ${crossed ? 'line-through text-slate-400' : ''}">${s.name}</div>
+                    <ul class="text-[11px] font-mono text-slate-300 space-y-0.5">
+                      ${s.traits.map(tr => `<li>• ${tr}</li>`).join('')}
+                    </ul>
+                    <div class="flex items-center gap-1.5 pt-1">
+                      <button onclick="forensicToggleCross('${s.id}')" class="px-2 py-1 rounded-md border border-slate-700 bg-slate-900 hover:bg-slate-800 text-[10px] font-mono font-bold text-slate-300">
+                        ${crossed ? '↺ RESTORE' : '✕ CROSS OFF'}
+                      </button>
+                      <button onclick="forensicArrest('${s.id}')" class="px-2.5 py-1 rounded-md bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-mono font-bold">
+                        🔒 ARREST
+                      </button>
+                    </div>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      if (forensicState.stage === 'result') {
+        const stars = forensicState.score >= 2200 ? 3 : forensicState.score >= 1500 ? 2 : 1;
+        const rank = stars === 3 ? 'S-RANK DETECTIVE' : stars === 2 ? 'GOLD INVESTIGATOR' : 'CASE CLOSED';
+        const culprit = c.suspects.find(s => s.id === c.culpritId);
+        if (titleEl) titleEl.textContent = '✦ CASE CLOSED — FORENSIC ARREST CONFIRMED!';
+        body.innerHTML = `
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-950 via-[#0b1b26] to-slate-950 border-2 border-emerald-400/70 text-center space-y-3">
+            <div class="text-3xl tracking-widest text-amber-300">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+            <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/60 text-emerald-300 font-mono text-xs font-black tracking-widest">${rank}</div>
+            <h3 class="text-lg font-bold text-white">Culprit Arrested: ${culprit ? culprit.name : c.culpritId}</h3>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">Every forensic trace from <b>${c.title}</b> lined up cleanly with zero Memory Loss!</p>
+            <div class="text-2xl font-mono font-black text-cyan-300 tabular-nums">FINAL SCORE: ${forensicState.score}</div>
+            <div class="flex flex-wrap justify-center gap-2 pt-2">
+              <button onclick="startForensicCase('${c.id}')" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-mono font-bold">↺ REPLAY FOR S-RANK</button>
+              <button onclick="openForensicHub()" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-mono font-bold">📁 NEXT CRIME SCENE →</button>
+              <button onclick="closeForensicModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-slate-200 text-xs font-mono font-bold">RETURN TO STORY</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Keyboard shortcut [F] for Forensic Mode
+    document.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
+      if (e.key.toLowerCase() === 'f') openForensicHub();
+    });
+
   </script>
 </body>
 </html>
