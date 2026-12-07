@@ -857,7 +857,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const lines = {
       en: [
         "*beep* Scanning Elyria, 2045...",
-        "*beep* 618.0 Hz signal detected in Zone 14!",
+        "*beep* 618.0 Hz signal detected in La Candelaria!",
         "Squash & stretch calibrated!",
         "Anomaly status: 100% friendly.",
         "Psst... double-click empty space to call me!",
@@ -865,7 +865,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ],
       es: [
         "*bip* Escaneando Elyria, 2045...",
-        "*bip* ¡Señal de 618.0 Hz detectada en Zona 14!",
+        "*bip* ¡Señal de 618.0 Hz detectada en La Candelaria!",
         "¡Squash & stretch calibrado!",
         "Anomalía robótica: 100% amigable.",
         "Psst... ¡haz doble clic para llamarme!",

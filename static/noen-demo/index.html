@@ -76,6 +76,8 @@
       width: 28px; height: 28px; border-radius: 999px;
       background: #22d3ee; border: 3px solid #020617; cursor: pointer;
     }
+      @keyframes sceneFade { from { opacity: 0.45; transform: scale(1.015); } to { opacity: 1; transform: scale(1); } }
+    .scene-plate-anim { animation: sceneFade 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 pb-24 lg:pb-6">
@@ -1187,6 +1189,11 @@
           </select>
         </div>
       </div>
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" id="btn-hint-logic" onclick="showWorldHint('logic')" class="min-h-[38px] px-3 py-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold">💡 ASK CLEO FOR A HINT (0/2)</button>
+        <span class="text-[11px] font-mono text-slate-400">Zero Memory Loss</span>
+      </div>
+      <div id="hint-box-logic" class="hidden text-xs font-mono px-3 py-2 rounded-xl bg-cyan-950/60 border border-cyan-400/40 text-cyan-100 leading-relaxed"></div>
       <div id="logic-feedback" class="hidden text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl"></div>
       <button onclick="verifyBadlandsLogic()" class="w-full min-h-[48px] rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-mono font-bold">
         TRANSMIT DEDUCTION &amp; CLEAR CONVOY
@@ -1217,6 +1224,11 @@
         <label class="text-xs font-mono font-bold text-yellow-300 block">ENTER 4-LETTER DECRYPTED PASSCODE:</label>
         <input id="cipher-input" type="text" maxlength="4" placeholder="XXXX" class="w-full min-h-[48px] text-center font-mono text-xl tracking-[0.4em] uppercase rounded-xl bg-slate-950 border border-yellow-500/50 text-white px-3 py-2" />
       </div>
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" id="btn-hint-cipher" onclick="showWorldHint('cipher')" class="min-h-[38px] px-3 py-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold">💡 ASK CLEO FOR A HINT (0/2)</button>
+        <span class="text-[11px] font-mono text-slate-400">Zero Memory Loss</span>
+      </div>
+      <div id="hint-box-cipher" class="hidden text-xs font-mono px-3 py-2 rounded-xl bg-cyan-950/60 border border-cyan-400/40 text-cyan-100 leading-relaxed"></div>
       <div id="cipher-feedback" class="hidden text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl"></div>
       <button onclick="verifySpireCipher()" class="w-full min-h-[48px] rounded-xl bg-yellow-600 hover:bg-yellow-500 text-slate-950 text-sm font-mono font-black">
         DECRYPT NEURAL CAGE &amp; FREE MARCO
@@ -1239,7 +1251,12 @@
       </p>
       <div id="circuit-grid" class="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto bg-slate-950 p-3 rounded-xl border border-slate-800"></div>
       <div id="circuit-feedback" class="text-xs font-mono text-center text-slate-300">Relays active: <span id="circuit-count" class="text-cyan-400 font-bold">0</span>/9</div>
-      <button onclick="resetCircuitPuzzle()" class="w-full min-h-[42px] rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-mono font-bold text-slate-300">
+      <div id="hint-box-circuit" class="hidden text-xs font-mono px-3 py-2 rounded-xl bg-cyan-950/60 border border-cyan-400/40 text-cyan-100 leading-relaxed"></div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="btn-hint-circuit" onclick="showWorldHint('circuit')" class="min-h-[42px] rounded-xl border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold">💡 HINT (0/2)</button>
+        <button onclick="resetCircuitPuzzle()" class="min-h-[42px] rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-mono font-bold text-slate-300">↺ RESET MATRIX</button>
+      </div>
+      <button onclick="resetCircuitPuzzle()" class="hidden">
         ↺ RESET MATRIX
       </button>
     </div>
@@ -1268,6 +1285,11 @@
         ⚡ INJECT RUNE PROBE (<span id="bw-tries-left">6</span> TRIES LEFT)
       </button>
       <div id="bw-history" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" id="btn-hint-blackwall" onclick="showWorldHint('blackwall')" class="min-h-[38px] px-3 py-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold">💡 ASK ECHO FOR A HINT (0/2)</button>
+        <span class="text-[11px] font-mono text-slate-400">Blackwall Assist</span>
+      </div>
+      <div id="hint-box-blackwall" class="hidden text-xs font-mono px-3 py-2 rounded-xl bg-cyan-950/60 border border-cyan-400/40 text-cyan-100 leading-relaxed"></div>
       <div id="bw-feedback" class="hidden text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl"></div>
     </div>
   </div>
@@ -1326,6 +1348,11 @@
           </select>
         </div>
       </div>
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" id="btn-hint-virus" onclick="showWorldHint('virus')" class="min-h-[38px] px-3 py-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold">💡 ASK DR. VESPER FOR A HINT (0/2)</button>
+        <span class="text-[11px] font-mono text-slate-400">Clinic Assist</span>
+      </div>
+      <div id="hint-box-virus" class="hidden text-xs font-mono px-3 py-2 rounded-xl bg-cyan-950/60 border border-cyan-400/40 text-cyan-100 leading-relaxed"></div>
       <div id="virus-feedback" class="hidden text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl"></div>
       <button onclick="verifyChronoCrisis()" class="w-full min-h-[48px] rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-sm font-mono font-bold">
         🌇 DEPLOY NANOSYNTH CURE &amp; STOP SYLVIA VOSS
@@ -1358,6 +1385,11 @@
       <button onclick="verifyKnightsOverride()" class="w-full min-h-[48px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-mono font-bold">
         ⚡ FREE SENTIENT BOTS (NEON KNIGHTS PROTOCOL)
       </button>
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" id="btn-hint-knights" onclick="showWorldHint('knights')" class="min-h-[38px] px-3 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-xs font-mono font-bold">💡 ASK LYRA FOR A HINT (0/2)</button>
+        <span class="text-[11px] font-mono text-slate-400">Parity Assist</span>
+      </div>
+      <div id="hint-box-knights" class="hidden text-xs font-mono px-3 py-2 rounded-xl bg-emerald-950/60 border border-emerald-400/40 text-emerald-100 leading-relaxed"></div>
       <div id="knights-feedback" class="hidden text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl"></div>
     </div>
   </div>
@@ -1450,7 +1482,7 @@
     // 1. SYNTHESIZED SOUND ENGINE
     // =========================================================================
     const SFX = (() => {
-      let ctx = null, enabled = true, bedStarted = false, bedGain = null, padOscs = [], padFilter = null;
+      let ctx = null, enabled = true, bedStarted = false, bedGain = null, subOsc = null, padOscs = [], padFilter = null, padGainNode = null, rainFilter = null, rainGainNode = null, lastSceneAudio = null;
 
       function init() {
         if (!ctx) {
@@ -1470,17 +1502,17 @@
         bedGain.gain.value = enabled ? 0.036 : 0;
         bedGain.connect(ctx.destination);
 
-        // 36Hz Gray Noise sub-bed
-        const sub = ctx.createOscillator();
-        sub.type = 'sine'; sub.frequency.value = 36;
+        // Adaptive Gray Noise sub-bed (morphs per district)
+        subOsc = ctx.createOscillator();
+        subOsc.type = 'sine'; subOsc.frequency.value = 36;
         const subG = ctx.createGain(); subG.gain.value = 0.55;
-        sub.connect(subG).connect(bedGain); sub.start();
+        subOsc.connect(subG).connect(bedGain); subOsc.start();
 
-        // Warm Cyber-Noir Minor-9th Synth Pad (shifts colder with Memory Loss)
+        // Warm Cyber-Noir Minor-9th Synth Pad (shifts colder with Memory Loss & per district)
         padFilter = ctx.createBiquadFilter();
         padFilter.type = 'lowpass'; padFilter.frequency.value = 420;
-        const padGain = ctx.createGain(); padGain.gain.value = 0.19;
-        padFilter.connect(padGain).connect(bedGain);
+        padGainNode = ctx.createGain(); padGainNode.gain.value = 0.19;
+        padFilter.connect(padGainNode).connect(bedGain);
         [65.41, 98.0, 146.83, 155.56].forEach((freq, idx) => {
           const o = ctx.createOscillator();
           o.type = idx % 2 === 0 ? 'triangle' : 'sine';
@@ -1490,17 +1522,17 @@
           padOscs.push(o);
         });
 
-        // 2045 Acid Rain hiss
+        // Adaptive Atmospheric Noise Layer (Rain / Desert Wind / Harbor Mist / Blackwall Static)
         const bufSize = ctx.sampleRate * 2;
         const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
         const data = buf.getChannelData(0);
         for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
         const noise = ctx.createBufferSource();
         noise.buffer = buf; noise.loop = true;
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'bandpass'; filter.frequency.value = 1800; filter.Q.value = 0.7;
-        const nGain = ctx.createGain(); nGain.gain.value = 0.22;
-        noise.connect(filter).connect(nGain).connect(bedGain); noise.start();
+        rainFilter = ctx.createBiquadFilter();
+        rainFilter.type = 'bandpass'; rainFilter.frequency.value = 1800; rainFilter.Q.value = 0.7;
+        rainGainNode = ctx.createGain(); rainGainNode.gain.value = 0.22;
+        noise.connect(rainFilter).connect(rainGainNode).connect(bedGain); noise.start();
       }
 
       function updateMood(loss) {
@@ -1531,9 +1563,41 @@
         osc.start(); osc.stop(c.currentTime + dur);
       }
 
+      function setSceneAudio(scene) {
+        if (!ctx || !rainFilter || !rainGainNode || !subOsc || !padFilter || !padGainNode) return;
+        if (scene === lastSceneAudio) return;
+        lastSceneAudio = scene;
+        const t = ctx.currentTime;
+        const profiles = {
+          BADLANDS:            { sub: 48, rf: 520,  rq: 2.2, rg: 0.28, pf: 340, pg: 0.15 }, // Dusty Salton Flats desert wind
+          AURELIA_SPIRE:       { sub: 42, rf: 3400, rq: 0.9, rg: 0.09, pf: 620, pg: 0.22 }, // Clean sterile sky-terrace shimmer
+          VERIDIAN_HARBOR:     { sub: 32, rf: 980,  rq: 1.4, rg: 0.26, pf: 380, pg: 0.18 }, // Foggy Cartagena Pier 9 harbor surf
+          BLACKWALL:           { sub: 28, rf: 840,  rq: 5.5, rg: 0.24, pf: 210, pg: 0.25 }, // Ominous crimson Blackwall static
+          CHRONOCRISIS_CLINIC: { sub: 44, rf: 1350, rq: 1.1, rg: 0.14, pf: 480, pg: 0.20 }, // Dusk NeuraSync glass clinic hum
+          NEON_KNIGHTS_PLANT:  { sub: 55, rf: 680,  rq: 2.6, rg: 0.20, pf: 310, pg: 0.17 }, // Midnight CircuitWave turbine hum
+          SANCTUARY:           { sub: 36, rf: 1600, rq: 0.8, rg: 0.16, pf: 440, pg: 0.21 }  // Warm cozy rainy apartment
+        };
+        const p = profiles[scene] || { sub: 36, rf: 1800, rq: 0.7, rg: 0.22, pf: 420, pg: 0.19 };
+        subOsc.frequency.setTargetAtTime(p.sub, t, 0.7);
+        rainFilter.frequency.setTargetAtTime(p.rf, t, 0.7);
+        rainFilter.Q.setTargetAtTime(p.rq, t, 0.7);
+        rainGainNode.gain.setTargetAtTime(p.rg, t, 0.7);
+        padFilter.frequency.setTargetAtTime(p.pf, t, 0.7);
+        padGainNode.gain.setTargetAtTime(p.pg, t, 0.7);
+      }
+
       return {
         toggle,
         updateMood,
+        setSceneAudio,
+        echoChirp: () => {
+          tone(587.3, 0.08, 'sine', 0.08, 880);
+          setTimeout(() => tone(880, 0.11, 'triangle', 0.07, 1174.7), 75);
+        },
+        hint: () => {
+          tone(523.25, 0.09, 'sine', 0.07);
+          setTimeout(() => tone(659.25, 0.14, 'sine', 0.07), 85);
+        },
         click: () => tone(620, 0.06, 'triangle', 0.06, 480),
         textPing: () => {
           tone(784, 0.08, 'sine', 0.08);
@@ -1971,8 +2035,13 @@
       const nameEl = document.getElementById('speaker-name');
       nameEl.textContent = speaker;
       nameEl.className = `text-sm font-mono font-bold tracking-wider uppercase ${
-        speaker === 'UNKNOWN' ? 'text-rose-400' : speaker === 'VAEL' ? 'text-violet-400' : 'text-cyan-400'
+        (speaker === 'UNKNOWN' || speaker === 'NEMESIS-09' || speaker === 'CARTOGRAPHER') ? 'text-rose-400'
+        : (speaker === 'VAEL' || speaker === 'VESPER' || speaker === 'SYLVIA' || speaker === 'DR. SOLIS') ? 'text-fuchsia-400'
+        : (speaker === 'LYRA') ? 'text-emerald-400'
+        : (speaker === 'ELENA' || speaker === 'MINA' || speaker === 'DET. MARCO') ? 'text-amber-400'
+        : 'text-cyan-400'
       }`;
+      if (speaker === 'ECHO' && SFX && SFX.echoChirp) SFX.echoChirp();
       document.getElementById('speaker-mood').textContent = mood;
       document.getElementById('dialogue-text').innerHTML = text;
 
@@ -5839,6 +5908,52 @@
       }
     }
 
+    // PROGRESSIVE 2-TIER HINTS FOR ALL 6 EXPANDED-WORLD PUZZLES
+    const WORLD_PUZZLE_HINTS = {
+      logic: [
+        '💡 HINT 1 (CLEO): Cross out everyone with an alibi at 01:40 — Tomas was with Elena, Rina was on the West Ridge, and Salo stayed by the campfire. Who walked to the East Generator alone?',
+        '💡 HINT 2 (CLEO): Dario took Salo’s wrench to the East Generator alone. For the safe channel, eliminate any option with an even number (2 or 4) and keep the one ending in R → K-7-R.'
+      ],
+      cipher: [
+        '💡 HINT 1 (CLEO): 2042 minus 2039 = 3. Count 3 letters BACKWARD along the alphabet bar for each letter of V · D · J · D.',
+        '💡 HINT 2 (CLEO): V → S (U, T, S), D → A (C, B, A), J → G (I, H, G). Put them together for the 4-letter root of Sagaeon: SAGA!'
+      ],
+      circuit: [
+        '💡 HINT 1 (ECHO): *chirp!* Order doesn’t matter — tapping a tile twice cancels it out! Hit ↺ RESET MATRIX and look for a clean 3-tap diagonal symmetry.',
+        '💡 HINT 2 (ECHO): *excited bleep!* From a fresh reset, tap the main diagonal: Top-Left, Center, and Bottom-Right (in any order) to turn all 9 relays CYAN!'
+      ],
+      blackwall: [
+        '💡 HINT 1 (ECHO): My Blackwall scan confirms ᛞ (END) is NOT in NEMESIS-09’s firewall! All 4 slots use only {ᚹ, ᚱ, ᚷ, ᚺ} with zero repeats.',
+        '💡 HINT 2 (THE CARTOGRAPHER): Slot 1 begins with TIME (ᚱ) and Slot 4 ends with LIGHT (ᚷ). Test the middle two slots to break the crimson wall!'
+      ],
+      virus: [
+        '💡 HINT 1 (DR. VESPER): Match the core symptom: prosthetic arm lock = CircuitCorrupt; hive-mind shared thoughts = NeuroCircuit; airborne tissue decay = Nexovirus.',
+        '💡 HINT 2 (DR. VESPER): Look through the clinic windows — the golden transition between day and night is Dusk / Sunset (NanoSynth’s Hour)!'
+      ],
+      knights: [
+        '💡 HINT 1 (LYRA): Start with Rule 4: turn Row A, Col 2 ON first. Then turn just ONE other column in Row A ON (making sure Col 1 & Col 4 are NOT both ON).',
+        '💡 HINT 2 (LYRA): Set Row A to [OFF, ON, ON, OFF] (Col 2 & Col 3 ON), then flip every switch in Row B to its exact opposite: [ON, OFF, OFF, ON]!'
+      ]
+    };
+    const worldHintTier = {};
+    function showWorldHint(key) {
+      const list = WORLD_PUZZLE_HINTS[key];
+      if (!list) return;
+      if (SFX && SFX.hint) SFX.hint();
+      const next = Math.min(list.length, (worldHintTier[key] || 0) + 1);
+      worldHintTier[key] = next;
+      const box = document.getElementById(`hint-box-${key}`);
+      const btn = document.getElementById(`btn-hint-${key}`);
+      if (box) {
+        box.classList.remove('hidden');
+        box.innerHTML = list.slice(0, next).map(t => `<div>${t}</div>`).join('<div class="my-1.5 border-t border-cyan-500/20"></div>');
+      }
+      if (btn) {
+        const prefix = key === 'circuit' ? '💡 HINT' : btn.textContent.split('(')[0].trim();
+        btn.textContent = `${prefix} (${next}/${list.length})`;
+      }
+    }
+
     // =========================================================================
     // 18. V8.0 FULL ILLUSTRATED 2.5D PAINTED CITY & ENVIRONMENT PLATES
     // =========================================================================
@@ -5860,7 +5975,9 @@
         'VERIDIAN_HARBOR': '/images/scenes/veridian_harbor.jpg',
         'BLACKWALL': '/images/scenes/blackwall.jpg',
         'CLOSET': '/images/scenes/solis_bunker.jpg',
-        'FRACTURED_CORRIDOR': '/images/scenes/containment_core.jpg'
+        'FRACTURED_CORRIDOR': '/images/scenes/containment_core.jpg',
+        'CHRONOCRISIS_CLINIC': '/images/scenes/neurasync_clinic.jpg',
+        'NEON_KNIGHTS_PLANT': '/images/scenes/circuitwave_plant.jpg'
     };
 
     
@@ -5876,7 +5993,8 @@
 
     function applyPaintedScenePlate() {
       const art = document.getElementById('scene-art');
-      const src = SCENE_PLATES[state.scene] || (state.scene === 'CHRONOCRISIS_CLINIC' ? SCENE_PLATES.VAEL_LAB : state.scene === 'NEON_KNIGHTS_PLANT' ? SCENE_PLATES.CLINIC : null);
+      const src = SCENE_PLATES[state.scene] || null;
+      if (SFX && SFX.setSceneAudio) SFX.setSceneAudio(state.scene);
       if (!art || !src) return;
 
       // Dynamic lighting & mood filter per scene/cycle/memory state
@@ -5922,7 +6040,7 @@
       }
 
       art.innerHTML = `
-        <div class="relative w-full h-full overflow-hidden bg-slate-950">
+        <div class="relative w-full h-full overflow-hidden bg-slate-950 scene-plate-anim">
           <img src="${src}" alt="${state.scene}" class="w-full h-full object-cover block transition-all duration-500" style="filter:${filter};" />
           <div class="absolute inset-0 pointer-events-none" style="background:${tint};"></div>
           ${extraOverlay}

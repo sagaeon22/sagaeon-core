@@ -207,6 +207,14 @@ description: "Upcoming Unreal Engine 5 & 2.5D game development initiatives by SA
 <div style="padding: 0.6rem 0.75rem; font-family: monospace; font-size: 0.78rem; color: #67e8f9;">CARTAGENA PIER 9 · ECHO QUARANTINE</div>
 </div>
 <div style="border: 1px solid #334155; border-radius: 6px; overflow: hidden; background: #070b14;">
+<img src="{{< relurl "images/scenes/neurasync_clinic.jpg" >}}" alt="NeuraSync Clinic golden dusk medical lab" loading="lazy" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+<div style="padding: 0.6rem 0.75rem; font-family: monospace; font-size: 0.78rem; color: #e879f9;">NEURASYNC CLINIC · CHRONOCRISIS DUSK</div>
+</div>
+<div style="border: 1px solid #334155; border-radius: 6px; overflow: hidden; background: #070b14;">
+<img src="{{< relurl "images/scenes/circuitwave_plant.jpg" >}}" alt="CircuitWave Robotics Plant midnight emerald assembly floor" loading="lazy" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+<div style="padding: 0.6rem 0.75rem; font-family: monospace; font-size: 0.78rem; color: #34d399;">CIRCUITWAVE PLANT · THE NEON KNIGHTS</div>
+</div>
+<div style="border: 1px solid #334155; border-radius: 6px; overflow: hidden; background: #070b14;">
 <img src="{{< relurl "images/scenes/blackwall.jpg" >}}" alt="Beyond The Blackwall crimson rogue-AI frontier" loading="lazy" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
 <div style="padding: 0.6rem 0.75rem; font-family: monospace; font-size: 0.78rem; color: #fb7185;">BEYOND THE BLACKWALL · ROGUE AIs</div>
 </div>
