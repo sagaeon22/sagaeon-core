@@ -7056,21 +7056,21 @@
 
     const FORENSIC_CASES = [
       {
-        id: 'F_ALLEY',
-        title: 'Case File A — La Candelaria Midnight Sweep',
-        sceneImg: '/images/scenes/alley.jpg',
-        timeLimit: 45,
-        briefing: 'A corporate cleaner slipped through La Candelaria rain at 01:42 AM. Sweep the alley for 6 hidden forensic traces before acid rain washes them away!',
+        id: 'F_NOEN_OFFICE',
+        title: 'Case 01 — Noen’s Detective Office (Break-In)',
+        sceneImg: '/images/scenes/forensic_noen_office.jpg',
+        timeLimit: 60,
+        briefing: 'Someone ransacked Noen’s office while rain hammered the glass. Scan the real clutter — ZERO glowing markers — and click all 6 hidden objects!',
         items: [
-          { id: 'i1', name: 'Cracked Violet Lens', icon: '👓', x: 24, y: 66 },
-          { id: 'i2', name: 'La Tostadora Cup', icon: '☕', x: 64, y: 74 },
-          { id: 'i3', name: 'Copper Seal Clasp', icon: '⚙️', x: 43, y: 54 },
-          { id: 'i4', name: 'Encrypted Data Chip', icon: '💾', x: 81, y: 42 },
-          { id: 'i5', name: 'Torn Wayuu Thread', icon: '🧵', x: 15, y: 44 },
-          { id: 'i6', name: 'Silver Keycard Stub', icon: '💳', x: 54, y: 31 }
+          { id: 'n1', name: 'Glowing Rune Crystal', x: 30, y: 10, w: 7, h: 13 },
+          { id: 'n2', name: 'Silver Detective Badge', x: 44, y: 78, w: 8, h: 10 },
+          { id: 'n3', name: 'Cigarette Ashtray', x: 57, y: 69, w: 8, h: 10 },
+          { id: 'n4', name: 'Torn Floor Photograph', x: 68, y: 86, w: 11, h: 11 },
+          { id: 'n5', name: 'Coat-Rack Fedora Hat', x: 86, y: 27, w: 8, h: 13 },
+          { id: 'n6', name: 'Shelf Vintage Camera', x: 97, y: 41, w: 7, h: 12 }
         ],
-        labItem: 'Soot-Covered Lab Vial Stamp',
-        labReveal: 'TRACE CONFIRMED: Wears rimless violet AR optics + smells of sterile glass ozone!',
+        labItem: 'Smudged Print on Noen’s Badge',
+        labReveal: 'TRACE CONFIRMED: Left-handed grip + ozone residue from a La Jolla glass tower!',
         killerTraits: ['Wears Violet AR Optics', 'Corporate Glass Clearance', 'Left-Handed Grip'],
         culpritId: 'SYLVIA',
         suspects: [
@@ -7081,21 +7081,46 @@
         ]
       },
       {
-        id: 'F_PIER9',
-        title: 'Case File B — Cartagena Pier 9 Smuggler Sweep',
-        sceneImg: '/images/scenes/veridian_harbor.jpg',
-        timeLimit: 45,
-        briefing: 'Someone tampered with the Pier 9 Faraday quarantine locker before Echo’s signal spiked. Spot 6 harbor traces before the fog rolls over the dock!',
+        id: 'F_CORPO_OFFICE',
+        title: 'Case 02 — Lux-Veritas Executive Suite',
+        sceneImg: '/images/scenes/forensic_corpo_office.jpg',
+        timeLimit: 60,
+        briefing: 'A midnight struggle left this La Jolla Crest penthouse in chaos. Hunt the actual painted objects across the desk, rug, and side tables!',
         items: [
-          { id: 'p1', name: 'Burned Faraday Fuse', icon: '⚡', x: 31, y: 58 },
-          { id: 'p2', name: 'Saline Bootprint', icon: '🥾', x: 73, y: 79 },
-          { id: 'p3', name: 'Synapse Cargo Tag', icon: '🏷️', x: 19, y: 36 },
-          { id: 'p4', name: 'Emerald Wire Clip', icon: '🔌', x: 56, y: 48 },
-          { id: 'p5', name: 'Harbor Crane Key', icon: '🔑', x: 84, y: 56 },
-          { id: 'p6', name: 'Holo-Visor Scratch', icon: '📟', x: 44, y: 74 }
+          { id: 'c1', name: 'Cracked Holo-Globe', x: 9, y: 37, w: 13, h: 21 },
+          { id: 'c2', name: 'Spilled Wine Glass', x: 43, y: 45, w: 11, h: 11 },
+          { id: 'c3', name: 'Gold Fountain Pen', x: 66, y: 57, w: 10, h: 9 },
+          { id: 'c4', name: 'Glowing Rug Keycard', x: 38, y: 84, w: 11, h: 11 },
+          { id: 'c5', name: 'Fallen Chess King', x: 58, y: 90, w: 15, h: 12 },
+          { id: 'c6', name: 'Desk Coffee Cup', x: 84, y: 48, w: 7, h: 10 }
         ],
-        labItem: 'Salt-Encrusted Relay Switch',
-        labReveal: 'TRACE CONFIRMED: Emerald circuit residue + custom CircuitWave bypass tool!',
+        labItem: 'Scratched Executive Keycard Chip',
+        labReveal: 'TRACE CONFIRMED: Forged precinct bypass signature + desert sand grains on the rim!',
+        killerTraits: ['Hammered Copper Clasp', 'Border Caravan Radio', 'Amber Desert Goggles'],
+        culpritId: 'ELENA',
+        suspects: [
+          { id: 'ELENA', name: 'Elena Vargas', img: '/images/portraits/elena.jpg', traits: ['Hammered Copper Clasp', 'Border Caravan Radio', 'Amber Desert Goggles'] },
+          { id: 'SYLVIA', name: 'Sylvia Voss', img: '/images/portraits/sylvia.jpg', traits: ['Violet AR Glasses', 'Ivory Sculpted Blazer', 'Executive Override Key'] },
+          { id: 'MARCO', name: 'Det. Marco', img: '/images/portraits/marco.jpg', traits: ['Precinct Badge Chain', 'Border Caravan Radio', 'Charcoal Trenchcoat'] },
+          { id: 'SOLIS', name: 'Dr. Solis', img: '/images/portraits/solis.jpg', traits: ['Dual-Tint Cyber Glasses', 'Hammered Copper Clasp', 'UnderGrid Lab Coat'] }
+        ]
+      },
+      {
+        id: 'F_BLACKMARKET',
+        title: 'Case 03 — UnderGrid Augmentation Black Market',
+        sceneImg: '/images/scenes/forensic_cyber_blackmarket.jpg',
+        timeLimit: 60,
+        briefing: 'Illegal body-enhancement rippers vanished after stripping a stolen prototype. Search this packed neon workshop for 6 real hidden items!',
+        items: [
+          { id: 'b1', name: 'Bionic Eye Jar', x: 20, y: 44, w: 8, h: 15 },
+          { id: 'b2', name: 'Surgical Bone Saw', x: 40, y: 58, w: 16, h: 11 },
+          { id: 'b3', name: 'Respirator Gas Mask', x: 30, y: 76, w: 11, h: 16 },
+          { id: 'b4', name: 'Neon Skull Helmet', x: 68, y: 19, w: 11, h: 20 },
+          { id: 'b5', name: 'Cracked Cyber Visor', x: 74, y: 37, w: 11, h: 12 },
+          { id: 'b6', name: 'Heavy Steel Wrench', x: 64, y: 90, w: 16, h: 12 }
+        ],
+        labItem: 'Oil-Stained CircuitWave Bypass Tool',
+        labReveal: 'TRACE CONFIRMED: Emerald techwear fiber + Wire-Free serial etchings!',
         killerTraits: ['Carries CircuitWave Bypass', 'Emerald Techwear Seams', 'Knows Pier 9 Rail Tunnel'],
         culpritId: 'LYRA',
         suspects: [
@@ -7106,18 +7131,18 @@
         ]
       },
       {
-        id: 'F_CLINIC',
-        title: 'Case File C — NeuraSync Dusk Lab Sweep',
-        sceneImg: '/images/scenes/neurasync_clinic.jpg',
-        timeLimit: 45,
-        briefing: 'A mutated Dusk Strain canister was unlocked inside NeuraSync Clinic at sunset. Recover 6 forensic traces before the containment vents cycle!',
+        id: 'F_BIOLAB',
+        title: 'Case 04 — Secret Subterranean Bio-Lab',
+        sceneImg: '/images/scenes/forensic_biolab.jpg',
+        timeLimit: 60,
+        briefing: 'A forbidden Dusk Strain sample shattered across this hidden lab floor. Spot all 6 real scientific clues hidden among the cluttered benches!',
         items: [
-          { id: 'c1', name: 'Cracked Cryo-Vial', icon: '🧪', x: 47, y: 61 },
-          { id: 'c2', name: 'Dusk Timer Chip', icon: '⏱️', x: 26, y: 49 },
-          { id: 'c3', name: 'Cyan Med-Injector', icon: '💉', x: 78, y: 69 },
-          { id: 'c4', name: 'Torn Lab Sleeve', icon: '🥼', x: 63, y: 41 },
-          { id: 'c5', name: 'Biometric Badge', icon: '🪪', x: 16, y: 76 },
-          { id: 'c6', name: 'Neural Cable Splice', icon: '🧬', x: 86, y: 35 }
+          { id: 'l1', name: 'Brass Microscope', x: 35, y: 51, w: 13, h: 26 },
+          { id: 'l2', name: 'Surgical Scalpel Tray', x: 22, y: 73, w: 18, h: 14 },
+          { id: 'l3', name: 'Spilled Cyan Flask', x: 52, y: 84, w: 11, h: 13 },
+          { id: 'l4', name: 'Cracked Neural Helmet', x: 88, y: 41, w: 15, h: 21 },
+          { id: 'l5', name: 'Yellow Hazard Tape', x: 81, y: 70, w: 10, h: 13 },
+          { id: 'l6', name: 'Medical Clipboard', x: 92, y: 89, w: 15, h: 15 }
         ],
         labItem: 'Dust-Sealed Bio-Injector Serial',
         labReveal: 'TRACE CONFIRMED: Street-courier bio-injector + CircuitWave prosthetic grip!',
@@ -7391,9 +7416,9 @@
         if (titleEl) titleEl.textContent = 'Timed Crime-Scene Sweeps, Dust Lab & Suspect Lineups';
         body.innerHTML = `
           <div class="p-3.5 rounded-xl bg-slate-950 border border-rose-500/35 text-xs sm:text-sm text-slate-200 leading-relaxed">
-            <b>Criminal Case-Inspired Test Mode:</b> Pick a crime scene below → spot <b>6 hidden traces</b> fast for <b>×2–×6 combo streaks</b> → dust the key forensic evidence → cross off innocent suspects and <b>arrest the true culprit</b>! Toggle <b>⏱ TIMED RUSH</b> or <b>🌧 RELAXED</b> anytime above.
+            <b>Criminal Case-Inspired Test Mode:</b> True <b>Criminal Case</b> Hidden-Object Mode: <b>ZERO floating markers!</b> Hunt the actual painted objects hidden inside 4 ultra-busy Elyria crime scenes → dust the key evidence → cross off innocent suspects and <b>arrest the culprit</b>! Toggle <b>⏱ TIMED RUSH</b> or <b>🌧 RELAXED</b> anytime above.
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${FORENSIC_CASES.map(c => {
               const rec = forensicRecords[c.id];
               const starsStr = rec ? '★'.repeat(rec.stars) + '☆'.repeat(3 - rec.stars) : '☆☆☆';
@@ -7452,18 +7477,22 @@
             <div class="absolute inset-0 bg-slate-950/15 pointer-events-none"></div>
             ${c.items.map(item => {
               const found = forensicState.foundIds.has(item.id);
-              if (found) return '';
+              if (found) {
+                return `
+                  <div style="left:${item.x}%;top:${item.y}%;width:${item.w || 9}%;height:${item.h || 11}%"
+                    class="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-lg border-2 border-emerald-400/70 bg-emerald-400/10 flex items-center justify-center">
+                    <span class="text-[11px] font-mono font-black text-emerald-200 bg-slate-950/85 px-1.5 py-0.5 rounded-full border border-emerald-400/60">✓</span>
+                  </div>`;
+              }
               const hinted = forensicState.hintedItemId === item.id;
               return `
-                <button data-fitem="${item.id}" onclick="forensicFindItem('${item.id}', event)" title="Inspect forensic trace"
-                  style="left:${item.x}%;top:${item.y}%"
-                  class="absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center transition duration-200 ${
+                <button data-fitem="${item.id}" onclick="forensicFindItem('${item.id}', event)" aria-label="Hidden clue"
+                  style="left:${item.x}%;top:${item.y}%;width:${item.w || 9}%;height:${item.h || 11}%"
+                  class="absolute -translate-x-1/2 -translate-y-1/2 rounded-xl cursor-crosshair focus:outline-none ${
                     hinted
-                      ? 'bg-cyan-400/40 border-2 border-cyan-300 ring-4 ring-cyan-400/50 scale-125 opacity-100 animate-pulse'
-                      : 'bg-slate-950/35 border border-white/25 opacity-45 hover:opacity-95 hover:scale-110 hover:border-cyan-300/70'
-                  }">
-                  <span class="text-sm drop-shadow">${item.icon}</span>
-                </button>`;
+                      ? 'border-2 border-cyan-300 bg-cyan-400/20 ring-4 ring-cyan-400/55 animate-pulse'
+                      : 'bg-transparent border-0 opacity-0'
+                  }"></button>`;
             }).join('')}
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
@@ -7473,7 +7502,7 @@
                 <div class="px-2.5 py-1.5 rounded-lg border text-xs font-mono flex items-center gap-1.5 ${
                   found ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300 line-through opacity-75' : 'border-slate-700 bg-slate-950 text-slate-200'
                 }">
-                  <span>${item.icon}</span>
+                  <span class="${found ? 'text-emerald-400' : 'text-cyan-400'}">${found ? '✓' : '▪'}</span>
                   <span class="truncate">${item.name}</span>
                 </div>`;
             }).join('')}
