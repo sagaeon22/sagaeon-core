@@ -27,6 +27,7 @@ description: "Upcoming Unreal Engine 5 & 2.5D game development initiatives by SA
 <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
 <a href="{{< relurl "noen-demo/" >}}" class="btn-nexus" data-en="▶ Play NOEN Full Edition (v11.0) →" data-es="▶ Jugar NOEN Edición Completa (v11.0) →" style="display: inline-block; padding: 0.75rem 1.35rem; border: 1px solid var(--neon-cyan); color: #060913; background: var(--neon-cyan); font-weight: 700; text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px;">▶ Play NOEN Full Edition (v11.0) →</a>
 <a href="{{< relurl "projects/" >}}" class="btn-nexus" style="display: inline-block; padding: 0.75rem 1.2rem; border: 1px solid var(--neon-cyan); color: var(--neon-cyan); text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(0, 255, 204, 0.04);">View Pitch &amp; Lookdev →</a>
+<a href="#noen-feedback" class="btn-nexus" style="display: inline-block; padding: 0.75rem 1.2rem; border: 1px solid #334155; color: #e2e8f0; text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(15, 23, 42, 0.75);">💬 Playtest Feedback ↓</a>
 <a href="{{< relurl "contact/" >}}" class="btn-nexus" style="display: inline-block; padding: 0.75rem 1.2rem; border: 1px solid #334155; color: var(--text-main); text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(10, 10, 12, 0.6);">Collaborate / Inquire →</a>
 </div>
 <p style="color: #94a3b8; font-size: 0.8rem; line-height: 1.55; margin: 1.1rem 0 0 0; padding-top: 0.9rem; border-top: 1px solid #1e293b;"><strong style="color: var(--neon-cyan); font-family: monospace;">PROTOTYPE NOTE:</strong> This browser edition is an early interactive prototype built to test story pacing, puzzles, and detective systems. All original concepts, worldbuilding, and characters come from Sagaeon Studio; AI tools were used to assist with prototyping code and temporary concept art due to solo-dev resource limits. For the full Unity 6 release, the artwork will be hand-upgraded by the creator alongside original Maya 3D rigs and commissioned human-composed music.</p>
@@ -297,6 +298,104 @@ description: "Upcoming Unreal Engine 5 & 2.5D game development initiatives by SA
 <p>Translating Autodesk Maya locomotion, clean-topology character rigs, secondary braid motion, and squash-and-stretch prototypes (Echo) directly into Unreal Engine 5 Animation Blueprints.</p>
 </div>
 </div>
+</div>
+
+<h2 id="noen-feedback" class="section-title" style="margin-top: 3rem;">// 03 : PLAYTESTER FEEDBACK &amp; PROTOTYPE NOTE</h2>
+
+<div class="featured-project-showcase" style="background: rgba(10, 10, 12, 0.78); border: 1px solid var(--neon-cyan); border-radius: 6px; padding: 2rem; margin-top: 1.5rem; box-shadow: 0 0 24px rgba(0, 243, 255, 0.1);">
+<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.5rem;">// EARLY PROTOTYPE TRANSPARENCY · SOLO INDIE DEV</span>
+<h3 style="margin: 0 0 0.75rem 0; color: #fff; font-family: 'Audiowide', sans-serif; font-size: 1.35rem; letter-spacing: 0.5px;">Help Shape the Full Unity 6 Release of <em>NOEN</em></h3>
+<p style="color: var(--text-main); font-size: 0.92rem; line-height: 1.65; margin: 0 0 0.9rem 0;">This browser build is an <strong>early playable prototype</strong> where I’m testing story pacing, detective puzzles, and worldbuilding. All original concepts, characters, and creative direction come from me (<strong>Meinaldo · Sagaeon Studio</strong>). Because I’m building this solo with limited resources, I used AI tools to help code, expand, and generate temporary placeholder art for this test build. For the full <strong>Unity 6</strong> release, I plan to <strong>redraw and upgrade the artwork myself</strong>, integrate my own Autodesk Maya 3D rigs, and <strong>hire human musicians and sound artists</strong> for the soundtrack.</p>
+<p style="color: #94a3b8; font-size: 0.88rem; line-height: 1.6; margin: 0 0 1.5rem 0;">Played Case 01 or finished the full 4-mission arc? Send honest feedback directly to my studio inbox below — bugs, favorite puzzles, pacing notes, or which ending you reached!</p>
+
+<form id="noen-feedback-form" action="https://formspree.io/f/xkoloavq" method="POST" style="font-family: monospace; max-width: 680px;">
+  <input type="hidden" name="_subject" value="[NOEN Playtest Feedback] Elyria 2045 Prototype v11.0">
+  <input type="hidden" name="source" value="sagaeon.com/gamedev#noen-feedback">
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.15rem;">
+    <div>
+      <label for="fb-name" style="display: block; color: var(--neon-cyan); margin-bottom: 0.4rem; font-size: 0.78rem; letter-spacing: 0.8px;">// DETECTIVE HANDLE / NAME (OPTIONAL)</label>
+      <input id="fb-name" type="text" name="playtester_name" placeholder="Anonymous Detective" style="width: 100%; box-sizing: border-box; padding: 0.7rem; background: #070b14; border: 1px solid #334155; border-radius: 4px; color: #fff; font-family: monospace; font-size: 0.88rem;">
+    </div>
+    <div>
+      <label for="fb-email" style="display: block; color: var(--neon-cyan); margin-bottom: 0.4rem; font-size: 0.78rem; letter-spacing: 0.8px;">// EMAIL (OPTIONAL — FOR REPLIES / UNITY DEMO)</label>
+      <input id="fb-email" type="email" name="_replyto" placeholder="you@example.com" style="width: 100%; box-sizing: border-box; padding: 0.7rem; background: #070b14; border: 1px solid #334155; border-radius: 4px; color: #fff; font-family: monospace; font-size: 0.88rem;">
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.15rem;">
+    <div>
+      <label for="fb-progress" style="display: block; color: var(--neon-cyan); margin-bottom: 0.4rem; font-size: 0.78rem; letter-spacing: 0.8px;">// HOW FAR DID YOU GET?</label>
+      <select id="fb-progress" name="progress_or_ending" style="width: 100%; box-sizing: border-box; padding: 0.7rem; background: #070b14; border: 1px solid #334155; border-radius: 4px; color: #fff; font-family: monospace; font-size: 0.86rem;">
+        <option value="Case 01 Demo">Tested Case 01 (La Candelaria)</option>
+        <option value="Cases 02-03">Played Cases 02–03</option>
+        <option value="World Map Side Missions">Explored World Map &amp; Side Missions</option>
+        <option value="Ending: The Justiciar">Finished — Ending: The Justiciar</option>
+        <option value="Ending: The Martyr">Finished — Ending: The Martyr</option>
+        <option value="Ending: Secret Shared Harmony">Finished — Secret Shared Harmony (&lt;25% Loss)</option>
+        <option value="Ending: The Glitch">Finished — Ending: The Glitch</option>
+      </select>
+    </div>
+    <div>
+      <label for="fb-runes" style="display: block; color: var(--neon-cyan); margin-bottom: 0.4rem; font-size: 0.78rem; letter-spacing: 0.8px;">// POWER RUNES &amp; MEMORY LOSS</label>
+      <select id="fb-runes" name="rune_playstyle" style="width: 100%; box-sizing: border-box; padding: 0.7rem; background: #070b14; border: 1px solid #334155; border-radius: 4px; color: #fff; font-family: monospace; font-size: 0.86rem;">
+        <option value="Clean 0% Run">Clean Detective Run (0% Memory Loss)</option>
+        <option value="Used 1-2 Runes">Cast 1–2 Runes (Moderate Memory Loss)</option>
+        <option value="Heavy Rune Use">Cast Multiple Runes (High Memory Loss)</option>
+        <option value="Just Exploring">Just Exploring / Haven’t Finished Yet</option>
+      </select>
+    </div>
+  </div>
+
+  <div style="margin-bottom: 1.25rem;">
+    <label for="fb-message" style="display: block; color: var(--neon-cyan); margin-bottom: 0.4rem; font-size: 0.78rem; letter-spacing: 0.8px;">// YOUR FEEDBACK, BUGS OR IDEAS FOR UNITY 6 :</label>
+    <textarea id="fb-message" name="feedback" required rows="5" placeholder="What hooked you? Were any puzzles too easy or too tricky? Any bugs on desktop or mobile?" style="width: 100%; box-sizing: border-box; padding: 0.75rem; background: #070b14; border: 1px solid #334155; border-radius: 4px; color: #fff; font-family: monospace; font-size: 0.88rem; resize: vertical;"></textarea>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;">
+    <button id="fb-submit-btn" type="submit" style="display: inline-block; padding: 0.75rem 1.5rem; border: 1px solid var(--neon-cyan); color: #060913; background: var(--neon-cyan); font-weight: 700; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; cursor: pointer;">
+      Send Playtest Report →
+    </button>
+    <span id="fb-status" style="font-size: 0.82rem; color: #94a3b8;"></span>
+  </div>
+</form>
+
+<script>
+(function() {
+  const form = document.getElementById('noen-feedback-form');
+  const status = document.getElementById('fb-status');
+  const btn = document.getElementById('fb-submit-btn');
+  if (!form) return;
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = 'Transmitting...';
+    status.style.color = '#94a3b8';
+    status.textContent = 'Routing playtest log to Sagaeon Studio...';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        status.style.color = '#34d399';
+        status.textContent = '✦ Transmission received! Thank you for helping shape NOEN: The Gray Noise.';
+        form.reset();
+      } else {
+        status.style.color = '#fb7185';
+        status.textContent = 'Transmission hiccup — please try again or use the Contact page.';
+      }
+    } catch (_) {
+      status.style.color = '#fb7185';
+      status.textContent = 'Network error — please try again or use the Contact page.';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send Playtest Report →';
+    }
+  });
+})();
+</script>
 </div>
 
 </section>
