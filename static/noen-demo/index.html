@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>NOEN: The Gray Noise — Complete 4-Case Edition (v6.0)</title>
+  <title>NOEN: The Gray Noise — Expanded World + Blackwall Edition (v7.0)</title>
   <meta name="description" content="Play the interactive Case 01 browser demo of NOEN: The Gray Noise — a 2.5D cyber-noir detective mystery set in Elyria, 2045 by Sagaeon Studio." />
   <meta property="og:title" content="NOEN: The Gray Noise — Playable Case 01 Demo" />
   <meta property="og:description" content="Investigate a locked-room murder in Zone 14, translate glowing runes, uncover hidden surveillance rooms, and weigh permanent Memory Loss." />
@@ -98,6 +98,9 @@
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="openWorldMap()" title="Travel to Cinder Badlands, Aurelia Spire, Veridian Harbor & The Blackwall" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-cyan-400/70 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 text-xs font-mono font-bold">
+            🗺️ MAP
+          </button>
           <button id="btn-assist" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-amber-500/50 bg-amber-500/10 text-amber-400 text-xs font-mono font-bold">
             HINT
           </button>
@@ -1050,6 +1053,161 @@
       </div>
     </div>
   </div>
+  <!-- MODAL 15: WORLD MAP & REGIONAL MISSIONS (5 REGIONS + CHAPTER SELECT) -->
+  <div id="modal-world-map" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-cyan-500/60 rounded-2xl max-w-2xl w-full p-4 sm:p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-cyan-400 uppercase tracking-widest font-bold">Elyria Transit &amp; Net-Map • 2045</div>
+          <h2 class="text-base font-bold mt-0.5">World Regions, Rival Corps &amp; Friend Missions</h2>
+        </div>
+        <button onclick="closeModal('modal-world-map')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+        Travel beyond Elyria’s rain-soaked core to help friends, disrupt rival megacorporations, rescue <b>Echo</b>, and breach <b>The Blackwall</b> — with harder detective puzzles in every region!
+      </p>
+
+      <div id="world-map-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+      <div class="pt-3 border-t border-[var(--border)] space-y-2">
+        <div class="text-xs font-mono uppercase tracking-wider text-violet-400 font-bold">Main Story Chapter Select (Elyria Core)</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button onclick="jumpToChapter(1)" class="min-h-[40px] px-2 py-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold">CASE 01: ZONE 14</button>
+          <button onclick="jumpToChapter(2)" class="min-h-[40px] px-2 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 text-xs font-mono font-bold">CASE 02: CHAPEL</button>
+          <button onclick="jumpToChapter(3)" class="min-h-[40px] px-2 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-xs font-mono font-bold">CASE 03: UNDERGRID</button>
+          <button onclick="jumpToChapter(4)" class="min-h-[40px] px-2 py-1.5 rounded-lg border border-fuchsia-500/40 bg-fuchsia-500/10 hover:bg-fuchsia-500/20 text-fuchsia-300 text-xs font-mono font-bold">CASE 04: FINALE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 16: CHALLENGING PUZZLE #1 — CINDER BADLANDS NOMAD LOGIC GRID -->
+  <div id="modal-puzzle-logic" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-amber-500/60 rounded-2xl max-w-xl w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-amber-400 uppercase tracking-widest font-bold">Cinder Badlands • Hard Logic Deduction</div>
+          <h2 class="text-base font-bold mt-0.5">Unmask the Vespera Puppet &amp; Safe Border Frequency</h2>
+        </div>
+        <button onclick="closeModal('modal-puzzle-logic')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+      <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div class="font-mono text-xs text-amber-300 font-bold">FIELD EVIDENCE LOG (CROSS-REFERENCE CAREFULLY):</div>
+        <ul class="list-disc pl-4 space-y-1.5">
+          <li><b>Clue A:</b> At <b>01:40</b>, someone jammed the convoy’s solar beacon from the <b>East Generator</b>.</li>
+          <li><b>Clue B:</b> <b>Tomas</b> was repairing the water tanker with Elena from 01:15 to 02:00.</li>
+          <li><b>Clue C:</b> <b>Rina</b> refuses digital tech — her analog watch stopped at 01:30 when she was on the <b>West Ridge</b>.</li>
+          <li><b>Clue D:</b> <b>Salo</b> lent his red wrench to <b>Dario</b> at 01:35 so Dario could "check the East Generator alone." Salo stayed by the campfire with Mina’s cousin.</li>
+          <li><b>Clue E (Border Drone Rule):</b> Safe analog channels NEVER contain an <b>even number</b> and MUST end with the first letter of <b>Elena’s Nomad clan ("Reyes-Nomad" → R)</b>.</li>
+        </ul>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="space-y-1.5">
+          <label class="text-xs font-mono font-bold text-amber-300 block">1. WHO IS PUPPETED BY VESPERA?</label>
+          <select id="logic-suspect" class="w-full min-h-[44px] rounded-lg bg-[var(--background)] border border-[var(--border)] px-3 py-2 text-sm">
+            <option value="">-- Deduce Puppet --</option>
+            <option value="TOMAS">Tomas (Water Tanker)</option>
+            <option value="RINA">Rina (West Ridge)</option>
+            <option value="DARIO">Dario (Solar Tech)</option>
+            <option value="SALO">Salo (Camp Mechanic)</option>
+          </select>
+        </div>
+        <div class="space-y-1.5">
+          <label class="text-xs font-mono font-bold text-cyan-300 block">2. SAFE ANALOG BORDER CHANNEL?</label>
+          <select id="logic-channel" class="w-full min-h-[44px] rounded-lg bg-[var(--background)] border border-[var(--border)] px-3 py-2 text-sm">
+            <option value="">-- Deduce Channel --</option>
+            <option value="M4R">M-4-R</option>
+            <option value="K7R">K-7-R</option>
+            <option value="B9X">B-9-X</option>
+            <option value="T2R">T-2-R</option>
+          </select>
+        </div>
+      </div>
+      <div id="logic-feedback" class="hidden text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl"></div>
+      <button onclick="verifyBadlandsLogic()" class="w-full min-h-[48px] rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-mono font-bold">
+        TRANSMIT DEDUCTION &amp; CLEAR CONVOY
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 17: CHALLENGING PUZZLE #2 — AURELIA SPIRE CIPHER VAULT -->
+  <div id="modal-puzzle-cipher" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-yellow-400/60 rounded-2xl max-w-lg w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-yellow-300 uppercase tracking-widest font-bold">Aurelia Spire • Cryptographic Cipher</div>
+          <h2 class="text-base font-bold mt-0.5">Break the Lux-Veritas Neural Cage</h2>
+        </div>
+        <button onclick="closeModal('modal-puzzle-cipher')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+      <div class="p-3.5 rounded-xl bg-slate-950 border border-yellow-500/30 space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div class="font-mono text-xs text-yellow-300 font-bold">PENTHOUSE PLAQUE INTERCEPT:</div>
+        <p>Det. Marco is trapped inside Lux-Veritas’s memory-wipe chair. The encrypted console displays:</p>
+        <div class="text-center font-mono text-2xl tracking-[0.45em] font-black text-yellow-300 py-2 bg-slate-900 rounded-lg border border-slate-700">
+          V D J D
+        </div>
+        <p><b>Plaque Note:</b> <i>“To open the glass, step every letter <b>BACKWARD</b> in the alphabet by the exact number of years between Lux-Veritas’s Founding (<b>2039</b>) and the Spire’s Completion (<b>2042</b>).”</i></p>
+        <p class="text-[11px] font-mono text-slate-400">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</p>
+      </div>
+      <div class="space-y-1.5">
+        <label class="text-xs font-mono font-bold text-yellow-300 block">ENTER 4-LETTER DECRYPTED PASSCODE:</label>
+        <input id="cipher-input" type="text" maxlength="4" placeholder="XXXX" class="w-full min-h-[48px] text-center font-mono text-xl tracking-[0.4em] uppercase rounded-xl bg-slate-950 border border-yellow-500/50 text-white px-3 py-2" />
+      </div>
+      <div id="cipher-feedback" class="hidden text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl"></div>
+      <button onclick="verifySpireCipher()" class="w-full min-h-[48px] rounded-xl bg-yellow-600 hover:bg-yellow-500 text-slate-950 text-sm font-mono font-black">
+        DECRYPT NEURAL CAGE &amp; FREE MARCO
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 18: CHALLENGING PUZZLE #3 — VERIDIAN HARBOR 3x3 CIRCUIT MATRIX (RESCUE ECHO!) -->
+  <div id="modal-puzzle-circuit" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-cyan-400/60 rounded-2xl max-w-md w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-cyan-400 uppercase tracking-widest font-bold">Veridian Harbor • 3×3 Faraday Matrix</div>
+          <h2 class="text-base font-bold mt-0.5">Unlock Pier 9 Containment to Free ECHO</h2>
+        </div>
+        <button onclick="closeModal('modal-puzzle-circuit')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+        Tapping any relay toggles <b>itself + its Up/Down/Left/Right neighbors</b>. Turn all <b>9 relays CYAN (ON)</b> to drop the Vespera cage and rescue <b>Echo</b>!
+      </p>
+      <div id="circuit-grid" class="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto bg-slate-950 p-3 rounded-xl border border-slate-800"></div>
+      <div id="circuit-feedback" class="text-xs font-mono text-center text-slate-300">Relays active: <span id="circuit-count" class="text-cyan-400 font-bold">0</span>/9</div>
+      <button onclick="resetCircuitPuzzle()" class="w-full min-h-[42px] rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-mono font-bold text-slate-300">
+        ↺ RESET MATRIX
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 19: CHALLENGING PUZZLE #4 — BEYOND THE BLACKWALL RUNE MASTERMIND -->
+  <div id="modal-puzzle-blackwall" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-rose-500/80 rounded-2xl max-w-lg w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-rose-400 uppercase tracking-widest font-bold">Beyond The Blackwall • Rogue AI Breach</div>
+          <h2 class="text-base font-bold mt-0.5">Crack NEMESIS-09’s 4-Rune Firewall Code</h2>
+        </div>
+        <button onclick="closeModal('modal-puzzle-blackwall')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Deduce the secret <b>4-rune sequence</b> (all 4 runes are <b>distinct</b> — no repeats!) in <b>6 tries</b>. After each probe: <b class="text-emerald-400">● GREEN</b> = right rune in right slot, <b class="text-amber-400">◐ AMBER</b> = right rune in wrong slot.
+      </p>
+      <div class="grid grid-cols-4 gap-2">
+        <select id="bw-slot-0" class="min-h-[46px] text-center font-mono text-xl rounded-lg bg-slate-950 border border-rose-500/40 text-cyan-300"><option value="ᚹ">ᚹ</option><option value="ᚱ">ᚱ</option><option value="ᚷ">ᚷ</option><option value="ᛞ">ᛞ</option><option value="ᚺ">ᚺ</option></select>
+        <select id="bw-slot-1" class="min-h-[46px] text-center font-mono text-xl rounded-lg bg-slate-950 border border-rose-500/40 text-cyan-300"><option value="ᚱ">ᚱ</option><option value="ᚹ">ᚹ</option><option value="ᚷ">ᚷ</option><option value="ᛞ">ᛞ</option><option value="ᚺ">ᚺ</option></select>
+        <select id="bw-slot-2" class="min-h-[46px] text-center font-mono text-xl rounded-lg bg-slate-950 border border-rose-500/40 text-cyan-300"><option value="ᚷ">ᚷ</option><option value="ᚹ">ᚹ</option><option value="ᚱ">ᚱ</option><option value="ᛞ">ᛞ</option><option value="ᚺ">ᚺ</option></select>
+        <select id="bw-slot-3" class="min-h-[46px] text-center font-mono text-xl rounded-lg bg-slate-950 border border-rose-500/40 text-cyan-300"><option value="ᚺ">ᚺ</option><option value="ᚹ">ᚹ</option><option value="ᚱ">ᚱ</option><option value="ᚷ">ᚷ</option><option value="ᛞ">ᛞ</option></select>
+      </div>
+      <button id="btn-bw-probe" onclick="submitBlackwallProbe()" class="w-full min-h-[46px] rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-mono font-bold">
+        ⚡ INJECT RUNE PROBE (<span id="bw-tries-left">6</span> TRIES LEFT)
+      </button>
+      <div id="bw-history" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
+      <div id="bw-feedback" class="hidden text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl"></div>
+    </div>
+  </div>
+
 
 
 
@@ -1271,7 +1429,9 @@
       case3Choice: null,
       duelHz: [260, 480, 570],
       case4Filed: false,
-      finalEnding: null
+      finalEnding: null,
+      circuitGrid: null,
+      bwHistory: []
     };
 
     const SCENES = [
@@ -1288,7 +1448,11 @@
       { id: 'CORP_ATRIUM', label: 'Corporate Core', unlocked: () => state.flags.has('CLEO_RESOLVED'), caseNum: 3 },
       { id: 'VAEL_LAB', label: 'Vael’s Lab', unlocked: () => state.flags.has('WARDEN_PASSED'), caseNum: 3 },
       { id: 'FRACTURED_CORRIDOR', label: 'Fractured Corridor', unlocked: () => state.activeCase === 4, caseNum: 4 },
-      { id: 'CONTAINMENT_CORE', label: 'Containment Core', unlocked: () => state.flags.has('CORE_DOOR_OPEN'), caseNum: 4 }
+      { id: 'CONTAINMENT_CORE', label: 'Containment Core', unlocked: () => state.flags.has('CORE_DOOR_OPEN'), caseNum: 4 },
+      { id: 'BADLANDS', label: '🏜️ Badlands', unlocked: () => true, caseNum: 99 },
+      { id: 'AURELIA_SPIRE', label: '👑 Aurelia Spire', unlocked: () => true, caseNum: 99 },
+      { id: 'VERIDIAN_HARBOR', label: '⚓ Harbor (Echo)', unlocked: () => true, caseNum: 99 },
+      { id: 'BLACKWALL', label: '🔴 Blackwall', unlocked: () => state.flags.has('ECHO_RESCUED'), caseNum: 99 }
     ];
 
     function syncScrapCounters() {
@@ -1364,6 +1528,33 @@
           '',
           '<div class="absolute inset-0 pointer-events-none" style="background:repeating-linear-gradient(0deg,rgba(192,132,252,0.14) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 16px rgba(192,132,252,0.45)"></div>'
         );
+      }
+      if (speaker === 'ECHO') {
+        return `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <rect width="64" height="64" fill="#050b18"/>
+          <circle cx="32" cy="14" r="3.5" fill="#22d3ee"/><line x1="32" y1="17" x2="32" y2="23" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M14 44 Q12 22 32 22 Q52 22 50 44 Q48 56 32 56 Q16 56 14 44 Z" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+          <rect x="20" y="30" width="24" height="14" rx="7" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>
+          <circle cx="27" cy="37" r="3" fill="#67e8f9"/><circle cx="37" cy="37" r="3" fill="#67e8f9"/>
+          <path d="M29 41 Q32 43 35 41" fill="none" stroke="#22d3ee" stroke-width="1.5"/>
+        </svg>`;
+      }
+      if (speaker === 'ELENA') {
+        return `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <rect width="64" height="64" fill="#1c110a"/>
+          <path d="M10 64 L16 42 L48 42 L54 64 Z" fill="#9a3412" stroke="#fbbf24" stroke-width="1.5"/>
+          <circle cx="32" cy="26" r="12" fill="#c68642"/>
+          <path d="M18 24 Q22 10 32 11 Q44 10 46 24 L44 34 L40 22 L24 22 L20 34 Z" fill="#1c1917"/>
+          <rect x="21" y="21" width="22" height="5" rx="2" fill="#f59e0b" opacity="0.85"/>
+        </svg>`;
+      }
+      if (speaker === 'CARTOGRAPHER') {
+        return `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <rect width="64" height="64" fill="#1a030a"/>
+          <polygon points="32,8 54,32 32,56 10,32" fill="none" stroke="#f43f5e" stroke-width="2"/>
+          <circle cx="32" cy="32" r="10" fill="none" stroke="#fb7185" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="32" cy="32" r="3.5" fill="#fda4af"/>
+        </svg>`;
       }
       if (speaker === 'DR. SOLIS') {
         return `<svg viewBox="0 0 64 64" class="w-full h-full">
@@ -1476,7 +1667,7 @@
       document.querySelectorAll('.ready-runes').forEach(el => el.classList.toggle('hidden', !runesReady));
       document.querySelectorAll('.ready-solve').forEach(el => el.classList.toggle('hidden', !solveReady));
       const cm = document.getElementById('clue-max');
-      if (cm) cm.textContent = state.activeCase === 4 ? '22' : state.activeCase === 3 ? '21' : state.activeCase === 2 ? '16' : '10';
+      if (cm) cm.textContent = String(ALL_CLUE_CATALOG.length);
       syncCaseJumpButton();
     }
 
@@ -1863,6 +2054,16 @@
           <p class="text-sm text-[var(--muted-foreground)] leading-snug">${c.detail}</p>`;
         el.appendChild(card);
       }
+      // Hidden Clue Radar — shows remaining unfound clues by region!
+      const missing = ALL_CLUE_CATALOG.filter(item => !state.clues.has(item.id));
+      if (missing.length > 0) {
+        const radar = document.createElement('div');
+        radar.className = 'p-3 rounded-xl bg-slate-950/90 border border-amber-500/40 space-y-1.5 mt-2';
+        radar.innerHTML = `<div class="text-xs font-mono font-bold text-amber-400">🔍 CLUE RADAR (${missing.length} REMAINING OF ${ALL_CLUE_CATALOG.length})</div>`
+          + missing.slice(0, 6).map(m => `<div class="text-xs text-slate-300 leading-snug"><span class="font-mono text-cyan-400">[${m.where}]</span> ${m.hint}</div>`).join('')
+          + (missing.length > 6 ? `<div class="text-[11px] font-mono text-slate-500">+ ${missing.length - 6} more across later cases & World Map regions...</div>` : '');
+        el.appendChild(radar);
+      }
     }
 
     function openClueDrawer() {
@@ -1877,7 +2078,7 @@
     function renderNav() {
       const nav = document.getElementById('scene-nav');
       nav.innerHTML = '';
-      SCENES.filter(s => s.caseNum === 0 || s.caseNum === state.activeCase).forEach(s => {
+      SCENES.filter(s => s.caseNum === 0 || s.caseNum === state.activeCase || (s.caseNum === 99 && (s.id === state.scene || s.id === 'VERIDIAN_HARBOR' || s.id === 'BADLANDS' || s.id === 'AURELIA_SPIRE' || (s.id === 'BLACKWALL' && state.flags.has('ECHO_RESCUED'))))).forEach(s => {
         const unlocked = s.unlocked();
         const active = state.scene === s.id;
         const btn = document.createElement('button');
@@ -2003,7 +2204,31 @@
             <polygon points="605,210 608,198 615,208" fill="#020617"/><polygon points="617,208 623,198 626,210" fill="#020617"/>
             <circle cx="611" cy="216" r="2" fill="${catCollar}"/><circle cx="620" cy="216" r="2" fill="${catCollar}"/>
             <rect x="605" y="227" width="20" height="4" rx="2" fill="${catCollar}"/>
+            ${state.flags.has('ECHO_RESCUED') ? `
+              <!-- ECHO: Robotic Blob Anomaly perched happily beside Sombra! -->
+              <g>
+                <circle cx="688" cy="196" r="3" fill="#22d3ee"/><line x1="688" y1="199" x2="688" y2="206" stroke="#38bdf8" stroke-width="2"/>
+                <path d="M670 230 Q669 206 688 206 Q707 206 706 230 Q704 242 688 242 Q672 242 670 230 Z" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+                <rect x="676" y="216" width="24" height="12" rx="6" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>
+                <circle cx="683" cy="222" r="2.3" fill="#67e8f9"/><circle cx="693" cy="222" r="2.3" fill="#67e8f9"/>
+              </g>
+            ` : ''}
           </svg>`;
+
+        if (state.flags.has('ECHO_RESCUED')) {
+          addInteract({
+            x: 88, y: 50, icon: '🤖', title: 'Boop Echo (Anomaly)',
+            sub: 'Your rescued Blackwall blob companion', color: 'cyan',
+            onClick: () => {
+              SFX.zeldaChime();
+              addClue('CLUE_ECHO_SCAN', 'Echo’s Sanctuary Resonance', 'Companion', 'Echo hums in harmony with Sombra’s collar and stabilizes your acoustic scanner against Blackwall static.');
+              setCaption('[HOME] Echo chirps happily and projects a tiny holographic jaguar!');
+              setDialogue('ECHO', 'PLAYFUL BLINK', '*bzz-boing!* <i>"Sombra taught me how to purr at 42 Hz, Noen! Tap <b>🗺️ MAP</b> anytime if you want to explore the Badlands, Aurelia Spire, or dive back past The Blackwall!"</i>', [
+                { label: '🗺️ Open World Map', style: 'cyan', action: openWorldMap }
+              ]);
+            }
+          });
+        }
 
         addInteract({
           x: 79, y: 49, icon: '🐈', title: 'Pet Sombra', sub: glitchedPhoto ? 'Collar glowing red...' : 'Your black cat on the server',
@@ -3058,6 +3283,186 @@
               openFinaleModal();
             }
           }
+        });
+      }
+
+      // REGION SCENE A: THE CINDER BADLANDS (NOMAD CONVOY & BORDER WALL)
+      else if (state.scene === 'BADLANDS') {
+        badge.textContent = 'REGION • THE CINDER BADLANDS (NOMAD CONVOY)';
+        const done = state.flags.has('MISSION_BADLANDS_DONE');
+        art.innerHTML = `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="dustSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#431407"/><stop offset="55%" stop-color="#c2410c"/><stop offset="100%" stop-color="#1c1917"/></linearGradient></defs>
+            <rect width="800" height="450" fill="url(#dustSky)"/>
+            <!-- Distant Corporate Border Wall -->
+            <rect x="0" y="185" width="800" height="58" fill="#0f172a"/>
+            <line x1="0" y1="185" x2="800" y2="185" stroke="#f43f5e" stroke-width="3" stroke-dasharray="14 8"/>
+            <text x="400" y="218" text-anchor="middle" fill="#fda4af" font-size="13" font-family="monospace" font-weight="bold">ELYRIA CORPORATE BORDER WALL • SECTOR SOUTH</text>
+            <!-- Solar Nomad Rig & Campfire -->
+            <rect x="85" y="245" width="185" height="95" rx="8" fill="#292524" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="177" y="295" text-anchor="middle" fill="#fde047" font-size="12" font-family="monospace" font-weight="bold">SOLAR CONVOY RIG</text>
+            <circle cx="400" cy="325" r="24" fill="#ea580c" opacity="0.85"/><circle cx="400" cy="325" r="12" fill="#fde047"/>
+            <!-- East Generator Dish -->
+            <rect x="555" y="230" width="165" height="110" rx="6" fill="#1c1917" stroke="${done ? '#34d399' : '#f43f5e'}" stroke-width="2.5"/>
+            <text x="637" y="280" text-anchor="middle" fill="${done ? '#6ee7b7' : '#fda4af'}" font-size="12" font-family="monospace" font-weight="bold">${done ? 'BEACON CLEAR (K-7-R)' : 'JAMMED BEACON'}</text>
+            <polygon points="0,340 800,340 800,450 0,450" fill="#27140d"/>
+          </svg>`;
+
+        addInteract({
+          x: 24, y: 62, icon: '🤠', title: 'Speak with Nomad Fixer Elena',
+          sub: 'Leading migrants past the border wall', color: 'amber',
+          onClick: () => {
+            setDialogue('ELENA', done ? 'GRATEFUL' : 'URGENT', done
+              ? 'Our families crossed clean into Zone 14 thanks to you, detective. The Badlands never forget a friend.'
+              : 'Vespera Bio-Neural slipped a mind-control chip into one of my crew and jammed our solar beacon! Mina’s cousin is in the third truck — help us deduce who’s puppeted and pick the safe analog border channel!', [
+              { label: 'Open Hard Logic Grid Deduction →', style: 'amber', action: () => openModal('modal-puzzle-logic') }
+            ]);
+          }
+        });
+
+        addInteract({
+          x: 79, y: 62, icon: '📡', title: done ? 'Convoy Cleared (K-7-R)' : 'Solve Nomad Logic Deduction',
+          sub: done ? 'Vespera puppet chip neutralized' : 'Hard 4-suspect cross-reference puzzle', color: done ? 'emerald' : 'crimson', pulse: !done,
+          onClick: () => openModal('modal-puzzle-logic')
+        });
+
+        addInteract({
+          x: 50, y: 80, icon: '🗺️', title: 'Open World Map', sub: 'Travel to another region', color: 'cyan',
+          onClick: openWorldMap
+        });
+      }
+
+      // REGION SCENE B: AURELIA SPIRE (ULTRA-RICH IVORY HEIGHTS — LUX-VERITAS)
+      else if (state.scene === 'AURELIA_SPIRE') {
+        badge.textContent = 'REGION • AURELIA SPIRE (THE IVORY HEIGHTS)';
+        const done = state.flags.has('MISSION_SPIRE_DONE');
+        art.innerHTML = `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="goldSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="60%" stop-color="#475569"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient></defs>
+            <rect width="800" height="450" fill="url(#goldSky)"/>
+            <!-- White Marble Sky-Terrace above the Rain Clouds -->
+            <rect x="65" y="40" width="90" height="295" fill="#f8fafc" opacity="0.85"/><rect x="645" y="40" width="90" height="295" fill="#f8fafc" opacity="0.85"/>
+            <rect x="245" y="80" width="310" height="245" rx="10" fill="#0f172a" stroke="#facc15" stroke-width="3.5"/>
+            <text x="400" y="132" text-anchor="middle" fill="#fde047" font-size="15" font-family="monospace" font-weight="bold">LUX-VERITAS IMMORTALITY SUITE</text>
+            <text x="400" y="176" text-anchor="middle" fill="${done ? '#6ee7b7' : '#fda4af'}" font-size="13" font-family="monospace">${done ? 'NEURAL CAGE DISABLED' : 'DET. MARCO TRAPPED INSIDE!'}</text>
+            <text x="400" y="222" text-anchor="middle" fill="#fde047" font-size="22" font-family="monospace" font-weight="bold">CIPHER: V D J D</text>
+            <text x="400" y="260" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="monospace">EST. 2039 • SPIRE COMPLETED 2042</text>
+            <polygon points="0,330 800,330 800,450 0,450" fill="#e2e8f0" opacity="0.9"/>
+          </svg>`;
+
+        addInteract({
+          x: 50, y: 45, icon: '🔐', title: done ? 'Det. Marco Rescued!' : 'Crack Lux-Veritas Cipher Cage',
+          sub: done ? 'Passcode SAGA decrypted' : 'Cryptographic shift puzzle to save Marco', color: done ? 'emerald' : 'amber', pulse: !done,
+          onClick: () => openModal('modal-puzzle-cipher')
+        });
+
+        addInteract({
+          x: 18, y: 55, icon: '🏛️', title: 'Inspect Billionaire Plaque',
+          sub: 'Founding 2039 → Spire 2042', color: 'cyan',
+          onClick: () => {
+            setDialogue('NOEN', 'DISGUSTED', 'Zero rain up here — they keep the acid clouds below floor 120. Gold plaque reads: <b>"Lux-Veritas Holdings — Founded 2039, Ivory Spire Completed 2042."</b> That’s a 3-year gap.', [
+              { label: 'Crack the Cipher Console →', style: 'amber', action: () => openModal('modal-puzzle-cipher') }
+            ]);
+          }
+        });
+
+        addInteract({
+          x: 82, y: 65, icon: '🗺️', title: 'Open World Map', sub: 'Travel to another region', color: 'cyan',
+          onClick: openWorldMap
+        });
+      }
+
+      // REGION SCENE C: VERIDIAN HARBOR (SMUGGLER DOCKS — RESCUE ECHO!)
+      else if (state.scene === 'VERIDIAN_HARBOR') {
+        badge.textContent = 'REGION • VERIDIAN HARBOR (PIER 9 QUARANTINE)';
+        const freed = state.flags.has('ECHO_RESCUED');
+        art.innerHTML = `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <rect width="800" height="450" fill="#04101c"/>
+            <!-- Smuggler Cargo Containers -->
+            <rect x="40" y="135" width="190" height="190" rx="4" fill="#0f2937" stroke="#0ea5e9" stroke-width="2.5"/>
+            <text x="135" y="232" text-anchor="middle" fill="#7dd3fc" font-size="13" font-family="monospace" font-weight="bold">SYNAPSE CARGO</text>
+            <!-- Center Pier 9 Faraday Cage Holding ECHO -->
+            <rect x="290" y="95" width="220" height="230" rx="10" fill="#081a2b" stroke="${freed ? '#34d399' : '#22d3ee'}" stroke-width="3.5" stroke-dasharray="${freed ? '0' : '8 6'}"/>
+            ${!freed ? `
+              <g class="glitch-flicker">
+                <circle cx="400" cy="148" r="5" fill="#22d3ee"/><line x1="400" y1="153" x2="400" y2="165" stroke="#38bdf8" stroke-width="3"/>
+                <path d="M362 218 Q360 165 400 165 Q440 165 438 218 Q434 246 400 246 Q366 246 362 218 Z" fill="#1e293b" stroke="#22d3ee" stroke-width="3"/>
+                <rect x="376" y="186" width="48" height="24" rx="12" fill="#020617" stroke="#38bdf8" stroke-width="2"/>
+                <circle cx="390" cy="198" r="4.5" fill="#67e8f9"/><circle cx="410" cy="198" r="4.5" fill="#67e8f9"/>
+              </g>
+            ` : `<text x="400" y="210" text-anchor="middle" fill="#6ee7b7" font-size="15" font-family="monospace" font-weight="bold">ECHO FREED ✦</text>`}
+            <text x="400" y="285" text-anchor="middle" fill="#67e8f9" font-size="12" font-family="monospace" font-weight="bold">${freed ? 'AT HOME WITH SOMBRA!' : 'PIER 9 FARADAY CAGE'}</text>
+            <polygon points="0,325 800,325 800,450 0,450" fill="#031a2e"/>
+            <line x1="30" y1="365" x2="770" y2="365" stroke="#38bdf8" stroke-width="1.5" opacity="0.45"/>
+          </svg>`;
+
+        addInteract({
+          x: 50, y: 46, icon: '🤖', title: freed ? 'Pier 9 Open (Echo Safe!)' : 'Crack 3×3 Faraday Matrix (Rescue ECHO!)',
+          sub: freed ? 'Echo unlocked The Blackwall!' : 'Challenging 3×3 relay toggle puzzle', color: freed ? 'emerald' : 'cyan', pulse: !freed,
+          onClick: openCircuitPuzzle
+        });
+
+        addInteract({
+          x: 18, y: 55, icon: '📦', title: 'Inspect Synapse Manifest',
+          sub: 'Smuggled Blackwall anomaly cargo', color: 'amber',
+          onClick: () => {
+            setDialogue('NOEN', 'FOCUSED', 'Synapse Logistics shipping crate stamped <b>"CONSIGNMENT: VESPERA BIO-NEURAL — LIVE BLACKWALL ANOMALY (DESIGNATION: ECHO)."</b> They were about to dissect a friendly AI just to weaponize its firewall slip.', [
+              { label: 'Hack the 3×3 Faraday Cage →', style: 'cyan', action: openCircuitPuzzle }
+            ]);
+          }
+        });
+
+        addInteract({
+          x: 82, y: 62, icon: '🗺️', title: 'Open World Map', sub: freed ? 'Breach The Blackwall next!' : 'Travel to another region', color: 'violet',
+          onClick: openWorldMap
+        });
+      }
+
+      // REGION SCENE D: BEYOND THE BLACKWALL (ROGUE AI FRONTIER!)
+      else if (state.scene === 'BLACKWALL') {
+        badge.textContent = 'RED ZONE • BEYOND THE BLACKWALL (ROGUE AIs)';
+        const purged = state.flags.has('MISSION_BLACKWALL_DONE');
+        art.innerHTML = `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <defs><radialGradient id="bwGlow" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#be123c" stop-opacity="0.6"/><stop offset="60%" stop-color="#4c0519" stop-opacity="0.4"/><stop offset="100%" stop-color="#020205" stop-opacity="1"/></radialGradient></defs>
+            <rect width="800" height="450" fill="url(#bwGlow)"/>
+            <!-- Towering Crimson Blackwall Digital Fracture Grid -->
+            <line x1="0" y1="90" x2="800" y2="90" stroke="#f43f5e" stroke-width="1.5" opacity="0.35"/>
+            <line x1="0" y1="180" x2="800" y2="180" stroke="#f43f5e" stroke-width="1.5" opacity="0.35"/>
+            <line x1="0" y1="270" x2="800" y2="270" stroke="#f43f5e" stroke-width="1.5" opacity="0.35"/>
+            <!-- Rogue Predator AI: NEMESIS-09 -->
+            <polygon points="400,55 510,185 400,315 290,185" fill="#1a030a" stroke="${purged ? '#34d399' : '#f43f5e'}" stroke-width="3.5" class="${purged ? '' : 'glitch-flicker'}"/>
+            <circle cx="400" cy="185" r="24" fill="${purged ? '#10b981' : '#e11d48'}"/>
+            <text x="400" y="342" text-anchor="middle" fill="${purged ? '#6ee7b7' : '#fda4af'}" font-size="14" font-family="monospace" font-weight="bold">${purged ? 'NEMESIS-09 CONTAINED ✦' : 'ROGUE AI • NEMESIS-09'}</text>
+            <!-- Ancient Neutral AI: THE CARTOGRAPHER -->
+            <circle cx="155" cy="185" r="46" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8 5"/>
+            <circle cx="155" cy="185" r="14" fill="#22d3ee" opacity="0.8"/>
+            <text x="155" y="254" text-anchor="middle" fill="#67e8f9" font-size="11" font-family="monospace">THE CARTOGRAPHER</text>
+            <!-- Echo Guiding Beacon -->
+            <circle cx="655" cy="215" r="24" fill="#082f49" stroke="#22d3ee" stroke-width="2.5"/>
+            <text x="655" y="220" text-anchor="middle" fill="#67e8f9" font-size="11" font-family="monospace" font-weight="bold">ECHO</text>
+          </svg>`;
+
+        addInteract({
+          x: 50, y: 42, icon: '🔥', title: purged ? 'NEMESIS-09 Contained!' : 'Crack NEMESIS-09 (4-Rune Mastermind)',
+          sub: purged ? 'Firewall code ᚱ ᚺ ᚹ ᚷ locked' : 'Hard 6-try Elder Futhark deduction duel!', color: purged ? 'emerald' : 'crimson', pulse: !purged,
+          onClick: openBlackwallPuzzle
+        });
+
+        addInteract({
+          x: 19, y: 44, icon: '🧭', title: 'Speak with The Cartographer AI',
+          sub: 'Ancient pre-crash rogue intelligence', color: 'cyan',
+          onClick: () => {
+            addClue('CLUE_CARTOGRAPHER', 'The Cartographer’s Blackwall Secret', 'Blackwall', 'An ancient neutral AI beyond The Blackwall revealed the 5 Elder Futhark runes were originally built to protect human memories — not erase them.');
+            setDialogue('CARTOGRAPHER', 'ANCIENT AI', '<i>"You carry five old keys, detective. Not all of us behind this red wall want humanity gone — some of us only fled the corporations that built us. Guard little Echo well; it is the first bridge between both worlds."</i>', []);
+            renderScene();
+          }
+        });
+
+        addInteract({
+          x: 82, y: 50, icon: '🗺️', title: 'Return via Echo’s Tunnel (World Map)', sub: 'Exit The Blackwall safely', color: 'cyan',
+          onClick: openWorldMap
         });
       }
 
@@ -4298,7 +4703,7 @@
         fb.classList.remove('hidden');
         fb.className = 'text-sm font-mono px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
         fb.textContent = '✦ CLEAN BYPASS (0% MEMORY LOSS)! The Warden never heard you — Vael’s Executive Lab is open!';
-        addClue('CLUE_WARDEN_CLEAN', 'Warden Vault Bypassed Silently', 'Stealth', 'Slipped past The Warden’s obsidian monitors with 0% Memory Loss and entered Project V-AeL’s Executive Lab.');
+        addClue('CLUE_WARDEN_VAULT', 'Warden Vault Bypassed Silently', 'Stealth', 'Slipped past The Warden’s obsidian monitors with 0% Memory Loss and entered Project V-AeL’s Executive Lab.');
         renderWardenUI();
         renderScene();
         setTimeout(() => {
@@ -4322,7 +4727,7 @@
       state.flags.add('WARDEN_PASSED');
       state.flags.add('USED_HUSH_RUNE');
       addMemoryLoss(8, 'LOST: [Track 02 — Noen & Vael’s Scratched Vinyl Melody]');
-      addClue('CLUE_WARDEN_HUSH', 'Warden Silenced w/ HUSH (ᚺ)', 'Rune', 'Dropped Corporate Core acoustic monitors to 0 dB using HUSH (ᚺ) — permanently silencing your Vinyl keepsake at home.');
+      addClue('CLUE_WARDEN_VAULT', 'Warden Silenced w/ HUSH (ᚺ)', 'Rune', 'Dropped Corporate Core acoustic monitors to 0 dB using HUSH (ᚺ) — permanently silencing your Vinyl keepsake at home.');
       setCaption('[RUNE: HUSH] Dead silence falls across the glass atrium — Vinyl track erased.');
       setDialogue('NOEN', 'FADING', 'I whisper <b>HUSH (ᚺ)</b>. Every hum in the Corporate Core dies at once — and somewhere in the back of my mind, Vael’s favorite Friday vinyl track turns to empty hiss. The vault doors to <b>Vael’s Lab</b> stand open.', [
         { label: 'Enter Vael’s Executive Lab →', style: 'violet', action: () => { state.scene = 'VAEL_LAB'; renderScene(); } }
@@ -4633,10 +5038,318 @@
       saveProgress();
     }
 
+
     // =========================================================================
-    // 13. AUTO-SAVE & CONTINUE LATER (BROWSER LOCALSTORAGE — COMPLETE 4-CASE ARC)
+    // 17. EXPANDED WORLD (V7.0): WORLD MAP, 4 CORPS, ECHO, BLACKWALL & HARD PUZZLES
     // =========================================================================
-    const SAVE_KEY = 'noen_elyria_save_v60';
+    const ALL_CLUE_CATALOG = [
+      { id: 'CLUE_VAEL_PHOTO', where: 'Noen’s Home', hint: 'Inspect Photo of Vael on desk' },
+      { id: 'CLUE_POSTER', where: 'Case 01 • Zone 14 Alley', hint: 'Inspect Coffee Poster' },
+      { id: 'CLUE_RUNE_MEM', where: 'Case 01 • Zone 14 Alley', hint: 'Tune Buzzing Neon Sign (432.5 Hz)' },
+      { id: 'CLUE_TRACKS', where: 'Case 01 • Zone 14 Alley', hint: 'Tap SCAN [Q] to reveal Warm Footprints' },
+      { id: 'CLUE_KEYPAD', where: 'Case 01 • Mateo’s Shop', hint: 'Tap SCAN [Q] to reveal Warm Safe Keys' },
+      { id: 'CLUE_MUG', where: 'Case 01 • Mateo’s Shop', hint: 'Tap SCAN [Q] to spot Hot Blue Mug' },
+      { id: 'CLUE_CLOSET', where: 'Case 01 • Hidden Room', hint: 'Use WALL TAP on patched shop wall' },
+      { id: 'CLUE_MINA_STORY', where: 'Case 01 • Mina', hint: 'Question Mina in the Steam Alcove' },
+      { id: 'CLUE_PHOTO_DONE', where: 'Case 01 • Photo Puzzle', hint: 'Assemble all 4 torn photo scraps' },
+      { id: 'CLUE_LEDGER', where: 'Case 01 • Mateo’s Shop', hint: 'Unlock Mateo’s Wall Safe' },
+      { id: 'CLUE_VAEL_VOICE', where: 'Case 01 • Mateo’s Shop', hint: 'Cast WAKE on Unit-7 & tune 618.0 Hz' },
+      { id: 'CLUE_RUNE_LIGHT', where: 'Case 02 • Memory Chapel', hint: 'Inspect Stained Glass (ᚷ)' },
+      { id: 'CLUE_SOLIS_TAPE', where: 'Case 02 • Memory Chapel', hint: 'Use WALL TAP on Cracked Confessional' },
+      { id: 'CLUE_CHOIR_HARMONY', where: 'Case 02 • Memory Chapel', hint: 'Harmonize 3 Choir Pillars (220/330/440)' },
+      { id: 'CLUE_TIMELINE', where: 'Case 02 • Flooded Crypt', hint: 'Order 5-Step Project V-AeL Timeline' },
+      { id: 'CLUE_SOLIS_PLAQUE', where: 'Case 02 • Flooded Crypt', hint: 'Decrypt Redacted Corporate Plaque' },
+      { id: 'CLUE_VAEL_BALCONY', where: 'Case 02 • Glass Balcony', hint: 'Tune Vael’s Hologram (618.0 Hz)' },
+      { id: 'CLUE_RUNE_QUIET', where: 'Case 03 • UnderGrid Market', hint: 'Inspect 0 dB Silent Booth (ᚺ)' },
+      { id: 'CLUE_MOLE_KAEL', where: 'Case 03 • UnderGrid Market', hint: 'Unmask corporate mole among 3 brokers' },
+      { id: 'CLUE_CLEO_TRACKER', where: 'Case 03 • Solis’s Bunker', hint: 'Confront Dr. Solis over Cleo’s tracker' },
+      { id: 'CLUE_VAEL_ECHO_S4', where: 'Case 03 • Solis’s Bunker', hint: 'Use WALL TAP on Hollow Copper Pipe' },
+      { id: 'CLUE_WARDEN_VAULT', where: 'Case 03 • Corporate Core', hint: 'Clear The Warden Acoustic Vault' },
+      { id: 'CLUE_NOEN_FILE', where: 'Case 03 • Vael’s Lab', hint: 'Open FILE_NOEN_00' },
+      { id: 'CLUE_LIVING_SCRIPT', where: 'Case 04 • Containment Core', hint: 'Win Vael’s 3-Layer Sound Duel' },
+      { id: 'CLUE_BADLANDS_CONVOY', where: 'World Map • Cinder Badlands', hint: 'Solve Nomad Logic Grid & save convoy' },
+      { id: 'CLUE_SPIRE_LUX', where: 'World Map • Aurelia Spire', hint: 'Crack Lux-Veritas Cipher & free Marco' },
+      { id: 'CLUE_HARBOR_ECHO', where: 'World Map • Veridian Harbor', hint: 'Solve 3×3 Faraday Matrix & rescue ECHO' },
+      { id: 'CLUE_BLACKWALL_NEMESIS', where: 'World Map • Beyond Blackwall', hint: 'Crack NEMESIS-09’s 4-Rune Firewall' },
+      { id: 'CLUE_CARTOGRAPHER', where: 'World Map • Beyond Blackwall', hint: 'Speak with ancient AI The Cartographer' },
+      { id: 'CLUE_ECHO_SCAN', where: 'Noen’s Home (after Harbor)', hint: 'Bond with Echo beside Sombra at home' }
+    ];
+
+    function openWorldMap() {
+      SFX.click();
+      renderWorldMap();
+      openModal('modal-world-map');
+    }
+
+    function renderWorldMap() {
+      const grid = document.getElementById('world-map-grid');
+      if (!grid) return;
+      const regions = [
+        {
+          id: 'SANCTUARY', tag: 'HOME BASE • ELYRIA CORE', title: '🌧️ Noen’s Sanctuary & Core',
+          corp: 'OMNI-GLASS / AEGIS CORP',
+          desc: 'Your rain-soaked apartment with Sombra' + (state.flags.has('ECHO_RESCUED') ? ' & Echo' : '') + ', keepsake photos, and main Cases 01–04.',
+          done: state.case4Filed, color: 'cyan',
+          action: () => { closeModal('modal-world-map'); state.scene = 'SANCTUARY'; renderScene(); }
+        },
+        {
+          id: 'BADLANDS', tag: 'NOMAD TERRITORY • BORDER WALL', title: '🏜️ The Cinder Badlands',
+          corp: 'VESPERA BIO-NEURAL',
+          desc: 'Friend Mission (Mina & Elena): Unmask a corporate mind-control puppet inside a migrant Nomad convoy. [Hard Logic Grid]',
+          done: state.flags.has('MISSION_BADLANDS_DONE'), color: 'amber',
+          action: () => { closeModal('modal-world-map'); state.scene = 'BADLANDS'; renderScene(); }
+        },
+        {
+          id: 'AURELIA_SPIRE', tag: 'ULTRA-RICH SKY DISTRICT', title: '👑 Aurelia Spire (Ivory Heights)',
+          corp: 'LUX-VERITAS HOLDINGS',
+          desc: 'Friend Mission (Det. Marco): Break a billionaire memory-wipe cage above the acid clouds. [Cryptographic Cipher]',
+          done: state.flags.has('MISSION_SPIRE_DONE'), color: 'yellow',
+          action: () => { closeModal('modal-world-map'); state.scene = 'AURELIA_SPIRE'; renderScene(); }
+        },
+        {
+          id: 'VERIDIAN_HARBOR', tag: 'SMUGGLER PORT • PIER 9', title: '⚓ Veridian Harbor (Rescue ECHO)',
+          corp: 'SYNAPSE LOGISTICS',
+          desc: 'Companion Mission: Break the 3×3 Faraday circuit matrix to free ECHO — the robotic blob anomaly — from dissection!',
+          done: state.flags.has('ECHO_RESCUED'), color: 'emerald',
+          action: () => { closeModal('modal-world-map'); state.scene = 'VERIDIAN_HARBOR'; renderScene(); }
+        },
+        {
+          id: 'BLACKWALL', tag: 'ROGUE AI FRONTIER • RED ZONE', title: '🔴 Beyond The Blackwall',
+          corp: 'ROGUE AIs (NEMESIS-09 & CARTOGRAPHER)',
+          desc: state.flags.has('ECHO_RESCUED')
+            ? 'Friend Mission (Dr. Solis & Echo): Breach the crimson firewall and defeat NEMESIS-09 in a 4-Rune Mastermind duel!'
+            : '🔒 Rescue ECHO at Veridian Harbor first so Echo can open a safe breach past The Blackwall!',
+          done: state.flags.has('MISSION_BLACKWALL_DONE'), color: 'rose',
+          locked: !state.flags.has('ECHO_RESCUED'),
+          action: () => {
+            if (!state.flags.has('ECHO_RESCUED')) {
+              SFX.thumperSolid();
+              alert('Rescue ECHO at Veridian Harbor first — Echo is the only anomaly who can guide you safely past The Blackwall!');
+              return;
+            }
+            closeModal('modal-world-map'); state.scene = 'BLACKWALL'; renderScene();
+          }
+        }
+      ];
+
+      grid.innerHTML = regions.map(r => `
+        <button onclick="travelRegion('${r.id}')" class="text-left p-3.5 rounded-xl border ${r.done ? 'border-emerald-400/60 bg-emerald-500/10' : r.locked ? 'border-slate-800 bg-slate-950/60 opacity-65' : 'border-slate-700 bg-slate-950 hover:border-cyan-400/60'} transition space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[10px] font-bold tracking-wider text-cyan-400">${r.tag}</span>
+            ${r.done ? '<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">✦ CLEARED</span>' : r.locked ? '<span class="font-mono text-[10px] text-rose-400">🔒 LOCKED</span>' : '<span class="font-mono text-[10px] text-amber-300">ACTIVE →</span>'}
+          </div>
+          <div class="font-bold text-sm text-white">${r.title}</div>
+          <div class="font-mono text-[10px] text-rose-300/90">CORP / THREAT: ${r.corp}</div>
+          <p class="text-xs text-slate-300 leading-snug">${r.desc}</p>
+        </button>`).join('');
+    }
+
+    function travelRegion(id) {
+      if (id === 'BLACKWALL' && !state.flags.has('ECHO_RESCUED')) {
+        SFX.thumperSolid();
+        alert('Rescue ECHO at Veridian Harbor first — Echo opens the safe breach past The Blackwall!');
+        return;
+      }
+      SFX.click();
+      closeModal('modal-world-map');
+      state.scene = id;
+      renderScene();
+    }
+
+    function jumpToChapter(num) {
+      closeModal('modal-world-map');
+      if (num === 1) { state.activeCase = 1; state.scene = state.flags.has('UNLOCK_Z14') ? 'ALLEY' : 'SANCTUARY'; const hdr = document.getElementById('header-case-label'); if (hdr) hdr.textContent = 'Elyria, 2045 • Case 01'; syncCaseJumpButton(); renderScene(); }
+      else if (num === 2) startCase02(true);
+      else if (num === 3) startCase03(true);
+      else if (num === 4) startCase04(true);
+    }
+
+    // CHALLENGING PUZZLE #1: CINDER BADLANDS NOMAD LOGIC GRID
+    function verifyBadlandsLogic() {
+      const sus = document.getElementById('logic-suspect').value;
+      const ch = document.getElementById('logic-channel').value;
+      const fb = document.getElementById('logic-feedback');
+      fb.classList.remove('hidden');
+      if (sus === 'DARIO' && ch === 'K7R') {
+        state.flags.add('MISSION_BADLANDS_DONE');
+        SFX.zeldaChime();
+        fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
+        fb.textContent = '✦ BRILLIANT DEDUCTION! Dario was alone at the East Generator under Vespera’s puppet chip — and K-7-R (odd digit + ends in R) clears the border drones safely!';
+        addClue('CLUE_BADLANDS_CONVOY', 'Nomad Convoy Saved (Cinder Badlands)', 'World Mission', 'Unmasked Dario’s Vespera Bio-Neural puppet chip and guided Elena’s migrant convoy cleanly through Elyria’s border wall on channel K-7-R.');
+        addText('TXT_ELENA_WIN', 'ELENA VARGAS [NOMADS]', '14:22 PM', 'The convoy crossed the wall safe and unseen, detective. Mina’s cousin sends her love. Whenever Elyria gets too cold, the Badlands have a campfire waiting for you.', 'amber');
+        renderScene();
+        setTimeout(() => {
+          closeModal('modal-puzzle-logic');
+          setDialogue('NOEN', 'SHARP', 'Dario’s Vespera puppet chip burned out the second we cut his carrier wave. Elena’s convoy just slipped past the corporate border wall on analog channel <b>K-7-R</b>.', []);
+        }, 1200);
+      } else {
+        SFX.thumperSolid();
+        fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-rose-500/15 border border-rose-400/50 text-rose-300';
+        fb.textContent = 'Check the alibis carefully! Who went to the East Generator ALONE at 01:35–01:40? And which channel has NO even digits and ends in R?';
+      }
+    }
+
+    // CHALLENGING PUZZLE #2: AURELIA SPIRE CIPHER LOCK
+    function verifySpireCipher() {
+      const raw = (document.getElementById('cipher-input').value || '').trim().toUpperCase();
+      const fb = document.getElementById('cipher-feedback');
+      fb.classList.remove('hidden');
+      if (raw === 'SAGA') {
+        state.flags.add('MISSION_SPIRE_DONE');
+        SFX.singingBowlLock();
+        fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
+        fb.textContent = '✦ CIPHER CRACKED (Shift -3: V→S, D→A, J→G, D→A = SAGA)! Lux-Veritas neural cage powers down — Det. Marco is free!';
+        addClue('CLUE_SPIRE_LUX', 'Lux-Veritas Neural Cage Cracked', 'World Mission', 'Decrypted Aurelia Spire’s Caesar-3 cipher (SAGA) to rescue Det. Marco Reyes from billionaire memory-wiping clinic Lux-Veritas.');
+        addText('TXT_MARCO_SPIRE', 'DET. MARCO REYES', '16:05 PM', 'You pulled me out of that white marble chair right before they scrubbed my badge number, Noen. Lux-Veritas is funding Omni-Glass from above the clouds. I owe you my life.', 'amber');
+        renderScene();
+        setTimeout(() => {
+          closeModal('modal-puzzle-cipher');
+          setDialogue('DET. MARCO', 'SHAKEN', 'Damn, Noen — those billionaires in Aurelia Spire buy fresh memories like wine while erasing anyone who asks questions. Thanks for cracking that cage before I forgot who I was.', []);
+        }, 1200);
+      } else {
+        SFX.thumperSolid();
+        fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-rose-500/15 border border-rose-400/50 text-rose-300';
+        fb.textContent = 'Access denied! Hint: 2042 - 2039 = 3. Step each letter of V D J D backward by 3 letters in the alphabet.';
+      }
+    }
+
+    // CHALLENGING PUZZLE #3: VERIDIAN HARBOR 3x3 CIRCUIT MATRIX (RESCUE ECHO!)
+    function getInitialCircuit() {
+      // Start from all-ON (1) and apply 3 deterministic toggles (indices 0, 4, 8) so it is 100% cleanly solvable!
+      const g = [1, 1, 1, 1, 1, 1, 1, 1, 1];
+      const apply = (idx) => {
+        const r = Math.floor(idx / 3), c = idx % 3;
+        [[r, c], [r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].forEach(([nr, nc]) => {
+          if (nr >= 0 && nr < 3 && nc >= 0 && nc < 3) g[nr * 3 + nc] ^= 1;
+        });
+      };
+      [0, 4, 8].forEach(apply);
+      return g;
+    }
+
+    function openCircuitPuzzle() {
+      if (!state.circuitGrid || state.circuitGrid.length !== 9) state.circuitGrid = getInitialCircuit();
+      openModal('modal-puzzle-circuit');
+      renderCircuitGrid();
+    }
+
+    function resetCircuitPuzzle() {
+      SFX.click();
+      state.circuitGrid = getInitialCircuit();
+      renderCircuitGrid();
+    }
+
+    function toggleCircuitNode(idx) {
+      if (state.flags.has('ECHO_RESCUED')) return;
+      SFX.click();
+      const r = Math.floor(idx / 3), c = idx % 3;
+      [[r, c], [r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].forEach(([nr, nc]) => {
+        if (nr >= 0 && nr < 3 && nc >= 0 && nc < 3) state.circuitGrid[nr * 3 + nc] ^= 1;
+      });
+      renderCircuitGrid();
+      if (state.circuitGrid.every(v => v === 1)) {
+        state.flags.add('ECHO_RESCUED');
+        SFX.singingBowlLock();
+        addClue('CLUE_HARBOR_ECHO', 'Echo Rescued (Veridian Harbor)', 'Companion', 'Cracked Synapse Logistics’ 3×3 Faraday Matrix at Pier 9 and freed ECHO — a friendly Blackwall anomaly now living beside Sombra!');
+        addText('TXT_ECHO_JOIN', 'ECHO [ANOMALY]', '17:30 PM', '✦ *bzz-chirp!* [OPTIC HAPPY] Thank you, Noen!! Sombra let me sit on the warm server rack! Ready to open The Blackwall whenever you tap the World Map! ◉', 'cyan');
+        renderScene();
+        setTimeout(() => {
+          closeModal('modal-puzzle-circuit');
+          setDialogue('ECHO', 'HAPPY CHIRP', '*soft elastic boing + turquoise visor blink* <i>"Faraday cage... OFF! Vespera hunters... OUTSMARTED! I can open a safe tunnel past <b>The Blackwall</b> for you, Detective Noen — and can I meet your black cat?"</i>', [
+            { label: '🔴 Breach The Blackwall with Echo →', style: 'crimson', action: () => { state.scene = 'BLACKWALL'; renderScene(); } },
+            { label: '🏠 Visit Echo & Sombra at Home', style: 'cyan', action: () => { state.scene = 'SANCTUARY'; renderScene(); } }
+          ]);
+        }, 700);
+      }
+    }
+
+    function renderCircuitGrid() {
+      const el = document.getElementById('circuit-grid');
+      if (!el) return;
+      const cnt = state.circuitGrid.filter(v => v === 1).length;
+      const cntEl = document.getElementById('circuit-count');
+      if (cntEl) cntEl.textContent = cnt;
+      el.innerHTML = state.circuitGrid.map((on, idx) => `
+        <button onclick="toggleCircuitNode(${idx})" class="aspect-square rounded-xl border-2 font-mono text-lg font-black transition active:scale-95 ${
+          on ? 'border-cyan-300 bg-cyan-500/30 text-cyan-200 shadow-md shadow-cyan-500/20' : 'border-slate-700 bg-slate-900 text-slate-500'
+        }">${on ? '◉' : '○'}</button>`).join('');
+    }
+
+    // CHALLENGING PUZZLE #4: BEYOND THE BLACKWALL 4-RUNE MASTERMIND
+    const BW_SECRET = ['ᚱ', 'ᚺ', 'ᚹ', 'ᚷ'];
+
+    function openBlackwallPuzzle() {
+      openModal('modal-puzzle-blackwall');
+      renderBlackwallHistory();
+    }
+
+    function renderBlackwallHistory() {
+      const box = document.getElementById('bw-history');
+      const left = document.getElementById('bw-tries-left');
+      const btn = document.getElementById('btn-bw-probe');
+      if (!box) return;
+      const tries = state.bwHistory || [];
+      if (left) left.textContent = Math.max(0, 6 - tries.length);
+      if (btn) btn.disabled = state.flags.has('MISSION_BLACKWALL_DONE');
+      box.innerHTML = tries.map((t, i) => `
+        <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between text-xs font-mono">
+          <span class="text-slate-400">#${i + 1}</span>
+          <span class="text-base tracking-[0.35em] text-cyan-300 font-bold">${t.guess.join(' ')}</span>
+          <span><b class="text-emerald-400">● ${t.exact} EXACT</b> • <b class="text-amber-400">◐ ${t.misplaced} MOVED</b></span>
+        </div>`).join('');
+    }
+
+    function submitBlackwallProbe() {
+      if (state.flags.has('MISSION_BLACKWALL_DONE')) return;
+      const guess = [0, 1, 2, 3].map(i => document.getElementById('bw-slot-' + i).value);
+      const fb = document.getElementById('bw-feedback');
+      fb.classList.remove('hidden');
+      if (new Set(guess).size < 4) {
+        SFX.thumperSolid();
+        fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/50 text-amber-300';
+        fb.textContent = 'All 4 runes in NEMESIS-09’s firewall are DISTINCT (no duplicates)! Pick 4 different runes.';
+        return;
+      }
+
+      let exact = 0, misplaced = 0;
+      guess.forEach((r, idx) => {
+        if (r === BW_SECRET[idx]) exact++;
+        else if (BW_SECRET.includes(r)) misplaced++;
+      });
+
+      state.bwHistory.push({ guess, exact, misplaced });
+      if (exact === 4) {
+        state.flags.add('MISSION_BLACKWALL_DONE');
+        SFX.singingBowlLock();
+        fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
+        fb.textContent = '✦ BLACKWALL BREACH SEALED! NEMESIS-09 purged (ᚱ ᚺ ᚹ ᚷ) — Dr. Victor Solis’s deck is freed!';
+        addClue('CLUE_BLACKWALL_NEMESIS', 'NEMESIS-09 Purged (Beyond Blackwall)', 'Blackwall', 'Cracked rogue AI NEMESIS-09’s 4-rune Mastermind firewall with Echo’s help, freeing Dr. Solis and stabilizing Elyria’s Blackwall.');
+        addText('TXT_BW_SOLIS', 'DR. VICTOR SOLIS', '23:55 PM', 'You actually stepped past the Blackwall and out-thought a rogue pre-crash AI. With Echo beside you, maybe Elyria has a fighting chance after all.', 'violet');
+        renderBlackwallHistory();
+        renderScene();
+        setTimeout(() => {
+          closeModal('modal-puzzle-blackwall');
+          setDialogue('ECHO', 'VICTORY CHIRP', '*triumphant glowing pulse* <i>"NEMESIS-09 locked back behind the crimson wall! Look — the ancient neutral AI <b>The Cartographer</b> is waving at us from the red fog!"</i>', []);
+        }, 1200);
+      } else if (state.bwHistory.length >= 6) {
+        SFX.memoryGlitch();
+        state.bwHistory = [];
+        fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-rose-500/15 border border-rose-400/60 text-rose-300';
+        fb.textContent = '⚠ 6 PROBES EXHAUSTED — Echo bounced your signal back cleanly! Tries reset to 6 — use what you learned and strike again!';
+        renderBlackwallHistory();
+      } else {
+        SFX.tunerPing(exact / 4);
+        fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-slate-950 border border-rose-500/40 text-slate-200';
+        fb.textContent = `PROBE RESULT: ● ${exact} right slot, ◐ ${misplaced} right rune in wrong slot. Keep deducing!`;
+        renderBlackwallHistory();
+      }
+    }
+
+    // =========================================================================
+    // 13. AUTO-SAVE & CONTINUE LATER (BROWSER LOCALSTORAGE — V7.0 EXPANDED WORLD)
+    // =========================================================================
+    const SAVE_KEY = 'noen_elyria_save_v70';
+    const LEGACY_SAVE_V60 = 'noen_elyria_save_v60';
     const LEGACY_SAVE_V50 = 'noen_elyria_save_v50';
     const LEGACY_SAVE_V40 = 'noen_elyria_save_v40';
     const LEGACY_SAVE_KEY = 'noen_elyria_case01_save_v31';
@@ -4669,7 +5382,9 @@
           case3Choice: state.case3Choice,
           duelHz: state.duelHz,
           case4Filed: state.case4Filed,
-          finalEnding: state.finalEnding
+          finalEnding: state.finalEnding,
+          circuitGrid: state.circuitGrid,
+          bwHistory: state.bwHistory
         };
         localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
         const pill = document.getElementById('save-pill');
@@ -4685,7 +5400,7 @@
 
     function loadProgress() {
       try {
-        const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem(LEGACY_SAVE_V50) || localStorage.getItem(LEGACY_SAVE_V40) || localStorage.getItem(LEGACY_SAVE_KEY);
+        const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem(LEGACY_SAVE_V60) || localStorage.getItem(LEGACY_SAVE_V50) || localStorage.getItem(LEGACY_SAVE_V40) || localStorage.getItem(LEGACY_SAVE_KEY);
         if (!raw) return false;
         const p = JSON.parse(raw);
         if (!p || typeof p !== 'object') return false;
@@ -4717,6 +5432,8 @@
         state.duelHz = Array.isArray(p.duelHz) && p.duelHz.length === 3 ? p.duelHz : [260, 480, 570];
         state.case4Filed = Boolean(p.case4Filed);
         state.finalEnding = p.finalEnding || null;
+        state.circuitGrid = Array.isArray(p.circuitGrid) && p.circuitGrid.length === 9 ? p.circuitGrid : null;
+        state.bwHistory = Array.isArray(p.bwHistory) ? p.bwHistory : [];
 
         if (state.activeCase >= 2) {
           const c2r = document.getElementById('case2-runes-section');
@@ -4767,7 +5484,7 @@
 
     function resetSaveGame(skipConfirm = false) {
       if (!skipConfirm && !confirm('Start a fresh playthrough of Case 01? Your saved progress will be cleared.')) return;
-      try { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(LEGACY_SAVE_V50); localStorage.removeItem(LEGACY_SAVE_V40); localStorage.removeItem(LEGACY_SAVE_KEY); } catch (e) {}
+      try { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(LEGACY_SAVE_V60); localStorage.removeItem(LEGACY_SAVE_V50); localStorage.removeItem(LEGACY_SAVE_V40); localStorage.removeItem(LEGACY_SAVE_KEY); } catch (e) {}
       location.reload();
     }
 
