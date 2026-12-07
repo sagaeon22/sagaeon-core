@@ -197,7 +197,12 @@
                 🌙 NIGHT
               </button>
             </div>
-            <span id="mode-badge" class="hidden text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-amber-950/95 border border-amber-400/70 text-amber-300"></span>
+            <div class="flex items-center gap-1.5">
+              <span id="mode-badge" class="hidden text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-amber-950/95 border border-amber-400/70 text-amber-300"></span>
+              <button id="btn-toggle-pins" onclick="toggleScenePins()" title="Show or hide numbered markers on artwork" class="pointer-events-auto text-[11px] font-mono font-semibold px-2 py-1 rounded-md bg-slate-950/65 hover:bg-slate-950/90 border border-slate-500/40 text-slate-200/85 backdrop-blur-sm transition">
+                👁 PINS
+              </button>
+            </div>
           </div>
 
           <div class="absolute bottom-2 left-2.5 right-2.5 z-30 pointer-events-none">
@@ -3467,11 +3472,11 @@
       }
 
       const colorMap = {
-        cyan: { pin: 'bg-cyan-500 text-slate-950 border-white', card: 'border-cyan-500/50 bg-cyan-500/10 hover:bg-cyan-500/20' },
-        amber: { pin: 'bg-amber-400 text-slate-950 border-white', card: 'border-amber-500/50 bg-amber-500/10 hover:bg-amber-500/20' },
-        crimson: { pin: 'bg-rose-500 text-white border-white', card: 'border-rose-500/60 bg-rose-500/15 hover:bg-rose-500/25' },
-        emerald: { pin: 'bg-emerald-400 text-slate-950 border-white', card: 'border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/20' },
-        violet: { pin: 'bg-violet-500 text-white border-white', card: 'border-violet-500/60 bg-violet-500/15 hover:bg-violet-500/25' }
+        cyan: { pin: 'bg-slate-950/45 text-cyan-200/85 border-cyan-300/45 hover:bg-cyan-500/85 hover:text-slate-950 hover:border-cyan-200', badge: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/45', card: 'border-cyan-500/35 bg-cyan-500/5 hover:bg-cyan-500/15' },
+        amber: { pin: 'bg-slate-950/45 text-amber-200/85 border-amber-300/45 hover:bg-amber-400/85 hover:text-slate-950 hover:border-amber-200', badge: 'bg-amber-500/15 text-amber-300 border-amber-400/45', card: 'border-amber-500/35 bg-amber-500/5 hover:bg-amber-500/15' },
+        crimson: { pin: 'bg-slate-950/45 text-rose-200/85 border-rose-400/50 hover:bg-rose-500/85 hover:text-white hover:border-rose-200', badge: 'bg-rose-500/15 text-rose-300 border-rose-400/45', card: 'border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20' },
+        emerald: { pin: 'bg-slate-950/45 text-emerald-200/85 border-emerald-300/45 hover:bg-emerald-400/85 hover:text-slate-950 hover:border-emerald-200', badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/45', card: 'border-emerald-500/35 bg-emerald-500/5 hover:bg-emerald-500/15' },
+        violet: { pin: 'bg-slate-950/45 text-violet-200/85 border-violet-300/45 hover:bg-violet-500/85 hover:text-white hover:border-violet-200', badge: 'bg-violet-500/15 text-violet-300 border-violet-400/45', card: 'border-violet-500/40 bg-violet-500/10 hover:bg-violet-500/20' }
       };
 
       items.forEach((item, idx) => {
@@ -3479,7 +3484,8 @@
         const theme = colorMap[item.color || 'cyan'];
 
         const pin = document.createElement('button');
-        pin.className = `pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full border-2 font-mono text-xs font-extrabold flex items-center justify-center shadow-lg transition hover:scale-110 ${theme.pin} ${item.pulse ? 'pin-pulse' : ''}`;
+        pin.title = item.title;
+        pin.className = `pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full border backdrop-blur-[2px] font-mono text-[10px] font-bold flex items-center justify-center opacity-55 hover:opacity-100 hover:scale-115 transition duration-200 ${theme.pin} ${item.pulse ? 'opacity-80 ring-1 ring-white/25' : ''}`;
         pin.style.left = `${Math.min(90, Math.max(10, item.x))}%`;
         pin.style.top = `${Math.min(86, Math.max(18, item.y))}%`;
         pin.textContent = String(num);
@@ -3489,7 +3495,7 @@
         const card = document.createElement('button');
         card.className = `min-h-[56px] text-left px-3 py-2.5 rounded-xl border flex items-center gap-3 transition ${theme.card}`;
         card.innerHTML = `
-          <span class="w-7 h-7 rounded-full font-mono text-xs font-extrabold flex items-center justify-center shrink-0 border ${theme.pin}">${num}</span>
+          <span class="w-6 h-6 rounded-full font-mono text-[11px] font-bold flex items-center justify-center shrink-0 border ${theme.badge}">${num}</span>
           <div class="min-w-0 flex-1">
             <div class="text-sm font-bold leading-tight truncate">${item.icon} ${item.title}</div>
             <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${item.sub}</div>
@@ -5377,6 +5383,17 @@
         'CLOSET': '/images/scenes/solis_bunker.jpg',
         'FRACTURED_CORRIDOR': '/images/scenes/containment_core.jpg'
     };
+
+    
+    let scenePinsVisible = true;
+    function toggleScenePins() {
+      SFX.click();
+      scenePinsVisible = !scenePinsVisible;
+      const layer = document.getElementById('pins-layer');
+      const btn = document.getElementById('btn-toggle-pins');
+      if (layer) layer.classList.toggle('hidden', !scenePinsVisible);
+      if (btn) btn.textContent = scenePinsVisible ? '👁 PINS' : '👁 OFF';
+    }
 
     function applyPaintedScenePlate() {
       const art = document.getElementById('scene-art');
