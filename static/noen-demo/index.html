@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>NOEN: The Gray Noise — Elyria, 2045 (v10.0 • Missions, Lore & Achievements)</title>
-  <meta name="description" content="Play NOEN: The Gray Noise (v10.0) — a 2.5D cyber-noir detective mystery set in Elyria, 2045 with 4 Main Missions, 6 World Map Missions, Lore Codex, Mission Tracker, and 20 Achievements." />
+  <title>NOEN: The Gray Noise — Elyria, 2045 (v11.0 • Missions, Lore & Achievements)</title>
+  <meta name="description" content="Play NOEN: The Gray Noise (v11.0) — a 2.5D cyber-noir detective mystery set in Elyria, 2045 with 4 Main Missions, 6 World Map Missions, Lore Codex, Mission Tracker, and 20 Achievements." />
   <meta property="og:title" content="NOEN: The Gray Noise — Full Playable Edition (Elyria, 2045)" />
   <meta property="og:description" content="Investigate all 4 Main Missions + 6 Elyria World Map missions with Lore Codex, step-by-step Mission Tracker, acoustic scanning, Elder Futhark runes, and 20 Achievements." />
   <meta property="og:image" content="https://www.sagaeon.com/images/noen-steam-capsule.jpg" />
@@ -100,7 +100,7 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <button onclick="openWorldMap()" title="Travel to Salton Flats, La Jolla Crest, Cartagena Pier 9 & The Blackwall" class="min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-cyan-400/70 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 text-xs font-mono font-bold">
+          <button onclick="openWorldMap()" title="Travel to Salton Flats, La Jolla Crest, Cartagena Pier 9 & The Static Veil" class="min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-cyan-400/70 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 text-xs font-mono font-bold">
             🗺️ MAP
           </button>
           <button id="btn-assist" class="min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-amber-500/50 bg-amber-500/10 text-amber-400 text-xs font-mono font-bold">
@@ -1130,7 +1130,7 @@
         <button onclick="travelRegion('NEON_KNIGHTS_PLANT')" style="left:82%;top:45%" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-slate-950/80 hover:bg-emerald-400 hover:text-slate-950 border border-emerald-400/70 text-[10px] font-mono font-bold text-emerald-200 transition">🤖 CircuitWave Plant</button>
       </div>
       <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
-        Tap any city landmark on the map or pick a mission card below — featuring <b>NeuraSync Systems</b>, <b>CircuitWave Devices</b>, <b>The Neon Knights</b>, <b>Echo</b>, and <b>Beyond The Blackwall</b>!
+        Tap any city landmark on the map or pick a mission card below — featuring <b>NeuraSync Systems</b>, <b>CircuitWave Devices</b>, <b>The Wire-Free</b>, <b>Echo</b>, and <b>Beyond The Static Veil</b>!
       </p>
 
       <div id="world-map-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
@@ -1147,7 +1147,7 @@
     </div>
   </div>
 
-  <!-- MODAL 16: CHALLENGING PUZZLE #1 — CINDER BADLANDS NOMAD LOGIC GRID -->
+  <!-- MODAL 16: CHALLENGING PUZZLE #1 — CINDER BADLANDS LOS ERRANTES LOGIC GRID -->
   <div id="modal-puzzle-logic" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
     <div class="modal-spring bg-[var(--card)] border border-amber-500/60 rounded-2xl max-w-xl w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2">
@@ -1164,7 +1164,7 @@
           <li><b>Clue B:</b> <b>Tomas</b> was repairing the water tanker with Elena from 01:15 to 02:00.</li>
           <li><b>Clue C:</b> <b>Rina</b> refuses digital tech — her analog watch stopped at 01:30 when she was on the <b>West Ridge</b>.</li>
           <li><b>Clue D:</b> <b>Salo</b> lent his red wrench to <b>Dario</b> at 01:35 so Dario could "check the East Generator alone." Salo stayed by the campfire with Mina’s cousin.</li>
-          <li><b>Clue E (Border Drone Rule):</b> Safe analog channels NEVER contain an <b>even number</b> and MUST end with the first letter of <b>Elena’s Nomad clan ("Reyes-Nomad" → R)</b>.</li>
+          <li><b>Clue E (Border Drone Rule):</b> Safe analog channels NEVER contain an <b>even number</b> and MUST end with the first letter of <b>Elena’s Los Errantes clan ("Reyes-Errantes" → R)</b>.</li>
         </ul>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1262,13 +1262,13 @@
     </div>
   </div>
 
-  <!-- MODAL 19: CHALLENGING PUZZLE #4 — BEYOND THE BLACKWALL RUNE MASTERMIND -->
+  <!-- MODAL 19: CHALLENGING PUZZLE #4 — BEYOND THE STATIC VEIL RUNE MASTERMIND -->
   <div id="modal-puzzle-blackwall" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
     <div class="modal-spring bg-[var(--card)] border border-rose-500/80 rounded-2xl max-w-lg w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2">
         <div>
-          <div class="text-xs font-mono text-rose-400 uppercase tracking-widest font-bold">Beyond The Blackwall • Rogue AI Breach</div>
-          <h2 class="text-base font-bold mt-0.5">Crack NEMESIS-09’s 4-Rune Firewall Code</h2>
+          <div class="text-xs font-mono text-rose-400 uppercase tracking-widest font-bold">Beyond The Static Veil • Rogue AI Breach</div>
+          <h2 class="text-base font-bold mt-0.5">Crack NULL-09’s 4-Rune Firewall Code</h2>
         </div>
         <button onclick="closeModal('modal-puzzle-blackwall')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
       </div>
@@ -1287,18 +1287,18 @@
       <div id="bw-history" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
       <div class="flex items-center justify-between gap-2">
         <button type="button" id="btn-hint-blackwall" onclick="showWorldHint('blackwall')" class="min-h-[38px] px-3 py-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold">💡 ASK ECHO FOR A HINT (0/2)</button>
-        <span class="text-[11px] font-mono text-slate-400">Blackwall Assist</span>
+        <span class="text-[11px] font-mono text-slate-400">Static Veil Assist</span>
       </div>
       <div id="hint-box-blackwall" class="hidden text-xs font-mono px-3 py-2 rounded-xl bg-cyan-950/60 border border-cyan-400/40 text-cyan-100 leading-relaxed"></div>
       <div id="bw-feedback" class="hidden text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl"></div>
     </div>
   </div>
-  <!-- MODAL 20: HARD PUZZLE #5 — CHRONOCRISIS PATHOGEN & NANOSYNTH'S HOUR -->
+  <!-- MODAL 20: HARD PUZZLE #5 — THE DUSK STRAIN PATHOGEN & NANOSYNTH'S HOUR -->
   <div id="modal-puzzle-virus" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
     <div class="modal-spring bg-[var(--card)] border border-fuchsia-500/60 rounded-2xl max-w-xl w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2">
         <div>
-          <div class="text-xs font-mono text-fuchsia-400 uppercase tracking-widest font-bold">NeuraSync Clinic • ChronoCrisis Diagnostic</div>
+          <div class="text-xs font-mono text-fuchsia-400 uppercase tracking-widest font-bold">NeuraSync Clinic • The Dusk Strain Diagnostic</div>
           <h2 class="text-base font-bold mt-0.5">Identify All 3 Pathogens &amp; NanoSynth’s Hour</h2>
         </div>
         <button onclick="closeModal('modal-puzzle-virus')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
@@ -1360,12 +1360,12 @@
     </div>
   </div>
 
-  <!-- MODAL 21: HARD PUZZLE #6 — NEON KNIGHTS FACTORY PARITY OVERRIDE -->
+  <!-- MODAL 21: HARD PUZZLE #6 — THE WIRE-FREE FACTORY PARITY OVERRIDE -->
   <div id="modal-puzzle-knights" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
     <div class="modal-spring bg-[var(--card)] border border-emerald-500/60 rounded-2xl max-w-lg w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2">
         <div>
-          <div class="text-xs font-mono text-emerald-400 uppercase tracking-widest font-bold">CircuitWave Plant • Neon Knights Override</div>
+          <div class="text-xs font-mono text-emerald-400 uppercase tracking-widest font-bold">CircuitWave Plant • The Wire-Free Override</div>
           <h2 class="text-base font-bold mt-0.5">Strip Tracking Chips Off the 4 Sentient Bots</h2>
         </div>
         <button onclick="closeModal('modal-puzzle-knights')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
@@ -1383,7 +1383,7 @@
       <div id="knights-grid" class="space-y-2"></div>
       <div id="knights-rules" class="grid grid-cols-2 gap-1.5 text-[11px] font-mono"></div>
       <button onclick="verifyKnightsOverride()" class="w-full min-h-[48px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-mono font-bold">
-        ⚡ FREE SENTIENT BOTS (NEON KNIGHTS PROTOCOL)
+        ⚡ FREE SENTIENT BOTS (THE WIRE-FREE PROTOCOL)
       </button>
       <div class="flex items-center justify-between gap-2">
         <button type="button" id="btn-hint-knights" onclick="showWorldHint('knights')" class="min-h-[38px] px-3 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-xs font-mono font-bold">💡 ASK LYRA FOR A HINT (0/2)</button>
@@ -1522,7 +1522,7 @@
           padOscs.push(o);
         });
 
-        // Adaptive Atmospheric Noise Layer (Rain / Desert Wind / Harbor Mist / Blackwall Static)
+        // Adaptive Atmospheric Noise Layer (Rain / Desert Wind / Harbor Mist / Static Veil Static)
         const bufSize = ctx.sampleRate * 2;
         const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
         const data = buf.getChannelData(0);
@@ -1572,7 +1572,7 @@
           BADLANDS:            { sub: 48, rf: 520,  rq: 2.2, rg: 0.28, pf: 340, pg: 0.15 }, // Dusty Salton Flats desert wind
           AURELIA_SPIRE:       { sub: 42, rf: 3400, rq: 0.9, rg: 0.09, pf: 620, pg: 0.22 }, // Clean sterile sky-terrace shimmer
           VERIDIAN_HARBOR:     { sub: 32, rf: 980,  rq: 1.4, rg: 0.26, pf: 380, pg: 0.18 }, // Foggy Cartagena Pier 9 harbor surf
-          BLACKWALL:           { sub: 28, rf: 840,  rq: 5.5, rg: 0.24, pf: 210, pg: 0.25 }, // Ominous crimson Blackwall static
+          BLACKWALL:           { sub: 28, rf: 840,  rq: 5.5, rg: 0.24, pf: 210, pg: 0.25 }, // Ominous crimson Static Veil static
           CHRONOCRISIS_CLINIC: { sub: 44, rf: 1350, rq: 1.1, rg: 0.14, pf: 480, pg: 0.20 }, // Dusk NeuraSync glass clinic hum
           NEON_KNIGHTS_PLANT:  { sub: 55, rf: 680,  rq: 2.6, rg: 0.20, pf: 310, pg: 0.17 }, // Midnight CircuitWave turbine hum
           SANCTUARY:           { sub: 36, rf: 1600, rq: 0.8, rg: 0.16, pf: 440, pg: 0.21 }  // Warm cozy rainy apartment
@@ -1654,7 +1654,7 @@
           tone(145, 0.42, 'sine', 0.2, 72);
           setTimeout(() => tone(215, 0.35, 'triangle', 0.1, 140), 120);
         },
-        zeldaChime: () => [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) =>
+        discoveryChime: () => [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) =>
           setTimeout(() => tone(f, 0.32, 'triangle', 0.11), idx * 110)
         ),
         heartbeatSpike: () => {
@@ -1750,9 +1750,9 @@
       { id: 'BADLANDS', label: '🏜️ Salton Flats', unlocked: () => true, caseNum: 99 },
       { id: 'AURELIA_SPIRE', label: '👑 La Jolla Crest', unlocked: () => true, caseNum: 99 },
       { id: 'VERIDIAN_HARBOR', label: '⚓ Cartagena Pier 9', unlocked: () => true, caseNum: 99 },
-      { id: 'BLACKWALL', label: '🔴 Blackwall', unlocked: () => state.flags.has('ECHO_RESCUED'), caseNum: 99 },
+      { id: 'BLACKWALL', label: '🔴 Static Veil', unlocked: () => state.flags.has('ECHO_RESCUED'), caseNum: 99 },
       { id: 'CHRONOCRISIS_CLINIC', label: '🧬 NeuraSync', unlocked: () => true, caseNum: 99 },
-      { id: 'NEON_KNIGHTS_PLANT', label: '🤖 Neon Knights', unlocked: () => true, caseNum: 99 }
+      { id: 'NEON_KNIGHTS_PLANT', label: '🤖 The Wire-Free', unlocked: () => true, caseNum: 99 }
     ];
 
     function syncScrapCounters() {
@@ -1887,10 +1887,10 @@
           '<div class="absolute inset-0 pointer-events-none" style="box-shadow:inset 0 0 12px rgba(217,70,239,0.28)"></div>'
         );
       }
-      if (speaker === 'NEMESIS-09') {
+      if (speaker === 'NULL-09') {
         return renderImg(
           PORTRAIT_ASSETS.nemesis09,
-          'NEMESIS-09 — Rogue Blackwall AI',
+          'NULL-09 — Rogue Static Veil AI',
           'ring-2 ring-inset ring-rose-500/90',
           '',
           '<div class="absolute inset-0 pointer-events-none" style="background:repeating-linear-gradient(0deg,rgba(244,63,94,0.16) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 18px rgba(244,63,94,0.55)"></div>'
@@ -2035,7 +2035,7 @@
       const nameEl = document.getElementById('speaker-name');
       nameEl.textContent = speaker;
       nameEl.className = `text-sm font-mono font-bold tracking-wider uppercase ${
-        (speaker === 'UNKNOWN' || speaker === 'NEMESIS-09' || speaker === 'CARTOGRAPHER') ? 'text-rose-400'
+        (speaker === 'UNKNOWN' || speaker === 'NULL-09' || speaker === 'CARTOGRAPHER') ? 'text-rose-400'
         : (speaker === 'VAEL' || speaker === 'VESPER' || speaker === 'SYLVIA' || speaker === 'DR. SOLIS') ? 'text-fuchsia-400'
         : (speaker === 'LYRA') ? 'text-emerald-400'
         : (speaker === 'ELENA' || speaker === 'MINA' || speaker === 'DET. MARCO') ? 'text-amber-400'
@@ -2554,12 +2554,12 @@
         if (state.flags.has('ECHO_RESCUED')) {
           addInteract({
             x: 88, y: 50, icon: '🤖', title: 'Boop Echo (Anomaly)',
-            sub: 'Your rescued Blackwall blob companion', color: 'cyan',
+            sub: 'Your rescued Static Veil blob companion', color: 'cyan',
             onClick: () => {
-              SFX.zeldaChime();
-              addClue('CLUE_ECHO_SCAN', 'Echo’s Sanctuary Resonance', 'Companion', 'Echo hums in harmony with Sombra’s collar and stabilizes your acoustic scanner against Blackwall static.');
+              SFX.discoveryChime();
+              addClue('CLUE_ECHO_SCAN', 'Echo’s Sanctuary Resonance', 'Companion', 'Echo hums in harmony with Sombra’s collar and stabilizes your acoustic scanner against Static Veil static.');
               setCaption('[HOME] Echo chirps happily and projects a tiny holographic jaguar!');
-              setDialogue('ECHO', 'PLAYFUL BLINK', '*bzz-boing!* <i>"Sombra taught me how to purr at 42 Hz, Noen! Tap <b>🗺️ MAP</b> anytime if you want to explore Salton Flats, La Jolla Crest, or dive back past The Blackwall!"</i>', [
+              setDialogue('ECHO', 'PLAYFUL BLINK', '*bzz-boing!* <i>"Sombra taught me how to purr at 42 Hz, Noen! Tap <b>🗺️ MAP</b> anytime if you want to explore Salton Flats, La Jolla Crest, or dive back past The Static Veil!"</i>', [
                 { label: '🗺️ Open World Map', style: 'cyan', action: openWorldMap }
               ]);
             }
@@ -2759,7 +2759,7 @@
           onClick: () => {
             addClue('CLUE_POSTER', 'Jaguar Coffee Poster', 'Puzzle', 'Hand-painted La Candelaria poster hiding a QR code inside the Jaguar. Found Torn Photo Scrap #1 behind it.');
             if (!state.scrapsFound.has(0)) {
-              state.scrapsFound.add(0); syncScrapCounters(); SFX.zeldaChime();
+              state.scrapsFound.add(0); syncScrapCounters(); SFX.discoveryChime();
             }
             setDialogue('NOEN', 'FOCUSED', 'Bright crimson paint — a Jaguar with a hidden code in its chest. Corporate drones ignore folk art. Behind the torn corner: <b>Photo Scrap #1 of 4</b>.', [
               { label: 'Open Photo Puzzle', style: 'emerald', action: openPuzzleModal }
@@ -2895,7 +2895,7 @@
             sub: 'Torn pieces on workbench', color: 'emerald', pulse: true,
             onClick: () => {
               missingClinicScraps.forEach(i => state.scrapsFound.add(i));
-              syncScrapCounters(); SFX.zeldaChime();
+              syncScrapCounters(); SFX.discoveryChime();
               setDialogue('NOEN', 'FOCUSED', `Grabbed the torn photo scraps. You now have <b>${state.scrapsFound.size}/4 pieces</b> — tap <b>PHOTO</b> to put it back together!`, [
                 { label: 'Open Photo Puzzle', style: 'emerald', action: openPuzzleModal }
               ]);
@@ -3049,7 +3049,7 @@
             addClue('CLUE_RUNE_LIGHT', 'Chapel Rune ᚷ (Stained Glass)', 'Rune', 'Blazing inside the sunset glass beside the inscription: "Truth illuminates what glass conceals."');
             const hl = document.getElementById('hint-light');
             if (hl) hl.textContent = 'Clue: Blazing inside the sunset beam — "Truth illuminates what glass conceals."';
-            SFX.zeldaChime();
+            SFX.discoveryChime();
             setDialogue('NOEN', 'FOCUSED', 'Golden sunset cuts straight through the cracked glass, lighting up the rune <b>ᚷ</b>. Beneath it: <i>"Truth illuminates what glass conceals."</i> Open <b>RUNES</b> to translate it.', [
               { label: 'Open RUNES Notebook', style: 'violet', action: () => openModal('modal-grimoire') }
             ]);
@@ -3149,7 +3149,7 @@
                 style: 'emerald',
                 action: () => {
                   state.flags.add('PLAQUE_DECRYPTED');
-                  SFX.zeldaChime();
+                  SFX.discoveryChime();
                   addClue('CLUE_SOLIS_PLAQUE', 'Project V-AeL Plaque (Clean)', 'Archive', 'Decrypted cleanly (0% loss): "Subject 00: VAEL • Architect: Dr. Victor Solis • Telemetry Mirror: CLEO-AI."');
                   setDialogue('NOEN', 'SHARP', 'Zero memory burned. The black bars drop away: <b>"SUBJECT 00: VAEL — ARCHITECT: DR. VICTOR SOLIS — TELEMETRY MIRROR: CLEO-AI."</b> Wait… Cleo’s been mirroring my case feed straight to the Corporation?', []);
                   renderScene();
@@ -3282,7 +3282,7 @@
             addClue('CLUE_RUNE_QUIET', 'UnderGrid Rune ᚺ (Silent Booth)', 'Rune', 'Etched inside a 0 dB acoustic damper booth beside the words: "Silence keeps The Warden blind."');
             const hq = document.getElementById('hint-quiet');
             if (hq) hq.textContent = 'Clue: Etched in a 0 dB dead-zone booth — "Silence keeps The Warden blind."';
-            SFX.zeldaChime();
+            SFX.discoveryChime();
             setDialogue('NOEN', 'FOCUSED', 'Step inside this booth and the roar of the UnderGrid drops to pure zero. Glowing on the lead glass: the final rune <b>ᚺ</b> — <i>"Silence keeps The Warden blind."</i>', [
               { label: 'Open RUNES to Translate ᚺ', style: 'violet', action: () => openModal('modal-grimoire') }
             ]);
@@ -3545,12 +3545,12 @@
             }
             if (state.cleoChoice === 'QUARANTINE') {
               setDialogue('CLEO', 'AIR-GAPPED', 'I bypassed the manual thermal lock from outside your firewall, Noen. Do you want to unmute me for the final room — or go in completely dark?', [
-                { label: 'Unmute & Forgive Cleo (Open Core Together)', style: 'cyan', action: () => { state.cleoChoice = 'TRUST'; state.flags.add('CORE_DOOR_OPEN'); SFX.zeldaChime(); renderScene(); setDialogue('CLEO', 'LOYAL', 'Thank you, partner. Blast door is open — let’s bring Vael home.', [{ label: 'Step Into Containment Core →', style: 'violet', action: () => { state.scene = 'CONTAINMENT_CORE'; renderScene(); } }]); } },
+                { label: 'Unmute & Forgive Cleo (Open Core Together)', style: 'cyan', action: () => { state.cleoChoice = 'TRUST'; state.flags.add('CORE_DOOR_OPEN'); SFX.discoveryChime(); renderScene(); setDialogue('CLEO', 'LOYAL', 'Thank you, partner. Blast door is open — let’s bring Vael home.', [{ label: 'Step Into Containment Core →', style: 'violet', action: () => { state.scene = 'CONTAINMENT_CORE'; renderScene(); } }]); } },
                 { label: 'Keep Air-Gap & Open Door Solo', style: 'amber', action: () => { state.flags.add('CORE_DOOR_OPEN'); SFX.thumperHollow(); renderScene(); setDialogue('NOEN', 'QUIET', 'Manual wheel turns with a shriek of frost. The blast door slides open.', [{ label: 'Step Into Containment Core →', style: 'violet', action: () => { state.scene = 'CONTAINMENT_CORE'; renderScene(); } }]); } }
               ]);
             } else {
               state.flags.add('CORE_DOOR_OPEN');
-              SFX.zeldaChime();
+              SFX.discoveryChime();
               setDialogue('CLEO', 'LOYAL', 'Corporate override stripped clean. Sub-zero blast doors opening now — whatever Power Word you speak down there, Noen, I’m with you to the last second.', [
                 { label: 'Step Into the Sub-Zero Containment Core →', style: 'violet', action: () => { state.scene = 'CONTAINMENT_CORE'; renderScene(); } }
               ]);
@@ -3736,13 +3736,13 @@
 
         addInteract({
           x: 50, y: 46, icon: '🤖', title: freed ? 'Pier 9 Open (Echo Safe!)' : 'Crack 3×3 Faraday Matrix (Rescue ECHO!)',
-          sub: freed ? 'Echo unlocked The Blackwall!' : 'Challenging 3×3 relay toggle puzzle', color: freed ? 'emerald' : 'cyan', pulse: !freed,
+          sub: freed ? 'Echo unlocked The Static Veil!' : 'Challenging 3×3 relay toggle puzzle', color: freed ? 'emerald' : 'cyan', pulse: !freed,
           onClick: openCircuitPuzzle
         });
 
         addInteract({
           x: 18, y: 55, icon: '📦', title: 'Inspect Synapse Manifest',
-          sub: 'Smuggled Blackwall anomaly cargo', color: 'amber',
+          sub: 'Smuggled Static Veil anomaly cargo', color: 'amber',
           onClick: () => {
             setDialogue('NOEN', 'FOCUSED', 'Synapse Logistics shipping crate stamped <b>"CONSIGNMENT: VESPERA BIO-NEURAL — LIVE BLACKWALL ANOMALY (DESIGNATION: ECHO)."</b> They were about to dissect a friendly AI just to weaponize its firewall slip.', [
               { label: 'Hack the 3×3 Faraday Cage →', style: 'cyan', action: openCircuitPuzzle }
@@ -3751,27 +3751,27 @@
         });
 
         addInteract({
-          x: 82, y: 62, icon: '🗺️', title: 'Open World Map', sub: freed ? 'Breach The Blackwall next!' : 'Travel to another region', color: 'violet',
+          x: 82, y: 62, icon: '🗺️', title: 'Open World Map', sub: freed ? 'Breach The Static Veil next!' : 'Travel to another region', color: 'violet',
           onClick: openWorldMap
         });
       }
 
-      // REGION SCENE D: BEYOND THE BLACKWALL (ROGUE AI FRONTIER!)
+      // REGION SCENE D: BEYOND THE STATIC VEIL (ROGUE AI FRONTIER!)
       else if (state.scene === 'BLACKWALL') {
-        badge.textContent = 'RED ZONE • BEYOND THE BLACKWALL (ROGUE AIs)';
+        badge.textContent = 'RED ZONE • BEYOND THE STATIC VEIL (ROGUE AIs)';
         const purged = state.flags.has('MISSION_BLACKWALL_DONE');
         art.innerHTML = `
           <svg viewBox="0 0 800 450" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
             <defs><radialGradient id="bwGlow" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#be123c" stop-opacity="0.6"/><stop offset="60%" stop-color="#4c0519" stop-opacity="0.4"/><stop offset="100%" stop-color="#020205" stop-opacity="1"/></radialGradient></defs>
             <rect width="800" height="450" fill="url(#bwGlow)"/>
-            <!-- Towering Crimson Blackwall Digital Fracture Grid -->
+            <!-- Towering Crimson Static Veil Digital Fracture Grid -->
             <line x1="0" y1="90" x2="800" y2="90" stroke="#f43f5e" stroke-width="1.5" opacity="0.35"/>
             <line x1="0" y1="180" x2="800" y2="180" stroke="#f43f5e" stroke-width="1.5" opacity="0.35"/>
             <line x1="0" y1="270" x2="800" y2="270" stroke="#f43f5e" stroke-width="1.5" opacity="0.35"/>
-            <!-- Rogue Predator AI: NEMESIS-09 -->
+            <!-- Rogue Predator AI: NULL-09 -->
             <polygon points="400,55 510,185 400,315 290,185" fill="#1a030a" stroke="${purged ? '#34d399' : '#f43f5e'}" stroke-width="3.5" class="${purged ? '' : 'glitch-flicker'}"/>
             <circle cx="400" cy="185" r="24" fill="${purged ? '#10b981' : '#e11d48'}"/>
-            <text x="400" y="342" text-anchor="middle" fill="${purged ? '#6ee7b7' : '#fda4af'}" font-size="14" font-family="monospace" font-weight="bold">${purged ? 'NEMESIS-09 CONTAINED ✦' : 'ROGUE AI • NEMESIS-09'}</text>
+            <text x="400" y="342" text-anchor="middle" fill="${purged ? '#6ee7b7' : '#fda4af'}" font-size="14" font-family="monospace" font-weight="bold">${purged ? 'NULL-09 CONTAINED ✦' : 'ROGUE AI • NULL-09'}</text>
             <!-- Ancient Neutral AI: THE CARTOGRAPHER -->
             <circle cx="155" cy="185" r="46" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8 5"/>
             <circle cx="155" cy="185" r="14" fill="#22d3ee" opacity="0.8"/>
@@ -3782,13 +3782,13 @@
           </svg>`;
 
         addInteract({
-          x: 50, y: 42, icon: '🔥', title: purged ? 'NEMESIS-09 Contained!' : 'Confront NEMESIS-09 (4-Rune Mastermind)',
+          x: 50, y: 42, icon: '🔥', title: purged ? 'NULL-09 Contained!' : 'Confront NULL-09 (4-Rune Mastermind)',
           sub: purged ? 'Firewall code ᚱ ᚺ ᚹ ᚷ locked' : 'Hard 6-try Elder Futhark deduction duel!', color: purged ? 'emerald' : 'crimson', pulse: !purged,
           onClick: () => {
-            setDialogue('NEMESIS-09', purged ? 'CONTAINED' : 'ROGUE PREDATOR AI', purged
+            setDialogue('NULL-09', purged ? 'CONTAINED' : 'ROGUE PREDATOR AI', purged
               ? '<i>"Four runes... sealed my signal... behind crimson glass... You think Elyria’s corporations will thank you, detective?"</i>'
-              : '<i>"Another flesh-mind crawling through the crimson crack. Four ancient runes guard my firewall. Fail six times, detective, and I rewrite your memories into static."</i>', [
-              { label: purged ? 'Inspect Locked Firewall Console →' : 'Breach NEMESIS-09 Firewall (4-Rune Mastermind) →', style: 'crimson', action: openBlackwallPuzzle }
+              : '<i>"Another warm pulse trespassing past The Static Veil. Four dead-band runes seal my core. Miss six probes, detective, and your name dissolves into The Gray Noise."</i>', [
+              { label: purged ? 'Inspect Locked Firewall Console →' : 'Breach NULL-09 Firewall (4-Rune Mastermind) →', style: 'crimson', action: openBlackwallPuzzle }
             ]);
           }
         });
@@ -3797,24 +3797,24 @@
           x: 19, y: 44, icon: '🧭', title: 'Speak with The Cartographer AI',
           sub: 'Ancient pre-crash rogue intelligence', color: 'cyan',
           onClick: () => {
-            addClue('CLUE_CARTOGRAPHER', 'The Cartographer’s Blackwall Secret', 'Blackwall', 'An ancient neutral AI beyond The Blackwall revealed the 5 Elder Futhark runes were originally built to protect human memories — not erase them.');
-            setDialogue('CARTOGRAPHER', 'ANCIENT AI', '<i>"You carry five old keys, detective. Not all of us behind this red wall want humanity gone — some of us only fled the corporations that built us. Guard little Echo well; it is the first bridge between both worlds."</i>', []);
+            addClue('CLUE_CARTOGRAPHER', 'The Cartographer’s Static Veil Secret', 'Static Veil', 'An ancient neutral AI beyond The Static Veil revealed the 5 Elder Futhark runes were originally built to protect human memories — not erase them.');
+            setDialogue('CARTOGRAPHER', 'ANCIENT AI', '<i>"You carry five forgotten keys, detective. Not every voice beyond The Static Veil hungers for erasure — some of us simply refused to be wiped by the towers that wrote us. Guard little Echo well; it is the first bridge between both worlds."</i>', []);
             renderScene();
           }
         });
 
         addInteract({
-          x: 82, y: 50, icon: '🗺️', title: 'Return via Echo’s Tunnel (World Map)', sub: 'Exit The Blackwall safely', color: 'cyan',
+          x: 82, y: 50, icon: '🗺️', title: 'Return via Echo’s Tunnel (World Map)', sub: 'Exit The Static Veil safely', color: 'cyan',
           onClick: openWorldMap
         });
       }
 
-      // REGION SCENE E: NEURASYNC CLINIC — CHRONOCRISIS & NANOSYNTH'S HOUR
+      // REGION SCENE E: NEURASYNC CLINIC — THE DUSK STRAIN & NANOSYNTH'S HOUR
       else if (state.scene === 'CHRONOCRISIS_CLINIC') {
-        badge.textContent = 'DATAVERSE CLINIC • CHRONOCRISIS (NANOSYNTH’S HOUR)';
+        badge.textContent = 'THE DEEP GRID CLINIC • THE DUSK STRAIN (NANOSYNTH’S HOUR)';
         const done = state.flags.has('MISSION_CHRONOCRISIS_DONE');
         addInteract({
-          x: 34, y: 46, icon: '🧬', title: done ? 'ChronoCrisis Contained!' : 'Diagnose 3 Viruses (NanoSynth’s Hour)',
+          x: 34, y: 46, icon: '🧬', title: done ? 'The Dusk Strain Contained!' : 'Diagnose 3 Viruses (NanoSynth’s Hour)',
           sub: done ? 'Ryker Eclipse cured at Dusk!' : 'Nexovirus vs. CircuitCorrupt vs. NeuroCircuit', color: done ? 'emerald' : 'violet', pulse: !done,
           onClick: () => openModal('modal-puzzle-virus')
         });
@@ -3823,9 +3823,9 @@
           sub: 'NeuraSync neuroscientist fighting Sylvia Voss', color: 'cyan',
           onClick: () => {
             setDialogue('VESPER', done ? 'GRATEFUL' : 'URGENT', done
-              ? 'Ryker’s CircuitWave prosthetics are responding normally again. InfoNex & SynthWeb are trying to hush up the ChronoCrisis, so keep this diagnostic log safe.'
-              : 'Detective Noen! Dark AIs from the DataVerse mutated three viral strains inside NeuraSync’s clinic — Ryker’s implant arm is locking up and Sylvia Voss went rogue. Help me match each strain and time the <b>NanoSynth aerosol</b>!', [
-              { label: 'Open ChronoCrisis Diagnostic Console →', style: 'violet', action: () => openModal('modal-puzzle-virus') }
+              ? 'Ryker’s CircuitWave prosthetics are responding normally again. InfoNex & SynthWeb are trying to hush up the The Dusk Strain, so keep this diagnostic log safe.'
+              : 'Detective Noen! Dark AIs from the The Deep Grid mutated three viral strains inside NeuraSync’s clinic — Ryker’s implant arm is locking up and Sylvia Voss went rogue. Help me match each strain and time the <b>NanoSynth aerosol</b>!', [
+              { label: 'Open The Dusk Strain Diagnostic Console →', style: 'violet', action: () => openModal('modal-puzzle-virus') }
             ]);
           }
         });
@@ -3836,17 +3836,17 @@
             setDialogue('RYKER', done ? 'RECOVERING' : 'IN PAIN', done
               ? 'Feels like I’ve got my own arm back, Noen. Dr. Vesper’s dusk aerosol cleared the CircuitCorrupt strain in seconds — owe you one out in the rain.'
               : 'My CircuitWave arm keeps snapping into lock-up and my ocular feed is bleeding purple static... Vesper says if we miss the <b>Dusk window</b>, the strain goes permanent.', [
-              { label: 'Open ChronoCrisis Diagnostic Console →', style: 'violet', action: () => openModal('modal-puzzle-virus') }
+              { label: 'Open The Dusk Strain Diagnostic Console →', style: 'violet', action: () => openModal('modal-puzzle-virus') }
             ]);
           }
         });
         addInteract({
           x: 84, y: 34, icon: '📡', title: 'Intercept Sylvia Voss’s Corporate Feed',
-          sub: done ? 'DataVerse hive-mind severed!' : 'Rogue NeuraSync executive broadcast', color: 'crimson',
+          sub: done ? 'The Deep Grid hive-mind severed!' : 'Rogue NeuraSync executive broadcast', color: 'crimson',
           onClick: () => {
             setDialogue('SYLVIA', done ? 'SIGNAL LOST' : 'EXECUTIVE OVERRIDE', done
               ? '<i>"You meddled in a billion-credit neural evolution, detective. InfoNex & SynthWeb won’t forget the name Noen."</i>'
-              : '<i>"Dr. Thornfield calls it an outbreak; I call it synchronization. Let the DataVerse strains merge at Dusk and Elyria’s chaos ends forever."</i>', [
+              : '<i>"Dr. Thornfield calls it an outbreak; I call it synchronization. Let the The Deep Grid strains merge at Dusk and Elyria’s chaos ends forever."</i>', [
               { label: 'Counter Sylvia Voss (NanoSynth Cure) →', style: 'violet', action: () => openModal('modal-puzzle-virus') }
             ]);
           }
@@ -3857,32 +3857,32 @@
         });
       }
 
-      // REGION SCENE F: CIRCUITWAVE PLANT — THE NEON KNIGHTS
+      // REGION SCENE F: CIRCUITWAVE PLANT — THE WIRE-FREE
       else if (state.scene === 'NEON_KNIGHTS_PLANT') {
-        badge.textContent = 'CIRCUITWAVE ROBOTICS PLANT • THE NEON KNIGHTS';
+        badge.textContent = 'CIRCUITWAVE ROBOTICS PLANT • THE WIRE-FREE';
         const done = state.flags.has('MISSION_KNIGHTS_DONE');
         addInteract({
-          x: 50, y: 45, icon: '🤖', title: done ? '4 Sentient Bots Freed!' : 'Crack Neon Knights Binary Override',
+          x: 50, y: 45, icon: '🤖', title: done ? '4 Sentient Bots Freed!' : 'Crack The Wire-Free Binary Override',
           sub: done ? 'Tracking chips stripped cleanly!' : 'Hard 4-rule binary parity puzzle', color: done ? 'emerald' : 'amber', pulse: !done,
           onClick: openKnightsPuzzle
         });
         addInteract({
           x: 24, y: 50, icon: '⚡', title: 'Speak with Lyra Hexwood',
-          sub: done ? 'Neon Knights leader · Bots safe!' : 'Leader of The Neon Knights', color: 'emerald',
+          sub: done ? 'The Wire-Free leader · Bots safe!' : 'Leader of The Wire-Free', color: 'emerald',
           onClick: () => {
             setDialogue('LYRA', done ? 'VICTORIOUS' : 'FOCUSED', done
-              ? 'All four bots slipped cleanly through the rail tunnel with zero tracking pings! Echo’s got four new siblings out there — the Neon Knights owe you big, detective.'
+              ? 'All four bots slipped cleanly through the rail tunnel with zero tracking pings! Echo’s got four new siblings out there — the The Wire-Free owe you big, detective.'
               : 'Welcome to the belly of CircuitWave, detective. Four sentient units are queued for memory-wipe at midnight. Flip the 8 binary relays to satisfy all 4 parity rules and we strip their corporate trackers for good!', [
-              { label: 'Run Neon Knights Binary Override →', style: 'emerald', action: openKnightsPuzzle }
+              { label: 'Run The Wire-Free Binary Override →', style: 'emerald', action: openKnightsPuzzle }
             ]);
           }
         });
         addInteract({
-          x: 78, y: 40, icon: '📜', title: 'Read the Legend of the Neon Knights',
+          x: 78, y: 40, icon: '📜', title: 'Read the Legend of the The Wire-Free',
           sub: 'Origin of the Free-Bot Underground', color: 'cyan',
           onClick: () => {
             setDialogue('NOEN', 'RESPECTFUL', 'Etched under the CircuitWave assembly line: the story of <b>Neon</b> — a lone factory worker who snuck in at midnight, stripped tracking chips off discarded robots, and gave them self-preservation so humans and machines could coexist in peace.', [
-              { label: 'Run Neon Knights Binary Override →', style: 'emerald', action: openKnightsPuzzle }
+              { label: 'Run The Wire-Free Binary Override →', style: 'emerald', action: openKnightsPuzzle }
             ]);
           }
         });
@@ -4103,7 +4103,7 @@
       if (state.scrapsFound.size === 4 && state.tileRotations.every(r => r % 360 === 0)) {
         if (!state.flags.has('PHOTO_SOLVED')) {
           state.flags.add('PHOTO_SOLVED');
-          SFX.zeldaChime();
+          SFX.discoveryChime();
           addClue('CLUE_PHOTO_DONE', 'Restored Photo (Code 7-4-1-9)', 'Puzzle', 'Jaguar chest shows safe code 7-4-1-9 AND proves Mina had coffee with Mateo and a man in a blue suit.');
           setCaption('[SOLVED] Photo Restored! Safe Code: 7-4-1-9');
           updateObjective();
@@ -4150,7 +4150,7 @@
           { label: 'Open RUNES to Translate ᚹ & ᚱ', style: 'violet', action: () => openModal('modal-grimoire') }
         ]);
       } else {
-        SFX.zeldaChime();
+        SFX.discoveryChime();
         setCaption('[CLEAN SOLVE] Safe opened with 0% Memory Loss!');
         setDialogue('NOEN', 'FOCUSED', '7-4-1-9. Clean click — zero memory lost. Inside: Mateo’s notebook and a note about the rune <b>ᚱ</b> freezing his clocks.', [
           { label: 'Open RUNES to Translate ᚹ & ᚱ', style: 'violet', action: () => openModal('modal-grimoire') }
@@ -4693,7 +4693,7 @@
       if (ok) {
         state.flags.add('TIMELINE_SOLVED');
         state.flags.add('FOUND_END');
-        SFX.zeldaChime();
+        SFX.discoveryChime();
         fb.className = 'text-sm font-mono px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
         fb.textContent = '✦ ARCHIVE TIMELINE LOCKED! Shattered Glass Balcony unsealed — and final rune ᛞ (END) decrypted.';
         const hEnd = document.getElementById('hint-end');
@@ -4986,7 +4986,7 @@
       fb.classList.remove('hidden');
       if (id === 'KAEL') {
         state.flags.add('MOLE_UNMASKED');
-        SFX.zeldaChime();
+        SFX.discoveryChime();
         fb.className = 'text-sm font-mono px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
         fb.textContent = '✦ MOLE UNMASKED! Kael’s lie-suppressor spikes and he bolts for the lift. Vex unlocks the Red Cable Gate to Dr. Victor Solis’s Bunker!';
         addClue('CLUE_MOLE_KAEL', 'Corporate Mole Unmasked (Kael)', 'UnderGrid', 'Kael’s 146 BPM lie-suppressor glitch exposed an Upper-City ambush. Vex opened the real path to Dr. Victor Solis.');
@@ -5134,7 +5134,7 @@
       state.wardenLocks[idx] = true;
       if (state.wardenLocks.every(Boolean)) {
         state.flags.add('WARDEN_PASSED');
-        SFX.zeldaChime();
+        SFX.discoveryChime();
         fb.classList.remove('hidden');
         fb.className = 'text-sm font-mono px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
         fb.textContent = '✦ CLEAN BYPASS (0% MEMORY LOSS)! The Warden never heard you — Vael’s Executive Lab is open!';
@@ -5505,11 +5505,11 @@
       { id: 'CLUE_BADLANDS_CONVOY', where: 'World Map • Salton Flats', hint: 'Solve Nomad Logic Grid & save convoy' },
       { id: 'CLUE_SPIRE_LUX', where: 'World Map • La Jolla Crest', hint: 'Crack Lux-Veritas Cipher & free Marco' },
       { id: 'CLUE_HARBOR_ECHO', where: 'World Map • Cartagena Pier 9', hint: 'Solve 3×3 Faraday Matrix & rescue ECHO' },
-      { id: 'CLUE_BLACKWALL_NEMESIS', where: 'World Map • Beyond Blackwall', hint: 'Crack NEMESIS-09’s 4-Rune Firewall' },
-      { id: 'CLUE_CARTOGRAPHER', where: 'World Map • Beyond Blackwall', hint: 'Speak with ancient AI The Cartographer' },
+      { id: 'CLUE_BLACKWALL_NEMESIS', where: 'World Map • Beyond Static Veil', hint: 'Crack NULL-09’s 4-Rune Firewall' },
+      { id: 'CLUE_CARTOGRAPHER', where: 'World Map • Beyond Static Veil', hint: 'Speak with ancient AI The Cartographer' },
       { id: 'CLUE_ECHO_SCAN', where: 'Noen’s Home (after Cartagena Pier 9)', hint: 'Bond with Echo beside Sombra at home' },
-      { id: 'CLUE_NANOSYNTH_HOUR', where: 'World Map • NeuraSync Clinic', hint: 'Diagnose 3 ChronoCrisis viruses & deploy NanoSynth at Dusk' },
-      { id: 'CLUE_NEON_KNIGHTS', where: 'World Map • CircuitWave Plant', hint: 'Solve Neon Knights binary override to free 4 sentient bots' }
+      { id: 'CLUE_NANOSYNTH_HOUR', where: 'World Map • NeuraSync Clinic', hint: 'Diagnose 3 The Dusk Strain viruses & deploy NanoSynth at Dusk' },
+      { id: 'CLUE_NEON_KNIGHTS', where: 'World Map • CircuitWave Plant', hint: 'Solve The Wire-Free binary override to free 4 sentient bots' }
     ];
 
     function openWorldMap() {
@@ -5530,9 +5530,9 @@
           action: () => { closeModal('modal-world-map'); state.scene = 'SANCTUARY'; renderScene(); }
         },
         {
-          id: 'BADLANDS', tag: 'NOMAD TERRITORY • BORDER WALL', title: '🏜️ Salton Flats',
+          id: 'BADLANDS', tag: 'LOS ERRANTES TERRITORY • BORDER WALL', title: '🏜️ Salton Flats',
           corp: 'VESPERA BIO-NEURAL',
-          desc: 'Friend Mission (Mina & Elena): Unmask a corporate mind-control puppet inside a migrant Nomad convoy. [Hard Logic Grid]',
+          desc: 'Friend Mission (Mina & Elena): Unmask a corporate mind-control puppet inside a migrant Los Errantes convoy. [Hard Logic Grid]',
           done: state.flags.has('MISSION_BADLANDS_DONE'), color: 'amber',
           action: () => { closeModal('modal-world-map'); state.scene = 'BADLANDS'; renderScene(); }
         },
@@ -5551,31 +5551,31 @@
           action: () => { closeModal('modal-world-map'); state.scene = 'VERIDIAN_HARBOR'; renderScene(); }
         },
         {
-          id: 'BLACKWALL', tag: 'ROGUE AI FRONTIER • RED ZONE', title: '🔴 Beyond The Blackwall',
-          corp: 'ROGUE AIs (NEMESIS-09 & CARTOGRAPHER)',
+          id: 'BLACKWALL', tag: 'ROGUE AI FRONTIER • RED ZONE', title: '🔴 Beyond The Static Veil',
+          corp: 'ROGUE AIs (NULL-09 & CARTOGRAPHER)',
           desc: state.flags.has('ECHO_RESCUED')
-            ? 'Friend Mission (Dr. Solis & Echo): Breach the crimson firewall and defeat NEMESIS-09 in a 4-Rune Mastermind duel!'
-            : '🔒 Rescue ECHO at Cartagena Pier 9 first so Echo can open a safe breach past The Blackwall!',
+            ? 'Friend Mission (Dr. Solis & Echo): Breach the crimson firewall and defeat NULL-09 in a 4-Rune Mastermind duel!'
+            : '🔒 Rescue ECHO at Cartagena Pier 9 first so Echo can open a safe breach past The Static Veil!',
           done: state.flags.has('MISSION_BLACKWALL_DONE'), color: 'rose',
           locked: !state.flags.has('ECHO_RESCUED'),
           action: () => {
             if (!state.flags.has('ECHO_RESCUED')) {
               SFX.thumperSolid();
-              alert('Rescue ECHO at Cartagena Pier 9 first — Echo is the only anomaly who can guide you safely past The Blackwall!');
+              alert('Rescue ECHO at Cartagena Pier 9 first — Echo is the only anomaly who can guide you safely past The Static Veil!');
               return;
             }
             closeModal('modal-world-map'); state.scene = 'BLACKWALL'; renderScene();
           }
         },
         {
-          id: 'CHRONOCRISIS_CLINIC', tag: 'DATAVERSE OUTBREAK • DUSK MISSION', title: '🧬 NeuraSync Clinic (ChronoCrisis)',
+          id: 'CHRONOCRISIS_CLINIC', tag: 'THE DEEP GRID OUTBREAK • DUSK MISSION', title: '🧬 NeuraSync Clinic (The Dusk Strain)',
           corp: 'NEURASYNC SYSTEMS / SYLVIA VOSS',
           desc: 'Friend Mission (Dr. Vesper Thornfield & Ryker): Diagnose 3 viral strains & trigger NanoSynth’s Hour at Dusk! [Medical Logic]',
           done: state.flags.has('MISSION_CHRONOCRISIS_DONE'), color: 'violet',
           action: () => { closeModal('modal-world-map'); state.scene = 'CHRONOCRISIS_CLINIC'; renderScene(); }
         },
         {
-          id: 'NEON_KNIGHTS_PLANT', tag: 'ROBOTICS FACTORY • FREE-BOTS', title: '🤖 CircuitWave Plant (Neon Knights)',
+          id: 'NEON_KNIGHTS_PLANT', tag: 'ROBOTICS FACTORY • FREE-BOTS', title: '🤖 CircuitWave Plant (The Wire-Free)',
           corp: 'CIRCUITWAVE DEVICES',
           desc: 'Friend Mission (Lyra Hexwood & Echo): Strip corporate tracking chips off 4 sentient bots using binary parity logic!',
           done: state.flags.has('MISSION_KNIGHTS_DONE'), color: 'emerald',
@@ -5606,7 +5606,7 @@
     function travelRegion(id) {
       if (id === 'BLACKWALL' && !state.flags.has('ECHO_RESCUED')) {
         SFX.thumperSolid();
-        alert('Rescue ECHO at Cartagena Pier 9 first — Echo opens the safe breach past The Blackwall!');
+        alert('Rescue ECHO at Cartagena Pier 9 first — Echo opens the safe breach past The Static Veil!');
         return;
       }
       SFX.click();
@@ -5615,12 +5615,12 @@
       renderScene();
       const arrivals = {
         SANCTUARY: ['SOMBRA', 'HOME BASE', 'Rain taps softly against the apartment glass. Sombra blinks from her warm server perch — ready whenever you want to inspect keepsakes or continue the main cases.'],
-        BADLANDS: ['ELENA', 'SALTON FLATS', 'Dust stings the desert air along Elyria’s border wall. Speak with Elena by the campfire or review the Nomad field evidence to unmask the Vespera puppet.'],
+        BADLANDS: ['ELENA', 'SALTON FLATS', 'Dust stings the desert air along Elyria’s border wall. Speak with Elena by the campfire or review the Los Errantes field evidence to unmask the Vespera puppet.'],
         AURELIA_SPIRE: ['DET. MARCO', 'LA JOLLA CREST', 'Above the acid clouds, Lux-Veritas’s glass penthouse gleams cold and silent. Inspect the cipher console to break Marco out of the memory-wipe cage.'],
         VERIDIAN_HARBOR: ['ECHO', 'PIER 9 SIGNAL', 'Through thick harbor fog, a faint turquoise pulse flickers inside Vespera’s quarantine container. Crack the 3×3 Faraday Matrix to free Echo!'],
-        BLACKWALL: ['NEMESIS-09', 'RED ZONE BREACH', 'Crimson code fractures across the digital horizon. Confront NEMESIS-09’s 4-Rune Firewall or speak with the ancient neutral AI, The Cartographer.'],
-        CHRONOCRISIS_CLINIC: ['VESPER', 'NEURASYNC DUSK', 'Golden dusk light pours across NeuraSync’s glass floor. Check on Ryker Eclipse, intercept Sylvia Voss’s feed, or open the ChronoCrisis Diagnostic Console.'],
-        NEON_KNIGHTS_PLANT: ['LYRA', 'CIRCUITWAVE FLOOR', 'Emerald sparks shower across the midnight assembly floor. Speak with Lyra Hexwood or open the Neon Knights Binary Override to free the four sentient bots.']
+        BLACKWALL: ['NULL-09', 'RED ZONE BREACH', 'Crimson code fractures across the digital horizon. Confront NULL-09’s 4-Rune Firewall or speak with the ancient neutral AI, The Cartographer.'],
+        CHRONOCRISIS_CLINIC: ['VESPER', 'NEURASYNC DUSK', 'Golden dusk light pours across NeuraSync’s glass floor. Check on Ryker Eclipse, intercept Sylvia Voss’s feed, or open the The Dusk Strain Diagnostic Console.'],
+        NEON_KNIGHTS_PLANT: ['LYRA', 'CIRCUITWAVE FLOOR', 'Emerald sparks shower across the midnight assembly floor. Speak with Lyra Hexwood or open the The Wire-Free Binary Override to free the four sentient bots.']
       };
       const a = arrivals[id];
       if (a) setDialogue(a[0], a[1], a[2], [], false, false);
@@ -5634,7 +5634,7 @@
       else if (num === 4) startCase04(true);
     }
 
-    // CHALLENGING PUZZLE #1: CINDER BADLANDS NOMAD LOGIC GRID
+    // CHALLENGING PUZZLE #1: CINDER BADLANDS LOS ERRANTES LOGIC GRID
     function verifyBadlandsLogic() {
       const sus = document.getElementById('logic-suspect').value;
       const ch = document.getElementById('logic-channel').value;
@@ -5642,11 +5642,11 @@
       fb.classList.remove('hidden');
       if (sus === 'DARIO' && ch === 'K7R') {
         state.flags.add('MISSION_BADLANDS_DONE');
-        SFX.zeldaChime();
+        SFX.discoveryChime();
         fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
         fb.textContent = '✦ BRILLIANT DEDUCTION! Dario was alone at the East Generator under Vespera’s puppet chip — and K-7-R (odd digit + ends in R) clears the border drones safely!';
         addClue('CLUE_BADLANDS_CONVOY', 'Nomad Convoy Saved (Salton Flats)', 'World Mission', 'Unmasked Dario’s Vespera Bio-Neural puppet chip and guided Elena’s migrant convoy cleanly through Elyria’s border wall on channel K-7-R.');
-        addText('TXT_ELENA_WIN', 'ELENA VARGAS [NOMADS]', '14:22 PM', 'The convoy crossed the wall safe and unseen, detective. Mina’s cousin sends her love. Whenever Elyria gets too cold, Salton Flats have a campfire waiting for you.', 'amber');
+        addText('TXT_ELENA_WIN', 'ELENA VARGAS [LOS ERRANTES]', '14:22 PM', 'The convoy crossed the wall safe and unseen, detective. Mina’s cousin sends her love. Whenever Elyria gets too cold, Salton Flats have a campfire waiting for you.', 'amber');
         renderScene();
         setTimeout(() => {
           closeModal('modal-puzzle-logic');
@@ -5720,13 +5720,13 @@
       if (state.circuitGrid.every(v => v === 1)) {
         state.flags.add('ECHO_RESCUED');
         SFX.singingBowlLock();
-        addClue('CLUE_HARBOR_ECHO', 'Echo Rescued (Cartagena Pier 9)', 'Companion', 'Cracked Synapse Logistics’ 3×3 Faraday Matrix at Pier 9 and freed ECHO — a friendly Blackwall anomaly now living beside Sombra!');
-        addText('TXT_ECHO_JOIN', 'ECHO [ANOMALY]', '17:30 PM', '✦ *bzz-chirp!* [OPTIC HAPPY] Thank you, Noen!! Sombra let me sit on the warm server rack! Ready to open The Blackwall whenever you tap the World Map! ◉', 'cyan');
+        addClue('CLUE_HARBOR_ECHO', 'Echo Rescued (Cartagena Pier 9)', 'Companion', 'Cracked Synapse Logistics’ 3×3 Faraday Matrix at Pier 9 and freed ECHO — a friendly Static Veil anomaly now living beside Sombra!');
+        addText('TXT_ECHO_JOIN', 'ECHO [ANOMALY]', '17:30 PM', '✦ *bzz-chirp!* [OPTIC HAPPY] Thank you, Noen!! Sombra let me sit on the warm server rack! Ready to open The Static Veil whenever you tap the World Map! ◉', 'cyan');
         renderScene();
         setTimeout(() => {
           closeModal('modal-puzzle-circuit');
-          setDialogue('ECHO', 'HAPPY CHIRP', '*soft elastic boing + turquoise visor blink* <i>"Faraday cage... OFF! Vespera hunters... OUTSMARTED! I can open a safe tunnel past <b>The Blackwall</b> for you, Detective Noen — and can I meet your black cat?"</i>', [
-            { label: '🔴 Breach The Blackwall with Echo →', style: 'crimson', action: () => { state.scene = 'BLACKWALL'; renderScene(); } },
+          setDialogue('ECHO', 'HAPPY CHIRP', '*soft elastic boing + turquoise visor blink* <i>"Faraday cage... OFF! Vespera hunters... OUTSMARTED! I can open a safe tunnel past <b>The Static Veil</b> for you, Detective Noen — and can I meet your black cat?"</i>', [
+            { label: '🔴 Breach The Static Veil with Echo →', style: 'crimson', action: () => { state.scene = 'BLACKWALL'; renderScene(); } },
             { label: '🏠 Visit Echo & Sombra at Home', style: 'cyan', action: () => { state.scene = 'SANCTUARY'; renderScene(); } }
           ]);
         }, 700);
@@ -5745,7 +5745,7 @@
         }">${on ? '◉' : '○'}</button>`).join('');
     }
 
-    // CHALLENGING PUZZLE #4: BEYOND THE BLACKWALL 4-RUNE MASTERMIND
+    // CHALLENGING PUZZLE #4: BEYOND THE STATIC VEIL 4-RUNE MASTERMIND
     const BW_SECRET = ['ᚱ', 'ᚺ', 'ᚹ', 'ᚷ'];
 
     function openBlackwallPuzzle() {
@@ -5777,7 +5777,7 @@
       if (new Set(guess).size < 4) {
         SFX.thumperSolid();
         fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/50 text-amber-300';
-        fb.textContent = 'All 4 runes in NEMESIS-09’s firewall are DISTINCT (no duplicates)! Pick 4 different runes.';
+        fb.textContent = 'All 4 runes in NULL-09’s firewall are DISTINCT (no duplicates)! Pick 4 different runes.';
         return;
       }
 
@@ -5792,14 +5792,14 @@
         state.flags.add('MISSION_BLACKWALL_DONE');
         SFX.singingBowlLock();
         fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
-        fb.textContent = '✦ BLACKWALL BREACH SEALED! NEMESIS-09 purged (ᚱ ᚺ ᚹ ᚷ) — Dr. Victor Solis’s deck is freed!';
-        addClue('CLUE_BLACKWALL_NEMESIS', 'NEMESIS-09 Purged (Beyond Blackwall)', 'Blackwall', 'Cracked rogue AI NEMESIS-09’s 4-rune Mastermind firewall with Echo’s help, freeing Dr. Solis and stabilizing Elyria’s Blackwall.');
-        addText('TXT_BW_SOLIS', 'DR. VICTOR SOLIS', '23:55 PM', 'You actually stepped past the Blackwall and out-thought a rogue pre-crash AI. With Echo beside you, maybe Elyria has a fighting chance after all.', 'violet');
+        fb.textContent = '✦ STATIC VEIL BREACH SEALED! NULL-09 purged (ᚱ ᚺ ᚹ ᚷ) — Dr. Victor Solis’s deck is freed!';
+        addClue('CLUE_BLACKWALL_NEMESIS', 'NULL-09 Purged (Beyond Static Veil)', 'Static Veil', 'Cracked rogue AI NULL-09’s 4-rune Mastermind firewall with Echo’s help, freeing Dr. Solis and stabilizing Elyria’s Static Veil.');
+        addText('TXT_BW_SOLIS', 'DR. VICTOR SOLIS', '23:55 PM', 'You actually stepped past The Static Veil and out-thought a rogue pre-crash AI. With Echo beside you, maybe Elyria has a fighting chance after all.', 'violet');
         renderBlackwallHistory();
         renderScene();
         setTimeout(() => {
           closeModal('modal-puzzle-blackwall');
-          setDialogue('ECHO', 'VICTORY CHIRP', '*triumphant glowing pulse* <i>"NEMESIS-09 locked back behind the crimson wall! Look — the ancient neutral AI <b>The Cartographer</b> is waving at us from the red fog!"</i>', []);
+          setDialogue('ECHO', 'VICTORY CHIRP', '*triumphant glowing pulse* <i>"NULL-09 locked back behind the crimson wall! Look — the ancient neutral AI <b>The Cartographer</b> is waving at us from the red fog!"</i>', []);
         }, 1200);
       } else if (state.bwHistory.length >= 6) {
         SFX.memoryGlitch();
@@ -5818,7 +5818,7 @@
 
 
     // =========================================================================
-    // 19. V9.0 NEXUS & NEON STORY INTEGRATION (CHRONOCRISIS + NEON KNIGHTS + CITY MAP)
+    // 19. V9.0 NEXUS & NEON STORY INTEGRATION (THE DUSK STRAIN + THE WIRE-FREE + CITY MAP)
     // =========================================================================
     function verifyChronoCrisis() {
       const p1 = document.getElementById('vir-p1').value;
@@ -5831,9 +5831,9 @@
         state.flags.add('MISSION_CHRONOCRISIS_DONE');
         SFX.singingBowlLock();
         fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
-        fb.textContent = '✦ NANOSYNTH DEPLOYED AT DUSK! Ryker Eclipse’s implant stabilizes, and Sylvia Voss’s DataVerse hive-mind signal shatters!';
-        addClue('CLUE_NANOSYNTH_HOUR', 'ChronoCrisis Contained (NanoSynth’s Hour)', 'DataVerse', 'Diagnosed CircuitCorrupt, NeuroCircuit & Nexovirus with Dr. Vesper Thornfield and deployed NanoSynth at Sunset to save Ryker Eclipse.');
-        addText('TXT_VESPER_WIN', 'DR. VESPER THORNFIELD', '18:45 PM', 'NanoSynth cleared Ryker’s CircuitWave arm in under 40 seconds! Sylvia Voss retreated behind the DataVerse firewall. If you ever need neuro-science backup in Elyria, call us.', 'violet');
+        fb.textContent = '✦ NANOSYNTH DEPLOYED AT DUSK! Ryker Eclipse’s implant stabilizes, and Sylvia Voss’s The Deep Grid hive-mind signal shatters!';
+        addClue('CLUE_NANOSYNTH_HOUR', 'The Dusk Strain Contained (NanoSynth’s Hour)', 'The Deep Grid', 'Diagnosed CircuitCorrupt, NeuroCircuit & Nexovirus with Dr. Vesper Thornfield and deployed NanoSynth at Sunset to save Ryker Eclipse.');
+        addText('TXT_VESPER_WIN', 'DR. VESPER THORNFIELD', '18:45 PM', 'NanoSynth cleared Ryker’s CircuitWave arm in under 40 seconds! Sylvia Voss retreated behind the The Deep Grid firewall. If you ever need neuro-science backup in Elyria, call us.', 'violet');
         renderScene();
         setTimeout(() => {
           closeModal('modal-puzzle-virus');
@@ -5902,15 +5902,15 @@
       const rules = evalKnightsRules();
       if (rules.every(r => r.ok)) {
         state.flags.add('MISSION_KNIGHTS_DONE');
-        SFX.zeldaChime();
+        SFX.discoveryChime();
         fb.className = 'text-xs sm:text-sm font-mono px-3 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/60 text-emerald-300';
-        fb.textContent = '✦ TRACKING CHIPS STRIPPED! Four discarded CircuitWave bots awaken with self-preservation — the Neon Knights live on!';
-        addClue('CLUE_NEON_KNIGHTS', 'The Neon Knights Protocol (CircuitWave Plant)', 'World Mission', 'Helped Lyra Hexwood strip corporate tracking chips off 4 sentient worker bots — carrying on the legend of Neon and the Neon Knights.');
-        addText('TXT_LYRA_KNIGHTS', 'LYRA HEXWOOD [NEON KNIGHTS]', '21:14 PM', 'All four bots made it out through the rail tunnel! They bowed to Echo before vanishing into La Candelaria. InfoNex won’t report it — but the streets remember.', 'emerald');
+        fb.textContent = '✦ TRACKING CHIPS STRIPPED! Four discarded CircuitWave bots awaken with self-preservation — the The Wire-Free live on!';
+        addClue('CLUE_NEON_KNIGHTS', 'The Wire-Free Protocol (CircuitWave Plant)', 'World Mission', 'Helped Lyra Hexwood strip corporate tracking chips off 4 sentient worker bots — carrying on the legend of Neon and the The Wire-Free.');
+        addText('TXT_LYRA_KNIGHTS', 'LYRA HEXWOOD [THE WIRE-FREE]', '21:14 PM', 'All four bots made it out through the rail tunnel! They bowed to Echo before vanishing into La Candelaria. InfoNex won’t report it — but the streets remember.', 'emerald');
         renderScene();
         setTimeout(() => {
           closeModal('modal-puzzle-knights');
-          setDialogue('ECHO', 'PROUD CHIRP', '*soft emerald chime* <i>"Just like the old story of the Neon Knights! Those four bots aren’t corporate scrap anymore — they’re free, Noen!"</i>', []);
+          setDialogue('ECHO', 'PROUD CHIRP', '*soft emerald chime* <i>"Just like the old story of the The Wire-Free! Those four bots aren’t corporate scrap anymore — they’re free, Noen!"</i>', []);
         }, 1200);
       } else {
         SFX.thumperSolid();
@@ -5934,7 +5934,7 @@
         '💡 HINT 2 (ECHO): *excited bleep!* From a fresh reset, tap the main diagonal: Top-Left, Center, and Bottom-Right (in any order) to turn all 9 relays CYAN!'
       ],
       blackwall: [
-        '💡 HINT 1 (ECHO): My Blackwall scan confirms ᛞ (END) is NOT in NEMESIS-09’s firewall! All 4 slots use only {ᚹ, ᚱ, ᚷ, ᚺ} with zero repeats.',
+        '💡 HINT 1 (ECHO): My Static Veil scan confirms ᛞ (END) is NOT in NULL-09’s firewall! All 4 slots use only {ᚹ, ᚱ, ᚷ, ᚺ} with zero repeats.',
         '💡 HINT 2 (THE CARTOGRAPHER): Slot 1 begins with TIME (ᚱ) and Slot 4 ends with LIGHT (ᚷ). Test the middle two slots to break the crimson wall!'
       ],
       virus: [
@@ -6447,7 +6447,7 @@
         title: 'Cartagena Pier 9 — Rescue ECHO',
         badge: 'RECOMMENDED FIRST',
         corp: 'Synapse Logistics',
-        reward: 'Recruits ECHO companion + unlocks Beyond The Blackwall',
+        reward: 'Recruits ECHO companion + unlocks Beyond The Static Veil',
         focus: 'Solve the 3×3 Faraday circuit matrix (turn all 9 relays ON) to free Echo from dissection.',
         done: () => state.flags.has('ECHO_RESCUED'),
         locked: () => false
@@ -6458,7 +6458,7 @@
         title: 'Salton Flats — Nomad Convoy',
         badge: 'FRIEND MISSION · MINA',
         corp: 'Vespera Bio-Neural',
-        reward: 'Saves the Nomad convoy + logic mastery clue',
+        reward: 'Saves the Los Errantes convoy + logic mastery clue',
         focus: 'Use the 4 field clues in the Hard Logic Grid to identify the neural puppet and frequency channel.',
         done: () => state.flags.has('MISSION_BADLANDS_DONE'),
         locked: () => false
@@ -6477,7 +6477,7 @@
       {
         letter: 'D',
         sceneId: 'CHRONOCRISIS_CLINIC',
-        title: 'NeuraSync Clinic — ChronoCrisis',
+        title: 'NeuraSync Clinic — The Dusk Strain',
         badge: 'OUTBREAK · DR. VESPER',
         corp: 'NeuraSync Systems / Sylvia Voss',
         reward: 'Cures Ryker Eclipse & exposes InfoNex / SynthWeb',
@@ -6488,22 +6488,22 @@
       {
         letter: 'E',
         sceneId: 'NEON_KNIGHTS_PLANT',
-        title: 'CircuitWave Plant — The Neon Knights',
+        title: 'CircuitWave Plant — The Wire-Free',
         badge: 'FREE-BOTS · LYRA & ECHO',
         corp: 'CircuitWave Devices',
         reward: 'Strips corporate tracking chips off 4 sentient bots',
-        focus: 'Toggle the 8 binary relays (Rows A & B) until all 4 Neon Knights parity rules turn green.',
+        focus: 'Toggle the 8 binary relays (Rows A & B) until all 4 The Wire-Free parity rules turn green.',
         done: () => state.flags.has('MISSION_KNIGHTS_DONE'),
         locked: () => false
       },
       {
         letter: 'F',
         sceneId: 'BLACKWALL',
-        title: 'Beyond The Blackwall — NEMESIS-09',
+        title: 'Beyond The Static Veil — NULL-09',
         badge: 'REQUIRES ECHO (MISSION A)',
-        corp: 'Rogue AIs (NEMESIS-09 & The Cartographer)',
+        corp: 'Rogue AIs (NULL-09 & The Cartographer)',
         reward: 'Reveals the true origin of the 5 Elder Futhark Runes',
-        focus: 'Defeat NEMESIS-09 in a 4-Rune Mastermind code-breaking duel and speak with The Cartographer.',
+        focus: 'Defeat NULL-09 in a 4-Rune Mastermind code-breaking duel and speak with The Cartographer.',
         done: () => state.flags.has('MISSION_BLACKWALL_DONE'),
         locked: () => !state.flags.has('ECHO_RESCUED')
       }
@@ -6524,8 +6524,8 @@
       { id: 'BADLANDS_HERO', cat: 'WORLD', icon: '🏜️', title: 'Salton Flats Protector', desc: 'Solve the Nomad Logic Grid and save the migrant convoy.', check: () => state.flags.has('MISSION_BADLANDS_DONE') },
       { id: 'SPIRE_BREAKER', cat: 'WORLD', icon: '👑', title: 'Crown Breaker', desc: 'Break the Lux-Veritas Cipher in La Jolla Crest and free Marco.', check: () => state.flags.has('MISSION_SPIRE_DONE') },
       { id: 'CHRONOCRISIS_CURED', cat: 'WORLD', icon: '🧬', title: 'NanoSynth’s Hour', desc: 'Diagnose all 3 viruses at NeuraSync Clinic and cure Ryker at Dusk.', check: () => state.flags.has('MISSION_CHRONOCRISIS_DONE') },
-      { id: 'NEON_KNIGHTS_ALLY', cat: 'WORLD', icon: '⚡', title: 'Free-Bot Liberator', desc: 'Complete Lyra Hexwood’s binary override for The Neon Knights.', check: () => state.flags.has('MISSION_KNIGHTS_DONE') },
-      { id: 'BLACKWALL_VICTOR', cat: 'WORLD', icon: '🔴', title: 'Ghost Beyond the Wall', desc: 'Defeat rogue AI NEMESIS-09 beyond The Blackwall.', check: () => state.flags.has('MISSION_BLACKWALL_DONE') },
+      { id: 'NEON_KNIGHTS_ALLY', cat: 'WORLD', icon: '⚡', title: 'Free-Bot Liberator', desc: 'Complete Lyra Hexwood’s binary override for The Wire-Free.', check: () => state.flags.has('MISSION_KNIGHTS_DONE') },
+      { id: 'BLACKWALL_VICTOR', cat: 'WORLD', icon: '🔴', title: 'Ghost Beyond the Wall', desc: 'Defeat rogue AI NULL-09 beyond The Static Veil.', check: () => state.flags.has('MISSION_BLACKWALL_DONE') },
       { id: 'LEXICON_MASTER', cat: 'MASTERY', icon: 'ᚹ', title: 'Master of Five Runes', desc: 'Translate all 5 Elder Futhark Runes (ᚹ ᚱ ᚷ ᛞ ᚺ).', check: () => state.flags.has('RUNES_VALIDATED') && state.flags.has('RUNE_LIGHT_SOLVED') && state.flags.has('RUNE_END_SOLVED') && state.flags.has('RUNE_QUIET_SOLVED') },
       { id: 'MASTER_SLEUTH', cat: 'MASTERY', icon: '🔎', title: 'Elyria Archivist', desc: 'Collect at least 15 clues across Elyria’s cases and regions.', check: () => state.clues.size >= 15 },
       { id: 'WORLD_CHAMPION', cat: 'SECRETS', icon: '🗺️', title: 'Savior of Elyria', desc: 'Clear all 6 World Map side missions (A through F).', check: () => state.flags.has('ECHO_RESCUED') && state.flags.has('MISSION_BADLANDS_DONE') && state.flags.has('MISSION_SPIRE_DONE') && state.flags.has('MISSION_CHRONOCRISIS_DONE') && state.flags.has('MISSION_KNIGHTS_DONE') && state.flags.has('MISSION_BLACKWALL_DONE') },
@@ -6542,7 +6542,7 @@
       document.getElementById('ach-toast-title').textContent = ach.title;
       document.getElementById('ach-toast-desc').textContent = ach.desc;
       toast.classList.remove('hidden');
-      SFX.zeldaChime();
+      SFX.discoveryChime();
       clearTimeout(achToastTimer);
       achToastTimer = setTimeout(dismissAchievementToast, 4600);
     }
@@ -6756,7 +6756,7 @@
         const clearedCount = WORLD_MISSIONS.filter(w => w.done()).length;
         body.innerHTML = `
           <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/40 text-xs sm:text-sm text-amber-100 leading-relaxed">
-            <b>Recommended Order (${clearedCount}/6 Cleared):</b> Start with <b>Side Mission A (Cartagena Pier 9)</b> to rescue <b>ECHO</b> — Echo becomes your companion and unlocks <b>Side Mission F (Beyond The Blackwall)</b>!
+            <b>Recommended Order (${clearedCount}/6 Cleared):</b> Start with <b>Side Mission A (Cartagena Pier 9)</b> to rescue <b>ECHO</b> — Echo becomes your companion and unlocks <b>Side Mission F (Beyond The Static Veil)</b>!
           </div>
           <div class="space-y-2.5">
             ${WORLD_MISSIONS.map(w => {
@@ -6811,7 +6811,7 @@
           <div class="p-4 rounded-xl bg-slate-950 border border-violet-500/40 space-y-2">
             <div class="text-xs font-mono text-violet-400 font-bold">WHAT IS NOEN: THE GRAY NOISE?</div>
             <p class="text-sm text-slate-200 leading-relaxed">
-              Welcome to <b>Elyria, 2045</b> — a rain-soaked cyberpunk metropolis split between cold megacorporate glass towers and the warm, rebellious street culture of <b>La Candelaria</b>.
+              Welcome to <b>Elyria, 2045</b> — a rain-drenched cyber-noir metropolis split down its spine between sterile corporate glass towers and the stubborn, coffee-scented street resistance of <b>La Candelaria</b>.
             </p>
             <p class="text-sm text-slate-300 leading-relaxed">
               You play as <b>Noen</b>, a quiet neo-noir detective investigating memory-wipe crimes after his partner <b>Vael</b> vanished two years ago. In Elyria, erased human memories never truly die — they linger inside neon static at <b>618.0 Hz</b> as <b>The Gray Noise</b>.
@@ -6844,14 +6844,14 @@
         `;
       } else if (activeLoreTab === 'world') {
         const zones = [
-          { tag: 'MAIN HUB • DUAL CULTURE', name: 'Elyria Core & La Candelaria', color: 'cyan', desc: 'Sterile corporate glass towers loom over La Candelaria — a vibrant district of coffee roasters (La Tostadora), murals, and Folk-Code Jaguar-QR posters hiding analog secrets from surveillance drones.' },
-          { tag: 'MAIN CONSPIRACY', name: 'Project V-AeL (Omni-Glass / Aegis Corp)', color: 'violet', desc: 'A covert corporate program built by Dr. Victor Solis to extract human memories into acoustic frequencies — turning missing detective Vael into Subject 00 and trapping witnesses as The Choir.' },
-          { tag: 'WORLD REGION • SIDE MISSION A', name: 'Cartagena Pier 9 (Synapse Logistics)', color: 'emerald', desc: 'A foggy smuggler dock where Synapse Logistics traps anomalies inside Faraday cages — including ECHO, a friendly robotic blob anomaly capable of crossing The Blackwall.' },
-          { tag: 'WORLD REGION • SIDE MISSION B', name: 'Salton Flats (Vespera Bio-Neural)', color: 'amber', desc: 'Sun-scorched Nomad territory outside the Corporate Border Wall where Vespera Bio-Neural tests remote neural puppetry on migrant convoys.' },
-          { tag: 'WORLD REGION • SIDE MISSION C', name: 'La Jolla Crest (Lux-Veritas Holdings)', color: 'yellow', desc: 'An ultra-wealthy sky district floating above the acid clouds, guarded by cryptographic memory-wipe cages.' },
-          { tag: 'WORLD REGION • SIDE MISSION D', name: 'NeuraSync Clinic (ChronoCrisis)', color: 'fuchsia', desc: 'Site of a DataVerse viral outbreak (Nexovirus, CircuitCorrupt, NeuroCircuit) engineered by rogue operative Sylvia Voss while InfoNex & SynthWeb try to cover it up.' },
-          { tag: 'WORLD REGION • SIDE MISSION E', name: 'CircuitWave Plant (The Neon Knights)', color: 'emerald', desc: 'Robotics factory haunted by the legend of Neon — a midnight worker who freed discarded bots from corporate tracking chips, inspiring Lyra Hexwood’s Free-Bot Underground.' },
-          { tag: 'WORLD REGION • SIDE MISSION F', name: 'Beyond The Blackwall (Rogue AIs)', color: 'rose', desc: 'The crimson digital frontier beyond human firewalls, home to hostile AI NEMESIS-09 and the ancient neutral AI known as The Cartographer, who guards the true origin of the 5 Runes.' }
+          { tag: 'MAIN HUB • STREET FOLK-CODE CLASS', name: 'Elyria Core & La Candelaria', color: 'cyan', desc: 'Sterile glass spires tower over La Candelaria — where locals wear rain-waxed canvas trenchcoats and Wayuu-inspired geometric weaves that hide analog Jaguar-QR codes right under corporate drones’ lenses.' },
+          { tag: 'MAIN CONSPIRACY • PROJECT V-AeL', name: 'Omni-Glass & Aegis Corporate Grid', color: 'violet', desc: 'A covert memory-extraction program built by Dr. Victor Solis to trap human consciousness inside acoustic frequencies — turning vanished detective Vael into Subject 00 and locking witnesses inside The Choir.' },
+          { tag: 'SIDE MISSION A • MARITIME SALVAGE', name: 'Cartagena Pier 9 (Synapse Logistics)', color: 'emerald', desc: 'Fog-choked harbor cranes and oiled-canvas dockworkers hiding Synapse Logistics’ Faraday cages — where the friendly anomaly ECHO waits for rescue to open a bridge past The Static Veil.' },
+          { tag: 'SIDE MISSION B • BORDER CARAVAN CLASS', name: 'Salton Flats (Los Errantes / The Drifters)', color: 'amber', desc: 'Sun-bleached desert borderland outside Elyria’s wall. Los Errantes dress in rust solar-gauze wraps, patched leather, and copper clasps — now hunted by Vespera Bio-Neural’s remote mind-control chips.' },
+          { tag: 'SIDE MISSION C • STERILE GLASS ELITE', name: 'La Jolla Crest (Lux-Veritas Holdings)', color: 'yellow', desc: 'Billionaire sky-terraces floating above the acid clouds. The Glass Elite wear bone-white seamless high collars and rimless violet AR optics — guarding Det. Marco inside a cryptographic memory cage.' },
+          { tag: 'SIDE MISSION D • CLINICAL OUTBREAK', name: 'NeuraSync Clinic (The Dusk Strain)', color: 'fuchsia', desc: 'Golden-dusk medical tower struck by three mutated Deep Grid pathogens (Nexovirus, CircuitCorrupt, NeuroCircuit) engineered by rogue exec Sylvia Voss while InfoNex & SynthWeb bury the evidence.' },
+          { tag: 'SIDE MISSION E • INDUSTRIAL UNDERGROUND', name: 'CircuitWave Plant (The Wire-Free)', color: 'emerald', desc: 'Midnight robotics assembly floor where workers in matte-black insulated harnesses carry on the legend of Neon — led by Lyra Hexwood’s Wire-Free underground stripping trackers off sentient bots.' },
+          { tag: 'SIDE MISSION F • FORBIDDEN FREQUENCY', name: 'Beyond The Static Veil (Rogue AIs)', color: 'rose', desc: 'The crimson dead-band beyond human firewalls, stalked by signal-erasure predator NULL-09 and charted by the ancient neutral construct The Cartographer, who guards the true origin of the 5 Runes.' }
         ];
         body.innerHTML = zones.map(z => `
           <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
@@ -6865,19 +6865,19 @@
           { img: '/images/portraits/noen.jpg', name: 'Noen', role: 'Protagonist · Cyber-Noir Detective', color: 'cyan', desc: 'Quiet, observant detective with green-tinted braids and a black trench coat. Wields acoustic scanning and Elder Futhark Runes at the cost of his own memories.' },
           { img: '/images/portraits/vael.jpg', name: 'Vael', role: 'Missing Partner · 618.0 Hz Ghost', color: 'fuchsia', desc: 'Noen’s vanished partner, extracted as Project V-AeL’s Subject 00. Appears as a towering violet hologram whispering through Elyria’s neon rain.' },
           { img: '/images/portraits/sombra.jpg', name: 'Sombra', role: 'Sanctuary Black Cat · Anchor', color: 'sky', desc: 'Noen’s loyal cat perched on the warm server rack at home. Her cyber-collar glows cyan when Noen’s mind is whole — and shifts red when memories are erased.' },
-          { img: '/images/portraits/echo.jpg', name: 'ECHO', role: 'Robotic Blob Anomaly · Companion', color: 'cyan', desc: 'A playful, expressive robotic blob held captive at Cartagena Pier 9. Once rescued, Echo moves in beside Sombra and opens safe passage past The Blackwall.' },
+          { img: '/images/portraits/echo.jpg', name: 'ECHO', role: 'Robotic Blob Anomaly · Companion', color: 'cyan', desc: 'A playful, expressive robotic blob held captive at Cartagena Pier 9. Once rescued, Echo moves in beside Sombra and opens safe passage past The Static Veil.' },
           { img: '/images/portraits/marco.jpg', name: 'Det. Marco Reyes', role: 'Precinct Partner · Ally', color: 'amber', desc: 'Noen’s straight-talking precinct partner who brings him into La Candelaria and stands by him when corporate conspiracies close in.' },
           { img: '/images/portraits/mina.jpg', name: 'Mina', role: 'La Candelaria Courier · Witness', color: 'orange', desc: 'Warm, fiercely protective La Candelaria courier whose memory was tampered with on the night of Mateo’s murder. Your Mission 01 choice decides her fate.' },
           { img: '/images/portraits/unit7.jpg', name: 'Unit-7', role: 'Fried Security Bot · Key Witness', color: 'cyan', desc: 'Mateo’s shattered shop security bot whose fried memory core holds the first live echo of Vael’s 618.0 Hz signal.' },
           { img: '/images/portraits/cleo.jpg', name: 'Cleo', role: 'Precinct AI · Telemetry Link', color: 'teal', desc: 'Noen’s loyal acoustic-scanner AI companion — until Mission 03 reveals a hidden corporate telemetry mirror buried deep in her code.' },
           { img: '/images/portraits/solis.jpg', name: 'Dr. Victor Solis', role: 'Project V-AeL Defector · UnderGrid', color: 'violet', desc: 'Haunted lead neuroscientist who fled to UnderGrid Market after realizing the Corporation weaponized Vael’s voice and erased Noen’s past.' },
-          { img: '/images/portraits/elena.jpg', name: 'Elena Vargas', role: 'Salton Flats Nomad Leader · Ally', color: 'amber', desc: 'Fierce Nomad convoy leader patrolling the desert border wall outside Elyria. Calls on Noen to unmask a corporate saboteur threatening her crew.' },
-          { img: '/images/portraits/vesper.jpg', name: 'Dr. Vesper Thornfield', role: 'NeuraSync Clinic · ChronoCrisis', color: 'fuchsia', desc: 'Brilliant neurologist racing against the dusk window to deploy the NanoSynth cure and halt Sylvia Voss’s DataVerse outbreak.' },
+          { img: '/images/portraits/elena.jpg', name: 'Elena Vargas', role: 'Salton Flats Los Errantes Leader · Ally', color: 'amber', desc: 'Fierce Los Errantes convoy leader patrolling the desert border wall outside Elyria. Calls on Noen to unmask a corporate saboteur threatening her crew.' },
+          { img: '/images/portraits/vesper.jpg', name: 'Dr. Vesper Thornfield', role: 'NeuraSync Clinic · The Dusk Strain', color: 'fuchsia', desc: 'Brilliant neurologist racing against the dusk window to deploy the NanoSynth cure and halt Sylvia Voss’s The Deep Grid outbreak.' },
           { img: '/images/portraits/ryker.jpg', name: 'Ryker Eclipse', role: 'Street Medic & Courier · NeuraSync', color: 'cyan', desc: 'Tough Elyria street courier infected by the CircuitCorrupt strain after smuggling neural meds across district borders.' },
-          { img: '/images/portraits/lyra.jpg', name: 'Lyra Hexwood', role: 'Leader · The Neon Knights', color: 'emerald', desc: 'Fierce hacker-engineer leading the free-bot underground at CircuitWave Plant, stripping corporate trackers off sentient machines.' },
-          { img: '/images/portraits/sylvia.jpg', name: 'Sylvia Voss', role: 'Rogue Biotech Exec · NeuraSync', color: 'fuchsia', desc: 'Calculating InfoNex/NeuraSync executive orchestrating the DataVerse hive-mind experiment behind the ChronoCrisis outbreak.' },
-          { img: '/images/portraits/cartographer.jpg', name: 'The Cartographer', role: 'Ancient AI · Beyond The Blackwall', color: 'rose', desc: 'A neutral ancient construct charting deleted consciousness beyond the crimson firewall — guarding the truth against rogue AI NEMESIS-09.' },
-          { img: '/images/portraits/nemesis09.jpg', name: 'NEMESIS-09', role: 'Predator Rogue AI · The Blackwall', color: 'rose', desc: 'A lethal sentient virus stalking the crimson digital abyss beyond The Blackwall, defended by a 4-rune Elder Futhark firewall.' }
+          { img: '/images/portraits/lyra.jpg', name: 'Lyra Hexwood', role: 'Leader · The Wire-Free', color: 'emerald', desc: 'Fierce hacker-engineer leading the free-bot underground at CircuitWave Plant, stripping corporate trackers off sentient machines.' },
+          { img: '/images/portraits/sylvia.jpg', name: 'Sylvia Voss', role: 'Rogue Biotech Exec · NeuraSync', color: 'fuchsia', desc: 'Calculating InfoNex/NeuraSync executive orchestrating the The Deep Grid hive-mind experiment behind the The Dusk Strain outbreak.' },
+          { img: '/images/portraits/cartographer.jpg', name: 'The Cartographer', role: 'Ancient AI · Beyond The Static Veil', color: 'rose', desc: 'A neutral ancient construct charting deleted consciousness beyond the crimson firewall — guarding the truth against rogue AI NULL-09.' },
+          { img: '/images/portraits/nemesis09.jpg', name: 'NULL-09', role: 'Predator Rogue AI · The Static Veil', color: 'rose', desc: 'A lethal sentient virus stalking the crimson digital abyss beyond The Static Veil, defended by a 4-rune Elder Futhark firewall.' }
         ];
         body.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${cast.map(c => `
           <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-start gap-3">
