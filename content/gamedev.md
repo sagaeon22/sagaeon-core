@@ -29,6 +29,7 @@ description: "Upcoming Unreal Engine 5 & 2.5D game development initiatives by SA
 <a href="{{< relurl "projects/" >}}" class="btn-nexus" style="display: inline-block; padding: 0.75rem 1.2rem; border: 1px solid var(--neon-cyan); color: var(--neon-cyan); text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(0, 255, 204, 0.04);">View Pitch &amp; Lookdev →</a>
 <a href="{{< relurl "contact/" >}}" class="btn-nexus" style="display: inline-block; padding: 0.75rem 1.2rem; border: 1px solid #334155; color: var(--text-main); text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(10, 10, 12, 0.6);">Collaborate / Inquire →</a>
 </div>
+<p style="color: #94a3b8; font-size: 0.8rem; line-height: 1.55; margin: 1.1rem 0 0 0; padding-top: 0.9rem; border-top: 1px solid #1e293b;"><strong style="color: var(--neon-cyan); font-family: monospace;">PROTOTYPE NOTE:</strong> This browser edition is an early interactive prototype built to test story pacing, puzzles, and detective systems. All original concepts, worldbuilding, and characters come from Sagaeon Studio; AI tools were used to assist with prototyping code and temporary concept art due to solo-dev resource limits. For the full Unity 6 release, the artwork will be hand-upgraded by the creator alongside original Maya 3D rigs and commissioned human-composed music.</p>
 </div>
 </div>
 
