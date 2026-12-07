@@ -89,8 +89,8 @@
     </div>
     <!-- COMPACT MOBILE-FIRST HEADER -->
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 space-y-2">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0 shrink-0">
           <div class="w-9 h-9 rounded-lg flex items-center justify-center font-mono font-bold text-sm border border-cyan-400/50 bg-slate-950 text-cyan-300 shrink-0">
             N◉
           </div>
@@ -99,20 +99,20 @@
             <p class="text-xs text-[var(--muted-foreground)] truncate"><span id="header-case-label">Elyria, 2045 • Case 01</span> <span id="save-pill" class="hidden ml-1.5 text-[10px] font-mono text-emerald-400">💾 SAVED</span></p>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="openWorldMap()" title="Travel to Salton Flats, La Jolla Crest, Cartagena Pier 9 & The Blackwall" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-cyan-400/70 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 text-xs font-mono font-bold">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="openWorldMap()" title="Travel to Salton Flats, La Jolla Crest, Cartagena Pier 9 & The Blackwall" class="min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-cyan-400/70 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 text-xs font-mono font-bold">
             🗺️ MAP
           </button>
-          <button id="btn-assist" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-amber-500/50 bg-amber-500/10 text-amber-400 text-xs font-mono font-bold">
+          <button id="btn-assist" class="min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-amber-500/50 bg-amber-500/10 text-amber-400 text-xs font-mono font-bold">
             HINT
           </button>
-          <button id="btn-audio" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-cyan-500/50 bg-cyan-500/10 text-cyan-400 text-xs font-mono font-bold">
+          <button id="btn-audio" class="min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-cyan-500/50 bg-cyan-500/10 text-cyan-400 text-xs font-mono font-bold">
             🔊 ON
           </button>
-          <button id="btn-case2-jump" onclick="jumpNextCase()" title="Jump straight to Case 02: The Memory Chapel" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-violet-500/60 bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 text-xs font-mono font-bold">
+          <button id="btn-case2-jump" onclick="jumpNextCase()" title="Jump straight to Case 02: The Memory Chapel" class="min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-violet-500/60 bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 text-xs font-mono font-bold">
             CASE 02 →
           </button>
-          <button onclick="resetSaveGame()" title="Start a fresh playthrough" class="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-rose-400/60 text-[var(--muted-foreground)] hover:text-rose-300 text-xs font-mono font-bold">
+          <button onclick="resetSaveGame()" title="Start a fresh playthrough" class="min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-rose-400/60 text-[var(--muted-foreground)] hover:text-rose-300 text-xs font-mono font-bold">
             NEW
           </button>
         </div>
@@ -5613,6 +5613,17 @@
       closeModal('modal-world-map');
       state.scene = id;
       renderScene();
+      const arrivals = {
+        SANCTUARY: ['SOMBRA', 'HOME BASE', 'Rain taps softly against the apartment glass. Sombra blinks from her warm server perch — ready whenever you want to inspect keepsakes or continue the main cases.'],
+        BADLANDS: ['ELENA', 'SALTON FLATS', 'Dust stings the desert air along Elyria’s border wall. Speak with Elena by the campfire or review the Nomad field evidence to unmask the Vespera puppet.'],
+        AURELIA_SPIRE: ['DET. MARCO', 'LA JOLLA CREST', 'Above the acid clouds, Lux-Veritas’s glass penthouse gleams cold and silent. Inspect the cipher console to break Marco out of the memory-wipe cage.'],
+        VERIDIAN_HARBOR: ['ECHO', 'PIER 9 SIGNAL', 'Through thick harbor fog, a faint turquoise pulse flickers inside Vespera’s quarantine container. Crack the 3×3 Faraday Matrix to free Echo!'],
+        BLACKWALL: ['NEMESIS-09', 'RED ZONE BREACH', 'Crimson code fractures across the digital horizon. Confront NEMESIS-09’s 4-Rune Firewall or speak with the ancient neutral AI, The Cartographer.'],
+        CHRONOCRISIS_CLINIC: ['VESPER', 'NEURASYNC DUSK', 'Golden dusk light pours across NeuraSync’s glass floor. Check on Ryker Eclipse, intercept Sylvia Voss’s feed, or open the ChronoCrisis Diagnostic Console.'],
+        NEON_KNIGHTS_PLANT: ['LYRA', 'CIRCUITWAVE FLOOR', 'Emerald sparks shower across the midnight assembly floor. Speak with Lyra Hexwood or open the Neon Knights Binary Override to free the four sentient bots.']
+      };
+      const a = arrivals[id];
+      if (a) setDialogue(a[0], a[1], a[2], [], false, false);
     }
 
     function jumpToChapter(num) {
