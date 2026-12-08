@@ -502,7 +502,7 @@
           Or force it open right now with the rune <b class="font-mono text-violet-400">ᚱᚷ (OPEN)</b> — costs <b class="text-rose-400">+10% Memory Loss</b>.
         </div>
         <div class="space-y-1.5">
-          <button onclick="castOpenOnSafe()" class="w-full min-h-[46px] rounded-xl border border-violet-500/60 bg-violet-500/20 text-violet-300 text-sm font-mono font-bold">
+          <button id="btn-cast-open-safe" onclick="castOpenOnSafe()" class="w-full min-h-[46px] rounded-xl border border-violet-500/60 bg-violet-500/20 text-violet-300 text-sm font-mono font-bold disabled:opacity-60">
             USE RUNE: OPEN (+10% MEMORY LOSS)
           </button>
           <p class="text-[11px] font-mono text-rose-400/90 text-center">⚠ Permanently burns your Sanctuary keepsake: 🏮 10th-Birthday Lantern Ticket</p>
@@ -571,10 +571,13 @@
         <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
           <div>
             <div class="font-mono text-xl text-violet-400 font-bold">ᚹᚱ — WAKE</div>
-            <p class="text-sm text-[var(--muted-foreground)] mt-0.5 leading-snug">Brings dead Unit-7 back for 60 seconds so you can hear its last memory. <b class="text-rose-400">Costs +15% Memory Loss — permanently overwrites your framed Photo of Vael.</b></p>
+            <p class="text-sm text-[var(--muted-foreground)] mt-0.5 leading-snug">Brings dead Unit-7 back for 60 seconds so you can hear its last memory. <b class="text-rose-400">Costs +15% Memory Loss — permanently overwrites your framed Photo of Vael.</b> <span class="text-emerald-300">Solve Photo + Safe + Hidden Spy Room first to unlock a 0% Memory Loss clean bypass!</span></p>
           </div>
           <button id="btn-cast-wake" onclick="castWake()" disabled class="w-full min-h-[48px] rounded-xl text-sm font-mono font-bold border border-violet-500/50 bg-violet-500/15 text-violet-300 disabled:opacity-40">
             LOCKED — TRANSLATE BOTH RUNES FIRST
+          </button>
+          <button id="btn-clean-wake" onclick="cleanBypassUnit7()" class="hidden w-full min-h-[48px] rounded-xl text-sm font-mono font-bold border border-emerald-400/70 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 transition active:scale-95">
+            🔌 CLEAN BYPASS UNIT-7 (0% MEMORY LOSS — ALL CASE 01 CLUES SOLVED!)
           </button>
         </div>
       </div>
@@ -2991,22 +2994,29 @@
           });
         }
 
+        const canCleanBypassUnit7 = state.flags.has('PHOTO_SOLVED') && state.flags.has('SAFE_OPEN') && state.flags.has('CLOSET_OPEN');
         addInteract({
           x: 81, y: 56, icon: '🤖', title: state.flags.has('VAEL_HEARD') ? 'Unit-7 (Vael Found)' : 'Fried Unit-7 Bot',
-          sub: state.flags.has('RUNES_VALIDATED') ? 'Ready to cast WAKE!' : 'Dead bot — needs runes',
-          color: 'violet', pulse: state.flags.has('RUNES_VALIDATED') && !state.flags.has('VAEL_HEARD'),
+          sub: state.flags.has('VAEL_HEARD') ? '618.0 Hz signal recovered' : canCleanBypassUnit7 ? 'Clean 0% bypass ready!' : state.flags.has('RUNES_VALIDATED') ? 'Ready to cast WAKE!' : 'Dead bot — needs runes or clues',
+          color: canCleanBypassUnit7 && !state.flags.has('VAEL_HEARD') ? 'emerald' : 'violet',
+          pulse: (state.flags.has('RUNES_VALIDATED') || canCleanBypassUnit7) && !state.flags.has('VAEL_HEARD'),
           onClick: () => {
             if (state.flags.has('VAEL_HEARD')) {
               setDialogue('UNIT-7', 'DEAD', 'Cold metal again. Vael’s voice at 618.0 Hz pointed straight to the Memory Chapel.', [
                 { label: 'Tap SOLVE to File Your Report', style: 'amber', action: () => openModal('modal-board') }
               ]);
+            } else if (canCleanBypassUnit7) {
+              setDialogue('NOEN', 'FOCUSED', 'Since you already solved the <b>Photo Puzzle</b>, opened <b>Mateo’s Safe</b>, and found the <b>Hidden Spy Room</b>, you can jumpstart Unit-7’s audio core directly with <b>0% Memory Loss</b> — no rune required!', [
+                { label: '🔌 Clean Bypass Unit-7 (0% Memory Loss)', style: 'emerald', action: cleanBypassUnit7 },
+                ...(state.flags.has('RUNES_VALIDATED') ? [{ label: 'Speak WAKE Rune Instead (+15% Memory Loss)', style: 'violet', action: castWake }] : [])
+              ]);
             } else if (state.flags.has('RUNES_VALIDATED')) {
-              setDialogue('NOEN', 'TENSE', 'You unlocked <b>ᚹᚱ (WAKE)</b>. Speak it to bring Unit-7 back for 60 seconds — at the permanent cost of <b>+15% Memory Loss</b>.', [
+              setDialogue('NOEN', 'TENSE', 'You unlocked <b>ᚹᚱ (WAKE)</b>. Speak it to bring Unit-7 back for 60 seconds (+15% Memory Loss) — <i>or solve the Photo Puzzle + Safe + Hidden Spy Room first to bypass Unit-7 cleanly with 0% Memory Loss!</i>', [
                 { label: 'Speak WAKE on Unit-7 (+15% Memory Loss)', style: 'violet', action: castWake },
-                { label: 'Wait a second', action: () => {} }
+                { label: 'Wait — I’ll solve clues cleanly first', action: () => {} }
               ]);
             } else {
-              setDialogue('NOEN', 'FOCUSED', 'Unit-7 is fried solid. Translate both runes (<b>ᚹ</b> and <b>ᚱ</b>) in <b>RUNES</b> to wake its last memory.', [
+              setDialogue('NOEN', 'FOCUSED', 'Unit-7 is fried solid. Translate both runes (<b>ᚹ</b> and <b>ᚱ</b>) in <b>RUNES</b> to cast WAKE — or solve the <b>Photo Puzzle + Safe + Hidden Spy Room</b> to extract its memory cleanly with 0% Memory Loss.', [
                 { label: 'Open RUNES', style: 'violet', action: () => openModal('modal-grimoire') }
               ]);
             }
@@ -4282,6 +4292,12 @@
     }
     function castOpenOnSafe() { unlockSafe(true); }
     function unlockSafe(usedRune) {
+      if (state.flags.has('SAFE_OPEN')) {
+        closeModal('modal-safe');
+        setCaption('[ALREADY SOLVED] Mateo’s Safe is already open — 0% Memory Loss!');
+        syncRuneButtonStates();
+        return;
+      }
       state.flags.add('SAFE_OPEN'); state.flags.add('FOUND_REN');
       closeModal('modal-safe');
       addClue('CLUE_LEDGER', 'Mateo’s Notebook & Rune ᚱ', 'Physical', 'Lists Mina’s name and notes the rune ᚱ made every clock in the shop freeze.');
@@ -4300,12 +4316,57 @@
           { label: 'Open RUNES to Translate ᚹ & ᚱ', style: 'violet', action: () => openModal('modal-grimoire') }
         ]);
       }
+      syncRuneButtonStates();
       renderScene();
     }
 
     // =========================================================================
     // 10. RUNES & WAKE
     // =========================================================================
+    function syncRuneButtonStates() {
+      const safeBtn = document.getElementById('btn-cast-open-safe');
+      if (safeBtn) {
+        if (state.flags.has('SAFE_OPEN')) {
+          safeBtn.disabled = true;
+          safeBtn.className = 'w-full min-h-[46px] rounded-xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 text-sm font-mono font-bold cursor-not-allowed';
+          safeBtn.textContent = '✓ SAFE ALREADY OPEN — NO RUNE NEEDED (0% LOSS)';
+        } else {
+          safeBtn.disabled = false;
+          safeBtn.className = 'w-full min-h-[46px] rounded-xl border border-violet-500/60 bg-violet-500/20 text-violet-300 text-sm font-mono font-bold';
+          safeBtn.textContent = 'USE RUNE: OPEN (+10% MEMORY LOSS)';
+        }
+      }
+      const wakeBtn = document.getElementById('btn-cast-wake');
+      const cleanWakeBtn = document.getElementById('btn-clean-wake');
+      const canCleanUnit7 = state.flags.has('PHOTO_SOLVED') && state.flags.has('SAFE_OPEN') && state.flags.has('CLOSET_OPEN');
+      if (wakeBtn) {
+        if (state.flags.has('VAEL_HEARD') || state.flags.has('USED_WAKE_RUNE')) {
+          wakeBtn.disabled = true;
+          wakeBtn.className = 'w-full min-h-[48px] rounded-xl text-sm font-mono font-bold border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 cursor-not-allowed';
+          wakeBtn.textContent = '✓ UNIT-7 ALREADY SOLVED — NO MEMORY LOSS';
+        } else if (state.flags.has('RUNES_VALIDATED')) {
+          wakeBtn.disabled = false;
+          wakeBtn.className = 'w-full min-h-[48px] rounded-xl text-sm font-mono font-bold border border-violet-500/50 bg-violet-500/15 text-violet-300';
+          wakeBtn.textContent = 'SPEAK WAKE ON UNIT-7 (+15% MEMORY LOSS)';
+        }
+      }
+      if (cleanWakeBtn) {
+        cleanWakeBtn.classList.toggle('hidden', !(canCleanUnit7 && !state.flags.has('VAEL_HEARD')));
+      }
+      const seeBtn = document.getElementById('btn-cast-see');
+      if (seeBtn && state.flags.has('PLAQUE_DECRYPTED')) {
+        seeBtn.disabled = true;
+        seeBtn.className = 'w-full min-h-[44px] rounded-xl text-xs font-mono font-bold border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 cursor-not-allowed';
+        seeBtn.textContent = '✓ CRYPT PLAQUE ALREADY DECRYPTED — NO RUNE NEEDED';
+      }
+      const hushBtn = document.getElementById('btn-cast-hush-grim');
+      if (hushBtn && state.flags.has('WARDEN_PASSED')) {
+        hushBtn.disabled = true;
+        hushBtn.className = 'w-full min-h-[44px] rounded-xl text-xs font-mono font-bold border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 cursor-not-allowed';
+        hushBtn.textContent = '✓ WARDEN ALREADY BYPASSED — NO RUNE NEEDED';
+      }
+    }
+
     function validateRunes() {
       const w = document.getElementById('guess-wist').value;
       const r = document.getElementById('guess-ren').value;
@@ -4318,9 +4379,7 @@
         fb.textContent = '✦ LOCKED! ᚹ = MEMORY and ᚱ = TIME → Combined word WAKE (ᚹᚱ) unlocked!';
         document.getElementById('rune-lock-badge').textContent = 'SOLVED ✦';
         document.getElementById('rune-lock-badge').className = 'text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold';
-        const btn = document.getElementById('btn-cast-wake');
-        btn.disabled = false;
-        btn.textContent = 'SPEAK WAKE ON UNIT-7 (+15% MEMORY LOSS)';
+        syncRuneButtonStates();
         setCaption('[RUNES] Singing bowl chord — Power word WAKE unlocked!');
         renderScene();
       } else {
@@ -4330,33 +4389,64 @@
       }
     }
 
+    function openUnit7VaelTuner() {
+      openFrequencyTuner({
+        title: 'Unit-7 Static — Hidden Voice',
+        targetHz: 618.0,
+        resultTitle: 'VOICE MATCH: VAEL (618.0 Hz)',
+        resultText: state.memoryLoss === 0
+          ? '"Noen... you still remember the rain! Your mind is crystal clear. Find me at the Memory Chapel."'
+          : '"Noen... do you still remember the rain? Or have the runes taken my laugh from you too? Find me at the Memory Chapel."',
+        onLock: () => {
+          state.flags.add('VAEL_HEARD');
+          addClue('CLUE_VAEL_VOICE', 'Vael’s Voice (618.0 Hz)', 'Memory Link', 'Vael is alive inside the city’s grid and telling Noen to find her at the Memory Chapel.');
+          setDialogue('VAEL', 'ECHOING VOICE', state.memoryLoss === 0
+            ? '<i>"Noen... you didn’t burn a single memory to reach me! Find me at the Memory Chapel."</i>'
+            : '<i>"Noen... do you still remember the rain? Or have the runes taken my laugh from you too? Find me at the Memory Chapel."</i>', [
+            { label: 'Tap SOLVE (Case Board) to Finish Case 01', style: 'amber', action: () => openModal('modal-board') }
+          ]);
+          syncRuneButtonStates();
+          renderScene();
+        }
+      });
+    }
+
+    function cleanBypassUnit7() {
+      if (state.flags.has('VAEL_HEARD')) {
+        closeModal('modal-grimoire');
+        setCaption('[ALREADY SOLVED] Unit-7’s 618.0 Hz signal is already recovered — 0% Memory Loss!');
+        syncRuneButtonStates();
+        return;
+      }
+      closeModal('modal-grimoire');
+      state.scene = 'CLINIC';
+      SFX.discoveryChime();
+      setCaption('[CLEAN BYPASS] Extracted Unit-7’s audio core with 0% Memory Loss!');
+      setDialogue('UNIT-7', 'SIGNAL', '[CLEAN HARDWARE BYPASS — 0% MEMORY LOSS] Using Mateo’s safe schematics and the Hidden Spy Room rig, you pull Unit-7’s last acoustic buffer without touching a single dark rune.', [
+        { label: 'Tune Vael’s Hidden Voice at 618.0 Hz →', style: 'emerald', action: openUnit7VaelTuner }
+      ]);
+      syncRuneButtonStates();
+      renderScene();
+    }
+
     function castWake() {
       if (!state.flags.has('RUNES_VALIDATED')) return;
+      if (state.flags.has('VAEL_HEARD') || state.flags.has('USED_WAKE_RUNE')) {
+        closeModal('modal-grimoire');
+        setCaption('[ALREADY SOLVED] Unit-7 is already woken — 0% extra Memory Loss!');
+        syncRuneButtonStates();
+        return;
+      }
+      state.flags.add('USED_WAKE_RUNE');
       closeModal('modal-grimoire');
       state.scene = 'CLINIC';
       SFX.wakeInhale();
       addMemoryLoss(15, 'LOST: [Rain on Sector 4 — The Sound of Vael’s Laugh]');
       setCaption('[RUNE: WAKE] Unit-7 shudders and inhales white static!');
       setDialogue('UNIT-7', 'STATIC', '[SHARP STATIC INHALE] "It’s not code, Noen... it’s a prayer. They rewrote this street so nobody looks inside the Chapel..."', [
-        {
-          label: 'Tune the hidden voice buried at 618.0 Hz!',
-          style: 'violet',
-          action: () => openFrequencyTuner({
-            title: 'Unit-7 Static — Hidden Voice',
-            targetHz: 618.0,
-            resultTitle: 'VOICE MATCH: VAEL (618.0 Hz)',
-            resultText: '"Noen... do you still remember the rain? Or have the runes taken my laugh from you too? Find me at the Memory Chapel."',
-            onLock: () => {
-              state.flags.add('VAEL_HEARD');
-              addClue('CLUE_VAEL_VOICE', 'Vael’s Voice (618.0 Hz)', 'Memory Link', 'Vael is alive inside the city’s grid and telling Noen to find her at the Memory Chapel.');
-              setDialogue('VAEL', 'ECHOING VOICE', '<i>"Noen... do you still remember the rain? Or have the runes taken my laugh from you too? Find me at the Memory Chapel."</i>', [
-                { label: 'Tap SOLVE (Case Board) to Finish Case 01', style: 'amber', action: () => openModal('modal-board') }
-              ]);
-              renderScene();
-            }
-          })
-        }
+        { label: 'Tune the hidden voice buried at 618.0 Hz!', style: 'violet', action: openUnit7VaelTuner }
       ]);
+      syncRuneButtonStates();
       renderScene();
     }
 
@@ -4456,7 +4546,10 @@
     // =========================================================================
     // 12. CONTROLS & BOOT
     // =========================================================================
-    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      if (id === 'modal-grimoire' || id === 'modal-safe') syncRuneButtonStates();
+    }
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
     function showSideTab(tab) {
@@ -4866,6 +4959,7 @@
           btnSee.disabled = false;
           btnSee.textContent = 'CAST SEE (ᚷ) ON CRYPT PLAQUE (+8% MEMORY LOSS)';
         }
+        syncRuneButtonStates();
       }
       if (d === 'END') {
         state.flags.add('RUNE_END_SOLVED');
@@ -5163,6 +5257,7 @@
         if (b3) { b3.textContent = 'SOLVED ✦'; b3.className = 'text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold'; }
         const bh = document.getElementById('btn-cast-hush-grim');
         if (bh) { bh.disabled = false; bh.textContent = 'CAST HUSH (ᚺ) ON THE WARDEN (+8% MEMORY LOSS)'; }
+        syncRuneButtonStates();
         setCaption('[LEXICON COMPLETE] All 5 Runes translated: ᚹ ᚱ ᚷ ᛞ ᚺ!');
         renderScene();
       } else {
