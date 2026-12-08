@@ -130,8 +130,8 @@
           <button id="btn-assist" class="min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-amber-500/50 bg-amber-500/10 text-amber-400 text-xs font-mono font-bold">
             HINT
           </button>
-          <button id="btn-audio" class="min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-cyan-500/50 bg-cyan-500/10 text-cyan-400 text-xs font-mono font-bold">
-            🔊 ON
+          <button id="btn-audio" title="Cycle Audio: Full Cyber-Noir Soundtrack → SFX Only → Mute" class="min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-cyan-500/50 bg-cyan-500/10 text-cyan-400 text-xs font-mono font-bold">
+            🔊 MUSIC
           </button>
           <button id="btn-case2-jump" onclick="jumpNextCase()" title="Jump straight to Case 02: The Memory Chapel" class="min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-violet-500/60 bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 text-xs font-mono font-bold">
             CASE 02 →
@@ -1672,115 +1672,312 @@
 
   <script>
     // =========================================================================
-    // 1. SYNTHESIZED SOUND ENGINE
+    // 1. V14.1 CYBER-NOIR GENERATIVE SOUNDTRACK & SFX ENGINE (ZERO BUZZ!)
     // =========================================================================
     const SFX = (() => {
-      let ctx = null, enabled = true, bedStarted = false, bedGain = null, subOsc = null, padOscs = [], padFilter = null, padGainNode = null, rainFilter = null, rainGainNode = null, lastSceneAudio = null;
+      let ctx = null;
+      let audioMode = 'FULL'; // 'FULL' | 'SFX' | 'MUTE'
+      let musicStarted = false;
+      let masterComp = null, musicGain = null, sfxGain = null, echoIn = null;
+      let rainGainNode = null, rainFilter = null;
+      let musicTimer = null;
+      let currentThemeKey = 'NOIR';
+      let currentMemoryLoss = 0;
+      let stepIdx = 0;
+
+      // Musical District Themes (warm minor-9th / major-7th progressions + lead scale)
+      const THEMES = {
+        NOIR: {
+          rain: 0.022, tempoMs: 660, bass: false,
+          chords: [
+            [261.63, 311.13, 392.00, 466.16, 587.33], // Cm9
+            [207.65, 261.63, 311.13, 392.00, 466.16], // Abmaj9
+            [174.61, 207.65, 261.63, 311.13, 392.00], // Fm9
+            [196.00, 246.94, 293.66, 349.23, 415.30]  // G7b9
+          ],
+          scale: [523.25, 587.33, 622.25, 783.99, 830.61, 932.33, 1046.50]
+        },
+        CHAPEL: {
+          rain: 0.012, tempoMs: 760, bass: false,
+          chords: [
+            [293.66, 349.23, 440.00, 523.25, 659.25], // Dm9
+            [233.08, 293.66, 349.23, 440.00, 523.25], // Bbmaj9
+            [196.00, 233.08, 293.66, 349.23, 440.00], // Gm9
+            [220.00, 277.18, 329.63, 392.00, 440.00]  // A7
+          ],
+          scale: [587.33, 659.25, 698.46, 880.00, 932.33, 1046.50]
+        },
+        UNDERGRID: {
+          rain: 0.008, tempoMs: 540, bass: true,
+          chords: [
+            [164.81, 246.94, 293.66, 392.00, 493.88], // Em9
+            [196.00, 246.94, 329.63, 392.00, 493.88], // Cmaj7/G
+            [220.00, 261.63, 329.63, 392.00, 493.88], // Am9
+            [246.94, 293.66, 369.99, 440.00, 493.88]  // Bm7
+          ],
+          scale: [493.88, 587.33, 659.25, 739.99, 783.99, 987.77]
+        },
+        CORP: {
+          rain: 0.004, tempoMs: 620, bass: false,
+          chords: [
+            [185.00, 277.18, 329.63, 440.00, 554.37], // F#m9
+            [220.00, 293.66, 369.99, 440.00, 554.37], // Dmaj7
+            [246.94, 293.66, 369.99, 440.00, 554.37], // Bm9
+            [207.65, 277.18, 329.63, 415.30, 493.88]  // C#m7
+          ],
+          scale: [554.37, 659.25, 739.99, 880.00, 987.77, 1108.73]
+        },
+        BADLANDS: {
+          rain: 0.010, tempoMs: 700, bass: false,
+          chords: [
+            [220.00, 261.63, 329.63, 392.00, 493.88], // Am9
+            [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
+            [293.66, 349.23, 440.00, 523.25, 659.25], // Dm9
+            [164.81, 246.94, 329.63, 392.00, 493.88]  // Em7
+          ],
+          scale: [440.00, 523.25, 587.33, 659.25, 783.99, 880.00]
+        },
+        VEIL: {
+          rain: 0.006, tempoMs: 580, bass: true,
+          chords: [
+            [277.18, 329.63, 415.30, 493.88, 622.25], // C#m9
+            [220.00, 277.18, 329.63, 415.30, 493.88], // Amaj9
+            [185.00, 220.00, 277.18, 329.63, 415.30], // F#m9
+            [207.65, 246.94, 311.13, 369.99, 415.30]  // G#m7
+          ],
+          scale: [554.37, 622.25, 659.25, 830.61, 987.77]
+        }
+      };
+
+      const SCENE_TO_THEME = {
+        SANCTUARY: 'NOIR', ALLEY: 'NOIR', CLINIC: 'NOIR', ALCOVE: 'NOIR', CLOSET: 'NOIR', VERIDIAN_HARBOR: 'NOIR',
+        CHAPEL_NAVE: 'CHAPEL', CRYPT_ARCHIVE: 'CHAPEL', CHAPEL_BALCONY: 'CHAPEL',
+        UNDERGRID_MARKET: 'UNDERGRID', SOLIS_BUNKER: 'UNDERGRID', NEON_KNIGHTS_PLANT: 'UNDERGRID',
+        CORP_ATRIUM: 'CORP', VAEL_LAB: 'CORP', AURELIA_SPIRE: 'CORP', CHRONOCRISIS_CLINIC: 'CORP',
+        BADLANDS: 'BADLANDS',
+        BLACKWALL: 'VEIL', FRACTURED_CORRIDOR: 'VEIL', CONTAINMENT_CORE: 'VEIL'
+      };
 
       function init() {
         if (!ctx) {
           const AC = window.AudioContext || window.webkitAudioContext;
           if (!AC) return null;
           ctx = new AC();
+
+          // Soft limiter + warm output bus so iPhone/laptop speakers never buzz or clip
+          masterComp = ctx.createDynamicsCompressor();
+          masterComp.threshold.value = -16;
+          masterComp.knee.value = 18;
+          masterComp.ratio.value = 6;
+          masterComp.connect(ctx.destination);
+
+          sfxGain = ctx.createGain();
+          sfxGain.gain.value = audioMode === 'MUTE' ? 0 : 0.9;
+          sfxGain.connect(masterComp);
+
+          musicGain = ctx.createGain();
+          musicGain.gain.value = audioMode === 'FULL' ? 0.55 : 0;
+          musicGain.connect(masterComp);
+
+          // Cinema-grade stereo-feel soft echo delay for Rhodes & Noir lead notes
+          echoIn = ctx.createGain();
+          const delay = ctx.createDelay(1.0);
+          delay.delayTime.value = 0.36;
+          const fb = ctx.createGain();
+          fb.gain.value = 0.28;
+          const echoLpf = ctx.createBiquadFilter();
+          echoLpf.type = 'lowpass';
+          echoLpf.frequency.value = 1800;
+          echoIn.connect(musicGain);
+          echoIn.connect(delay);
+          delay.connect(echoLpf);
+          echoLpf.connect(fb);
+          fb.connect(delay);
+          echoLpf.connect(musicGain);
         }
         if (ctx.state === 'suspended') ctx.resume();
-        if (!bedStarted && enabled) startAmbience();
+        if (!musicStarted && audioMode === 'FULL') startSoundtrack();
         return ctx;
       }
 
-      function startAmbience() {
-        if (!ctx || bedStarted) return;
-        bedStarted = true;
-        bedGain = ctx.createGain();
-        bedGain.gain.value = enabled ? 0.036 : 0;
-        bedGain.connect(ctx.destination);
-
-        // Adaptive Gray Noise sub-bed (morphs per district)
-        subOsc = ctx.createOscillator();
-        subOsc.type = 'sine'; subOsc.frequency.value = 36;
-        const subG = ctx.createGain(); subG.gain.value = 0.55;
-        subOsc.connect(subG).connect(bedGain); subOsc.start();
-
-        // Warm Cyber-Noir Minor-9th Synth Pad (shifts colder with Memory Loss & per district)
-        padFilter = ctx.createBiquadFilter();
-        padFilter.type = 'lowpass'; padFilter.frequency.value = 420;
-        padGainNode = ctx.createGain(); padGainNode.gain.value = 0.19;
-        padFilter.connect(padGainNode).connect(bedGain);
-        [65.41, 98.0, 146.83, 155.56].forEach((freq, idx) => {
-          const o = ctx.createOscillator();
-          o.type = idx % 2 === 0 ? 'triangle' : 'sine';
-          o.frequency.value = freq;
-          o.detune.value = idx * 3 - 4;
-          o.connect(padFilter); o.start();
-          padOscs.push(o);
-        });
-
-        // Adaptive Atmospheric Noise Layer (Rain / Desert Wind / Harbor Mist / Static Veil Static)
-        const bufSize = ctx.sampleRate * 2;
+      // Warm Paul Kellet Pink Noise (sounds like soft distant rain, ZERO buzzing static!)
+      function startSoftRain() {
+        if (!ctx || rainGainNode) return;
+        const bufSize = ctx.sampleRate * 3;
         const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
-        const noise = ctx.createBufferSource();
-        noise.buffer = buf; noise.loop = true;
+        const out = buf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < bufSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+          b6 = white * 0.115926;
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf; src.loop = true;
         rainFilter = ctx.createBiquadFilter();
-        rainFilter.type = 'bandpass'; rainFilter.frequency.value = 1800; rainFilter.Q.value = 0.7;
-        rainGainNode = ctx.createGain(); rainGainNode.gain.value = 0.22;
-        noise.connect(rainFilter).connect(rainGainNode).connect(bedGain); noise.start();
+        rainFilter.type = 'lowpass';
+        rainFilter.frequency.value = 950;
+        rainGainNode = ctx.createGain();
+        rainGainNode.gain.value = (THEMES[currentThemeKey] || THEMES.NOIR).rain;
+        src.connect(rainFilter).connect(rainGainNode).connect(musicGain);
+        src.start();
+      }
+
+      function playRhodesNote(freq, dur, vol, detuneCents = 0) {
+        if (!ctx || !echoIn || audioMode !== 'FULL') return;
+        const now = ctx.currentTime;
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const g = ctx.createGain();
+        const flt = ctx.createBiquadFilter();
+        osc1.type = 'sine';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, now);
+        osc2.frequency.setValueAtTime(freq * 2, now);
+        const warp = detuneCents + (currentMemoryLoss / 100) * (Math.random() * 14 - 7);
+        osc1.detune.setValueAtTime(warp, now);
+        osc2.detune.setValueAtTime(warp + 3, now);
+        const g2 = ctx.createGain();
+        g2.gain.value = 0.14;
+        flt.type = 'lowpass';
+        flt.frequency.setValueAtTime(Math.max(900, 2200 - currentMemoryLoss * 10), now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(vol, now + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+        osc1.connect(flt);
+        osc2.connect(g2).connect(flt);
+        flt.connect(g).connect(echoIn);
+        osc1.start(now); osc2.start(now);
+        osc1.stop(now + dur + 0.05); osc2.stop(now + dur + 0.05);
+      }
+
+      function playBassPluck(freq) {
+        if (!ctx || !musicGain || audioMode !== 'FULL') return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const flt = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq / 2, now);
+        flt.type = 'lowpass';
+        flt.frequency.setValueAtTime(340, now);
+        flt.frequency.exponentialRampToValueAtTime(110, now + 0.35);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.11, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+        osc.connect(flt).connect(g).connect(musicGain);
+        osc.start(now); osc.stop(now + 0.45);
+      }
+
+      function scheduleMusicTick() {
+        if (!ctx || audioMode !== 'FULL') return;
+        if (ctx.state === 'suspended') return;
+        const theme = THEMES[currentThemeKey] || THEMES.NOIR;
+        const bar = Math.floor(stepIdx / 4) % theme.chords.length;
+        const beat = stepIdx % 4;
+        const chord = theme.chords[bar];
+
+        // Beat 0: lush rolling Rhodes electric piano chord!
+        if (beat === 0) {
+          chord.forEach((f, idx) => {
+            setTimeout(() => {
+              if (audioMode === 'FULL') playRhodesNote(f, 2.5, 0.042, idx * 2 - 3);
+            }, idx * 42);
+          });
+        }
+
+        // Subtle rhythmic synth bass pulse in UnderGrid / Static Veil districts
+        if (theme.bass && (beat === 0 || beat === 2)) {
+          playBassPluck(chord[0]);
+        }
+
+        // Evocative sparse noir piano/bell melody notes drifting over the chords
+        if ((beat === 1 || beat === 3) && Math.random() < 0.72) {
+          const note = theme.scale[Math.floor(Math.random() * theme.scale.length)];
+          playRhodesNote(note, 1.45, 0.036, 0);
+        } else if (beat === 2 && Math.random() < 0.4) {
+          const note = chord[2 + (stepIdx % 2)] * 2;
+          playRhodesNote(note, 1.1, 0.024, 2);
+        }
+
+        stepIdx++;
+        musicTimer = setTimeout(scheduleMusicTick, theme.tempoMs);
+      }
+
+      function startSoundtrack() {
+        if (!ctx || musicStarted) return;
+        musicStarted = true;
+        startSoftRain();
+        scheduleMusicTick();
       }
 
       function updateMood(loss) {
-        if (!ctx || !padFilter) return;
-        const ratio = Math.min(1, loss / 40);
-        padFilter.frequency.setTargetAtTime(420 - ratio * 220, ctx.currentTime, 0.4);
-        padOscs.forEach((o, idx) => {
-          o.detune.setTargetAtTime((idx % 2 ? 1 : -1) * (3 + ratio * 18), ctx.currentTime, 0.5);
-        });
+        currentMemoryLoss = Number(loss || 0);
       }
 
       function toggle() {
-        enabled = !enabled;
-        if (bedGain && ctx) bedGain.gain.setTargetAtTime(enabled ? 0.036 : 0, ctx.currentTime, 0.1);
-        return enabled;
+        if (audioMode === 'FULL') audioMode = 'SFX';
+        else if (audioMode === 'SFX') audioMode = 'MUTE';
+        else audioMode = 'FULL';
+
+        if (audioMode !== 'MUTE') init();
+        if (ctx && musicGain && sfxGain) {
+          const now = ctx.currentTime;
+          musicGain.gain.setTargetAtTime(audioMode === 'FULL' ? 0.55 : 0, now, 0.12);
+          sfxGain.gain.setTargetAtTime(audioMode === 'MUTE' ? 0 : 0.9, now, 0.08);
+          if (audioMode === 'FULL' && !musicTimer) {
+            musicStarted = true;
+            startSoftRain();
+            scheduleMusicTick();
+          } else if (audioMode !== 'FULL' && musicTimer) {
+            clearTimeout(musicTimer);
+            musicTimer = null;
+          }
+        }
+        return audioMode;
       }
 
       function tone(freq, dur = 0.2, type = 'sine', vol = 0.12, slideTo = null) {
-        if (!enabled) return;
-        const c = init(); if (!c) return;
+        if (audioMode === 'MUTE') return;
+        const c = init(); if (!c || !sfxGain) return;
+        const now = c.currentTime;
         const osc = c.createOscillator(), g = c.createGain();
         osc.type = type;
-        osc.frequency.setValueAtTime(freq, c.currentTime);
-        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, c.currentTime + dur);
-        g.gain.setValueAtTime(vol, c.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + dur);
-        osc.connect(g).connect(c.destination);
-        osc.start(); osc.stop(c.currentTime + dur);
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(vol, now + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(g).connect(sfxGain);
+        osc.start(now); osc.stop(now + dur + 0.02);
       }
 
       function setSceneAudio(scene) {
-        if (!ctx || !rainFilter || !rainGainNode || !subOsc || !padFilter || !padGainNode) return;
-        if (scene === lastSceneAudio) return;
-        lastSceneAudio = scene;
-        const t = ctx.currentTime;
-        const profiles = {
-          BADLANDS:            { sub: 48, rf: 520,  rq: 2.2, rg: 0.28, pf: 340, pg: 0.15 }, // Dusty Salton Flats desert wind
-          AURELIA_SPIRE:       { sub: 42, rf: 3400, rq: 0.9, rg: 0.09, pf: 620, pg: 0.22 }, // Clean sterile sky-terrace shimmer
-          VERIDIAN_HARBOR:     { sub: 32, rf: 980,  rq: 1.4, rg: 0.26, pf: 380, pg: 0.18 }, // Foggy Cartagena Pier 9 harbor surf
-          BLACKWALL:           { sub: 28, rf: 840,  rq: 5.5, rg: 0.24, pf: 210, pg: 0.25 }, // Ominous crimson Static Veil static
-          CHRONOCRISIS_CLINIC: { sub: 44, rf: 1350, rq: 1.1, rg: 0.14, pf: 480, pg: 0.20 }, // Dusk NeuraSync glass clinic hum
-          NEON_KNIGHTS_PLANT:  { sub: 55, rf: 680,  rq: 2.6, rg: 0.20, pf: 310, pg: 0.17 }, // Midnight CircuitWave turbine hum
-          SANCTUARY:           { sub: 36, rf: 1600, rq: 0.8, rg: 0.16, pf: 440, pg: 0.21 }  // Warm cozy rainy apartment
-        };
-        const p = profiles[scene] || { sub: 36, rf: 1800, rq: 0.7, rg: 0.22, pf: 420, pg: 0.19 };
-        subOsc.frequency.setTargetAtTime(p.sub, t, 0.7);
-        rainFilter.frequency.setTargetAtTime(p.rf, t, 0.7);
-        rainFilter.Q.setTargetAtTime(p.rq, t, 0.7);
-        rainGainNode.gain.setTargetAtTime(p.rg, t, 0.7);
-        padFilter.frequency.setTargetAtTime(p.pf, t, 0.7);
-        padGainNode.gain.setTargetAtTime(p.pg, t, 0.7);
+        const nextTheme = SCENE_TO_THEME[scene] || 'NOIR';
+        if (nextTheme === currentThemeKey) return;
+        currentThemeKey = nextTheme;
+        if (ctx && rainGainNode) {
+          const targetRain = (THEMES[currentThemeKey] || THEMES.NOIR).rain;
+          rainGainNode.gain.setTargetAtTime(targetRain, ctx.currentTime, 0.8);
+        }
       }
+
+      // Unlock Web Audio cleanly on very first iOS / desktop tap!
+      ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
+        window.addEventListener(evt, () => {
+          if (audioMode !== 'MUTE') init();
+        }, { once: true, passive: true });
+      });
 
       return {
         toggle,
+        getMode: () => audioMode,
         updateMood,
         setSceneAudio,
         echoChirp: () => {
@@ -1791,26 +1988,24 @@
           tone(523.25, 0.09, 'sine', 0.07);
           setTimeout(() => tone(659.25, 0.14, 'sine', 0.07), 85);
         },
-        click: () => tone(620, 0.06, 'triangle', 0.06, 480),
+        click: () => tone(620, 0.055, 'triangle', 0.055, 480),
         textPing: () => {
           tone(784, 0.08, 'sine', 0.08);
           setTimeout(() => tone(1046.5, 0.14, 'sine', 0.08), 85);
         },
         caseStamp: () => {
-          tone(110, 0.14, 'triangle', 0.24, 38);
-          setTimeout(() => tone(520, 0.08, 'square', 0.06, 260), 40);
+          tone(130, 0.14, 'triangle', 0.2, 55);
           setTimeout(() => [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) =>
             setTimeout(() => tone(f, 0.34, 'triangle', 0.1), idx * 95)
-          ), 160);
+          ), 140);
         },
         titleDrop: () => {
-          tone(55, 1.8, 'sine', 0.22, 41);
-          setTimeout(() => tone(220, 1.3, 'triangle', 0.09, 218), 140);
-          setTimeout(() => tone(329.63, 1.2, 'sine', 0.07), 280);
-          setTimeout(() => tone(493.88, 1.4, 'sine', 0.06), 440);
+          tone(110, 1.5, 'sine', 0.16, 82);
+          setTimeout(() => tone(261.63, 1.3, 'triangle', 0.085, 259), 140);
+          setTimeout(() => tone(392.0, 1.2, 'sine', 0.07), 280);
+          setTimeout(() => tone(587.33, 1.4, 'sine', 0.06), 440);
         },
         playVinylRiff: () => {
-          // Warm 5-second lo-fi cyber-noir vinyl chord melody (Noen & Vael's song)
           const notes = [
             [261.63, 0], [311.13, 380], [392.0, 760], [466.16, 1140],
             [392.0, 1650], [349.23, 2100], [311.13, 2550], [293.66, 3050], [261.63, 3600]
@@ -1818,9 +2013,8 @@
           notes.forEach(([f, ms]) => setTimeout(() => tone(f, 0.72, 'triangle', 0.085, f * 0.996), ms));
         },
         adaptiveChime: () => {
-          // Subtle noir Rhodes arpeggio stem when investigation gains momentum
           [293.66, 349.23, 440, 523.25].forEach((f, idx) =>
-            setTimeout(() => tone(f, 0.55, 'sine', 0.045), idx * 240)
+            setTimeout(() => tone(f, 0.55, 'sine', 0.055), idx * 210)
           );
         },
         sipCoffee: () => {
@@ -1828,66 +2022,51 @@
           setTimeout(() => tone(523.25, 0.28, 'triangle', 0.06, 493.88), 110);
         },
         opticalHack: () => {
-          if (!enabled) return;
-          tone(920, 0.14, 'sawtooth', 0.16, 140);
-          setTimeout(() => tone(1280, 0.12, 'square', 0.12, 220), 110);
-          setTimeout(() => tone(68, 0.55, 'sawtooth', 0.16, 42), 200);
+          if (audioMode === 'MUTE') return;
+          tone(780, 0.12, 'triangle', 0.12, 220);
+          setTimeout(() => tone(1040, 0.11, 'sine', 0.1, 310), 110);
+          setTimeout(() => tone(165, 0.45, 'triangle', 0.12, 92), 200);
         },
         purr: () => {
-          if (!enabled) return;
-          // Soft twin silver & gold collar bell jingle + warm purr
-          tone(2637, 0.08, 'sine', 0.026);
-          setTimeout(() => tone(3136, 0.1, 'sine', 0.022), 55);
-          setTimeout(() => tone(58, 0.55, 'sawtooth', 0.04, 48), 90);
-          setTimeout(() => tone(64, 0.45, 'sine', 0.05, 52), 320);
+          if (audioMode === 'MUTE') return;
+          tone(2637, 0.08, 'sine', 0.03);
+          setTimeout(() => tone(3136, 0.1, 'sine', 0.025), 55);
+          setTimeout(() => tone(110, 0.42, 'sine', 0.05, 88), 90);
+          setTimeout(() => tone(124, 0.38, 'sine', 0.045, 96), 310);
         },
         sonar: () => {
-          tone(130, 0.85, 'sine', 0.16, 42);
-          setTimeout(() => tone(880, 0.4, 'sine', 0.07, 1320), 220);
+          tone(220, 0.65, 'sine', 0.12, 110);
+          setTimeout(() => tone(880, 0.35, 'sine', 0.07, 1320), 180);
         },
-        thumperSolid: () => tone(95, 0.16, 'triangle', 0.18, 45),
+        thumperSolid: () => tone(140, 0.14, 'triangle', 0.14, 72),
         thumperHollow: () => {
-          tone(145, 0.42, 'sine', 0.2, 72);
-          setTimeout(() => tone(215, 0.35, 'triangle', 0.1, 140), 120);
+          tone(185, 0.38, 'sine', 0.16, 98);
+          setTimeout(() => tone(260, 0.32, 'triangle', 0.09, 180), 110);
         },
         discoveryChime: () => [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) =>
-          setTimeout(() => tone(f, 0.32, 'triangle', 0.11), idx * 110)
+          setTimeout(() => tone(f, 0.34, 'triangle', 0.11), idx * 105)
         ),
         heartbeatSpike: () => {
-          tone(72, 0.12, 'sine', 0.22, 42);
-          setTimeout(() => tone(88, 0.1, 'sawtooth', 0.12, 36), 140);
-          setTimeout(() => tone(420, 0.09, 'square', 0.06, 180), 220);
+          tone(98, 0.12, 'sine', 0.18, 62);
+          setTimeout(() => tone(112, 0.1, 'triangle', 0.12, 58), 140);
+          setTimeout(() => tone(440, 0.08, 'sine', 0.06, 260), 220);
         },
         singingBowlLock: () => [220, 329.63, 440, 659.25].forEach((f, i) =>
-          setTimeout(() => tone(f, 1.3, i % 2 ? 'triangle' : 'sine', 0.08), i * 60)
+          setTimeout(() => tone(f, 1.3, i % 2 ? 'triangle' : 'sine', 0.085), i * 65)
         ),
         wakeInhale: () => {
-          if (!enabled) return;
-          const c = init(); if (!c) return;
-          tone(68, 0.2, 'sine', 0.22, 45);
-          setTimeout(() => tone(78, 0.25, 'sine', 0.24, 52), 340);
-          const buf = c.createBuffer(1, c.sampleRate * 1.1, c.sampleRate);
-          const d = buf.getChannelData(0);
-          for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1);
-          const src = c.createBufferSource(); src.buffer = buf;
-          const flt = c.createBiquadFilter();
-          flt.type = 'bandpass';
-          flt.frequency.setValueAtTime(300, c.currentTime + 0.3);
-          flt.frequency.exponentialRampToValueAtTime(3400, c.currentTime + 1.3);
-          const g = c.createGain();
-          g.gain.setValueAtTime(0.001, c.currentTime + 0.3);
-          g.gain.linearRampToValueAtTime(0.14, c.currentTime + 1.15);
-          g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 1.4);
-          src.connect(flt).connect(g).connect(c.destination);
-          src.start(c.currentTime + 0.3);
+          if (audioMode === 'MUTE') return;
+          tone(146.83, 0.4, 'sine', 0.14, 293.66);
+          setTimeout(() => tone(220, 0.55, 'triangle', 0.12, 587.33), 240);
+          setTimeout(() => tone(440, 0.7, 'sine', 0.08, 659.25), 520);
         },
-        memoryGlitch: () => [320, 480, 710, 1020].forEach((f, i) =>
-          setTimeout(() => tone(f, 0.28, 'sawtooth', 0.06, f * 1.25), i * 85)
+        memoryGlitch: () => [330, 466, 622, 830].forEach((f, i) =>
+          setTimeout(() => tone(f, 0.22, 'triangle', 0.06, f * 0.94), i * 80)
         ),
-        tunerPing: (closeness) => tone(220 + closeness * 440, 0.07, closeness > 0.92 ? 'sine' : 'sawtooth', 0.05),
-        dialogueTick: () => tone(520 + Math.random() * 90, 0.024, 'triangle', 0.022),
+        tunerPing: (closeness) => tone(260 + closeness * 440, 0.07, 'sine', 0.06),
+        dialogueTick: () => tone(520 + Math.random() * 90, 0.022, 'sine', 0.02),
         echoLullaby: () => [523.25, 659.25, 783.99, 659.25, 587.33].forEach((f, idx) =>
-          setTimeout(() => tone(f, 0.42, 'sine', 0.075), idx * 210)
+          setTimeout(() => tone(f, 0.45, 'sine', 0.08), idx * 210)
         )
       };
     })();
@@ -4817,8 +4996,9 @@
     document.getElementById('tab-archive').onclick = () => { SFX.click(); showSideTab('archive'); };
     document.getElementById('tab-texts').onclick = () => { SFX.click(); showSideTab('texts'); };
     document.getElementById('btn-audio').onclick = () => {
-      const on = SFX.toggle();
-      document.getElementById('btn-audio').textContent = on ? '🔊 ON' : '🔇 MUTE';
+      const mode = SFX.toggle();
+      const btn = document.getElementById('btn-audio');
+      btn.textContent = mode === 'FULL' ? '🔊 MUSIC' : mode === 'SFX' ? '🔔 SFX' : '🔇 MUTE';
     };
     document.getElementById('btn-assist').onclick = () => {
       SFX.click();
