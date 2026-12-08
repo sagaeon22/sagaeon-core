@@ -7931,7 +7931,7 @@
     // Hook story clues (+₡20 bounty!) & keyboard shortcut [G] for Augs Clinic
     const _origAddClueForAugs = addClue;
     addClue = function (id, title, cat, detail) {
-      const existed = state.clues.some(c => c.id === id);
+      const existed = state.clues.has(id);
       _origAddClueForAugs(id, title, cat, detail);
       if (!existed) addCredits(20);
     };
