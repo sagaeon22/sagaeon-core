@@ -1527,7 +1527,10 @@
           <div class="text-xs font-mono text-rose-400 uppercase tracking-widest font-bold">Elyria Forensic Unit • Timed Crime-Scene Mode</div>
           <h2 id="forensic-modal-title" class="text-base sm:text-lg font-bold mt-0.5">Timed Evidence Sweep, Lab Dusting &amp; Suspect Lineup</h2>
         </div>
-        <div class="flex items-center gap-1.5">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-forensic-blackout" onclick="toggleForensicBlackout()" title="Darken the crime scene and hunt with a live flashlight beam for 2x Street Credits!" class="min-h-[36px] text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg border border-amber-500/50 bg-slate-900 text-amber-200">
+            🔦 FLASHLIGHT: OFF
+          </button>
           <button id="btn-forensic-mode" onclick="toggleForensicRelaxed()" class="min-h-[36px] text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg border border-cyan-500/50 bg-cyan-500/15 text-cyan-200">
             ⏱ TIMED RUSH
           </button>
@@ -1572,36 +1575,59 @@
     </div>
   </div>
 
-  <!-- MODAL 27: NOEN'S DETECTIVE TABLET HUB (DE-CLUTTERED MENU) -->
+  <!-- MODAL 27: NOEN'S DETECTIVE TABLET HUB (V15.0 REPLAYABILITY + RANK + JUKEBOX) -->
   <div id="modal-tablet" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
-    <div class="modal-spring bg-[var(--card)] border border-cyan-500/60 rounded-2xl max-w-xl w-full p-4 sm:p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+    <div class="modal-spring bg-[var(--card)] border border-cyan-500/60 rounded-2xl max-w-xl w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2">
         <div>
-          <div class="text-xs font-mono text-cyan-400 uppercase tracking-widest font-bold">NOEN • Field OS v14.0</div>
+          <div class="text-xs font-mono text-cyan-400 uppercase tracking-widest font-bold">NOEN • Field OS v15.0</div>
           <h2 class="text-base sm:text-lg font-bold mt-0.5">Detective Tablet Hub</h2>
         </div>
         <button onclick="closeModal('modal-tablet')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
       </div>
+
+      <!-- DETECTIVE RANK, DAILY STREAK & ROUTE GALLERY -->
+      <div id="tablet-rank-banner" class="p-3 rounded-xl bg-gradient-to-r from-slate-950 via-[#0d192f] to-slate-950 border border-cyan-500/45 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-mono text-cyan-400 uppercase font-bold">DETECTIVE STANDING</div>
+            <div id="tablet-rank-title" class="text-sm font-black text-white">🎖️ Rookie Gumshoe • 0 Cases Closed</div>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] font-mono">
+            <span id="tablet-streak-pill" class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-200 font-bold">🔥 0d Streak</span>
+            <span id="tablet-routes-pill" class="px-2 py-0.5 rounded bg-violet-500/20 border border-violet-400/50 text-violet-200 font-bold">🏁 0/6 Routes</span>
+          </div>
+        </div>
+        <div id="tablet-routes-chips" class="flex flex-wrap gap-1 text-[10px] font-mono"></div>
+        <button onclick="closeModal('modal-tablet'); startDailyForensicCase();" class="w-full min-h-[40px] rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 hover:brightness-110 text-slate-950 font-mono text-xs font-black transition active:scale-95">
+          📅 PLAY TODAY’S DAILY COLD CASE (+₡250 &amp; STREAK 🔥) →
+        </button>
+      </div>
+
       <div class="grid grid-cols-2 gap-2.5">
-        <button onclick="closeModal('modal-tablet'); openCorkboardModal();" class="text-left p-3.5 rounded-xl border border-amber-400/60 bg-amber-500/10 hover:bg-amber-500/20 space-y-1 transition">
+        <button onclick="closeModal('modal-tablet'); openCorkboardModal();" class="text-left p-3 rounded-xl border border-amber-400/60 bg-amber-500/10 hover:bg-amber-500/20 space-y-1 transition">
           <div class="flex items-center justify-between"><span class="text-lg">🔗</span><span id="tablet-cork-count" class="text-[11px] font-mono font-bold text-amber-300">0/4</span></div>
           <div class="text-sm font-bold text-amber-200">Evidence Corkboard</div>
-          <div class="text-[11px] text-slate-400 leading-snug">Pair clues &amp; expose lies (+₡60–150)</div>
+          <div class="text-[11px] text-slate-400 leading-snug">Pair clues &amp; expose lies</div>
         </button>
-        <button onclick="closeModal('modal-tablet'); openForensicHub();" class="text-left p-3.5 rounded-xl border border-rose-400/60 bg-rose-500/10 hover:bg-rose-500/20 space-y-1 transition">
-          <div class="flex items-center justify-between"><span class="text-lg">⏱</span><span class="text-[11px] font-mono font-bold text-rose-300">4 SCENES</span></div>
+        <button onclick="closeModal('modal-tablet'); openForensicHub();" class="text-left p-3 rounded-xl border border-rose-400/60 bg-rose-500/10 hover:bg-rose-500/20 space-y-1 transition">
+          <div class="flex items-center justify-between"><span class="text-lg">⏱</span><span class="text-[11px] font-mono font-bold text-rose-300">4 + DAILY</span></div>
           <div class="text-sm font-bold text-rose-200">Forensic Sweeps</div>
-          <div class="text-[11px] text-slate-400 leading-snug">Hidden-object hunts &amp; lineups</div>
+          <div class="text-[11px] text-slate-400 leading-snug">Hidden objects &amp; Flashlight 2×₡</div>
         </button>
-        <button onclick="closeModal('modal-tablet'); openAugsModal();" class="text-left p-3.5 rounded-xl border border-emerald-400/60 bg-emerald-500/10 hover:bg-emerald-500/20 space-y-1 transition">
+        <button onclick="closeModal('modal-tablet'); openAugsModal();" class="text-left p-3 rounded-xl border border-emerald-400/60 bg-emerald-500/10 hover:bg-emerald-500/20 space-y-1 transition">
           <div class="flex items-center justify-between"><span class="text-lg">🦾</span><span id="tablet-credits-val" class="text-[11px] font-mono font-bold text-emerald-300">₡150</span></div>
           <div class="text-sm font-bold text-emerald-200">UnderGrid Cyberware</div>
-          <div class="text-[11px] text-slate-400 leading-snug">Equip Optics, Signal &amp; Cortex builds</div>
+          <div class="text-[11px] text-slate-400 leading-snug">Optics, Signal &amp; Cortex builds</div>
         </button>
-        <button onclick="closeModal('modal-tablet'); openWorldMap();" class="text-left p-3.5 rounded-xl border border-cyan-400/60 bg-cyan-500/10 hover:bg-cyan-500/20 space-y-1 transition">
-          <div class="flex items-center justify-between"><span class="text-lg">🗺️</span><span class="text-[11px] font-mono font-bold text-cyan-300">7 ZONES</span></div>
-          <div class="text-sm font-bold text-cyan-200">Elyria World Map</div>
-          <div class="text-[11px] text-slate-400 leading-snug">Travel districts &amp; side missions</div>
+        <button onclick="closeModal('modal-tablet'); openJukeboxModal();" class="text-left p-3 rounded-xl border border-fuchsia-400/60 bg-fuchsia-500/10 hover:bg-fuchsia-500/20 space-y-1 transition">
+          <div class="flex items-center justify-between"><span class="text-lg">💿</span><span id="tablet-vinyl-count" class="text-[11px] font-mono font-bold text-fuchsia-300">2/4 VINYLS</span></div>
+          <div class="text-sm font-bold text-fuchsia-200">Vinyl Jukebox</div>
+          <div class="text-[11px] text-slate-400 leading-snug">Spin records &amp; set home music</div>
+        </button>
+        <button onclick="closeModal('modal-tablet'); openWorldMap();" class="text-left p-3 rounded-xl border border-slate-700 bg-slate-950 hover:border-cyan-400/60 space-y-0.5 transition">
+          <div class="text-sm font-bold text-slate-100">🗺️ Elyria World Map</div>
+          <div class="text-[11px] text-slate-400">7 districts &amp; Echo rescue</div>
         </button>
         <button onclick="closeModal('modal-tablet'); openMissionsModal('active');" class="text-left p-3 rounded-xl border border-slate-700 bg-slate-950 hover:border-cyan-400/60 space-y-0.5 transition">
           <div class="text-sm font-bold text-slate-100">🎯 Missions (1–4)</div>
@@ -1615,11 +1641,33 @@
           <div class="text-sm font-bold text-slate-100">🏆 Trophies (<span id="ach-pill-count" class="text-amber-300">0/20</span>)</div>
           <div class="text-[11px] text-slate-400">Persistent detective milestones</div>
         </button>
-        <button onclick="closeModal('modal-tablet'); resetSaveGame();" class="text-left p-3 rounded-xl border border-slate-800 bg-slate-950 hover:border-rose-400/60 space-y-0.5 transition">
-          <div class="text-sm font-bold text-rose-300">🔄 Start New Case</div>
-          <div class="text-[11px] text-slate-400">Reset story save &amp; replay clean</div>
+      </div>
+
+      <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <button onclick="closeModal('modal-tablet'); startNewGamePlus();" class="flex-1 min-h-[42px] px-3 py-2 rounded-xl border border-violet-400/60 bg-violet-500/15 hover:bg-violet-500/25 text-violet-200 text-xs font-mono font-bold transition">
+          🔁 NEW GAME+ (NOEN+ • Keep Cyberware, ₡ &amp; Vinyls!)
+        </button>
+        <button onclick="closeModal('modal-tablet'); resetSaveGame();" class="min-h-[42px] px-3 py-2 rounded-xl border border-slate-800 bg-slate-950 hover:border-rose-400/60 text-slate-400 hover:text-rose-300 text-xs font-mono font-bold">
+          🔄 Fresh Reset
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL 29: SANCTUARY VINYL JUKEBOX & SOUNDTRACK SELECTOR -->
+  <div id="modal-jukebox" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-fuchsia-500/60 rounded-2xl max-w-lg w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-fuchsia-400 uppercase tracking-widest font-bold">Sanctuary Turntable • Living Soundtrack</div>
+          <h2 class="text-base sm:text-lg font-bold mt-0.5">Elyria Vinyl Collection</h2>
+        </div>
+        <button onclick="closeModal('modal-jukebox')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Spin any unlocked vinyl to change the music playing in <b>Noen’s Apartment</b>. Every district outside has its own bespoke soundscape, and timed sweeps/interrogations automatically layer in live suspense tension!
+      </p>
+      <div id="jukebox-tracks-list" class="space-y-2"></div>
     </div>
   </div>
 
@@ -1672,7 +1720,7 @@
 
   <script>
     // =========================================================================
-    // 1. V14.1 CYBER-NOIR GENERATIVE SOUNDTRACK & SFX ENGINE (ZERO BUZZ!)
+    // 1. V15.0 LIVING 11-THEME CYBER-NOIR SOUNDTRACK & TENSION ENGINE (ZERO BUZZ!)
     // =========================================================================
     const SFX = (() => {
       let ctx = null;
@@ -1682,13 +1730,16 @@
       let rainGainNode = null, rainFilter = null;
       let musicTimer = null;
       let currentThemeKey = 'NOIR';
+      let sanctuaryVinylKey = 'NOIR';
+      let lastSceneName = 'SANCTUARY';
+      let tensionMode = false;
       let currentMemoryLoss = 0;
       let stepIdx = 0;
 
-      // Musical District Themes (warm minor-9th / major-7th progressions + lead scale)
+      // 11 Bespoke Musical District & Vinyl Themes
       const THEMES = {
         NOIR: {
-          rain: 0.022, tempoMs: 660, bass: false,
+          rain: 0.022, tempoMs: 660, bass: false, hihat: false, foghorn: false, arp: false,
           chords: [
             [261.63, 311.13, 392.00, 466.16, 587.33], // Cm9
             [207.65, 261.63, 311.13, 392.00, 466.16], // Abmaj9
@@ -1697,8 +1748,48 @@
           ],
           scale: [523.25, 587.33, 622.25, 783.99, 830.61, 932.33, 1046.50]
         },
+        JAZZ_VINYL: {
+          rain: 0.016, tempoMs: 560, bass: true, hihat: true, foghorn: false, arp: false,
+          chords: [
+            [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
+            [293.66, 349.23, 440.00, 523.25, 659.25], // Dm9
+            [196.00, 233.08, 293.66, 349.23, 440.00], // Gm9
+            [261.63, 329.63, 392.00, 466.16, 587.33]  // C9
+          ],
+          scale: [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 1046.50]
+        },
+        SYNTHWAVE_LOUNGE: {
+          rain: 0.008, tempoMs: 490, bass: true, hihat: true, foghorn: false, arp: true,
+          chords: [
+            [220.00, 261.63, 329.63, 392.00, 493.88], // Am9
+            [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj7
+            [261.63, 329.63, 392.00, 493.88, 587.33], // Cmaj9
+            [196.00, 246.94, 293.66, 329.63, 392.00]  // G6
+          ],
+          scale: [440.00, 493.88, 523.25, 659.25, 783.99, 880.00, 987.77]
+        },
+        SOMBRA_LULLABY: {
+          rain: 0.018, tempoMs: 740, bass: false, hihat: false, foghorn: false, arp: true,
+          chords: [
+            [261.63, 329.63, 392.00, 493.88, 587.33], // Cmaj9
+            [220.00, 261.63, 329.63, 392.00, 493.88], // Am9
+            [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
+            [196.00, 246.94, 293.66, 392.00, 440.00]  // G6/9
+          ],
+          scale: [523.25, 659.25, 783.99, 880.00, 1046.50, 1174.66]
+        },
+        HARBOR: {
+          rain: 0.025, tempoMs: 780, bass: false, hihat: false, foghorn: true, arp: false,
+          chords: [
+            [196.00, 233.08, 293.66, 349.23, 440.00], // Gm9
+            [155.56, 196.00, 233.08, 293.66, 349.23], // Ebmaj9
+            [261.63, 311.13, 392.00, 466.16, 523.25], // Cm9
+            [146.83, 220.00, 261.63, 293.66, 349.23]  // Dm7
+          ],
+          scale: [392.00, 440.00, 466.16, 587.33, 622.25, 783.99]
+        },
         CHAPEL: {
-          rain: 0.012, tempoMs: 760, bass: false,
+          rain: 0.012, tempoMs: 760, bass: false, hihat: false, foghorn: false, arp: false,
           chords: [
             [293.66, 349.23, 440.00, 523.25, 659.25], // Dm9
             [233.08, 293.66, 349.23, 440.00, 523.25], // Bbmaj9
@@ -1708,7 +1799,7 @@
           scale: [587.33, 659.25, 698.46, 880.00, 932.33, 1046.50]
         },
         UNDERGRID: {
-          rain: 0.008, tempoMs: 540, bass: true,
+          rain: 0.008, tempoMs: 520, bass: true, hihat: true, foghorn: false, arp: false,
           chords: [
             [164.81, 246.94, 293.66, 392.00, 493.88], // Em9
             [196.00, 246.94, 329.63, 392.00, 493.88], // Cmaj7/G
@@ -1718,7 +1809,7 @@
           scale: [493.88, 587.33, 659.25, 739.99, 783.99, 987.77]
         },
         CORP: {
-          rain: 0.004, tempoMs: 620, bass: false,
+          rain: 0.003, tempoMs: 600, bass: false, hihat: false, foghorn: false, arp: true,
           chords: [
             [185.00, 277.18, 329.63, 440.00, 554.37], // F#m9
             [220.00, 293.66, 369.99, 440.00, 554.37], // Dmaj7
@@ -1727,8 +1818,18 @@
           ],
           scale: [554.37, 659.25, 739.99, 880.00, 987.77, 1108.73]
         },
+        CRYO: {
+          rain: 0.002, tempoMs: 680, bass: false, hihat: false, foghorn: false, arp: true,
+          chords: [
+            [246.94, 293.66, 369.99, 440.00, 554.37], // Bm9
+            [196.00, 246.94, 293.66, 369.99, 440.00], // Gmaj9
+            [164.81, 196.00, 246.94, 293.66, 369.99], // Em9
+            [185.00, 220.00, 277.18, 329.63, 369.99]  // F#m7
+          ],
+          scale: [739.99, 880.00, 987.77, 1108.73, 1318.51]
+        },
         BADLANDS: {
-          rain: 0.010, tempoMs: 700, bass: false,
+          rain: 0.011, tempoMs: 700, bass: false, hihat: false, foghorn: false, arp: false,
           chords: [
             [220.00, 261.63, 329.63, 392.00, 493.88], // Am9
             [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
@@ -1738,7 +1839,7 @@
           scale: [440.00, 523.25, 587.33, 659.25, 783.99, 880.00]
         },
         VEIL: {
-          rain: 0.006, tempoMs: 580, bass: true,
+          rain: 0.006, tempoMs: 540, bass: true, hihat: true, foghorn: false, arp: false,
           chords: [
             [277.18, 329.63, 415.30, 493.88, 622.25], // C#m9
             [220.00, 277.18, 329.63, 415.30, 493.88], // Amaj9
@@ -1750,12 +1851,14 @@
       };
 
       const SCENE_TO_THEME = {
-        SANCTUARY: 'NOIR', ALLEY: 'NOIR', CLINIC: 'NOIR', ALCOVE: 'NOIR', CLOSET: 'NOIR', VERIDIAN_HARBOR: 'NOIR',
+        SANCTUARY: 'SANCTUARY_VINYL', ALLEY: 'NOIR', CLINIC: 'NOIR', ALCOVE: 'NOIR', CLOSET: 'VEIL',
+        VERIDIAN_HARBOR: 'HARBOR',
         CHAPEL_NAVE: 'CHAPEL', CRYPT_ARCHIVE: 'CHAPEL', CHAPEL_BALCONY: 'CHAPEL',
         UNDERGRID_MARKET: 'UNDERGRID', SOLIS_BUNKER: 'UNDERGRID', NEON_KNIGHTS_PLANT: 'UNDERGRID',
-        CORP_ATRIUM: 'CORP', VAEL_LAB: 'CORP', AURELIA_SPIRE: 'CORP', CHRONOCRISIS_CLINIC: 'CORP',
+        CORP_ATRIUM: 'CORP', AURELIA_SPIRE: 'CORP', CHRONOCRISIS_CLINIC: 'CORP',
+        VAEL_LAB: 'CRYO', CONTAINMENT_CORE: 'CRYO',
         BADLANDS: 'BADLANDS',
-        BLACKWALL: 'VEIL', FRACTURED_CORRIDOR: 'VEIL', CONTAINMENT_CORE: 'VEIL'
+        BLACKWALL: 'VEIL', FRACTURED_CORRIDOR: 'VEIL'
       };
 
       function init() {
@@ -1764,7 +1867,6 @@
           if (!AC) return null;
           ctx = new AC();
 
-          // Soft limiter + warm output bus so iPhone/laptop speakers never buzz or clip
           masterComp = ctx.createDynamicsCompressor();
           masterComp.threshold.value = -16;
           masterComp.knee.value = 18;
@@ -1776,10 +1878,9 @@
           sfxGain.connect(masterComp);
 
           musicGain = ctx.createGain();
-          musicGain.gain.value = audioMode === 'FULL' ? 0.55 : 0;
+          musicGain.gain.value = audioMode === 'FULL' ? 0.56 : 0;
           musicGain.connect(masterComp);
 
-          // Cinema-grade stereo-feel soft echo delay for Rhodes & Noir lead notes
           echoIn = ctx.createGain();
           const delay = ctx.createDelay(1.0);
           delay.delayTime.value = 0.36;
@@ -1787,7 +1888,7 @@
           fb.gain.value = 0.28;
           const echoLpf = ctx.createBiquadFilter();
           echoLpf.type = 'lowpass';
-          echoLpf.frequency.value = 1800;
+          echoLpf.frequency.value = 1850;
           echoIn.connect(musicGain);
           echoIn.connect(delay);
           delay.connect(echoLpf);
@@ -1800,7 +1901,6 @@
         return ctx;
       }
 
-      // Warm Paul Kellet Pink Noise (sounds like soft distant rain, ZERO buzzing static!)
       function startSoftRain() {
         if (!ctx || rainGainNode) return;
         const bufSize = ctx.sampleRate * 3;
@@ -1846,7 +1946,7 @@
         const g2 = ctx.createGain();
         g2.gain.value = 0.14;
         flt.type = 'lowpass';
-        flt.frequency.setValueAtTime(Math.max(900, 2200 - currentMemoryLoss * 10), now);
+        flt.frequency.setValueAtTime(Math.max(900, 2250 - currentMemoryLoss * 10), now);
         g.gain.setValueAtTime(0.0001, now);
         g.gain.linearRampToValueAtTime(vol, now + 0.04);
         g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
@@ -1857,7 +1957,7 @@
         osc1.stop(now + dur + 0.05); osc2.stop(now + dur + 0.05);
       }
 
-      function playBassPluck(freq) {
+      function playBassPluck(freq, vol = 0.11) {
         if (!ctx || !musicGain || audioMode !== 'FULL') return;
         const now = ctx.currentTime;
         const osc = ctx.createOscillator();
@@ -1866,13 +1966,45 @@
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(freq / 2, now);
         flt.type = 'lowpass';
-        flt.frequency.setValueAtTime(340, now);
-        flt.frequency.exponentialRampToValueAtTime(110, now + 0.35);
+        flt.frequency.setValueAtTime(360, now);
+        flt.frequency.exponentialRampToValueAtTime(115, now + 0.32);
         g.gain.setValueAtTime(0.001, now);
-        g.gain.linearRampToValueAtTime(0.11, now + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+        g.gain.linearRampToValueAtTime(vol, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
         osc.connect(flt).connect(g).connect(musicGain);
-        osc.start(now); osc.stop(now + 0.45);
+        osc.start(now); osc.stop(now + 0.42);
+      }
+
+      function playSoftHiHat(accent = false) {
+        if (!ctx || !musicGain || audioMode !== 'FULL') return;
+        const now = ctx.currentTime;
+        const len = Math.floor(ctx.sampleRate * 0.045);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.32));
+        const src = ctx.createBufferSource(); src.buffer = buf;
+        const hpf = ctx.createBiquadFilter(); hpf.type = 'highpass'; hpf.frequency.value = 5400;
+        const g = ctx.createGain(); g.gain.value = accent ? 0.036 : 0.02;
+        src.connect(hpf).connect(g).connect(musicGain);
+        src.start(now);
+      }
+
+      function playHarborFoghorn(baseFreq) {
+        if (!ctx || !echoIn || audioMode !== 'FULL') return;
+        const now = ctx.currentTime;
+        [baseFreq * 0.5, baseFreq * 0.75].forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const flt = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now);
+          flt.type = 'lowpass'; flt.frequency.value = 420;
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(i === 0 ? 0.042 : 0.024, now + 0.9);
+          g.gain.exponentialRampToValueAtTime(0.0005, now + 3.2);
+          osc.connect(flt).connect(g).connect(echoIn);
+          osc.start(now); osc.stop(now + 3.3);
+        });
       }
 
       function scheduleMusicTick() {
@@ -1883,31 +2015,37 @@
         const beat = stepIdx % 4;
         const chord = theme.chords[bar];
 
-        // Beat 0: lush rolling Rhodes electric piano chord!
+        // Beat 0: rolling Rhodes electric piano chord
         if (beat === 0) {
           chord.forEach((f, idx) => {
             setTimeout(() => {
               if (audioMode === 'FULL') playRhodesNote(f, 2.5, 0.042, idx * 2 - 3);
-            }, idx * 42);
+            }, idx * (theme.arp ? 95 : 42));
           });
+          if (theme.foghorn && bar % 2 === 0) playHarborFoghorn(chord[0]);
         }
 
-        // Subtle rhythmic synth bass pulse in UnderGrid / Static Veil districts
-        if (theme.bass && (beat === 0 || beat === 2)) {
-          playBassPluck(chord[0]);
+        // Bass pulse (UnderGrid / Jazz / Synthwave / Veil / or Dynamic Tension Mode!)
+        if (tensionMode) {
+          playBassPluck(chord[0], beat === 0 ? 0.13 : 0.085);
+          playSoftHiHat(beat % 2 === 1);
+        } else {
+          if (theme.bass && (beat === 0 || beat === 2)) playBassPluck(chord[0], 0.105);
+          if (theme.hihat && (beat === 1 || beat === 3)) playSoftHiHat(beat === 3);
         }
 
-        // Evocative sparse noir piano/bell melody notes drifting over the chords
-        if ((beat === 1 || beat === 3) && Math.random() < 0.72) {
+        // Sparse melodic piano / crystalline lead notes
+        if ((beat === 1 || beat === 3) && Math.random() < (tensionMode ? 0.55 : 0.72)) {
           const note = theme.scale[Math.floor(Math.random() * theme.scale.length)];
-          playRhodesNote(note, 1.45, 0.036, 0);
-        } else if (beat === 2 && Math.random() < 0.4) {
+          playRhodesNote(note, tensionMode ? 0.9 : 1.45, 0.036, 0);
+        } else if (beat === 2 && (theme.arp || Math.random() < 0.4)) {
           const note = chord[2 + (stepIdx % 2)] * 2;
-          playRhodesNote(note, 1.1, 0.024, 2);
+          playRhodesNote(note, 1.15, 0.026, 2);
         }
 
         stepIdx++;
-        musicTimer = setTimeout(scheduleMusicTick, theme.tempoMs);
+        const nextMs = tensionMode ? Math.min(430, Math.round(theme.tempoMs * 0.72)) : theme.tempoMs;
+        musicTimer = setTimeout(scheduleMusicTick, nextMs);
       }
 
       function startSoundtrack() {
@@ -1921,6 +2059,21 @@
         currentMemoryLoss = Number(loss || 0);
       }
 
+      function setTension(on) {
+        tensionMode = Boolean(on);
+      }
+
+      function setSanctuaryVinyl(themeKey) {
+        if (!THEMES[themeKey]) return;
+        sanctuaryVinylKey = themeKey;
+        if (lastSceneName === 'SANCTUARY') {
+          currentThemeKey = sanctuaryVinylKey;
+          if (ctx && rainGainNode) {
+            rainGainNode.gain.setTargetAtTime((THEMES[currentThemeKey] || THEMES.NOIR).rain, ctx.currentTime, 0.6);
+          }
+        }
+      }
+
       function toggle() {
         if (audioMode === 'FULL') audioMode = 'SFX';
         else if (audioMode === 'SFX') audioMode = 'MUTE';
@@ -1929,7 +2082,7 @@
         if (audioMode !== 'MUTE') init();
         if (ctx && musicGain && sfxGain) {
           const now = ctx.currentTime;
-          musicGain.gain.setTargetAtTime(audioMode === 'FULL' ? 0.55 : 0, now, 0.12);
+          musicGain.gain.setTargetAtTime(audioMode === 'FULL' ? 0.56 : 0, now, 0.12);
           sfxGain.gain.setTargetAtTime(audioMode === 'MUTE' ? 0 : 0.9, now, 0.08);
           if (audioMode === 'FULL' && !musicTimer) {
             musicStarted = true;
@@ -1959,7 +2112,9 @@
       }
 
       function setSceneAudio(scene) {
-        const nextTheme = SCENE_TO_THEME[scene] || 'NOIR';
+        lastSceneName = scene || 'SANCTUARY';
+        const mapped = SCENE_TO_THEME[lastSceneName] || 'NOIR';
+        const nextTheme = mapped === 'SANCTUARY_VINYL' ? sanctuaryVinylKey : mapped;
         if (nextTheme === currentThemeKey) return;
         currentThemeKey = nextTheme;
         if (ctx && rainGainNode) {
@@ -1968,7 +2123,6 @@
         }
       }
 
-      // Unlock Web Audio cleanly on very first iOS / desktop tap!
       ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
         window.addEventListener(evt, () => {
           if (audioMode !== 'MUTE') init();
@@ -1980,6 +2134,8 @@
         getMode: () => audioMode,
         updateMood,
         setSceneAudio,
+        setTension,
+        setSanctuaryVinyl,
         echoChirp: () => {
           tone(587.3, 0.08, 'sine', 0.08, 880);
           setTimeout(() => tone(880, 0.11, 'triangle', 0.07, 1174.7), 75);
@@ -3069,18 +3225,22 @@
 
         const vinylMuted = state.flags.has('USED_HUSH_RUNE');
         addInteract({
-          x: 65, y: 66, icon: vinylMuted ? '🔇' : '🎵', title: vinylMuted ? 'Silenced Vinyl (ᚺ)' : 'Play Scratched Vinyl',
-          sub: vinylMuted ? 'Erased by HUSH rune (ᚺ)' : 'Memory Keepsake #4 • Noen & Vael’s song',
+          x: 65, y: 66, icon: vinylMuted ? '🔇' : '💿', title: vinylMuted ? 'Silenced Vinyl (ᚺ)' : 'Vinyl Turntable & Jukebox',
+          sub: vinylMuted ? 'Erased by HUSH rune (ᚺ)' : 'Spin Elyria records • Switch home music',
           color: vinylMuted ? 'crimson' : 'violet',
           onClick: () => {
             if (vinylMuted) {
               SFX.memoryGlitch();
               setCaption('[VINYL] Only dead silence & faint hiss — Track 02 erased by ᚺ');
-              setDialogue('NOEN', 'FADING', 'The needle drops onto the spinning vinyl, but I hear nothing at all — casting <b>HUSH (ᚺ)</b> against The Warden took Vael’s favorite melody right out of my head.', []);
+              setDialogue('NOEN', 'FADING', 'The needle drops onto the spinning vinyl, but I hear nothing at all — casting <b>HUSH (ᚺ)</b> against The Warden took Vael’s favorite melody right out of my head.', [
+                { label: '💿 Open Vinyl Jukebox (Play Other Records)', style: 'violet', action: openJukeboxModal }
+              ]);
             } else {
               SFX.playVinylRiff();
               setCaption('[VINYL] Spinning Track 02 — Rain Over Sector 4...');
-              setDialogue('NOEN', 'NOSTALGIC', 'Vael used to play this scratched side-B track every rainy Friday after shift. Five seconds of warm analog noise before the needle skips.', []);
+              setDialogue('NOEN', 'NOSTALGIC', 'Vael used to play this scratched side-B track every rainy Friday after shift. Want to swap the apartment soundtrack to another record in your crate?', [
+                { label: '💿 Open Vinyl Jukebox (Switch Apartment Music)', style: 'violet', action: openJukeboxModal }
+              ]);
             }
           }
         });
@@ -7761,7 +7921,10 @@
       hintedItemId: null,
       labTilesWiped: new Set(),
       crossedSuspects: new Set(),
-      wrongArrests: 0
+      wrongArrests: 0,
+      blackout: false,
+      lightX: 50,
+      lightY: 50
     };
 
     function clearForensicTimer() {
@@ -7771,9 +7934,69 @@
       }
     }
 
+    function getTodayDateKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function buildDailyForensicCase() {
+      const key = getTodayDateKey();
+      let hash = 2166136261;
+      for (let i = 0; i < key.length; i++) {
+        hash ^= key.charCodeAt(i);
+        hash = Math.imul(hash, 16777619) >>> 0;
+      }
+      const base = FORENSIC_CASES[hash % FORENSIC_CASES.length];
+      const culpritIdx = (hash >>> 3) % base.suspects.length;
+      const culprit = base.suspects[culpritIdx];
+      // Deterministic Fisher-Yates shuffle of item display order
+      const itemsCopy = base.items.slice();
+      let s = hash || 1;
+      for (let i = itemsCopy.length - 1; i > 0; i--) {
+        s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+        const j = s % (i + 1);
+        const tmp = itemsCopy[i]; itemsCopy[i] = itemsCopy[j]; itemsCopy[j] = tmp;
+      }
+      return {
+        ...base,
+        id: 'F_DAILY_' + key,
+        isDaily: true,
+        dailyDate: key,
+        title: `📅 DAILY DISPATCH (${key}) — ${base.title.split('—')[1] ? base.title.split('—')[1].trim() : base.title}`,
+        briefing: `Today’s fresh Elyria cold case! Culprit & traits are newly randomized for ${key}. Clear for +₡250 Daily Bonus & Streak 🔥!`,
+        items: itemsCopy,
+        culpritId: culprit.id,
+        killerTraits: culprit.traits.slice(),
+        labReveal: `DAILY TRACE (${key}): Forensics match ${culprit.traits[0]} & ${culprit.traits[1]}!`
+      };
+    }
+
+    function toggleForensicBlackout() {
+      SFX.click();
+      forensicState.blackout = !forensicState.blackout;
+      syncForensicModeBtn();
+      if (forensicState.stage === 'sweep') renderForensicModal();
+    }
+
+    function updateFlashlightPos(ev) {
+      if (!forensicState.blackout) return;
+      const box = document.getElementById('forensic-scene-box');
+      const mask = document.getElementById('forensic-blackout-mask');
+      if (!box || !mask) return;
+      const rect = box.getBoundingClientRect();
+      const clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+      const clientY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+      const x = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+      const y = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
+      forensicState.lightX = x;
+      forensicState.lightY = y;
+      mask.style.background = `radial-gradient(circle 92px at ${x}% ${y}%, rgba(2,6,23,0) 0%, rgba(2,6,23,0.45) 55%, rgba(2,6,23,0.96) 100%)`;
+    }
+
     function openForensicHub() {
       SFX.click();
       clearForensicTimer();
+      if (SFX && SFX.setTension) SFX.setTension(false);
       forensicState.stage = 'hub';
       forensicState.activeCase = null;
       openModal('modal-forensic');
@@ -7783,6 +8006,7 @@
 
     function closeForensicModal() {
       clearForensicTimer();
+      if (SFX && SFX.setTension) SFX.setTension(false);
       closeModal('modal-forensic');
     }
 
@@ -7799,21 +8023,48 @@
 
     function syncForensicModeBtn() {
       const b = document.getElementById('btn-forensic-mode');
-      if (!b) return;
-      if (forensicState.relaxed) {
-        b.textContent = '🌧 RELAXED (NO TIMER)';
-        b.className = 'min-h-[36px] text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg border border-emerald-500/50 bg-emerald-500/15 text-emerald-200';
-      } else {
-        b.textContent = '⏱ TIMED RUSH';
-        b.className = 'min-h-[36px] text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg border border-rose-500/50 bg-rose-500/15 text-rose-200';
+      if (b) {
+        if (forensicState.relaxed) {
+          b.textContent = '🌧 RELAXED (NO TIMER)';
+          b.className = 'min-h-[36px] text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg border border-emerald-500/50 bg-emerald-500/15 text-emerald-200';
+        } else {
+          b.textContent = '⏱ TIMED RUSH';
+          b.className = 'min-h-[36px] text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg border border-rose-500/50 bg-rose-500/15 text-rose-200';
+        }
+      }
+      const fb = document.getElementById('btn-forensic-blackout');
+      if (fb) {
+        if (forensicState.blackout) {
+          fb.textContent = '🔦 FLASHLIGHT: ON (2×₡)';
+          fb.className = 'min-h-[36px] text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg border border-amber-400 bg-amber-500/25 text-amber-200 shadow-md shadow-amber-500/20';
+        } else {
+          fb.textContent = '🔦 FLASHLIGHT: OFF';
+          fb.className = 'min-h-[36px] text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg border border-amber-500/40 bg-slate-900 text-amber-300/80';
+        }
       }
     }
 
+    function startDailyForensicCase() {
+      const daily = buildDailyForensicCase();
+      openModal('modal-forensic');
+      syncForensicModeBtn();
+      startForensicCaseObj(daily);
+    }
+
     function startForensicCase(caseId) {
+      if (typeof caseId === 'string' && caseId.startsWith('F_DAILY_')) {
+        startDailyForensicCase();
+        return;
+      }
       const c = FORENSIC_CASES.find(x => x.id === caseId);
       if (!c) return;
+      startForensicCaseObj(c);
+    }
+
+    function startForensicCaseObj(c) {
       SFX.click();
       clearForensicTimer();
+      if (SFX && SFX.setTension) SFX.setTension(true);
       forensicState.activeCase = c;
       forensicState.stage = 'sweep';
       forensicState.foundIds = new Set();
@@ -7826,6 +8077,8 @@
       forensicState.labTilesWiped = new Set();
       forensicState.crossedSuspects = new Set();
       forensicState.wrongArrests = 0;
+      forensicState.lightX = 50;
+      forensicState.lightY = 50;
       if (typeof hasAug === 'function' && hasAug('CORTEX_ECHO_BRIDGE') && c.items.length > 0) {
         forensicState.foundIds.add(c.items[0].id);
         forensicState.score += 100;
@@ -7986,8 +8239,10 @@
       if (!c) return;
       if (suspectId === c.culpritId) {
         SFX.discoveryChime();
+        if (SFX && SFX.setTension) SFX.setTension(false);
         const accuracyBonus = Math.max(0, 400 - forensicState.wrongArrests * 200);
         forensicState.score += accuracyBonus;
+        if (forensicState.blackout) forensicState.score = Math.round(forensicState.score * 1.5);
         const stars = forensicState.score >= 2200 ? 3 : forensicState.score >= 1500 ? 2 : 1;
         const prev = forensicRecords[c.id] || { bestScore: 0, stars: 0 };
         forensicRecords[c.id] = {
@@ -7995,11 +8250,14 @@
           stars: Math.max(prev.stars, stars)
         };
         try { localStorage.setItem(FORENSIC_SAVE_KEY, JSON.stringify(forensicRecords)); } catch (_) {}
-        const rewardCr = stars === 3 ? 250 : stars === 2 ? 175 : 100;
+        let rewardCr = stars === 3 ? 250 : stars === 2 ? 175 : 100;
+        if (forensicState.blackout) rewardCr *= 2;
+        if (c.isDaily) rewardCr += 250;
         forensicState.lastRewardCredits = rewardCr;
         if (typeof addCredits === 'function') addCredits(rewardCr);
+        if (typeof recordReplayCaseWin === 'function') recordReplayCaseWin(Boolean(c.isDaily));
         const culpritObj = c.suspects.find(s => s.id === c.culpritId);
-        addClue('CLUE_FORENSIC_' + c.id, `Forensic Arrest: ${c.title}`, 'Forensic', `Swept all 6 traces and arrested ${culpritObj ? culpritObj.name : c.culpritId} (${stars}★ • ${forensicState.score} pts).`);
+        addClue('CLUE_FORENSIC_' + c.id, `Forensic Arrest: ${c.title}`, 'Forensic', `Swept all 6 traces${forensicState.blackout ? ' in 🔦 Blackout Mode' : ''} and arrested ${culpritObj ? culpritObj.name : c.culpritId} (${stars}★ • ${forensicState.score} pts).`);
         forensicState.stage = 'result';
         renderForensicModal();
         renderScene();
@@ -8022,10 +8280,23 @@
       if (!body) return;
 
       if (forensicState.stage === 'hub') {
-        if (titleEl) titleEl.textContent = 'Timed Crime-Scene Sweeps, Dust Lab & Suspect Lineups';
+        if (titleEl) titleEl.textContent = 'Timed Crime-Scene Sweeps, Daily Cold Case & Suspect Lineups';
+        const dailyCase = buildDailyForensicCase();
+        const dailyDone = Boolean(forensicRecords[dailyCase.id]);
+        const streakVal = (typeof replayMeta === 'object' && replayMeta) ? (replayMeta.dailyStreak || 0) : 0;
         body.innerHTML = `
-          <div class="p-3.5 rounded-xl bg-slate-950 border border-rose-500/35 text-xs sm:text-sm text-slate-200 leading-relaxed">
-            <b>Criminal Case-Inspired Test Mode:</b> True <b>Criminal Case</b> Hidden-Object Mode: <b>ZERO floating markers!</b> Hunt the actual painted objects hidden inside 4 ultra-busy Elyria crime scenes → dust the key evidence → cross off innocent suspects and <b>arrest the culprit</b>! Toggle <b>⏱ TIMED RUSH</b> or <b>🌧 RELAXED</b> anytime above.
+          <div class="p-3.5 rounded-xl bg-gradient-to-r from-amber-950/60 via-slate-950 to-rose-950/60 border-2 ${dailyDone ? 'border-emerald-400/70' : 'border-amber-400/75'} space-y-2.5 shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-mono font-extrabold text-amber-300 uppercase tracking-wider">📅 TODAY’S DAILY ELYRIA COLD CASE • ${dailyCase.dailyDate}</div>
+                <div class="text-sm sm:text-base font-black text-white mt-0.5">${dailyCase.title.replace(/^📅 DAILY DISPATCH \([^)]+\) — /, '')}</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/60 text-amber-200 font-mono text-xs font-black">🔥 ${streakVal}d STREAK</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-snug">Randomized culprit &amp; fresh 3-trait profile every day! Toggle <b>🔦 FLASHLIGHT: ON</b> above for <b>2× Street Credits</b> in dark blackout mode.</p>
+            <button onclick="startDailyForensicCase()" class="w-full min-h-[42px] rounded-xl ${dailyDone ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-gradient-to-r from-amber-500 to-rose-500 hover:brightness-110 text-slate-950'} font-mono text-xs sm:text-sm font-black transition active:scale-95">
+              ${dailyDone ? '✓ TODAY’S DAILY CLEARED — REPLAY FOR HIGH SCORE →' : '▶ LAUNCH TODAY’S DAILY CASE (+₡250 BONUS) →'}
+            </button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${FORENSIC_CASES.map(c => {
@@ -8081,15 +8352,16 @@
           <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
             <div id="forensic-timer-bar" class="h-full transition-all duration-300 ${forensicState.timeLeft <= 10 ? 'bg-rose-500' : 'bg-cyan-400'}" style="width:${pct}%"></div>
           </div>`}
-          <div id="forensic-scene-box" onclick="forensicClickBackdrop(event)" class="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-slate-700 bg-slate-950 select-none cursor-crosshair">
+          <div id="forensic-scene-box" onclick="forensicClickBackdrop(event)" onpointermove="updateFlashlightPos(event)" ontouchmove="updateFlashlightPos(event)" class="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-slate-700 bg-slate-950 select-none cursor-crosshair touch-none">
             <img src="${c.sceneImg}" alt="${c.title}" class="w-full h-full object-cover block pointer-events-none" />
             <div class="absolute inset-0 bg-slate-950/15 pointer-events-none"></div>
+            ${forensicState.blackout ? `<div id="forensic-blackout-mask" class="absolute inset-0 z-10 pointer-events-none transition-[background] duration-75" style="background:radial-gradient(circle 92px at ${forensicState.lightX}% ${forensicState.lightY}%, rgba(2,6,23,0) 0%, rgba(2,6,23,0.45) 55%, rgba(2,6,23,0.96) 100%);"></div>` : ''}
             ${c.items.map(item => {
               const found = forensicState.foundIds.has(item.id);
               if (found) {
                 return `
                   <div style="left:${item.x}%;top:${item.y}%;width:${item.w || 9}%;height:${item.h || 11}%"
-                    class="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-lg border-2 border-emerald-400/70 bg-emerald-400/10 flex items-center justify-center">
+                    class="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-lg border-2 border-emerald-400/70 bg-emerald-400/10 flex items-center justify-center">
                     <span class="text-[11px] font-mono font-black text-emerald-200 bg-slate-950/85 px-1.5 py-0.5 rounded-full border border-emerald-400/60">✓</span>
                   </div>`;
               }
@@ -8097,7 +8369,7 @@
               return `
                 <button data-fitem="${item.id}" onclick="forensicFindItem('${item.id}', event)" aria-label="Hidden clue"
                   style="left:${item.x}%;top:${item.y}%;width:${item.w || 9}%;height:${item.h || 11}%"
-                  class="absolute -translate-x-1/2 -translate-y-1/2 rounded-xl cursor-crosshair focus:outline-none ${
+                  class="absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-xl cursor-crosshair focus:outline-none ${
                     hinted
                       ? 'border-2 border-cyan-300 bg-cyan-400/20 ring-4 ring-cyan-400/55 animate-pulse'
                       : 'bg-transparent border-0 opacity-0'
@@ -8537,6 +8809,7 @@
       syncCreditsUI();
       syncCorkboardCounts();
       if (typeof checkAchievements === 'function') checkAchievements(false);
+      if (typeof renderTabletMeta === 'function') renderTabletMeta();
       openModal('modal-tablet');
     }
 
@@ -8666,20 +8939,208 @@
       }
     }
 
+    // =========================================================================
+    // 22. V15.0 REPLAYABILITY: DAILY STREAK, RANKS, ROUTE GALLERY, VINYL JUKEBOX & NOEN+
+    // =========================================================================
+    var REPLAY_META_KEY = 'noen_replay_meta_v1';
+    var replayMeta = {
+      dailyStreak: 0,
+      lastDailyDate: null,
+      casesSolvedTotal: 0,
+      ngPlusCount: 0,
+      unlockedRoutes: [],
+      ownedVinyls: ['NOIR', 'JAZZ_VINYL'],
+      activeVinyl: 'NOIR'
+    };
+
+    var VINYL_CATALOG = [
+      { key: 'NOIR', title: 'Rain on 14th (Midnight Cm9)', desc: 'Classic rainy La Candelaria Rhodes & soft window rain.', cost: 0 },
+      { key: 'JAZZ_VINYL', title: 'Vael’s Friday Vinyl (Lo-Fi Jazz)', desc: 'Warm walking-bass Rhodes & gentle brush hi-hat.', cost: 0 },
+      { key: 'SYNTHWAVE_LOUNGE', title: 'Elyria 2045 Neon Drive', desc: 'Dreamy cyberpunk synth arpeggio & late-night pulse.', cost: 120 },
+      { key: 'SOMBRA_LULLABY', title: 'Sombra & Echo’s Midnight Purr', desc: 'Ultra-calm celesta music-box harmonies beside the rain.', cost: 120 }
+    ];
+
+    var ROUTE_CATALOG = [
+      { id: 'PURE_0_DETECTIVE', label: '💎 0% Pure Detective', check: () => state.caseFiled && state.memoryLoss === 0 },
+      { id: 'HOLLOW_SCRIBE', label: '🕯️ Hollow Scribe (30%+)', check: () => state.memoryLoss >= 30 },
+      { id: 'ALL_CORKBOARD', label: '🔗 Master Deductor (4/4)', check: () => CORKBOARD_DEDUCTIONS.every(d => state.flags.has(d.id)) },
+      { id: 'END_JUSTICIAR', label: '⚖️ Justiciar Finale', check: () => state.finalEnding === 'JUSTICIAR' },
+      { id: 'END_MARTYR', label: '💜 Martyr Finale', check: () => state.finalEnding === 'MARTYR' },
+      { id: 'END_GLITCH', label: '⚡ Glitch Finale', check: () => state.finalEnding === 'GLITCH' }
+    ];
+
+    function loadReplayMeta() {
+      try {
+        const raw = localStorage.getItem(REPLAY_META_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && typeof p === 'object') {
+            replayMeta = Object.assign({
+              dailyStreak: 0, lastDailyDate: null, casesSolvedTotal: 0, ngPlusCount: 0,
+              unlockedRoutes: [], ownedVinyls: ['NOIR', 'JAZZ_VINYL'], activeVinyl: 'NOIR'
+            }, p);
+          }
+        }
+      } catch (_) {}
+      if (SFX && SFX.setSanctuaryVinyl && replayMeta.activeVinyl) {
+        SFX.setSanctuaryVinyl(replayMeta.activeVinyl);
+      }
+      syncUnlockedRoutes();
+    }
+
+    function saveReplayMeta() {
+      try { localStorage.setItem(REPLAY_META_KEY, JSON.stringify(replayMeta)); } catch (_) {}
+      renderTabletMeta();
+    }
+
+    function syncUnlockedRoutes() {
+      let changed = false;
+      ROUTE_CATALOG.forEach(r => {
+        try {
+          if (r.check() && !replayMeta.unlockedRoutes.includes(r.id)) {
+            replayMeta.unlockedRoutes.push(r.id);
+            changed = true;
+          }
+        } catch (_) {}
+      });
+      if (changed) saveReplayMeta();
+    }
+
+    function getDetectiveRankLabel(cases) {
+      if (cases >= 15) return '👑 Elyria Legend';
+      if (cases >= 10) return '🦅 Chief Inspector';
+      if (cases >= 6) return '📡 Static Hound';
+      if (cases >= 3) return '🕵️ Night Gumshoe';
+      if (cases >= 1) return '🔎 Case Closer';
+      return '🎖️ Rookie Gumshoe';
+    }
+
+    function recordReplayCaseWin(isDaily) {
+      replayMeta.casesSolvedTotal = (replayMeta.casesSolvedTotal || 0) + 1;
+      if (isDaily) {
+        const today = getTodayDateKey();
+        if (replayMeta.lastDailyDate !== today) {
+          const prev = new Date();
+          prev.setDate(prev.getDate() - 1);
+          const yKey = `${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, '0')}-${String(prev.getDate()).padStart(2, '0')}`;
+          replayMeta.dailyStreak = (replayMeta.lastDailyDate === yKey) ? (replayMeta.dailyStreak + 1) : 1;
+          replayMeta.lastDailyDate = today;
+        }
+      }
+      saveReplayMeta();
+    }
+
+    function renderTabletMeta() {
+      syncUnlockedRoutes();
+      const total = replayMeta.casesSolvedTotal || 0;
+      const rankEl = document.getElementById('tablet-rank-title');
+      if (rankEl) {
+        const ngStr = replayMeta.ngPlusCount > 0 ? ` • NOEN+ ×${replayMeta.ngPlusCount}` : '';
+        rankEl.textContent = `${getDetectiveRankLabel(total)} • ${total} Case${total === 1 ? '' : 's'} Closed${ngStr}`;
+      }
+      const stEl = document.getElementById('tablet-streak-pill');
+      if (stEl) stEl.textContent = `🔥 ${replayMeta.dailyStreak || 0}d Streak`;
+      const rtEl = document.getElementById('tablet-routes-pill');
+      if (rtEl) rtEl.textContent = `🏁 ${replayMeta.unlockedRoutes.length}/${ROUTE_CATALOG.length} Routes`;
+      const chipsEl = document.getElementById('tablet-routes-chips');
+      if (chipsEl) {
+        chipsEl.innerHTML = ROUTE_CATALOG.map(r => {
+          const done = replayMeta.unlockedRoutes.includes(r.id);
+          return `<span class="px-1.5 py-0.5 rounded border ${done ? 'border-emerald-400/60 bg-emerald-500/15 text-emerald-200 font-bold' : 'border-slate-800 bg-slate-900/70 text-slate-500'}">${done ? r.label : '🔒 ' + r.label.replace(/^[^ ]+ /, '')}</span>`;
+        }).join('');
+      }
+      const vcEl = document.getElementById('tablet-vinyl-count');
+      if (vcEl) vcEl.textContent = `${replayMeta.ownedVinyls.length}/${VINYL_CATALOG.length} VINYLS`;
+    }
+
+    function openJukeboxModal() {
+      SFX.click();
+      openModal('modal-jukebox');
+      renderJukeboxModal();
+    }
+
+    function buyOrPlayVinyl(key) {
+      const item = VINYL_CATALOG.find(v => v.key === key);
+      if (!item) return;
+      const owned = replayMeta.ownedVinyls.includes(key);
+      if (!owned) {
+        if (augState.credits < item.cost) {
+          SFX.thumperSolid();
+          return;
+        }
+        augState.credits -= item.cost;
+        saveAugState();
+        replayMeta.ownedVinyls.push(key);
+        SFX.discoveryChime();
+      } else {
+        SFX.click();
+      }
+      replayMeta.activeVinyl = key;
+      saveReplayMeta();
+      if (SFX && SFX.setSanctuaryVinyl) SFX.setSanctuaryVinyl(key);
+      setCaption(`[💿 VINYL SPINNING] ${item.title} — Now playing in Noen’s Apartment!`);
+      renderJukeboxModal();
+    }
+
+    function renderJukeboxModal() {
+      const box = document.getElementById('jukebox-tracks-list');
+      if (!box) return;
+      box.innerHTML = VINYL_CATALOG.map(v => {
+        const owned = replayMeta.ownedVinyls.includes(v.key);
+        const active = replayMeta.activeVinyl === v.key;
+        const canBuy = augState.credits >= v.cost;
+        return `
+          <div class="p-3 rounded-xl border ${active ? 'border-fuchsia-400 bg-fuchsia-500/15' : owned ? 'border-slate-700 bg-slate-950' : 'border-slate-800 bg-slate-950/75'} flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-white truncate">💿 ${v.title}</div>
+              <div class="text-xs text-slate-400 mt-0.5">${v.desc}</div>
+            </div>
+            <button onclick="buyOrPlayVinyl('${v.key}')" class="min-h-[38px] px-3 py-1.5 rounded-lg font-mono text-xs font-bold shrink-0 transition ${
+              active ? 'bg-fuchsia-500 text-slate-950 font-black'
+              : owned ? 'border border-fuchsia-400/60 bg-fuchsia-500/20 hover:bg-fuchsia-500/30 text-fuchsia-200'
+              : canBuy ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
+              : 'bg-slate-900 border border-slate-800 text-slate-500 cursor-not-allowed'
+            }">
+              ${active ? '▶ SPINNING' : owned ? 'SPIN RECORD' : `BUY (₡${v.cost})`}
+            </button>
+          </div>`;
+      }).join('');
+    }
+
+    function startNewGamePlus() {
+      const ok = confirm('Start NEW GAME+ (NOEN+)?\n\n• Resets Cases 01–04 so you can chase new endings & 0% Memory Loss!\n• KEEPS all your Cyberware implants, Street Credits (₡), Vinyls, Daily Streak, Route Gallery & Trophies!');
+      if (!ok) return;
+      syncUnlockedRoutes();
+      replayMeta.ngPlusCount = (replayMeta.ngPlusCount || 0) + 1;
+      saveReplayMeta();
+      try {
+        localStorage.removeItem(SAVE_KEY);
+        localStorage.removeItem(LEGACY_SAVE_V60);
+        localStorage.removeItem(LEGACY_SAVE_V50);
+        localStorage.removeItem(LEGACY_SAVE_V40);
+        localStorage.removeItem(LEGACY_SAVE_KEY);
+      } catch (_) {}
+      location.reload();
+    }
+
     document.addEventListener('keydown', (e) => {
       if (e.target && ['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
       const k = e.key.toLowerCase();
       if (k === 'g') openAugsModal();
       else if (k === 'c') openCorkboardModal();
+      else if (k === 'j') openJukeboxModal();
       else if (e.key === 'Escape') {
-        ['modal-tablet', 'modal-corkboard', 'modal-forensic', 'modal-augs'].forEach(id => {
+        if (SFX && SFX.setTension) SFX.setTension(false);
+        ['modal-tablet', 'modal-corkboard', 'modal-forensic', 'modal-augs', 'modal-jukebox'].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.classList.add('hidden');
         });
       }
     });
     loadAugState();
+    loadReplayMeta();
     syncCorkboardCounts();
+    renderTabletMeta();
     renderScene();
 
   </script>
