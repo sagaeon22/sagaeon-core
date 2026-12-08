@@ -461,7 +461,8 @@
         Tap any piece to <b>rotate it</b> until all 4 pieces turn <b class="text-emerald-400">green &amp; right-side up</b>.
       </p>
       <div id="puzzle-locked-msg" class="hidden rounded-xl border border-amber-500/50 bg-amber-500/15 p-3 text-sm leading-relaxed">
-        You have <b><span id="puzzle-found-num">0</span> of 4</b> scraps. Grab Scrap #1 from the coffee poster in the <b>Alley</b>, and the rest inside <b>Mateo’s Clinic</b>.
+        <div>You have <b><span id="puzzle-found-num">0</span> of 4</b> scraps. Grab <b>Scrap #1</b> from the Coffee Poster in <b>La Candelaria Alley</b>, and <b>Scraps #2–4</b> inside <b>Mateo’s Clinic</b>.</div>
+        <div id="puzzle-jump-actions" class="mt-2.5 flex flex-wrap gap-2"></div>
       </div>
       <div id="puzzle-grid" class="grid grid-cols-2 gap-2.5 max-w-[300px] mx-auto bg-slate-950 p-3 rounded-xl border border-slate-800"></div>
       <div id="puzzle-solved-banner" class="hidden rounded-xl border border-emerald-400/60 bg-emerald-500/15 p-3.5 space-y-2">
@@ -2639,8 +2640,8 @@
 
         if (state.flags.has('ECHO_RESCUED')) {
           addInteract({
-            x: 88, y: 50, icon: '🤖', title: 'Boop Echo (Anomaly)',
-            sub: 'Your rescued Static Veil blob companion', color: 'cyan',
+            x: 62, y: 69, icon: '🤖', title: 'Boop Echo (Anomaly)',
+            sub: 'Floating happily beside Sombra', color: 'cyan',
             onClick: () => {
               SFX.discoveryChime();
               addClue('CLUE_ECHO_SCAN', 'Echo’s Sanctuary Resonance', 'Companion', 'Echo hums in harmony with Sombra’s collar and stabilizes your acoustic scanner against Static Veil static.');
@@ -2653,7 +2654,7 @@
         }
 
         addInteract({
-          x: 79, y: 49, icon: '🐈', title: 'Pet Sombra', sub: glitchedPhoto ? 'Collar glowing red...' : 'Your black cat on the server',
+          x: 76, y: 57, icon: '🐈', title: 'Pet Sombra', sub: glitchedPhoto ? 'Collar glowing red...' : 'Your black cat on the server',
           color: glitchedPhoto ? 'crimson' : 'cyan',
           onClick: () => {
             state.flags.add('PET_SOMBRA');
@@ -2840,7 +2841,7 @@
           </svg>`;
 
         addInteract({
-          x: 15, y: 42, icon: '🎨', title: state.scrapsFound.has(0) ? 'Coffee Poster (Checked)' : 'Coffee Poster (+Scrap #1)',
+          x: 20, y: 42, icon: '🎨', title: state.scrapsFound.has(0) ? 'Coffee Poster (Checked)' : 'Coffee Poster (+Scrap #1)',
           sub: 'Jaguar mural with hidden code', color: 'emerald', pulse: !state.scrapsFound.has(0),
           onClick: () => {
             addClue('CLUE_POSTER', 'Jaguar Coffee Poster', 'Puzzle', 'Hand-painted La Candelaria poster hiding a QR code inside the Jaguar. Found Torn Photo Scrap #1 behind it.');
@@ -4141,12 +4142,67 @@
     // =========================================================================
     // 8. PHOTO PUZZLE
     // =========================================================================
-    function openPuzzleModal() { openModal('modal-puzzle'); renderPuzzleGrid(); }
+    function syncMissingScrapsFromClues() {
+      const before = state.scrapsFound.size;
+      if (state.clues && state.clues.has('CLUE_POSTER')) state.scrapsFound.add(0);
+      if (state.flags && state.flags.has('PHOTO_SOLVED')) [0, 1, 2, 3].forEach(i => state.scrapsFound.add(i));
+      if (state.scrapsFound.size !== before) syncScrapCounters();
+    }
+
+    function jumpToMissingScrap(idx) {
+      SFX.click();
+      closeModal('modal-puzzle');
+      state.activeCase = 1;
+      state.flags.add('UNLOCK_Z14');
+      const hdr = document.getElementById('header-case-label');
+      if (hdr) hdr.textContent = 'Elyria, 2045 • Case 01';
+      if (typeof syncCaseJumpButton === 'function') syncCaseJumpButton();
+      if (!scenePinsVisible) toggleScenePins();
+      state.scene = idx === 0 ? 'ALLEY' : 'CLINIC';
+      renderScene();
+      if (idx === 0) {
+        setCaption('[SCRAP #1] Tap the green 🎨 Coffee Poster on the left wall!');
+        setDialogue('NOEN', 'FOCUSED', 'Back in <b>La Candelaria Alley</b>. Scrap #1 is tucked behind the torn corner of the green <b>🎨 Coffee Poster</b> on the left wall.', [
+          {
+            label: '🎨 Grab Scrap #1 from Coffee Poster', style: 'emerald',
+            action: () => {
+              addClue('CLUE_POSTER', 'Jaguar Coffee Poster', 'Puzzle', 'Hand-painted La Candelaria poster hiding a QR code inside the Jaguar. Found Torn Photo Scrap #1 behind it.');
+              if (!state.scrapsFound.has(0)) {
+                state.scrapsFound.add(0); syncScrapCounters(); SFX.discoveryChime();
+              }
+              renderScene();
+              openPuzzleModal();
+            }
+          }
+        ]);
+      } else {
+        setCaption('[SCRAPS #2–4] Tap the torn photo scraps on Mateo’s Clinic floor!');
+        setDialogue('NOEN', 'FOCUSED', 'Back inside <b>Mateo’s Clinic</b>. Tap the <b>🧩 Photo Scraps</b> on the floor to collect the remaining pieces.', []);
+      }
+    }
+
+    function openPuzzleModal() {
+      syncMissingScrapsFromClues();
+      openModal('modal-puzzle');
+      renderPuzzleGrid();
+    }
 
     function renderPuzzleGrid() {
+      syncMissingScrapsFromClues();
       const grid = document.getElementById('puzzle-grid');
       document.getElementById('puzzle-found-num').textContent = state.scrapsFound.size;
       document.getElementById('puzzle-locked-msg').classList.toggle('hidden', state.scrapsFound.size >= 4);
+      const jumpBox = document.getElementById('puzzle-jump-actions');
+      if (jumpBox) {
+        const btns = [];
+        if (!state.scrapsFound.has(0)) {
+          btns.push(`<button onclick="jumpToMissingScrap(0)" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/60 text-emerald-200 text-xs font-mono font-bold transition active:scale-95">📍 Go to La Candelaria Alley (Grab Scrap #1) →</button>`);
+        }
+        if ([1, 2, 3].some(i => !state.scrapsFound.has(i))) {
+          btns.push(`<button onclick="jumpToMissingScrap(1)" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-200 text-xs font-mono font-bold transition active:scale-95">📍 Go to Mateo’s Clinic (Grab Scraps #2–4) →</button>`);
+        }
+        jumpBox.innerHTML = btns.join('');
+      }
       grid.innerHTML = '';
 
       const tiles = [
@@ -4163,14 +4219,16 @@
         const hasScrap = state.scrapsFound.has(idx);
         const rot = state.tileRotations[idx] % 360;
         const btn = document.createElement('button');
-        btn.disabled = !hasScrap || state.flags.has('PHOTO_SOLVED');
+        btn.disabled = state.flags.has('PHOTO_SOLVED');
         btn.className = `relative aspect-square rounded-xl overflow-hidden border-2 transition ${
           !hasScrap
-            ? 'border-dashed border-slate-700 bg-slate-900/60 flex items-center justify-center text-xs font-mono text-slate-400'
+            ? 'border-dashed border-amber-400/70 bg-amber-950/25 hover:bg-amber-900/35 flex flex-col items-center justify-center p-2 text-xs font-mono text-amber-200 active:scale-95 cursor-pointer'
             : rot === 0 ? 'border-emerald-400 shadow-lg' : 'border-slate-500 active:scale-95'
         }`;
-        if (!hasScrap) btn.innerHTML = `<span>MISSING<br/>SCRAP #${idx + 1}</span>`;
-        else {
+        if (!hasScrap) {
+          btn.innerHTML = `<span class="font-bold">MISSING<br/>SCRAP #${idx + 1}</span><span class="mt-1.5 px-2 py-0.5 rounded bg-amber-500/25 border border-amber-400/50 text-[10px] text-amber-300">📍 Tap → ${idx === 0 ? 'Alley' : 'Clinic'}</span>`;
+          btn.onclick = () => jumpToMissingScrap(idx);
+        } else {
           btn.innerHTML = `<div class="w-full h-full transition-transform duration-200" style="transform: rotate(${rot}deg);"><img src="${t.img}" alt="${t.label}" class="w-full h-full object-cover block" /></div>`;
           btn.onclick = () => {
             SFX.click();
@@ -6056,6 +6114,7 @@
     // =========================================================================
     const SCENE_PLATES = {
         'SANCTUARY': '/images/scenes/sanctuary.jpg',
+        'SANCTUARY_ECHO': '/images/scenes/sanctuary_echo.jpg',
         'ALLEY': '/images/scenes/alley.jpg',
         'CLINIC': '/images/scenes/clinic.jpg',
         'ALCOVE': '/images/scenes/alcove.jpg',
@@ -6090,7 +6149,9 @@
 
     function applyPaintedScenePlate() {
       const art = document.getElementById('scene-art');
-      const src = SCENE_PLATES[state.scene] || null;
+      const src = (state.scene === 'SANCTUARY' && state.flags.has('ECHO_RESCUED'))
+        ? SCENE_PLATES.SANCTUARY_ECHO
+        : (SCENE_PLATES[state.scene] || null);
       if (SFX && SFX.setSceneAudio) SFX.setSceneAudio(state.scene);
       if (!art || !src) return;
 
@@ -6109,9 +6170,6 @@
         }
         if (state.flags.has('VAEL_HEARD')) {
           extraOverlay += `<div class="absolute inset-0 pointer-events-none flex items-center justify-center"><div class="px-2.5 py-1 rounded-full bg-fuchsia-950/75 border border-fuchsia-400/70 text-[11px] font-mono text-fuchsia-200 glitch-flicker -mt-12">👻 VAEL SIGNAL OUTSIDE • 618.0 Hz</div></div>`;
-        }
-        if (state.flags.has('ECHO_RESCUED')) {
-          extraOverlay += `<div class="absolute bottom-10 right-3 pointer-events-none px-2 py-1 rounded-lg bg-slate-950/85 border border-cyan-400/70 text-[10px] font-mono text-cyan-300 shadow-lg">🤖 ECHO + 🐈 SOMBRA</div>`;
         }
       } else if (state.scene === 'CLOSET') {
         filter = 'hue-rotate(-45deg) saturate(1.45) contrast(1.22) brightness(0.76)';
@@ -6214,6 +6272,7 @@
         state.clues = new Map(Array.isArray(p.clues) ? p.clues : []);
         state.flags = new Set(Array.isArray(p.flags) ? p.flags : []);
         state.scrapsFound = new Set(Array.isArray(p.scrapsFound) ? p.scrapsFound : []);
+        syncMissingScrapsFromClues();
         state.tileRotations = Array.isArray(p.tileRotations) && p.tileRotations.length === 4 ? p.tileRotations : [90, 180, 270, 90];
         state.caseFiled = Boolean(p.caseFiled);
         state.caseChoice = p.caseChoice || null;
