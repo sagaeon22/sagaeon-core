@@ -2801,7 +2801,7 @@
           });
         }
 
-        const fNoenDone = typeof forensicRecords !== 'undefined' && forensicRecords['F_NOEN_OFFICE'];
+        const fNoenDone = getForensicRecord('F_NOEN_OFFICE');
         addInteract({
           x: 24, y: 74, icon: '⏱', title: fNoenDone ? 'Forensic Sweep: Office (Cleared)' : 'Forensic Sweep: Ransacked Office',
           sub: fNoenDone ? `Best: ${fNoenDone.bestScore} pts • Replay for credits` : 'Hidden-object hunt (+₡100–250 & Story Clue)',
@@ -3570,7 +3570,7 @@
           onClick: openBrokersModal
         });
 
-        const fBmDone = typeof forensicRecords !== 'undefined' && forensicRecords['F_BLACKMARKET'];
+        const fBmDone = getForensicRecord('F_BLACKMARKET');
         addInteract({
           x: 32, y: 74, icon: '⏱', title: fBmDone ? 'Forensic Sweep: Black Market (Cleared)' : 'Forensic Sweep: Cyber Black Market',
           sub: fBmDone ? `Best: ${fBmDone.bestScore} pts` : 'Hidden-object hunt (+₡100–250 & Story Clue)', color: fBmDone ? 'emerald' : 'crimson',
@@ -3687,7 +3687,7 @@
           onClick: openWardenModal
         });
 
-        const fCorpoDone = typeof forensicRecords !== 'undefined' && forensicRecords['F_CORPO_OFFICE'];
+        const fCorpoDone = getForensicRecord('F_CORPO_OFFICE');
         addInteract({
           x: 24, y: 66, icon: '⏱', title: fCorpoDone ? 'Forensic Sweep: Corpo Office (Cleared)' : 'Forensic Sweep: Executive Suite',
           sub: fCorpoDone ? `Best: ${fCorpoDone.bestScore} pts` : 'Hidden-object hunt (+₡100–250 & Story Clue)', color: fCorpoDone ? 'emerald' : 'crimson',
@@ -3761,7 +3761,7 @@
           onClick: () => openModal('modal-board-c3')
         });
 
-        const fBioDone = typeof forensicRecords !== 'undefined' && forensicRecords['F_BIOLAB'];
+        const fBioDone = getForensicRecord('F_BIOLAB');
         addInteract({
           x: 42, y: 74, icon: '⏱', title: fBioDone ? 'Forensic Sweep: Bio-Lab (Cleared)' : 'Forensic Sweep: Bio-Research Lab',
           sub: fBioDone ? `Best: ${fBioDone.bestScore} pts` : 'Hidden-object hunt (+₡100–250 & Story Clue)', color: fBioDone ? 'emerald' : 'crimson',
@@ -7460,9 +7460,10 @@
     // =========================================================================
     // 19. V12.0 TIMED FORENSIC SWEEP + LAB DUSTING + SUSPECT LINEUP (CRIMINAL CASE MODE)
     // =========================================================================
-    const FORENSIC_SAVE_KEY = 'noen_forensic_records_v1';
-    let forensicRecords = {};
+    var FORENSIC_SAVE_KEY = 'noen_forensic_records_v1';
+    var forensicRecords = {};
     try { forensicRecords = JSON.parse(localStorage.getItem(FORENSIC_SAVE_KEY) || '{}'); } catch (_) {}
+    function getForensicRecord(id) { return (forensicRecords && forensicRecords[id]) || null; }
 
     const FORENSIC_CASES = [
       {
@@ -8092,7 +8093,7 @@
       }
     ];
 
-    let augState = {
+    var augState = {
       credits: 150,
       owned: [],
       equipped: { OPTICS: null, SIGNAL: null, CORTEX: null }
@@ -8119,6 +8120,7 @@
     }
 
     function syncCreditsUI() {
+      if (!augState) return;
       const p = document.getElementById('credits-pill');
       if (p) p.textContent = '₡' + augState.credits;
       const m = document.getElementById('augs-credits-val');
@@ -8128,13 +8130,13 @@
     }
 
     function addCredits(amount) {
-      if (!amount || amount <= 0) return;
+      if (!amount || amount <= 0 || !augState) return;
       augState.credits += amount;
       saveAugState();
     }
 
     function hasAug(augId) {
-      return Object.values(augState.equipped).includes(augId);
+      return Boolean(augState && augState.equipped && Object.values(augState.equipped).includes(augId));
     }
 
     function getMaxBlackwallTries() {
@@ -8294,7 +8296,7 @@
     // =========================================================================
     // 21. V14.0 DETECTIVE TABLET HUB & INTERACTIVE EVIDENCE CORKBOARD
     // =========================================================================
-    const CORKBOARD_DEDUCTIONS = [
+    var CORKBOARD_DEDUCTIONS = [
       {
         id: 'DEDUCTION_C1_PROVEN',
         caseLabel: 'CASE 01 • LA CANDELARIA',
@@ -8337,10 +8339,11 @@
       }
     ];
 
-    let corkSlotA = null;
-    let corkSlotB = null;
+    var corkSlotA = null;
+    var corkSlotB = null;
 
     function syncCorkboardCounts() {
+      if (!Array.isArray(CORKBOARD_DEDUCTIONS)) return;
       const done = CORKBOARD_DEDUCTIONS.filter(d => state.flags.has(d.id)).length;
       const txt = `${done}/${CORKBOARD_DEDUCTIONS.length}`;
       ['cork-pill-count', 'tablet-cork-count', 'cork-modal-count'].forEach(id => {
@@ -8497,6 +8500,7 @@
     });
     loadAugState();
     syncCorkboardCounts();
+    renderScene();
 
   </script>
 </body>
