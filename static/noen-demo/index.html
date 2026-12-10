@@ -142,6 +142,33 @@
     }
     .memory-redact.revealed { background: rgba(244,63,94,0.18); color: #fecdd3; border-style: solid; }
     .memory-redact.revealed::after { content: ''; display: none; }
+    body.text-compact #dialogue-text { font-size: 0.86rem; line-height: 1.48; }
+    body.text-large #dialogue-text { font-size: 1.12rem; line-height: 1.68; }
+    body.high-contrast #dialogue-text { color: #ffffff !important; }
+    body.high-contrast .bg-\[var\(--card\)\] { border-color: rgba(148,163,184,0.48) !important; }
+    body.reduced-motion .scene-camera-drift,
+    body.reduced-motion .portrait-enter,
+    body.reduced-motion .portrait-nervous img,
+    body.reduced-motion .portrait-glitch img,
+    body.reduced-motion #speaker-portrait img,
+    body.reduced-motion .echo-aura-fx,
+    body.reduced-motion .sombra-collar-fx,
+    body.reduced-motion .glitch-flicker,
+    body.reduced-motion .memory-shimmer { animation: none !important; transition: none !important; }
+    body.bright-pins .pin-pulse,
+    body.bright-pins #scene-hotspots button {
+      box-shadow: 0 0 0 3px rgba(34,211,238,0.88), 0 0 20px rgba(34,211,238,0.72) !important;
+      filter: brightness(1.18);
+    }
+    input[type="range"].settings-slider {
+      height: 8px; background: #1e293b; accent-color: #22d3ee;
+    }
+    input[type="range"].settings-slider::-webkit-slider-thumb {
+      width: 20px; height: 20px; background: #22d3ee; border: 2px solid #020617;
+    }
+    input[type="range"].settings-slider::-moz-range-thumb {
+      width: 20px; height: 20px; background: #22d3ee; border: 2px solid #020617;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 pb-24 lg:pb-6">
@@ -178,6 +205,9 @@
           </button>
           <button id="btn-voice" onclick="toggleVoiceMode()" title="Cycle Voice: Character Voice Blips → Full Spoken Voice → Silent Text" class="min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-fuchsia-500/50 bg-fuchsia-500/10 text-fuchsia-300 text-xs font-mono font-bold">
             🗣️ BLIPS
+          </button>
+          <button id="btn-settings" onclick="openSettingsModal()" title="Game Settings: Volume Mixer, Voice, Text Speed, Visuals & Save Backup [S]" class="min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-slate-600/80 bg-slate-900/80 hover:border-cyan-400/70 text-slate-200 text-xs font-mono font-bold">
+            ⚙️
           </button>
           <button id="btn-case2-jump" onclick="jumpNextCase()" title="Jump straight to Case 02: The Memory Chapel" class="min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-violet-500/60 bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 text-xs font-mono font-bold">
             CASE 02 →
@@ -1689,13 +1719,18 @@
         </button>
       </div>
 
-      <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
-        <button onclick="closeModal('modal-tablet'); startNewGamePlus();" class="flex-1 min-h-[42px] px-3 py-2 rounded-xl border border-violet-400/60 bg-violet-500/15 hover:bg-violet-500/25 text-violet-200 text-xs font-mono font-bold transition">
-          🔁 NEW GAME+ (NOEN+ • Keep Cyberware, ₡ &amp; Vinyls!)
+      <div class="pt-2 border-t border-slate-800 space-y-2">
+        <button onclick="closeModal('modal-tablet'); openSettingsModal();" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-cyan-400/60 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 text-xs font-mono font-bold transition">
+          ⚙️ GAME SETTINGS &amp; AUDIO MIXER (Volume, Voice, Speed, Visuals &amp; Save Backup)
         </button>
-        <button onclick="closeModal('modal-tablet'); resetSaveGame();" class="min-h-[42px] px-3 py-2 rounded-xl border border-slate-800 bg-slate-950 hover:border-rose-400/60 text-slate-400 hover:text-rose-300 text-xs font-mono font-bold">
-          🔄 Fresh Reset
-        </button>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button onclick="closeModal('modal-tablet'); startNewGamePlus();" class="flex-1 min-h-[42px] px-3 py-2 rounded-xl border border-violet-400/60 bg-violet-500/15 hover:bg-violet-500/25 text-violet-200 text-xs font-mono font-bold transition">
+            🔁 NEW GAME+ (NOEN+ • Keep Cyberware, ₡ &amp; Vinyls!)
+          </button>
+          <button onclick="closeModal('modal-tablet'); resetSaveGame();" class="min-h-[42px] px-3 py-2 rounded-xl border border-slate-800 bg-slate-950 hover:border-rose-400/60 text-slate-400 hover:text-rose-300 text-xs font-mono font-bold">
+            🔄 Fresh Reset
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1764,6 +1799,182 @@
     </div>
   </div>
 
+  <!-- MODAL 30: V15.3 GAME SETTINGS, AUDIO MIXER, ACCESSIBILITY & SAVE BACKUP -->
+  <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-cyan-500/60 rounded-2xl max-w-xl w-full p-4 sm:p-5 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-cyan-400 uppercase tracking-widest font-bold">NOEN • Preferences &amp; Audio Deck</div>
+          <h2 class="text-base sm:text-lg font-bold mt-0.5">⚙️ Game Settings &amp; Volume Mixer</h2>
+        </div>
+        <button onclick="closeModal('modal-settings')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-cyan-400/60">DONE</button>
+      </div>
+
+      <!-- 1. AUDIO & VOICE MIXER -->
+      <section class="p-3.5 rounded-xl bg-slate-950 border border-cyan-500/35 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-300">🎚️ Audio &amp; Voice Mixer</div>
+          <div class="flex items-center gap-1 text-[10px] font-mono">
+            <button id="set-amode-FULL" onclick="SETTINGS.setAudioMode('FULL')" class="px-2 py-1 rounded border border-cyan-400/60 bg-cyan-500/20 text-cyan-200 font-bold">MUSIC</button>
+            <button id="set-amode-SFX" onclick="SETTINGS.setAudioMode('SFX')" class="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-slate-400 font-bold">SFX</button>
+            <button id="set-amode-MUTE" onclick="SETTINGS.setAudioMode('MUTE')" class="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-slate-400 font-bold">MUTE</button>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 text-xs">
+          <div class="space-y-1">
+            <div class="flex justify-between font-mono">
+              <span class="text-slate-200">🎵 Music Volume</span>
+              <span id="set-val-music" class="text-cyan-300 font-bold tabular-nums">75%</span>
+            </div>
+            <input id="set-slider-music" type="range" min="0" max="100" value="75" oninput="SETTINGS.set('musicVol', Number(this.value))" class="settings-slider w-full" />
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between font-mono">
+              <span class="text-slate-200">🌧️ Rain &amp; Ambience</span>
+              <span id="set-val-rain" class="text-cyan-300 font-bold tabular-nums">75%</span>
+            </div>
+            <input id="set-slider-rain" type="range" min="0" max="100" value="75" oninput="SETTINGS.set('rainVol', Number(this.value))" class="settings-slider w-full" />
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between font-mono">
+              <span class="text-slate-200">🔔 SFX &amp; Voice Blips</span>
+              <span id="set-val-sfx" class="text-cyan-300 font-bold tabular-nums">85%</span>
+            </div>
+            <input id="set-slider-sfx" type="range" min="0" max="100" value="85" oninput="SETTINGS.set('sfxVol', Number(this.value))" class="settings-slider w-full" />
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between font-mono">
+              <span class="text-slate-200">🗣️ Spoken Voice Volume</span>
+              <span id="set-val-voice" class="text-fuchsia-300 font-bold tabular-nums">92%</span>
+            </div>
+            <input id="set-slider-voice" type="range" min="0" max="100" value="92" oninput="SETTINGS.set('voiceVol', Number(this.value))" class="settings-slider w-full" />
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between font-mono">
+              <span class="text-slate-200">⚡ Spoken Voice Speed</span>
+              <span id="set-val-vrate" class="text-fuchsia-300 font-bold tabular-nums">1.00×</span>
+            </div>
+            <input id="set-slider-vrate" type="range" min="75" max="135" value="100" oninput="SETTINGS.set('voiceRate', Number(this.value))" class="settings-slider w-full" />
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1 text-[11px] font-mono">
+            <span class="text-slate-400 mr-1">VOICE:</span>
+            <button id="set-vmode-BLIPS" onclick="SETTINGS.setVoiceMode('BLIPS')" class="px-2.5 py-1 rounded border border-fuchsia-400/60 bg-fuchsia-500/20 text-fuchsia-200 font-bold">BLIPS</button>
+            <button id="set-vmode-SPEECH" onclick="SETTINGS.setVoiceMode('SPEECH')" class="px-2.5 py-1 rounded border border-slate-700 bg-slate-900 text-slate-400 font-bold">VOICE</button>
+            <button id="set-vmode-OFF" onclick="SETTINGS.setVoiceMode('OFF')" class="px-2.5 py-1 rounded border border-slate-700 bg-slate-900 text-slate-400 font-bold">OFF</button>
+          </div>
+          <button onclick="VOICE.testVoice()" class="px-3 py-1.5 rounded-lg border border-emerald-400/60 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 text-[11px] font-mono font-bold transition">
+            ▶ TEST VOICE
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. DIALOGUE & GAMEPLAY -->
+      <section class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-amber-300">📖 Dialogue &amp; Gameplay</div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs text-slate-200 font-medium">Typewriter Text Speed</span>
+          <div class="flex items-center gap-1 text-[11px] font-mono">
+            <button id="set-tspeed-SLOW" onclick="SETTINGS.set('textSpeed', 'SLOW')" class="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-slate-400 font-bold">SLOW</button>
+            <button id="set-tspeed-NORMAL" onclick="SETTINGS.set('textSpeed', 'NORMAL')" class="px-2 py-1 rounded border border-amber-400/60 bg-amber-500/20 text-amber-200 font-bold">NORMAL</button>
+            <button id="set-tspeed-FAST" onclick="SETTINGS.set('textSpeed', 'FAST')" class="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-slate-400 font-bold">FAST</button>
+            <button id="set-tspeed-INSTANT" onclick="SETTINGS.set('textSpeed', 'INSTANT')" class="px-2 py-1 rounded border border-slate-700 bg-slate-900 text-slate-400 font-bold">INSTANT</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs text-slate-200 font-medium">Dialogue Font Size</span>
+          <div class="flex items-center gap-1 text-[11px] font-mono">
+            <button id="set-tsize-COMPACT" onclick="SETTINGS.set('textSize', 'COMPACT')" class="px-2.5 py-1 rounded border border-slate-700 bg-slate-900 text-slate-400 font-bold">COMPACT</button>
+            <button id="set-tsize-STD" onclick="SETTINGS.set('textSize', 'STD')" class="px-2.5 py-1 rounded border border-amber-400/60 bg-amber-500/20 text-amber-200 font-bold">STANDARD</button>
+            <button id="set-tsize-LARGE" onclick="SETTINGS.set('textSize', 'LARGE')" class="px-2.5 py-1 rounded border border-slate-700 bg-slate-900 text-slate-400 font-bold">LARGE</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+          <div>
+            <div class="text-xs text-slate-200 font-medium">Forensic Crime-Scene Timer</div>
+            <div class="text-[11px] text-slate-400">Switch between timed rush &amp; chill no-timer hunting</div>
+          </div>
+          <button id="set-btn-relaxed" onclick="SETTINGS.toggleForensicRelaxed()" class="min-h-[34px] px-3 py-1 rounded-lg border border-rose-400/60 bg-rose-500/15 text-rose-200 text-[11px] font-mono font-bold shrink-0">
+            ⏱ TIMED RUSH
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. VISUALS & ACCESSIBILITY -->
+      <section class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2.5">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-300">✨ Visuals &amp; Accessibility</div>
+
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs text-slate-200 font-medium">🌧️ Weather &amp; District Particles</div>
+            <div class="text-[11px] text-slate-400">Rain, dust, cryo frost &amp; embers (turn off to save battery)</div>
+          </div>
+          <button id="set-tog-weatherFx" onclick="SETTINGS.toggle('weatherFx')" class="min-w-[64px] min-h-[34px] px-2.5 py-1 rounded-lg border border-emerald-400/60 bg-emerald-500/20 text-emerald-200 text-[11px] font-mono font-bold">ON</button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs text-slate-200 font-medium">🎞️ Reduced Motion</div>
+            <div class="text-[11px] text-slate-400">Stops camera drift, parallax, glitch &amp; portrait shake</div>
+          </div>
+          <button id="set-tog-reducedMotion" onclick="SETTINGS.toggle('reducedMotion')" class="min-w-[64px] min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900 text-slate-400 text-[11px] font-mono font-bold">OFF</button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs text-slate-200 font-medium">🎯 Extra-Bright Clue Hotspots</div>
+            <div class="text-[11px] text-slate-400">Adds stronger cyan glow around clickable scene objects</div>
+          </div>
+          <button id="set-tog-brightPins" onclick="SETTINGS.toggle('brightPins')" class="min-w-[64px] min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900 text-slate-400 text-[11px] font-mono font-bold">OFF</button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs text-slate-200 font-medium">👁️ High-Contrast Dialogue</div>
+            <div class="text-[11px] text-slate-400">Crisper pure-white dialogue text &amp; panel borders</div>
+          </div>
+          <button id="set-tog-highContrast" onclick="SETTINGS.toggle('highContrast')" class="min-w-[64px] min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900 text-slate-400 text-[11px] font-mono font-bold">OFF</button>
+        </div>
+      </section>
+
+      <!-- 4. SAVE BACKUP & RESET -->
+      <section class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2.5">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-violet-300">💾 Save Backup (Phone ↔ PC)</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="SETTINGS.exportSave()" class="min-h-[38px] px-3 py-1.5 rounded-xl border border-violet-400/60 bg-violet-500/15 hover:bg-violet-500/25 text-violet-200 text-xs font-mono font-bold transition">
+            📋 COPY SAVE CODE
+          </button>
+          <button onclick="SETTINGS.toggleImportBox()" class="min-h-[38px] px-3 py-1.5 rounded-xl border border-cyan-400/50 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 text-xs font-mono font-bold transition">
+            📥 IMPORT SAVE CODE
+          </button>
+        </div>
+        <div id="settings-import-box" class="hidden space-y-2 pt-1">
+          <textarea id="settings-import-input" rows="3" placeholder="Paste your exported NOEN save code here..." class="w-full rounded-lg bg-slate-900 border border-slate-700 p-2 text-xs font-mono text-slate-200 focus:border-cyan-400 outline-none"></textarea>
+          <button onclick="SETTINGS.applyImportSave()" class="w-full min-h-[36px] rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-mono font-black">
+            ✅ RESTORE SAVE &amp; RELOAD
+          </button>
+        </div>
+        <div id="settings-save-status" class="hidden text-[11px] font-mono px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-emerald-300"></div>
+        <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
+          <button onclick="SETTINGS.resetDefaults()" class="text-[11px] font-mono text-slate-400 hover:text-amber-300 underline">
+            ↺ Reset Settings to Defaults
+          </button>
+          <span class="text-[10px] font-mono text-slate-500">Shortcut: [S]</span>
+        </div>
+      </section>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 1. V15.0 LIVING 11-THEME CYBER-NOIR SOUNDTRACK & TENSION ENGINE (ZERO BUZZ!)
@@ -1781,6 +1992,24 @@
       let tensionMode = false;
       let currentMemoryLoss = 0;
       let stepIdx = 0;
+      let musicVol = 0.75; // 0..1 slider
+      let rainVol = 0.75;  // 0..1 slider
+      let sfxVol = 0.85;   // 0..1 slider
+      let isDucked = false;
+
+      function targetMusicGain() {
+        if (audioMode !== 'FULL') return 0;
+        const base = musicVol * 0.75;
+        return isDucked ? base * 0.36 : base;
+      }
+      function targetRainGain() {
+        if (audioMode !== 'FULL') return 0;
+        const baseRain = (THEMES[currentThemeKey] || THEMES.NOIR).rain;
+        return baseRain * (rainVol / 0.75);
+      }
+      function targetSfxGain() {
+        return audioMode === 'MUTE' ? 0 : (sfxVol * 1.06);
+      }
 
       // 11 Bespoke Musical District & Vinyl Themes
       const THEMES = {
@@ -1920,11 +2149,11 @@
           masterComp.connect(ctx.destination);
 
           sfxGain = ctx.createGain();
-          sfxGain.gain.value = audioMode === 'MUTE' ? 0 : 0.9;
+          sfxGain.gain.value = targetSfxGain();
           sfxGain.connect(masterComp);
 
           musicGain = ctx.createGain();
-          musicGain.gain.value = audioMode === 'FULL' ? 0.56 : 0;
+          musicGain.gain.value = targetMusicGain();
           musicGain.connect(masterComp);
 
           echoIn = ctx.createGain();
@@ -1970,8 +2199,8 @@
         rainFilter.type = 'lowpass';
         rainFilter.frequency.value = 950;
         rainGainNode = ctx.createGain();
-        rainGainNode.gain.value = (THEMES[currentThemeKey] || THEMES.NOIR).rain;
-        src.connect(rainFilter).connect(rainGainNode).connect(musicGain);
+        rainGainNode.gain.value = targetRainGain();
+        src.connect(rainFilter).connect(rainGainNode).connect(masterComp);
         src.start();
       }
 
@@ -2115,21 +2344,25 @@
         if (lastSceneName === 'SANCTUARY') {
           currentThemeKey = sanctuaryVinylKey;
           if (ctx && rainGainNode) {
-            rainGainNode.gain.setTargetAtTime((THEMES[currentThemeKey] || THEMES.NOIR).rain, ctx.currentTime, 0.6);
+            rainGainNode.gain.setTargetAtTime(targetRainGain(), ctx.currentTime, 0.6);
           }
         }
       }
 
-      function toggle() {
-        if (audioMode === 'FULL') audioMode = 'SFX';
-        else if (audioMode === 'SFX') audioMode = 'MUTE';
-        else audioMode = 'FULL';
+      function applyGains(smooth = 0.08) {
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        if (musicGain) musicGain.gain.setTargetAtTime(targetMusicGain(), now, smooth);
+        if (rainGainNode) rainGainNode.gain.setTargetAtTime(targetRainGain(), now, smooth);
+        if (sfxGain) sfxGain.gain.setTargetAtTime(targetSfxGain(), now, smooth);
+      }
 
+      function setMode(nextMode) {
+        if (!['FULL', 'SFX', 'MUTE'].includes(nextMode)) return audioMode;
+        audioMode = nextMode;
         if (audioMode !== 'MUTE') init();
-        if (ctx && musicGain && sfxGain) {
-          const now = ctx.currentTime;
-          musicGain.gain.setTargetAtTime(audioMode === 'FULL' ? 0.56 : 0, now, 0.12);
-          sfxGain.gain.setTargetAtTime(audioMode === 'MUTE' ? 0 : 0.9, now, 0.08);
+        if (ctx) {
+          applyGains(0.1);
           if (audioMode === 'FULL' && !musicTimer) {
             musicStarted = true;
             startSoftRain();
@@ -2140,6 +2373,18 @@
           }
         }
         return audioMode;
+      }
+
+      function toggle() {
+        const next = audioMode === 'FULL' ? 'SFX' : audioMode === 'SFX' ? 'MUTE' : 'FULL';
+        return setMode(next);
+      }
+
+      function setVolumes({ music, rain, sfx } = {}) {
+        if (typeof music === 'number') musicVol = Math.max(0, Math.min(1, music));
+        if (typeof rain === 'number') rainVol = Math.max(0, Math.min(1, rain));
+        if (typeof sfx === 'number') sfxVol = Math.max(0, Math.min(1, sfx));
+        applyGains(0.05);
       }
 
       function tone(freq, dur = 0.2, type = 'sine', vol = 0.12, slideTo = null) {
@@ -2164,14 +2409,14 @@
         if (nextTheme === currentThemeKey) return;
         currentThemeKey = nextTheme;
         if (ctx && rainGainNode) {
-          const targetRain = (THEMES[currentThemeKey] || THEMES.NOIR).rain;
-          rainGainNode.gain.setTargetAtTime(targetRain, ctx.currentTime, 0.8);
+          rainGainNode.gain.setTargetAtTime(targetRainGain(), ctx.currentTime, 0.8);
         }
       }
 
       function duckMusic(on) {
+        isDucked = Boolean(on);
         if (!ctx || !musicGain || audioMode !== 'FULL') return;
-        musicGain.gain.setTargetAtTime(on ? 0.22 : 0.56, ctx.currentTime, 0.14);
+        musicGain.gain.setTargetAtTime(targetMusicGain(), ctx.currentTime, 0.14);
       }
 
       ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
@@ -2182,6 +2427,8 @@
 
       return {
         toggle,
+        setMode,
+        setVolumes,
         getMode: () => audioMode,
         updateMood,
         setSceneAudio,
@@ -2379,22 +2626,25 @@
         if (SFX && SFX.duckMusic) SFX.duckMusic(false);
       }
 
-      function speak(speaker, html) {
+      function speak(speaker, html, forceMode = false) {
         stop();
-        if (mode !== 'SPEECH') return;
+        if (!forceMode && mode !== 'SPEECH') return;
         if (SFX && SFX.getMode && SFX.getMode() === 'MUTE') return;
         if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
         const text = cleanForSpeech(html);
         if (!text) return;
         const sp = String(speaker || 'NOEN').toUpperCase();
         const cfg = CAST_VOICE[sp] || CAST_VOICE[Object.keys(CAST_VOICE).find(k => sp.includes(k))] || CAST_VOICE.NOEN;
+        const prefs = (typeof SETTINGS !== 'undefined' && SETTINGS.get) ? SETTINGS.get() : null;
+        const volMult = prefs ? Math.max(0, Math.min(1, Number(prefs.voiceVol ?? 92) / 100)) : 0.92;
+        const rateMult = prefs ? Math.max(0.75, Math.min(1.35, Number(prefs.voiceRate ?? 100) / 100)) : 1.0;
         const utt = new SpeechSynthesisUtterance(text);
         const v = pickVoice(cfg.gender);
         if (v) utt.voice = v;
         utt.lang = v ? v.lang : 'en-US';
         utt.pitch = cfg.pitch;
-        utt.rate = cfg.rate;
-        utt.volume = 0.92;
+        utt.rate = Math.max(0.55, Math.min(1.85, cfg.rate * rateMult));
+        utt.volume = volMult;
         utt.onstart = () => { if (SFX && SFX.duckMusic) SFX.duckMusic(true); };
         utt.onend = () => { if (SFX && SFX.duckMusic) SFX.duckMusic(false); };
         utt.onerror = () => { if (SFX && SFX.duckMusic) SFX.duckMusic(false); };
@@ -2416,29 +2666,335 @@
         }
       }
 
-      function toggle() {
+      function setMode(nextMode, preview = false) {
+        if (!['BLIPS', 'SPEECH', 'OFF'].includes(nextMode)) return mode;
         stop();
-        if (mode === 'BLIPS') mode = 'SPEECH';
-        else if (mode === 'SPEECH') mode = 'OFF';
-        else mode = 'BLIPS';
+        mode = nextMode;
         try { localStorage.setItem(KEY, mode); } catch (_) {}
         syncUI();
-        if (mode === 'SPEECH') {
-          const curTxt = document.getElementById('dialogue-text');
-          const curSp = document.getElementById('speaker-name');
-          if (curTxt && curTxt.innerHTML) speak(curSp ? curSp.textContent : 'NOEN', curTxt.innerHTML);
-        } else if (mode === 'BLIPS') {
-          SFX.voiceBlip('NOEN');
+        if (typeof SETTINGS !== 'undefined' && SETTINGS.syncUI) SETTINGS.syncUI();
+        if (preview) {
+          if (mode === 'SPEECH') {
+            const curTxt = document.getElementById('dialogue-text');
+            const curSp = document.getElementById('speaker-name');
+            if (curTxt && curTxt.innerHTML) speak(curSp ? curSp.textContent : 'NOEN', curTxt.innerHTML);
+          } else if (mode === 'BLIPS') {
+            SFX.voiceBlip('NOEN');
+          }
         }
         return mode;
       }
 
-      return { getMode: () => mode, speak, stop, toggle, syncUI };
+      function toggle() {
+        const next = mode === 'BLIPS' ? 'SPEECH' : mode === 'SPEECH' ? 'OFF' : 'BLIPS';
+        return setMode(next, true);
+      }
+
+      function testVoice() {
+        if (SFX && SFX.getMode && SFX.getMode() === 'MUTE') {
+          if (typeof SETTINGS !== 'undefined' && SETTINGS.setAudioMode) SETTINGS.setAudioMode('FULL');
+        }
+        if (mode === 'BLIPS') {
+          [0, 90, 180, 270, 360].forEach(ms => setTimeout(() => SFX.voiceBlip('NOEN'), ms));
+        } else {
+          speak('NOEN', 'Elyria never sleeps. Neither do the memories you bury.', true);
+        }
+      }
+
+      return { getMode: () => mode, speak, stop, toggle, setMode, syncUI, testVoice };
     })();
 
     function toggleVoiceMode() {
       const m = VOICE.toggle();
       setCaption(m === 'SPEECH' ? '[🗣️ VOICE ACTING ON] Full spoken character voices enabled (tap again for OFF)' : m === 'BLIPS' ? '[🗣️ CHARACTER BLIPS ON] Stylized noir character voice blips enabled' : '[🗣️ VOICE OFF] Silent dialogue text');
+    }
+
+    // =========================================================================
+    // 1C. V15.3 GAME SETTINGS, LIVE AUDIO MIXER, ACCESSIBILITY & SAVE BACKUP
+    // =========================================================================
+    const SETTINGS = (() => {
+      const KEY = 'noen_settings_v1';
+      const BACKUP_KEYS = [
+        'noen_elyria_save_v70',
+        'noen_elyria_achievements_v10',
+        'noen_forensic_records_v1',
+        'noen_augs_state_v1',
+        'noen_replay_meta_v1',
+        'noen_voice_mode_v1',
+        'noen_settings_v1'
+      ];
+      const DEFAULTS = {
+        musicVol: 75,
+        rainVol: 75,
+        sfxVol: 85,
+        voiceVol: 92,
+        voiceRate: 100,
+        textSpeed: 'NORMAL', // 'SLOW' | 'NORMAL' | 'FAST' | 'INSTANT'
+        textSize: 'STD',     // 'COMPACT' | 'STD' | 'LARGE'
+        weatherFx: true,
+        reducedMotion: false,
+        brightPins: false,
+        highContrast: false,
+        forensicRelaxed: false
+      };
+
+      let cfg = { ...DEFAULTS };
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') cfg = { ...DEFAULTS, ...parsed };
+        }
+      } catch (_) {}
+
+      function save() {
+        try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (_) {}
+      }
+
+      function syncAudioHeaderBtn() {
+        const btn = document.getElementById('btn-audio');
+        if (!btn || !SFX || !SFX.getMode) return;
+        const m = SFX.getMode();
+        btn.textContent = m === 'FULL' ? '🔊 MUSIC' : m === 'SFX' ? '🔔 SFX' : '🔇 MUTE';
+      }
+
+      function applyAll() {
+        if (SFX && SFX.setVolumes) {
+          SFX.setVolumes({
+            music: cfg.musicVol / 100,
+            rain: cfg.rainVol / 100,
+            sfx: cfg.sfxVol / 100
+          });
+        }
+        if (document.body) {
+          document.body.classList.toggle('text-compact', cfg.textSize === 'COMPACT');
+          document.body.classList.toggle('text-large', cfg.textSize === 'LARGE');
+          document.body.classList.toggle('reduced-motion', Boolean(cfg.reducedMotion));
+          document.body.classList.toggle('bright-pins', Boolean(cfg.brightPins));
+          document.body.classList.toggle('high-contrast', Boolean(cfg.highContrast));
+        }
+        const rainCv = document.getElementById('rain-canvas');
+        if (rainCv) rainCv.style.opacity = cfg.weatherFx ? '0.6' : '0';
+        if (typeof forensicState === 'object' && forensicState) {
+          forensicState.relaxed = Boolean(cfg.forensicRelaxed);
+          if (typeof syncForensicModeBtn === 'function') syncForensicModeBtn();
+        }
+        syncAudioHeaderBtn();
+        if (typeof VOICE !== 'undefined' && VOICE.syncUI) VOICE.syncUI();
+        syncUI();
+      }
+
+      function stylePill(el, active, activeCls) {
+        if (!el) return;
+        el.className = active
+          ? activeCls
+          : 'px-2.5 py-1 rounded border border-slate-700 bg-slate-900 text-slate-400 font-bold';
+      }
+
+      function styleToggle(id, on) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = on ? 'ON' : 'OFF';
+        el.className = on
+          ? 'min-w-[64px] min-h-[34px] px-2.5 py-1 rounded-lg border border-emerald-400/60 bg-emerald-500/20 text-emerald-200 text-[11px] font-mono font-bold'
+          : 'min-w-[64px] min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900 text-slate-400 text-[11px] font-mono font-bold';
+      }
+
+      function syncUI() {
+        const mapVal = [
+          ['set-slider-music', 'set-val-music', cfg.musicVol, `${cfg.musicVol}%`],
+          ['set-slider-rain', 'set-val-rain', cfg.rainVol, `${cfg.rainVol}%`],
+          ['set-slider-sfx', 'set-val-sfx', cfg.sfxVol, `${cfg.sfxVol}%`],
+          ['set-slider-voice', 'set-val-voice', cfg.voiceVol, `${cfg.voiceVol}%`],
+          ['set-slider-vrate', 'set-val-vrate', cfg.voiceRate, `${(cfg.voiceRate / 100).toFixed(2)}×`]
+        ];
+        mapVal.forEach(([sId, vId, num, txt]) => {
+          const s = document.getElementById(sId);
+          const v = document.getElementById(vId);
+          if (s) s.value = String(num);
+          if (v) v.textContent = txt;
+        });
+
+        const am = SFX && SFX.getMode ? SFX.getMode() : 'FULL';
+        ['FULL', 'SFX', 'MUTE'].forEach(m => {
+          stylePill(
+            document.getElementById(`set-amode-${m}`),
+            am === m,
+            'px-2 py-1 rounded border border-cyan-400/70 bg-cyan-500/20 text-cyan-200 font-bold'
+          );
+        });
+
+        const vm = typeof VOICE !== 'undefined' && VOICE.getMode ? VOICE.getMode() : 'BLIPS';
+        ['BLIPS', 'SPEECH', 'OFF'].forEach(m => {
+          stylePill(
+            document.getElementById(`set-vmode-${m}`),
+            vm === m,
+            m === 'SPEECH'
+              ? 'px-2.5 py-1 rounded border border-emerald-400/70 bg-emerald-500/20 text-emerald-200 font-bold'
+              : 'px-2.5 py-1 rounded border border-fuchsia-400/70 bg-fuchsia-500/20 text-fuchsia-200 font-bold'
+          );
+        });
+
+        ['SLOW', 'NORMAL', 'FAST', 'INSTANT'].forEach(sp => {
+          stylePill(
+            document.getElementById(`set-tspeed-${sp}`),
+            cfg.textSpeed === sp,
+            'px-2 py-1 rounded border border-amber-400/70 bg-amber-500/20 text-amber-200 font-bold'
+          );
+        });
+
+        ['COMPACT', 'STD', 'LARGE'].forEach(sz => {
+          stylePill(
+            document.getElementById(`set-tsize-${sz}`),
+            cfg.textSize === sz,
+            'px-2.5 py-1 rounded border border-amber-400/70 bg-amber-500/20 text-amber-200 font-bold'
+          );
+        });
+
+        const relBtn = document.getElementById('set-btn-relaxed');
+        if (relBtn) {
+          if (cfg.forensicRelaxed) {
+            relBtn.textContent = '🌧 RELAXED (NO TIMER)';
+            relBtn.className = 'min-h-[34px] px-3 py-1 rounded-lg border border-emerald-400/60 bg-emerald-500/15 text-emerald-200 text-[11px] font-mono font-bold shrink-0';
+          } else {
+            relBtn.textContent = '⏱ TIMED RUSH';
+            relBtn.className = 'min-h-[34px] px-3 py-1 rounded-lg border border-rose-400/60 bg-rose-500/15 text-rose-200 text-[11px] font-mono font-bold shrink-0';
+          }
+        }
+
+        styleToggle('set-tog-weatherFx', cfg.weatherFx);
+        styleToggle('set-tog-reducedMotion', cfg.reducedMotion);
+        styleToggle('set-tog-brightPins', cfg.brightPins);
+        styleToggle('set-tog-highContrast', cfg.highContrast);
+      }
+
+      function set(key, value) {
+        cfg[key] = value;
+        save();
+        applyAll();
+      }
+
+      function toggle(key) {
+        cfg[key] = !cfg[key];
+        if (SFX && SFX.click) SFX.click();
+        save();
+        applyAll();
+      }
+
+      function setAudioMode(mode) {
+        if (SFX && SFX.setMode) SFX.setMode(mode);
+        if (mode === 'MUTE' && typeof VOICE !== 'undefined') VOICE.stop();
+        syncAudioHeaderBtn();
+        syncUI();
+      }
+
+      function setVoiceMode(mode) {
+        if (typeof VOICE !== 'undefined' && VOICE.setMode) VOICE.setMode(mode, true);
+        syncUI();
+      }
+
+      function toggleForensicRelaxed() {
+        cfg.forensicRelaxed = !cfg.forensicRelaxed;
+        if (SFX && SFX.click) SFX.click();
+        save();
+        applyAll();
+      }
+
+      function showSaveStatus(msg, isError = false) {
+        const el = document.getElementById('settings-save-status');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = `text-[11px] font-mono px-2.5 py-1.5 rounded-lg border ${
+          isError ? 'bg-rose-950/60 border-rose-500/50 text-rose-200' : 'bg-emerald-950/50 border-emerald-500/40 text-emerald-300'
+        }`;
+        el.classList.remove('hidden');
+      }
+
+      function exportSave() {
+        const bundle = { app: 'NOEN_THE_GRAY_NOISE', version: 'v15.3', exportedAt: new Date().toISOString(), data: {} };
+        BACKUP_KEYS.forEach(k => {
+          try {
+            const v = localStorage.getItem(k);
+            if (v !== null) bundle.data[k] = v;
+          } catch (_) {}
+        });
+        const code = btoa(unescape(encodeURIComponent(JSON.stringify(bundle))));
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code)
+            .then(() => showSaveStatus('✅ Save Code copied to clipboard! Paste it on another device to transfer progress.'))
+            .catch(() => {
+              const box = document.getElementById('settings-import-box');
+              const inp = document.getElementById('settings-import-input');
+              if (box && inp) { box.classList.remove('hidden'); inp.value = code; inp.select(); }
+              showSaveStatus('📋 Copy the highlighted Save Code from the box above.');
+            });
+        } else {
+          const box = document.getElementById('settings-import-box');
+          const inp = document.getElementById('settings-import-input');
+          if (box && inp) { box.classList.remove('hidden'); inp.value = code; inp.select(); }
+          showSaveStatus('📋 Copy the Save Code from the box above.');
+        }
+        if (SFX && SFX.click) SFX.click();
+      }
+
+      function toggleImportBox() {
+        const box = document.getElementById('settings-import-box');
+        if (box) box.classList.toggle('hidden');
+        if (SFX && SFX.click) SFX.click();
+      }
+
+      function applyImportSave() {
+        const inp = document.getElementById('settings-import-input');
+        const raw = (inp ? inp.value : '').trim();
+        if (!raw) { showSaveStatus('⚠️ Paste a Save Code first.', true); return; }
+        try {
+          let parsed;
+          if (raw.startsWith('{')) parsed = JSON.parse(raw);
+          else parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+          if (!parsed || parsed.app !== 'NOEN_THE_GRAY_NOISE' || !parsed.data) {
+            throw new Error('Invalid NOEN backup format');
+          }
+          Object.entries(parsed.data).forEach(([k, v]) => {
+            if (BACKUP_KEYS.includes(k) && typeof v === 'string') {
+              localStorage.setItem(k, v);
+            }
+          });
+          showSaveStatus('✅ Save restored! Reloading Elyria...');
+          setTimeout(() => location.reload(), 650);
+        } catch (_) {
+          showSaveStatus('❌ Invalid Save Code. Make sure you copied the full text.', true);
+        }
+      }
+
+      function resetDefaults() {
+        cfg = { ...DEFAULTS };
+        save();
+        applyAll();
+        if (SFX && SFX.click) SFX.click();
+        showSaveStatus('↺ Settings restored to default values.');
+      }
+
+      return {
+        get: () => cfg,
+        set,
+        toggle,
+        setAudioMode,
+        setVoiceMode,
+        toggleForensicRelaxed,
+        applyAll,
+        syncUI,
+        syncAudioHeaderBtn,
+        exportSave,
+        toggleImportBox,
+        applyImportSave,
+        resetDefaults
+      };
+    })();
+
+    function openSettingsModal() {
+      if (SFX && SFX.click) SFX.click();
+      SETTINGS.syncUI();
+      openModal('modal-settings');
     }
 
     // =========================================================================
@@ -2801,12 +3357,16 @@
 
     function typeDialogueHTML(el, html, speaker = 'NOEN', allowVoice = true) {
       if (dialogueTypeTimer) { clearInterval(dialogueTypeTimer); dialogueTypeTimer = null; }
+      const speed = (typeof SETTINGS !== 'undefined' && SETTINGS.get) ? SETTINGS.get().textSpeed : 'NORMAL';
       const tokens = html.match(/<[^>]+>|[^<]/g) || [];
-      if (tokens.length <= 16) {
+      if (speed === 'INSTANT' || tokens.length <= 16) {
         el.innerHTML = html;
         if (allowVoice && typeof VOICE !== 'undefined' && VOICE.getMode() === 'SPEECH') VOICE.speak(speaker, html);
+        else if (allowVoice && typeof VOICE !== 'undefined' && VOICE.getMode() === 'BLIPS' && SFX && SFX.voiceBlip) SFX.voiceBlip(speaker);
         return;
       }
+      const stepChars = speed === 'FAST' ? 3 : speed === 'SLOW' ? 1 : 2;
+      const tickMs = speed === 'FAST' ? 12 : speed === 'SLOW' ? 34 : 22;
       let i = 0, out = '', tickCount = 0;
       el.innerHTML = '';
       el.onclick = () => {
@@ -2821,7 +3381,7 @@
       }
       dialogueTypeTimer = setInterval(() => {
         let vis = 0, lastChar = '';
-        while (i < tokens.length && vis < 2) {
+        while (i < tokens.length && vis < stepChars) {
           const tok = tokens[i++];
           out += tok;
           if (!tok.startsWith('<')) { vis++; lastChar = tok; }
@@ -2836,7 +3396,7 @@
           dialogueTypeTimer = null;
           el.innerHTML = html;
         }
-      }, 22);
+      }, tickMs);
     }
 
     function setDialogue(speaker, mood, text, choices = [], stressSpike = false, autoScroll = true) {
@@ -5429,6 +5989,7 @@
       if (mode === 'MUTE' && typeof VOICE !== 'undefined') VOICE.stop();
       const btn = document.getElementById('btn-audio');
       btn.textContent = mode === 'FULL' ? '🔊 MUSIC' : mode === 'SFX' ? '🔔 SFX' : '🔇 MUTE';
+      if (typeof SETTINGS !== 'undefined' && SETTINGS.syncUI) SETTINGS.syncUI();
     };
     document.getElementById('btn-assist').onclick = () => {
       SFX.click();
@@ -5447,7 +6008,7 @@
       else if (k === 'a') openAchievementsModal();
       else if (k === 'tab') { e.preventDefault(); openSolveBoard(); }
       else if (k === 'escape') {
-        ['modal-tuner','modal-puzzle','modal-safe','modal-grimoire','modal-board','modal-board-c2','modal-board-c3','modal-board-c4','modal-keepsake','modal-choir','modal-timeline','modal-brokers','modal-warden','modal-sound-duel','modal-world-map','modal-puzzle-logic','modal-puzzle-cipher','modal-puzzle-circuit','modal-puzzle-blackwall','modal-puzzle-virus','modal-puzzle-knights','modal-missions','modal-lore','modal-achievements'].forEach(id => {
+        ['modal-tuner','modal-puzzle','modal-safe','modal-grimoire','modal-board','modal-board-c2','modal-board-c3','modal-board-c4','modal-keepsake','modal-choir','modal-timeline','modal-brokers','modal-warden','modal-sound-duel','modal-world-map','modal-puzzle-logic','modal-puzzle-cipher','modal-puzzle-circuit','modal-puzzle-blackwall','modal-puzzle-virus','modal-puzzle-knights','modal-missions','modal-lore','modal-achievements','modal-settings'].forEach(id => {
           const m = document.getElementById(id);
           if (m) m.classList.add('hidden');
         });
@@ -5473,6 +6034,7 @@
       if (vp) {
         vp.addEventListener('pointermove', (e) => {
           if (e.pointerType !== 'mouse') return;
+          if (typeof SETTINGS !== 'undefined' && SETTINGS.get && SETTINGS.get().reducedMotion) return;
           const art = document.getElementById('scene-art');
           if (!art) return;
           const rect = vp.getBoundingClientRect();
@@ -5502,6 +6064,10 @@
         }
         const W = cv.width, H = cv.height;
         c.clearRect(0, 0, W, H);
+        if (typeof SETTINGS !== 'undefined' && SETTINGS.get && !SETTINGS.get().weatherFx) {
+          requestAnimationFrame(loop);
+          return;
+        }
         const mode = getMode();
 
         if (mode === 'RAIN') {
@@ -8375,6 +8941,9 @@
     function toggleForensicRelaxed() {
       SFX.click();
       forensicState.relaxed = !forensicState.relaxed;
+      if (typeof SETTINGS !== 'undefined' && SETTINGS.set) {
+        SETTINGS.set('forensicRelaxed', forensicState.relaxed);
+      }
       syncForensicModeBtn();
       if (forensicState.stage === 'sweep') {
         clearForensicTimer();
@@ -9493,9 +10062,10 @@
       if (k === 'g') openAugsModal();
       else if (k === 'c') openCorkboardModal();
       else if (k === 'j') openJukeboxModal();
+      else if (k === 's') openSettingsModal();
       else if (e.key === 'Escape') {
         if (SFX && SFX.setTension) SFX.setTension(false);
-        ['modal-tablet', 'modal-corkboard', 'modal-forensic', 'modal-augs', 'modal-jukebox'].forEach(id => {
+        ['modal-tablet', 'modal-corkboard', 'modal-forensic', 'modal-augs', 'modal-jukebox', 'modal-settings'].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.classList.add('hidden');
         });
@@ -9505,6 +10075,7 @@
     loadReplayMeta();
     syncCorkboardCounts();
     renderTabletMeta();
+    if (typeof SETTINGS !== 'undefined') SETTINGS.applyAll();
     if (typeof VOICE !== 'undefined') VOICE.syncUI();
     renderScene();
 
