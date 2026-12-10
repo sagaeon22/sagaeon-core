@@ -1863,16 +1863,43 @@
           </div>
         </div>
 
-        <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-1 text-[11px] font-mono">
-            <span class="text-slate-400 mr-1">VOICE:</span>
-            <button id="set-vmode-BLIPS" onclick="SETTINGS.setVoiceMode('BLIPS')" class="px-2.5 py-1 rounded border border-fuchsia-400/60 bg-fuchsia-500/20 text-fuchsia-200 font-bold">BLIPS</button>
-            <button id="set-vmode-SPEECH" onclick="SETTINGS.setVoiceMode('SPEECH')" class="px-2.5 py-1 rounded border border-slate-700 bg-slate-900 text-slate-400 font-bold">VOICE</button>
-            <button id="set-vmode-OFF" onclick="SETTINGS.setVoiceMode('OFF')" class="px-2.5 py-1 rounded border border-slate-700 bg-slate-900 text-slate-400 font-bold">OFF</button>
+        <div class="pt-2 border-t border-slate-800 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1 text-[11px] font-mono">
+              <span class="text-slate-400 mr-1">VOICE:</span>
+              <button id="set-vmode-BLIPS" onclick="SETTINGS.setVoiceMode('BLIPS')" class="px-2.5 py-1 rounded border border-fuchsia-400/60 bg-fuchsia-500/20 text-fuchsia-200 font-bold">BLIPS</button>
+              <button id="set-vmode-SPEECH" onclick="SETTINGS.setVoiceMode('SPEECH')" class="px-2.5 py-1 rounded border border-slate-700 bg-slate-900 text-slate-400 font-bold">VOICE</button>
+              <button id="set-vmode-OFF" onclick="SETTINGS.setVoiceMode('OFF')" class="px-2.5 py-1 rounded border border-slate-700 bg-slate-900 text-slate-400 font-bold">OFF</button>
+            </div>
+            <button onclick="VOICE.testVoice('NOEN')" class="px-3 py-1.5 rounded-lg border border-emerald-400/60 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 text-[11px] font-mono font-bold transition">
+              ▶ TEST VOICE
+            </button>
           </div>
-          <button onclick="VOICE.testVoice()" class="px-3 py-1.5 rounded-lg border border-emerald-400/60 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 text-[11px] font-mono font-bold transition">
-            ▶ TEST VOICE
-          </button>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-[11px] font-mono text-slate-300">
+                <span>👨 Male Cast (Noen, Marco)</span>
+                <button onclick="VOICE.testVoice('NOEN', true)" class="text-cyan-300 hover:underline">▶ Hear</button>
+              </div>
+              <select id="set-select-male-voice" onchange="SETTINGS.set('maleVoiceName', this.value); VOICE.testVoice('NOEN', true);" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs text-slate-100 outline-none focus:border-cyan-400">
+                <option value="AUTO">✨ Auto (Best Neural / Enhanced)</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-[11px] font-mono text-slate-300">
+                <span>👩 Female Cast (Mina, Vael)</span>
+                <button onclick="VOICE.testVoice('MINA', true)" class="text-fuchsia-300 hover:underline">▶ Hear</button>
+              </div>
+              <select id="set-select-female-voice" onchange="SETTINGS.set('femaleVoiceName', this.value); VOICE.testVoice('MINA', true);" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs text-slate-100 outline-none focus:border-fuchsia-400">
+                <option value="AUTO">✨ Auto (Best Neural / Enhanced)</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-400 leading-snug">
+            💡 <b class="text-slate-200">Want way better spoken voices on iPhone / Mac?</b> Download free <b>Enhanced / Premium</b> voices in <i>Settings → Accessibility → Spoken Content → Voices → English</i> (try <b>Evan</b>, <b>Nathan</b>, <b>Ava</b>, or <b>Zoe</b>) — NOEN picks them automatically!
+          </p>
         </div>
       </section>
 
@@ -2525,37 +2552,54 @@
         ),
         voiceBlip: (speaker) => {
           if (audioMode === 'MUTE') return;
+          const c = init(); if (!c || !sfxGain) return;
           const sp = String(speaker || 'NOEN').toUpperCase();
           const profiles = {
-            NOEN:         { f: 182, type: 'triangle', vol: 0.032, slide: 0.94 },
-            'DET. MARCO': { f: 148, type: 'triangle', vol: 0.034, slide: 0.92 },
-            MARCO:        { f: 148, type: 'triangle', vol: 0.034, slide: 0.92 },
-            MINA:         { f: 355, type: 'sine',     vol: 0.030, slide: 1.04 },
-            VAEL:         { f: 425, type: 'sine',     vol: 0.026, slide: 0.98 },
-            ECHO:         { f: 680, type: 'sine',     vol: 0.030, slide: 1.18 },
-            SOMBRA:       { f: 520, type: 'sine',     vol: 0.024, slide: 1.08 },
-            CLEO:         { f: 465, type: 'sine',     vol: 0.028, slide: 1.01 },
-            'DR. SOLIS':  { f: 205, type: 'triangle', vol: 0.032, slide: 0.96 },
-            SOLIS:        { f: 205, type: 'triangle', vol: 0.032, slide: 0.96 },
-            ELENA:        { f: 315, type: 'sine',     vol: 0.030, slide: 1.02 },
-            VESPER:       { f: 375, type: 'sine',     vol: 0.028, slide: 1.01 },
-            LYRA:         { f: 395, type: 'triangle', vol: 0.028, slide: 1.04 },
-            SYLVIA:       { f: 285, type: 'triangle', vol: 0.030, slide: 0.95 },
-            RYKER:        { f: 242, type: 'triangle', vol: 0.032, slide: 0.97 },
-            'UNIT-7':     { f: 295, type: 'triangle', vol: 0.028, slide: 0.88 },
-            'NULL-09':    { f: 162, type: 'sawtooth', vol: 0.018, slide: 0.86 },
-            CARTOGRAPHER: { f: 235, type: 'sine',     vol: 0.026, slide: 1.05 },
-            UNKNOWN:      { f: 215, type: 'triangle', vol: 0.026, slide: 0.90 }
+            NOEN:         { f: 168, cut: 780,  vol: 0.036, slide: 0.96 },
+            'DET. MARCO': { f: 142, cut: 680,  vol: 0.038, slide: 0.94 },
+            MARCO:        { f: 142, cut: 680,  vol: 0.038, slide: 0.94 },
+            MINA:         { f: 310, cut: 1180, vol: 0.030, slide: 1.03 },
+            VAEL:         { f: 365, cut: 1050, vol: 0.026, slide: 0.98 },
+            ECHO:         { f: 560, cut: 1650, vol: 0.026, slide: 1.10 },
+            SOMBRA:       { f: 420, cut: 1200, vol: 0.022, slide: 1.05 },
+            CLEO:         { f: 390, cut: 1320, vol: 0.028, slide: 1.01 },
+            'DR. SOLIS':  { f: 192, cut: 860,  vol: 0.034, slide: 0.97 },
+            SOLIS:        { f: 192, cut: 860,  vol: 0.034, slide: 0.97 },
+            ELENA:        { f: 285, cut: 1120, vol: 0.030, slide: 1.02 },
+            VESPER:       { f: 335, cut: 1180, vol: 0.028, slide: 1.01 },
+            LYRA:         { f: 350, cut: 1240, vol: 0.028, slide: 1.03 },
+            SYLVIA:       { f: 255, cut: 960,  vol: 0.032, slide: 0.96 },
+            RYKER:        { f: 218, cut: 920,  vol: 0.034, slide: 0.98 },
+            'UNIT-7':     { f: 245, cut: 980,  vol: 0.028, slide: 0.92 },
+            'NULL-09':    { f: 152, cut: 720,  vol: 0.030, slide: 0.90 },
+            CARTOGRAPHER: { f: 210, cut: 880,  vol: 0.028, slide: 1.02 },
+            UNKNOWN:      { f: 195, cut: 820,  vol: 0.028, slide: 0.94 }
           };
           const p = profiles[sp] || profiles[Object.keys(profiles).find(k => sp.includes(k))] || profiles.NOEN;
-          const jitter = 0.95 + Math.random() * 0.11;
-          tone(p.f * jitter, 0.044, p.type, p.vol, p.f * jitter * p.slide);
+          const now = c.currentTime;
+          const jitter = 0.96 + Math.random() * 0.08;
+          const f0 = p.f * jitter;
+          const osc = c.createOscillator();
+          const flt = c.createBiquadFilter();
+          const g = c.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f0, now);
+          osc.frequency.exponentialRampToValueAtTime(f0 * p.slide, now + 0.062);
+          flt.type = 'lowpass';
+          flt.frequency.setValueAtTime(p.cut, now);
+          flt.Q.value = 1.4;
+          g.gain.setValueAtTime(0.0008, now);
+          g.gain.linearRampToValueAtTime(p.vol, now + 0.014);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.068);
+          osc.connect(flt).connect(g).connect(sfxGain);
+          osc.start(now);
+          osc.stop(now + 0.075);
         }
       };
     })();
 
     // =========================================================================
-    // 1B. V15.2 DUAL VOICE ENGINE (CHARACTER BLIPS + WEB SPEECH API SPOKEN VO)
+    // 1B. V15.4 SMART NEURAL VOICE ENGINE (WARM BLIPS + RANKED NATURAL VOICES)
     // =========================================================================
     const VOICE = (() => {
       const KEY = 'noen_voice_mode_v1';
@@ -2565,45 +2609,106 @@
         if (saved === 'BLIPS' || saved === 'SPEECH' || saved === 'OFF') mode = saved;
       } catch (_) {}
 
+      const NOVELTY_BLOCK = /albert|bad news|bahh|bells|boing|bubbles|cellos|eddy|flo|fred|good news|grandma|grandpa|jester|junior|kathy|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox|espeak/i;
+      const FEMALE_NAMES = /ava|zoe|allison|samantha|serena|stephanie|karen|moira|tessa|kate|martha|nicky|victoria|aria|jenny|emma|sonia|libby|clara|molly|google us english|google uk english female|female|siri.*(1|3|4)/i;
+      const MALE_NAMES = /evan|nathan|malcolm|jamie|daniel|arthur|oliver|aaron|alex|tom|lee|gordon|guy|andrew|brian|steffan|ryan|davis|christopher|google uk english male|male|siri.*(2|5)/i;
+
       let voicesCache = [];
+      function scoreVoice(v) {
+        if (!v || !/^en/i.test(v.lang)) return -999;
+        if (NOVELTY_BLOCK.test(v.name)) return -500;
+        let s = 10;
+        if (/premium|natural|neural|online/i.test(v.name)) s += 120;
+        else if (/enhanced|studio|wavenet|siri/i.test(v.name)) s += 85;
+        if (!v.localService) s += 40; // Cloud neural voices on Chrome/Edge sound far better
+        if (/ava|zoe|evan|nathan|jamie|serena|aria|jenny|guy|andrew|brian|emma|google uk english|google us english/i.test(v.name)) s += 45;
+        else if (/daniel|samantha|karen|moira|tessa|allison|arthur|oliver|alex/i.test(v.name)) s += 25;
+        if (/en-US|en-GB/i.test(v.lang)) s += 8;
+        return s;
+      }
+
+      function getRankedEnglishVoices() {
+        if (!voicesCache.length && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+          voicesCache = window.speechSynthesis.getVoices() || [];
+        }
+        return voicesCache
+          .filter(v => /^en/i.test(v.lang) && !NOVELTY_BLOCK.test(v.name))
+          .sort((a, b) => scoreVoice(b) - scoreVoice(a));
+      }
+
+      function populateVoicePickers() {
+        const ranked = getRankedEnglishVoices();
+        const prefs = (typeof SETTINGS !== 'undefined' && SETTINGS.get) ? SETTINGS.get() : null;
+        const mSel = document.getElementById('set-select-male-voice');
+        const fSel = document.getElementById('set-select-female-voice');
+        if (!mSel && !fSel) return;
+
+        const buildOpts = (sel, gender, savedVal) => {
+          if (!sel) return;
+          const autoBest = pickVoice(gender, true);
+          const autoLabel = autoBest ? `✨ Auto (${autoBest.name})` : '✨ Auto (Best Available)';
+          const ordered = [...ranked].sort((a, b) => {
+            const aMatch = gender === 'F' ? FEMALE_NAMES.test(a.name) : MALE_NAMES.test(a.name);
+            const bMatch = gender === 'F' ? FEMALE_NAMES.test(b.name) : MALE_NAMES.test(b.name);
+            if (aMatch !== bMatch) return aMatch ? -1 : 1;
+            return scoreVoice(b) - scoreVoice(a);
+          });
+          sel.innerHTML = `<option value="AUTO">${autoLabel}</option>` + ordered.map(v => {
+            const tag = /premium|natural|neural|online/i.test(v.name) ? '★ ' : /enhanced|siri/i.test(v.name) ? '✦ ' : '';
+            const safe = v.name.replace(/"/g, '&quot;');
+            return `<option value="${safe}">${tag}${v.name} (${v.lang})</option>`;
+          }).join('');
+          sel.value = savedVal && [...sel.options].some(o => o.value === savedVal) ? savedVal : 'AUTO';
+        };
+        buildOpts(mSel, 'M', prefs ? prefs.maleVoiceName : 'AUTO');
+        buildOpts(fSel, 'F', prefs ? prefs.femaleVoiceName : 'AUTO');
+      }
+
       function refreshVoices() {
         if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
         voicesCache = window.speechSynthesis.getVoices() || [];
+        populateVoicePickers();
       }
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         refreshVoices();
         window.speechSynthesis.onvoiceschanged = refreshVoices;
       }
 
+      // Tight natural pitch range (0.94 - 1.06) avoids robotic distortion on OS TTS voices
       const CAST_VOICE = {
-        NOEN:         { gender: 'M', pitch: 0.88, rate: 0.98 },
-        'DET. MARCO': { gender: 'M', pitch: 0.82, rate: 0.96 },
-        MARCO:        { gender: 'M', pitch: 0.82, rate: 0.96 },
-        'DR. SOLIS':  { gender: 'M', pitch: 0.90, rate: 0.93 },
-        SOLIS:        { gender: 'M', pitch: 0.90, rate: 0.93 },
-        RYKER:        { gender: 'M', pitch: 1.02, rate: 1.05 },
-        'NULL-09':    { gender: 'M', pitch: 0.68, rate: 0.92 },
-        CARTOGRAPHER: { gender: 'M', pitch: 0.78, rate: 0.90 },
-        'UNIT-7':     { gender: 'M', pitch: 0.74, rate: 0.94 },
-        MINA:         { gender: 'F', pitch: 1.12, rate: 1.03 },
-        VAEL:         { gender: 'F', pitch: 1.06, rate: 0.91 },
-        CLEO:         { gender: 'F', pitch: 1.14, rate: 1.06 },
-        ELENA:        { gender: 'F', pitch: 1.02, rate: 0.99 },
-        VESPER:       { gender: 'F', pitch: 1.08, rate: 1.00 },
-        LYRA:         { gender: 'F', pitch: 1.10, rate: 1.04 },
-        SYLVIA:       { gender: 'F', pitch: 0.94, rate: 0.95 },
-        ECHO:         { gender: 'F', pitch: 1.42, rate: 1.12 },
-        SOMBRA:       { gender: 'F', pitch: 1.25, rate: 0.98 }
+        NOEN:         { gender: 'M', pitch: 0.96, rate: 0.98 },
+        'DET. MARCO': { gender: 'M', pitch: 0.93, rate: 0.96 },
+        MARCO:        { gender: 'M', pitch: 0.93, rate: 0.96 },
+        'DR. SOLIS':  { gender: 'M', pitch: 0.98, rate: 0.95 },
+        SOLIS:        { gender: 'M', pitch: 0.98, rate: 0.95 },
+        RYKER:        { gender: 'M', pitch: 1.02, rate: 1.03 },
+        'NULL-09':    { gender: 'M', pitch: 0.89, rate: 0.93 },
+        CARTOGRAPHER: { gender: 'M', pitch: 0.94, rate: 0.94 },
+        'UNIT-7':     { gender: 'M', pitch: 0.91, rate: 0.96 },
+        MINA:         { gender: 'F', pitch: 1.03, rate: 1.02 },
+        VAEL:         { gender: 'F', pitch: 1.00, rate: 0.94 },
+        CLEO:         { gender: 'F', pitch: 1.04, rate: 1.04 },
+        ELENA:        { gender: 'F', pitch: 1.00, rate: 0.99 },
+        VESPER:       { gender: 'F', pitch: 1.02, rate: 1.00 },
+        LYRA:         { gender: 'F', pitch: 1.03, rate: 1.02 },
+        SYLVIA:       { gender: 'F', pitch: 0.97, rate: 0.96 },
+        ECHO:         { gender: 'F', pitch: 1.12, rate: 1.08 },
+        SOMBRA:       { gender: 'F', pitch: 1.06, rate: 0.98 }
       };
 
-      function pickVoice(gender) {
-        if (!voicesCache.length) refreshVoices();
-        const en = voicesCache.filter(v => /^en/i.test(v.lang));
-        if (!en.length) return null;
-        const femaleHints = /samantha|nicky|karen|moira|tessa|victoria|ava|allison|aria|jenny|zira|google us english|female/i;
-        const maleHints = /daniel|aaron|alex|arthur|oliver|fred|guy|davis|david|mark|male/i;
-        const preferred = en.find(v => gender === 'F' ? femaleHints.test(v.name) : maleHints.test(v.name));
-        return preferred || en[0];
+      function pickVoice(gender, ignoreCustom = false) {
+        const ranked = getRankedEnglishVoices();
+        if (!ranked.length) return null;
+        if (!ignoreCustom && typeof SETTINGS !== 'undefined' && SETTINGS.get) {
+          const prefs = SETTINGS.get();
+          const chosenName = gender === 'F' ? prefs.femaleVoiceName : prefs.maleVoiceName;
+          if (chosenName && chosenName !== 'AUTO') {
+            const exact = ranked.find(v => v.name === chosenName);
+            if (exact) return exact;
+          }
+        }
+        const preferred = ranked.find(v => gender === 'F' ? FEMALE_NAMES.test(v.name) : MALE_NAMES.test(v.name));
+        return preferred || ranked[0];
       }
 
       function cleanForSpeech(html) {
@@ -2643,7 +2748,7 @@
         if (v) utt.voice = v;
         utt.lang = v ? v.lang : 'en-US';
         utt.pitch = cfg.pitch;
-        utt.rate = Math.max(0.55, Math.min(1.85, cfg.rate * rateMult));
+        utt.rate = Math.max(0.65, Math.min(1.65, cfg.rate * rateMult));
         utt.volume = volMult;
         utt.onstart = () => { if (SFX && SFX.duckMusic) SFX.duckMusic(true); };
         utt.onend = () => { if (SFX && SFX.duckMusic) SFX.duckMusic(false); };
@@ -2690,18 +2795,22 @@
         return setMode(next, true);
       }
 
-      function testVoice() {
+      function testVoice(speaker = 'NOEN', forceSpeech = false) {
         if (SFX && SFX.getMode && SFX.getMode() === 'MUTE') {
           if (typeof SETTINGS !== 'undefined' && SETTINGS.setAudioMode) SETTINGS.setAudioMode('FULL');
         }
-        if (mode === 'BLIPS') {
-          [0, 90, 180, 270, 360].forEach(ms => setTimeout(() => SFX.voiceBlip('NOEN'), ms));
+        const sp = String(speaker || 'NOEN').toUpperCase();
+        if (!forceSpeech && mode === 'BLIPS') {
+          [0, 95, 190, 285, 380].forEach(ms => setTimeout(() => SFX.voiceBlip(sp), ms));
         } else {
-          speak('NOEN', 'Elyria never sleeps. Neither do the memories you bury.', true);
+          const line = sp === 'MINA'
+            ? 'Careful, Noen. The rain in La Candelaria washes away everything except the truth.'
+            : 'Elyria never sleeps. Neither do the memories you bury.';
+          speak(sp, line, true);
         }
       }
 
-      return { getMode: () => mode, speak, stop, toggle, setMode, syncUI, testVoice };
+      return { getMode: () => mode, speak, stop, toggle, setMode, syncUI, testVoice, populateVoicePickers };
     })();
 
     function toggleVoiceMode() {
@@ -2729,6 +2838,8 @@
         sfxVol: 85,
         voiceVol: 92,
         voiceRate: 100,
+        maleVoiceName: 'AUTO',
+        femaleVoiceName: 'AUTO',
         textSpeed: 'NORMAL', // 'SLOW' | 'NORMAL' | 'FAST' | 'INSTANT'
         textSize: 'STD',     // 'COMPACT' | 'STD' | 'LARGE'
         weatherFx: true,
@@ -2993,6 +3104,7 @@
 
     function openSettingsModal() {
       if (SFX && SFX.click) SFX.click();
+      if (typeof VOICE !== 'undefined' && VOICE.populateVoicePickers) VOICE.populateVoicePickers();
       SETTINGS.syncUI();
       openModal('modal-settings');
     }
