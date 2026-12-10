@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>NOEN: The Gray Noise — Elyria, 2045 (v11.0 • Missions, Lore & Achievements)</title>
-  <meta name="description" content="Play NOEN: The Gray Noise (v11.0) — a 2.5D cyber-noir detective mystery set in Elyria, 2045 with 4 Main Missions, 6 World Map Missions, Lore Codex, Mission Tracker, and 20 Achievements." />
-  <meta property="og:title" content="NOEN: The Gray Noise — Full Playable Edition (Elyria, 2045)" />
-  <meta property="og:description" content="Investigate all 4 Main Missions + 6 Elyria World Map missions with Lore Codex, step-by-step Mission Tracker, acoustic scanning, Elder Futhark runes, and 20 Achievements." />
+  <title>NOEN: The Gray Noise — Elyria, 2045 (Playable Cyber-Noir Detective Prototype)</title>
+  <link rel="canonical" href="https://www.sagaeon.com/noen-demo/" />
+  <meta name="description" content="Play NOEN: The Gray Noise — a 2.5D cyber-noir detective mystery set in Elyria, 2045 with 4 Main Cases, Daily Cold Cases, Hidden-Object Forensics, Evidence Corkboard, Cyberware Builds, and a living soundtrack." />
+  <meta property="og:title" content="NOEN: The Gray Noise — Playable Edition (Elyria, 2045)" />
+  <meta property="og:description" content="Investigate all 4 Main Cases + Daily Cold Cases + 6 Elyria World Map missions with Evidence Corkboard, Hidden-Object Forensics, Cyberware builds, and Elder Futhark runes." />
   <meta property="og:image" content="https://www.sagaeon.com/images/noen-steam-capsule.jpg" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -86,6 +87,48 @@
       0%, 100% { transform: scale(1) translateY(0px); filter: brightness(1); }
       50% { transform: scale(1.028) translateY(-1px); filter: brightness(1.05); }
     }
+    @keyframes portraitEnter {
+      0% { opacity: 0; transform: translateX(-10px) scale(0.95); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes portraitNervous {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-1.5px, 0.8px); }
+      40% { transform: translate(1.5px, -0.8px); }
+      60% { transform: translate(-1px, -0.5px); }
+      80% { transform: translate(1px, 0.5px); }
+    }
+    @keyframes portraitGlitch {
+      0%, 88%, 100% { filter: none; transform: translate(0, 0); }
+      91% { filter: hue-rotate(38deg) contrast(1.3); transform: translate(-2px, 0); }
+      94% { filter: hue-rotate(-28deg) brightness(1.18); transform: translate(2px, -1px); }
+      97% { filter: contrast(1.2); transform: translate(-1px, 0); }
+    }
+    @keyframes cameraDrift {
+      0%   { transform: scale(1.03) translate(0%, 0%); }
+      50%  { transform: scale(1.055) translate(-0.8%, -0.45%); }
+      100% { transform: scale(1.03) translate(0%, 0%); }
+    }
+    @keyframes echoHoverAura {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0px) scale(1); opacity: 0.52; }
+      50%      { transform: translate(-50%, -50%) translateY(-5px) scale(1.12); opacity: 0.82; }
+    }
+    @keyframes sombraCollarPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.45; }
+      50%      { transform: translate(-50%, -50%) scale(1.22); opacity: 0.85; }
+    }
+    @keyframes corkSnap {
+      0%   { transform: scaleX(0.3); color: #34d399; text-shadow: 0 0 18px #34d399; }
+      50%  { transform: scaleX(1.35); color: #fde047; text-shadow: 0 0 22px #fbbf24; }
+      100% { transform: scaleX(1); color: #fb7185; text-shadow: none; }
+    }
+    .scene-camera-drift { animation: cameraDrift 18s ease-in-out infinite; will-change: transform; }
+    .portrait-enter { animation: portraitEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .portrait-nervous img { animation: portraitNervous 0.36s ease-in-out infinite !important; }
+    .portrait-glitch img { animation: portraitGlitch 2.8s infinite !important; }
+    .echo-aura-fx { animation: echoHoverAura 3.4s ease-in-out infinite; pointer-events: none; }
+    .sombra-collar-fx { animation: sombraCollarPulse 2.8s ease-in-out infinite; pointer-events: none; }
+    .cork-snap-anim { animation: corkSnap 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
     #speaker-portrait img { animation: portraitBreathe 4.6s ease-in-out infinite; transform-origin: center 35%; }
     .memory-shimmer { color: #fda4af; text-shadow: 0 0 8px rgba(244,63,94,0.45); animation: glitchFlicker 3.2s infinite; }
     .memory-redact {
@@ -1690,7 +1733,7 @@
           <div id="cork-slot-a" class="sm:col-span-5 min-h-[54px] rounded-xl border-2 border-dashed border-cyan-500/50 bg-slate-900/80 px-3 py-2 flex items-center justify-center text-center text-xs font-mono text-slate-400">
             SLOT A • Tap a clue below
           </div>
-          <div class="sm:col-span-1 text-center font-mono text-rose-400 font-black text-base">━━</div>
+          <div id="cork-string-line" class="sm:col-span-1 text-center font-mono text-rose-400 font-black text-base">━━</div>
           <div id="cork-slot-b" class="sm:col-span-5 min-h-[54px] rounded-xl border-2 border-dashed border-amber-500/50 bg-slate-900/80 px-3 py-2 flex items-center justify-center text-center text-xs font-mono text-slate-400">
             SLOT B • Tap second clue
           </div>
@@ -2582,8 +2625,56 @@
 
     function setCaption(txt) { document.getElementById('caption-bar').textContent = txt; }
 
+    var lastDialogueSpeaker = null;
+    var dialogueTypeTimer = null;
+
+    function typeDialogueHTML(el, html) {
+      if (dialogueTypeTimer) { clearInterval(dialogueTypeTimer); dialogueTypeTimer = null; }
+      // Tokenize into HTML tags vs individual characters so markup never flickers!
+      const tokens = html.match(/<[^>]+>|[^<]/g) || [];
+      if (tokens.length <= 16) {
+        el.innerHTML = html;
+        return;
+      }
+      let i = 0, out = '';
+      el.innerHTML = '';
+      el.onclick = () => {
+        if (dialogueTypeTimer) {
+          clearInterval(dialogueTypeTimer);
+          dialogueTypeTimer = null;
+          el.innerHTML = html;
+        }
+      };
+      dialogueTypeTimer = setInterval(() => {
+        // Advance 2 visible chars per 18ms tick for snappy, crisp noir pacing (~0.8-1.3s)
+        let vis = 0;
+        while (i < tokens.length && vis < 2) {
+          const tok = tokens[i++];
+          out += tok;
+          if (!tok.startsWith('<')) vis++;
+        }
+        el.innerHTML = out;
+        if (i >= tokens.length) {
+          clearInterval(dialogueTypeTimer);
+          dialogueTypeTimer = null;
+          el.innerHTML = html;
+        }
+      }, 18);
+    }
+
     function setDialogue(speaker, mood, text, choices = [], stressSpike = false, autoScroll = true) {
-      document.getElementById('speaker-portrait').innerHTML = portraitSVG(speaker);
+      const portraitEl = document.getElementById('speaker-portrait');
+      portraitEl.innerHTML = portraitSVG(speaker);
+      const isGlitchSpeaker = ['VAEL', 'NULL-09', 'UNKNOWN', 'CARTOGRAPHER'].includes(speaker);
+      const changedSpeaker = speaker !== lastDialogueSpeaker;
+      lastDialogueSpeaker = speaker;
+      portraitEl.className = `w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden shrink-0 border-2 bg-slate-900 shadow-lg shadow-black/50 ${
+        stressSpike ? 'border-rose-400/80 portrait-nervous'
+        : isGlitchSpeaker ? 'border-fuchsia-400/80 portrait-glitch'
+        : speaker === 'ECHO' ? 'border-cyan-400/80'
+        : 'border-slate-700'
+      }${changedSpeaker ? ' portrait-enter' : ''}`;
+
       const nameEl = document.getElementById('speaker-name');
       nameEl.textContent = speaker;
       nameEl.className = `text-sm font-mono font-bold tracking-wider uppercase ${
@@ -2595,8 +2686,9 @@
       }`;
       if (speaker === 'ECHO' && SFX && SFX.echoChirp) SFX.echoChirp();
       else if (SFX && SFX.dialogueTick) SFX.dialogueTick();
+      if (SFX && SFX.setTension) SFX.setTension(Boolean(stressSpike));
       document.getElementById('speaker-mood').textContent = mood;
-      document.getElementById('dialogue-text').innerHTML = text;
+      typeDialogueHTML(document.getElementById('dialogue-text'), text);
 
       const stressBox = document.getElementById('vocal-stress-box');
       if (stressSpike) {
@@ -5184,25 +5276,110 @@
       }
     });
 
-    (function initRain() {
+    (function initAtmosphereEngine() {
       const cv = document.getElementById('rain-canvas');
+      if (!cv) return;
       const c = cv.getContext('2d');
-      const drops = Array.from({ length: 46 }, () => ({
-        x: Math.random() * 800, y: Math.random() * 450, l: 10 + Math.random() * 14, s: 4 + Math.random() * 4
+      const particles = Array.from({ length: 52 }, () => ({
+        x: Math.random() * 800,
+        y: Math.random() * 450,
+        l: 10 + Math.random() * 14,
+        r: 1.1 + Math.random() * 2.1,
+        vx: (Math.random() - 0.5) * 0.45,
+        s: 3.6 + Math.random() * 4.2,
+        phase: Math.random() * Math.PI * 2
       }));
+
+      // Subtle 2.5D mouse parallax on desktop viewport
+      const vp = document.getElementById('viewport');
+      if (vp) {
+        vp.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const art = document.getElementById('scene-art');
+          if (!art) return;
+          const rect = vp.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * -10;
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * -6;
+          art.style.transform = `translate3d(${nx.toFixed(1)}px, ${ny.toFixed(1)}px, 0)`;
+          art.style.transition = 'transform 0.18s ease-out';
+        });
+        vp.addEventListener('pointerleave', () => {
+          const art = document.getElementById('scene-art');
+          if (art) art.style.transform = 'translate3d(0,0,0)';
+        });
+      }
+
+      function getMode() {
+        const sc = (typeof state === 'object' && state) ? state.scene : 'SANCTUARY';
+        if (['CHAPEL_NAVE', 'CRYPT_ARCHIVE', 'CHAPEL_BALCONY', 'BADLANDS'].includes(sc)) return 'DUST';
+        if (['VAEL_LAB', 'CONTAINMENT_CORE', 'CHRONOCRISIS_CLINIC'].includes(sc)) return 'FROST';
+        if (['BLACKWALL', 'FRACTURED_CORRIDOR', 'UNDERGRID_MARKET', 'SOLIS_BUNKER', 'CLOSET'].includes(sc)) return 'EMBERS';
+        if (['CORP_ATRIUM', 'AURELIA_SPIRE', 'NEON_KNIGHTS_PLANT'].includes(sc)) return 'BOKEH';
+        return 'RAIN';
+      }
+
       function loop() {
         if (cv.width !== cv.clientWidth || cv.height !== cv.clientHeight) {
           cv.width = cv.clientWidth || 800; cv.height = cv.clientHeight || 450;
         }
-        c.clearRect(0, 0, cv.width, cv.height);
-        c.strokeStyle = 'rgba(148, 210, 245, 0.28)';
-        c.lineWidth = 1; c.beginPath();
-        for (const d of drops) {
-          c.moveTo(d.x, d.y); c.lineTo(d.x - 1.5, d.y + d.l);
-          d.y += d.s;
-          if (d.y > cv.height) { d.y = -15; d.x = Math.random() * cv.width; }
+        const W = cv.width, H = cv.height;
+        c.clearRect(0, 0, W, H);
+        const mode = getMode();
+
+        if (mode === 'RAIN') {
+          c.strokeStyle = 'rgba(148, 210, 245, 0.34)';
+          c.lineWidth = 1.1;
+          c.beginPath();
+          for (const p of particles) {
+            c.moveTo(p.x, p.y);
+            c.lineTo(p.x - 1.8, p.y + p.l);
+            p.y += p.s;
+            p.x -= 0.45;
+            if (p.y > H) { p.y = -16; p.x = Math.random() * (W + 30); }
+          }
+          c.stroke();
+        } else if (mode === 'DUST') {
+          for (const p of particles) {
+            p.phase += 0.025;
+            p.x += p.vx + Math.sin(p.phase) * 0.25;
+            p.y -= 0.28 + (p.r * 0.08);
+            if (p.y < -10) { p.y = H + 8; p.x = Math.random() * W; }
+            if (p.x < 0) p.x = W; else if (p.x > W) p.x = 0;
+            const alpha = 0.22 + 0.32 * (0.5 + 0.5 * Math.sin(p.phase));
+            c.fillStyle = `rgba(251, 191, 36, ${alpha.toFixed(2)})`;
+            c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill();
+          }
+        } else if (mode === 'FROST') {
+          for (const p of particles) {
+            p.phase += 0.02;
+            p.x += Math.sin(p.phase) * 0.35;
+            p.y += 0.45 + p.r * 0.18;
+            if (p.y > H + 10) { p.y = -8; p.x = Math.random() * W; }
+            const alpha = 0.24 + 0.35 * (0.5 + 0.5 * Math.cos(p.phase));
+            c.fillStyle = `rgba(165, 243, 252, ${alpha.toFixed(2)})`;
+            c.beginPath(); c.arc(p.x, p.y, p.r * 0.9, 0, Math.PI * 2); c.fill();
+          }
+        } else if (mode === 'EMBERS') {
+          for (const p of particles) {
+            p.phase += 0.04;
+            p.x += Math.sin(p.phase) * 0.55;
+            p.y -= 0.65 + p.r * 0.22;
+            if (p.y < -10) { p.y = H + 8; p.x = Math.random() * W; }
+            const alpha = 0.28 + 0.42 * (0.5 + 0.5 * Math.sin(p.phase * 1.3));
+            c.fillStyle = (p.r > 2.2) ? `rgba(192, 132, 252, ${alpha.toFixed(2)})` : `rgba(251, 113, 133, ${alpha.toFixed(2)})`;
+            c.beginPath(); c.arc(p.x, p.y, p.r * 0.95, 0, Math.PI * 2); c.fill();
+          }
+        } else {
+          for (const p of particles) {
+            p.phase += 0.018;
+            p.x += p.vx * 0.6;
+            p.y -= 0.18;
+            if (p.y < -12) { p.y = H + 10; p.x = Math.random() * W; }
+            const alpha = 0.12 + 0.2 * (0.5 + 0.5 * Math.sin(p.phase));
+            c.fillStyle = `rgba(56, 189, 248, ${alpha.toFixed(2)})`;
+            c.beginPath(); c.arc(p.x, p.y, p.r * 1.4, 0, Math.PI * 2); c.fill();
+          }
         }
-        c.stroke();
         requestAnimationFrame(loop);
       }
       requestAnimationFrame(loop);
@@ -6819,6 +6996,13 @@
         if (state.flags.has('VAEL_HEARD')) {
           extraOverlay += `<div class="absolute inset-0 pointer-events-none flex items-center justify-center"><div class="px-2.5 py-1 rounded-full bg-fuchsia-950/75 border border-fuchsia-400/70 text-[11px] font-mono text-fuchsia-200 glitch-flicker -mt-12">👻 VAEL SIGNAL OUTSIDE • 618.0 Hz</div></div>`;
         }
+        // Subtle living collar glow on sleeping Sombra (cyan when clear, crimson pulse when memory lost)
+        const sColor = state.memoryLoss >= 15 ? 'rgba(244,63,94,0.55)' : 'rgba(34,211,238,0.48)';
+        extraOverlay += `<div class="sombra-collar-fx absolute w-10 h-10 rounded-full blur-md" style="left:73.5%;top:58%;background:radial-gradient(circle, ${sColor} 0%, transparent 70%);"></div>`;
+        // Animated turquoise hovering aura around Echo once rescued
+        if (state.flags.has('ECHO_RESCUED')) {
+          extraOverlay += `<div class="echo-aura-fx absolute w-24 h-28 rounded-full blur-xl" style="left:62%;top:69%;background:radial-gradient(circle, rgba(34,211,238,0.42) 0%, rgba(56,189,248,0.12) 55%, transparent 75%);"></div>`;
+        }
       } else if (state.scene === 'CLOSET') {
         filter = 'hue-rotate(-45deg) saturate(1.45) contrast(1.22) brightness(0.76)';
         tint = 'radial-gradient(circle at 50% 45%, rgba(225,29,72,0.24) 0%, rgba(2,6,23,0.78) 100%)';
@@ -6844,7 +7028,7 @@
 
       art.innerHTML = `
         <div class="relative w-full h-full overflow-hidden bg-slate-950 scene-plate-anim">
-          <img src="${src}" alt="${state.scene}" class="w-full h-full object-cover block transition-all duration-500" style="filter:${filter};" />
+          <img src="${src}" alt="${state.scene}" class="w-full h-full object-cover block scene-camera-drift transition-all duration-500" style="filter:${filter};" />
           <div class="absolute inset-0 pointer-events-none" style="background:${tint};"></div>
           ${extraOverlay}
         </div>`;
@@ -8862,6 +9046,8 @@
           addClue('CLUE_' + match.id, `Deduction Proven: ${match.title}`, 'Deduction', match.summary);
           saveProgress();
         }
+        const sLine = document.getElementById('cork-string-line');
+        if (sLine) { sLine.classList.remove('cork-snap-anim'); void sLine.offsetWidth; sLine.classList.add('cork-snap-anim'); }
         if (fb) {
           fb.className = 'text-xs sm:text-sm font-mono px-3 py-2 rounded-lg bg-emerald-500/20 border border-emerald-400/70 text-emerald-200';
           fb.innerHTML = `✦ <b>CONTRADICTION PROVEN!</b> ${match.title} ${isNew ? `(+₡${match.reward} Street Credits!)` : '(Already Logged)'}<br/><span class="text-slate-200 font-sans">${match.summary}</span>`;
