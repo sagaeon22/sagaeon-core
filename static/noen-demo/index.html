@@ -2601,7 +2601,7 @@
     // =========================================================================
     // 1B. V15.4 SMART NEURAL VOICE ENGINE (WARM BLIPS + RANKED NATURAL VOICES)
     // =========================================================================
-    const VOICE = (() => {
+    var VOICE = (() => {
       const KEY = 'noen_voice_mode_v1';
       let mode = 'BLIPS'; // 'BLIPS' | 'SPEECH' | 'OFF'
       try {
@@ -2629,7 +2629,7 @@
 
       function getRankedEnglishVoices() {
         if (!voicesCache.length && typeof window !== 'undefined' && 'speechSynthesis' in window) {
-          voicesCache = window.speechSynthesis.getVoices() || [];
+          try { voicesCache = window.speechSynthesis.getVoices() || []; } catch (_) { voicesCache = []; }
         }
         return voicesCache
           .filter(v => /^en/i.test(v.lang) && !NOVELTY_BLOCK.test(v.name))
@@ -2637,37 +2637,41 @@
       }
 
       function populateVoicePickers() {
-        const ranked = getRankedEnglishVoices();
-        const prefs = (typeof SETTINGS !== 'undefined' && SETTINGS.get) ? SETTINGS.get() : null;
-        const mSel = document.getElementById('set-select-male-voice');
-        const fSel = document.getElementById('set-select-female-voice');
-        if (!mSel && !fSel) return;
+        try {
+          const ranked = getRankedEnglishVoices();
+          const prefs = (typeof SETTINGS !== 'undefined' && SETTINGS && SETTINGS.get) ? SETTINGS.get() : null;
+          const mSel = document.getElementById('set-select-male-voice');
+          const fSel = document.getElementById('set-select-female-voice');
+          if (!mSel && !fSel) return;
 
-        const buildOpts = (sel, gender, savedVal) => {
-          if (!sel) return;
-          const autoBest = pickVoice(gender, true);
-          const autoLabel = autoBest ? `✨ Auto (${autoBest.name})` : '✨ Auto (Best Available)';
-          const ordered = [...ranked].sort((a, b) => {
-            const aMatch = gender === 'F' ? FEMALE_NAMES.test(a.name) : MALE_NAMES.test(a.name);
-            const bMatch = gender === 'F' ? FEMALE_NAMES.test(b.name) : MALE_NAMES.test(b.name);
-            if (aMatch !== bMatch) return aMatch ? -1 : 1;
-            return scoreVoice(b) - scoreVoice(a);
-          });
-          sel.innerHTML = `<option value="AUTO">${autoLabel}</option>` + ordered.map(v => {
-            const tag = /premium|natural|neural|online/i.test(v.name) ? '★ ' : /enhanced|siri/i.test(v.name) ? '✦ ' : '';
-            const safe = v.name.replace(/"/g, '&quot;');
-            return `<option value="${safe}">${tag}${v.name} (${v.lang})</option>`;
-          }).join('');
-          sel.value = savedVal && [...sel.options].some(o => o.value === savedVal) ? savedVal : 'AUTO';
-        };
-        buildOpts(mSel, 'M', prefs ? prefs.maleVoiceName : 'AUTO');
-        buildOpts(fSel, 'F', prefs ? prefs.femaleVoiceName : 'AUTO');
+          const buildOpts = (sel, gender, savedVal) => {
+            if (!sel) return;
+            const autoBest = pickVoice(gender, true);
+            const autoLabel = autoBest ? `✨ Auto (${autoBest.name})` : '✨ Auto (Best Available)';
+            const ordered = [...ranked].sort((a, b) => {
+              const aMatch = gender === 'F' ? FEMALE_NAMES.test(a.name) : MALE_NAMES.test(a.name);
+              const bMatch = gender === 'F' ? FEMALE_NAMES.test(b.name) : MALE_NAMES.test(b.name);
+              if (aMatch !== bMatch) return aMatch ? -1 : 1;
+              return scoreVoice(b) - scoreVoice(a);
+            });
+            sel.innerHTML = `<option value="AUTO">${autoLabel}</option>` + ordered.map(v => {
+              const tag = /premium|natural|neural|online/i.test(v.name) ? '★ ' : /enhanced|siri/i.test(v.name) ? '✦ ' : '';
+              const safe = v.name.replace(/"/g, '&quot;');
+              return `<option value="${safe}">${tag}${v.name} (${v.lang})</option>`;
+            }).join('');
+            sel.value = savedVal && [...sel.options].some(o => o.value === savedVal) ? savedVal : 'AUTO';
+          };
+          buildOpts(mSel, 'M', prefs ? prefs.maleVoiceName : 'AUTO');
+          buildOpts(fSel, 'F', prefs ? prefs.femaleVoiceName : 'AUTO');
+        } catch (_) {}
       }
 
       function refreshVoices() {
-        if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-        voicesCache = window.speechSynthesis.getVoices() || [];
-        populateVoicePickers();
+        try {
+          if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+          voicesCache = window.speechSynthesis.getVoices() || [];
+          populateVoicePickers();
+        } catch (_) {}
       }
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         refreshVoices();
@@ -2821,7 +2825,7 @@
     // =========================================================================
     // 1C. V15.3 GAME SETTINGS, LIVE AUDIO MIXER, ACCESSIBILITY & SAVE BACKUP
     // =========================================================================
-    const SETTINGS = (() => {
+    var SETTINGS = (() => {
       const KEY = 'noen_settings_v1';
       const BACKUP_KEYS = [
         'noen_elyria_save_v70',
@@ -8948,7 +8952,7 @@
       }
     ];
 
-    let forensicState = {
+    var forensicState = {
       relaxed: false,
       activeCase: null,
       stage: 'hub', // 'hub' | 'sweep' | 'lab' | 'lineup' | 'result'
