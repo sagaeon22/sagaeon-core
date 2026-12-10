@@ -181,15 +181,10 @@
     body.cinema-mode header,
     body.cinema-mode #mission-focus-bar,
     body.cinema-mode footer { display: none !important; }
-    body.cinema-mode #app { max-width: 100% !important; padding: 0.35rem 0.5rem 5.5rem 0.5rem !important; }
-    body.cinema-mode #viewport {
-      border-radius: 0.75rem;
-      aspect-ratio: auto !important;
-      min-height: 54vh;
-      max-height: 74vh;
-    }
+    body.cinema-mode #app { max-width: 100% !important; padding: 0.45rem 0.65rem 5.5rem 0.65rem !important; }
+    body.cinema-mode #viewport { border-radius: 0.75rem; }
     @media (min-width: 1024px) {
-      body.cinema-mode #viewport { min-height: 68vh; }
+      body.cinema-mode #app { padding: 0.6rem 1.25rem 1.5rem 1.25rem !important; }
     }
     body.cinema-mode #cinema-float-bar { display: flex !important; }
     @keyframes locCardAnim {
@@ -226,12 +221,18 @@
       <a href="/gamedev/" class="hover:text-cyan-300 transition">← BACK TO SAGAEON STUDIO</a>
       <span class="text-[11px] text-slate-500">AUTO-SAVES IN YOUR BROWSER</span>
     </div>
-    <!-- V17.0 FLOATING CINEMA HUD BAR (VISIBLE ONLY IN CINEMA/FULLSCREEN MODE) -->
-    <div id="cinema-float-bar" class="hidden fixed top-2.5 right-2.5 z-[55] items-center gap-1.5 px-2 py-1.5 rounded-xl bg-slate-950/88 border border-cyan-500/50 backdrop-blur-md shadow-xl">
-      <button onclick="openTabletModal()" title="Detective Tablet" class="px-2 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/50 text-cyan-200 text-xs font-mono font-bold">📱</button>
-      <button onclick="openTranscriptModal()" title="Dialogue Transcript [H]" class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 text-xs font-mono font-bold">📜</button>
-      <button onclick="openSettingsModal()" title="Game Settings [S]" class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 text-xs font-mono font-bold">⚙️</button>
-      <button onclick="toggleCinemaFullscreen()" title="Exit Cinema / Full-Screen [V]" class="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/60 text-rose-200 text-xs font-mono font-bold">✕ EXIT</button>
+    <!-- V17.0 COMPACT CINEMA TOP BAR (VISIBLE ONLY IN CINEMA/FULLSCREEN MODE — ZERO OVERLAP!) -->
+    <div id="cinema-float-bar" class="hidden sticky top-1 z-40 items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-slate-950/92 border border-cyan-500/45 backdrop-blur-md shadow-xl">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-xs font-mono font-black text-cyan-300 tracking-wider">N◉ CINEMA</span>
+        <span class="text-[10px] font-mono text-slate-400 hidden sm:inline">Elyria, 2045</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="openTabletModal()" title="Detective Tablet" class="min-h-[32px] px-2 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/50 text-cyan-200 text-xs font-mono font-bold">📱</button>
+        <button onclick="openTranscriptModal()" title="Dialogue Transcript [H]" class="min-h-[32px] px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 text-xs font-mono font-bold">📜</button>
+        <button onclick="openSettingsModal()" title="Game Settings [S]" class="min-h-[32px] px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 text-xs font-mono font-bold">⚙️</button>
+        <button onclick="toggleCinemaFullscreen()" title="Exit Cinema / Full-Screen [V]" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/60 text-rose-200 text-xs font-mono font-bold">✕ EXIT</button>
+      </div>
     </div>
     <!-- COMPACT MOBILE-FIRST HEADER -->
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 space-y-2">
@@ -405,7 +406,7 @@
             <div class="w-24 h-px bg-gradient-to-r from-transparent via-violet-400 to-transparent my-2.5"></div>
             <div id="title-drop-sub" class="font-mono text-[11px] uppercase tracking-widest text-slate-300">Case 01 • Static in La Candelaria</div>
           </div>
-          <div id="scene-art" class="relative z-0 w-full h-full"></div>
+          <div id="scene-art" class="absolute inset-0 z-0 w-full h-full"></div>
           <div id="pins-layer" class="absolute inset-0 z-20 pointer-events-none"></div>
 
           <div class="absolute top-2.5 left-2.5 right-2.5 z-30 flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
