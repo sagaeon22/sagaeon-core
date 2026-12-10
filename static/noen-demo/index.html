@@ -2610,8 +2610,8 @@
       } catch (_) {}
 
       const NOVELTY_BLOCK = /albert|bad news|bahh|bells|boing|bubbles|cellos|eddy|flo|fred|good news|grandma|grandpa|jester|junior|kathy|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox|espeak/i;
-      const FEMALE_NAMES = /ava|zoe|allison|samantha|serena|stephanie|karen|moira|tessa|kate|martha|nicky|victoria|aria|jenny|emma|sonia|libby|clara|molly|google us english|google uk english female|female|siri.*(1|3|4)/i;
-      const MALE_NAMES = /evan|nathan|malcolm|jamie|daniel|arthur|oliver|aaron|alex|tom|lee|gordon|guy|andrew|brian|steffan|ryan|davis|christopher|google uk english male|male|siri.*(2|5)/i;
+      const FEMALE_NAMES = /\b(ava|zoe|allison|samantha|serena|stephanie|karen|moira|tessa|kate|martha|nicky|victoria|aria|jenny|emma|sonia|libby|clara|molly|female)\b|google us english|google uk english female|siri.*(1|3|4)/i;
+      const MALE_NAMES = /\b(evan|nathan|malcolm|jamie|daniel|arthur|oliver|aaron|alex|tom|lee|gordon|guy|andrew|brian|steffan|ryan|davis|christopher|male)\b|google uk english male|siri.*(2|5)/i;
 
       let voicesCache = [];
       function scoreVoice(v) {
@@ -3190,29 +3190,31 @@
     // =========================================================================
     // 3. PORTRAITS
     // =========================================================================
+    const PORTRAIT_V = '?v=21';
     const PORTRAIT_ASSETS = {
-        'noen': '/images/portraits/noen.jpg',
-        'vael': '/images/portraits/vael.jpg',
-        'sombra': '/images/portraits/sombra.jpg',
-        'marco': '/images/portraits/marco.jpg',
-        'mina': '/images/portraits/mina.jpg',
-        'unit7': '/images/portraits/unit7.jpg',
-        'echo': '/images/portraits/echo.jpg',
-        'solis': '/images/portraits/solis.jpg',
-        'elena': '/images/portraits/elena.jpg',
-        'vesper': '/images/portraits/vesper.jpg',
-        'cartographer': '/images/portraits/cartographer.jpg',
-        'cleo': '/images/portraits/cleo.jpg',
-        'ryker': '/images/portraits/ryker.jpg',
-        'lyra': '/images/portraits/lyra.jpg',
-        'sylvia': '/images/portraits/sylvia.jpg',
-        'nemesis09': '/images/portraits/nemesis09.jpg'
+        'noen': '/images/portraits/noen.jpg' + PORTRAIT_V,
+        'vael': '/images/portraits/vael.jpg' + PORTRAIT_V,
+        'sombra': '/images/portraits/sombra.jpg' + PORTRAIT_V,
+        'marco': '/images/portraits/marco.jpg' + PORTRAIT_V,
+        'mina': '/images/portraits/mina.jpg' + PORTRAIT_V,
+        'unit7': '/images/portraits/unit7.jpg' + PORTRAIT_V,
+        'echo': '/images/portraits/echo.jpg' + PORTRAIT_V,
+        'solis': '/images/portraits/solis.jpg' + PORTRAIT_V,
+        'elena': '/images/portraits/elena.jpg' + PORTRAIT_V,
+        'vesper': '/images/portraits/vesper.jpg' + PORTRAIT_V,
+        'cartographer': '/images/portraits/cartographer.jpg' + PORTRAIT_V,
+        'cleo': '/images/portraits/cleo.jpg' + PORTRAIT_V,
+        'ryker': '/images/portraits/ryker.jpg' + PORTRAIT_V,
+        'lyra': '/images/portraits/lyra.jpg' + PORTRAIT_V,
+        'sylvia': '/images/portraits/sylvia.jpg' + PORTRAIT_V,
+        'nemesis09': '/images/portraits/nemesis09.jpg' + PORTRAIT_V
     };
+    window.__portraitPreload = Object.values(PORTRAIT_ASSETS).map(u => { const im = new Image(); im.src = u; return im; });
 
     function portraitSVG(speaker) {
       const renderImg = (src, alt, ringClass, filterStyle = '', overlay = '') => `
         <div class="relative w-full h-full ${ringClass}">
-          <img src="${src}" alt="${alt}" class="w-full h-full object-cover block" style="${filterStyle}" />
+          <img src="${src}" alt="${alt}" decoding="sync" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src.split('?')[0]+'?r='+Date.now();}" class="w-full h-full object-cover block" style="${filterStyle}" />
           ${overlay}
         </div>`;
 
