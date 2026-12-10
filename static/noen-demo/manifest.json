@@ -1,0 +1,19 @@
+{
+  "name": "NOEN: The Gray Noise",
+  "short_name": "NOEN",
+  "description": "Elyria, 2045 \u2014 2.5D Cyber-Noir Detective Mystery by Sagaeon Studio",
+  "start_url": "/noen-demo/",
+  "scope": "/noen-demo/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#060913",
+  "theme_color": "#060913",
+  "icons": [
+    {
+      "src": "/images/noen-app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
