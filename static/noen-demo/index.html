@@ -176,6 +176,9 @@
           <button id="btn-audio" title="Cycle Audio: Full Cyber-Noir Soundtrack → SFX Only → Mute" class="min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-cyan-500/50 bg-cyan-500/10 text-cyan-400 text-xs font-mono font-bold">
             🔊 MUSIC
           </button>
+          <button id="btn-voice" onclick="toggleVoiceMode()" title="Cycle Voice: Character Voice Blips → Full Spoken Voice → Silent Text" class="min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-fuchsia-500/50 bg-fuchsia-500/10 text-fuchsia-300 text-xs font-mono font-bold">
+            🗣️ BLIPS
+          </button>
           <button id="btn-case2-jump" onclick="jumpNextCase()" title="Jump straight to Case 02: The Memory Chapel" class="min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-violet-500/60 bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 text-xs font-mono font-bold">
             CASE 02 →
           </button>
@@ -2166,6 +2169,11 @@
         }
       }
 
+      function duckMusic(on) {
+        if (!ctx || !musicGain || audioMode !== 'FULL') return;
+        musicGain.gain.setTargetAtTime(on ? 0.22 : 0.56, ctx.currentTime, 0.14);
+      }
+
       ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
         window.addEventListener(evt, () => {
           if (audioMode !== 'MUTE') init();
@@ -2179,6 +2187,7 @@
         setSceneAudio,
         setTension,
         setSanctuaryVinyl,
+        duckMusic,
         echoChirp: () => {
           tone(587.3, 0.08, 'sine', 0.08, 880);
           setTimeout(() => tone(880, 0.11, 'triangle', 0.07, 1174.7), 75);
@@ -2266,9 +2275,171 @@
         dialogueTick: () => tone(520 + Math.random() * 90, 0.022, 'sine', 0.02),
         echoLullaby: () => [523.25, 659.25, 783.99, 659.25, 587.33].forEach((f, idx) =>
           setTimeout(() => tone(f, 0.45, 'sine', 0.08), idx * 210)
-        )
+        ),
+        voiceBlip: (speaker) => {
+          if (audioMode === 'MUTE') return;
+          const sp = String(speaker || 'NOEN').toUpperCase();
+          const profiles = {
+            NOEN:         { f: 182, type: 'triangle', vol: 0.032, slide: 0.94 },
+            'DET. MARCO': { f: 148, type: 'triangle', vol: 0.034, slide: 0.92 },
+            MARCO:        { f: 148, type: 'triangle', vol: 0.034, slide: 0.92 },
+            MINA:         { f: 355, type: 'sine',     vol: 0.030, slide: 1.04 },
+            VAEL:         { f: 425, type: 'sine',     vol: 0.026, slide: 0.98 },
+            ECHO:         { f: 680, type: 'sine',     vol: 0.030, slide: 1.18 },
+            SOMBRA:       { f: 520, type: 'sine',     vol: 0.024, slide: 1.08 },
+            CLEO:         { f: 465, type: 'sine',     vol: 0.028, slide: 1.01 },
+            'DR. SOLIS':  { f: 205, type: 'triangle', vol: 0.032, slide: 0.96 },
+            SOLIS:        { f: 205, type: 'triangle', vol: 0.032, slide: 0.96 },
+            ELENA:        { f: 315, type: 'sine',     vol: 0.030, slide: 1.02 },
+            VESPER:       { f: 375, type: 'sine',     vol: 0.028, slide: 1.01 },
+            LYRA:         { f: 395, type: 'triangle', vol: 0.028, slide: 1.04 },
+            SYLVIA:       { f: 285, type: 'triangle', vol: 0.030, slide: 0.95 },
+            RYKER:        { f: 242, type: 'triangle', vol: 0.032, slide: 0.97 },
+            'UNIT-7':     { f: 295, type: 'triangle', vol: 0.028, slide: 0.88 },
+            'NULL-09':    { f: 162, type: 'sawtooth', vol: 0.018, slide: 0.86 },
+            CARTOGRAPHER: { f: 235, type: 'sine',     vol: 0.026, slide: 1.05 },
+            UNKNOWN:      { f: 215, type: 'triangle', vol: 0.026, slide: 0.90 }
+          };
+          const p = profiles[sp] || profiles[Object.keys(profiles).find(k => sp.includes(k))] || profiles.NOEN;
+          const jitter = 0.95 + Math.random() * 0.11;
+          tone(p.f * jitter, 0.044, p.type, p.vol, p.f * jitter * p.slide);
+        }
       };
     })();
+
+    // =========================================================================
+    // 1B. V15.2 DUAL VOICE ENGINE (CHARACTER BLIPS + WEB SPEECH API SPOKEN VO)
+    // =========================================================================
+    const VOICE = (() => {
+      const KEY = 'noen_voice_mode_v1';
+      let mode = 'BLIPS'; // 'BLIPS' | 'SPEECH' | 'OFF'
+      try {
+        const saved = localStorage.getItem(KEY);
+        if (saved === 'BLIPS' || saved === 'SPEECH' || saved === 'OFF') mode = saved;
+      } catch (_) {}
+
+      let voicesCache = [];
+      function refreshVoices() {
+        if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+        voicesCache = window.speechSynthesis.getVoices() || [];
+      }
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        refreshVoices();
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      }
+
+      const CAST_VOICE = {
+        NOEN:         { gender: 'M', pitch: 0.88, rate: 0.98 },
+        'DET. MARCO': { gender: 'M', pitch: 0.82, rate: 0.96 },
+        MARCO:        { gender: 'M', pitch: 0.82, rate: 0.96 },
+        'DR. SOLIS':  { gender: 'M', pitch: 0.90, rate: 0.93 },
+        SOLIS:        { gender: 'M', pitch: 0.90, rate: 0.93 },
+        RYKER:        { gender: 'M', pitch: 1.02, rate: 1.05 },
+        'NULL-09':    { gender: 'M', pitch: 0.68, rate: 0.92 },
+        CARTOGRAPHER: { gender: 'M', pitch: 0.78, rate: 0.90 },
+        'UNIT-7':     { gender: 'M', pitch: 0.74, rate: 0.94 },
+        MINA:         { gender: 'F', pitch: 1.12, rate: 1.03 },
+        VAEL:         { gender: 'F', pitch: 1.06, rate: 0.91 },
+        CLEO:         { gender: 'F', pitch: 1.14, rate: 1.06 },
+        ELENA:        { gender: 'F', pitch: 1.02, rate: 0.99 },
+        VESPER:       { gender: 'F', pitch: 1.08, rate: 1.00 },
+        LYRA:         { gender: 'F', pitch: 1.10, rate: 1.04 },
+        SYLVIA:       { gender: 'F', pitch: 0.94, rate: 0.95 },
+        ECHO:         { gender: 'F', pitch: 1.42, rate: 1.12 },
+        SOMBRA:       { gender: 'F', pitch: 1.25, rate: 0.98 }
+      };
+
+      function pickVoice(gender) {
+        if (!voicesCache.length) refreshVoices();
+        const en = voicesCache.filter(v => /^en/i.test(v.lang));
+        if (!en.length) return null;
+        const femaleHints = /samantha|nicky|karen|moira|tessa|victoria|ava|allison|aria|jenny|zira|google us english|female/i;
+        const maleHints = /daniel|aaron|alex|arthur|oliver|fred|guy|davis|david|mark|male/i;
+        const preferred = en.find(v => gender === 'F' ? femaleHints.test(v.name) : maleHints.test(v.name));
+        return preferred || en[0];
+      }
+
+      function cleanForSpeech(html) {
+        return String(html || '')
+          .replace(/█\s*REDACTED\s*█/g, ' redacted ')
+          .replace(/<[^>]+>/g, ' ')
+          .replace(/\*[^*]+\*/g, ' ')
+          .replace(/&amp;/g, 'and').replace(/&nbsp;/g, ' ')
+          .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+          .replace(/&mdash;|&ndash;|—|–/g, ', ').replace(/&hellip;/g, '...')
+          .replace(/[ᚹᚱᚷᛞᚺ◉✦▪▶→←▸🔥💎🤖🐈☕📡✋🧩⏱🦾🗺️🎯📖🏆💿🔗👁️🔒⚠️]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function stop() {
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+        if (SFX && SFX.duckMusic) SFX.duckMusic(false);
+      }
+
+      function speak(speaker, html) {
+        stop();
+        if (mode !== 'SPEECH') return;
+        if (SFX && SFX.getMode && SFX.getMode() === 'MUTE') return;
+        if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+        const text = cleanForSpeech(html);
+        if (!text) return;
+        const sp = String(speaker || 'NOEN').toUpperCase();
+        const cfg = CAST_VOICE[sp] || CAST_VOICE[Object.keys(CAST_VOICE).find(k => sp.includes(k))] || CAST_VOICE.NOEN;
+        const utt = new SpeechSynthesisUtterance(text);
+        const v = pickVoice(cfg.gender);
+        if (v) utt.voice = v;
+        utt.lang = v ? v.lang : 'en-US';
+        utt.pitch = cfg.pitch;
+        utt.rate = cfg.rate;
+        utt.volume = 0.92;
+        utt.onstart = () => { if (SFX && SFX.duckMusic) SFX.duckMusic(true); };
+        utt.onend = () => { if (SFX && SFX.duckMusic) SFX.duckMusic(false); };
+        utt.onerror = () => { if (SFX && SFX.duckMusic) SFX.duckMusic(false); };
+        try { window.speechSynthesis.speak(utt); } catch (_) {}
+      }
+
+      function syncUI() {
+        const btn = document.getElementById('btn-voice');
+        if (!btn) return;
+        if (mode === 'BLIPS') {
+          btn.textContent = '🗣️ BLIPS';
+          btn.className = 'min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-fuchsia-500/50 bg-fuchsia-500/10 text-fuchsia-300 text-xs font-mono font-bold';
+        } else if (mode === 'SPEECH') {
+          btn.textContent = '🗣️ VOICE';
+          btn.className = 'min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-emerald-400/70 bg-emerald-500/20 text-emerald-200 text-xs font-mono font-bold';
+        } else {
+          btn.textContent = '🗣️ OFF';
+          btn.className = 'min-h-[36px] sm:min-h-[38px] px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-slate-400 text-xs font-mono font-bold';
+        }
+      }
+
+      function toggle() {
+        stop();
+        if (mode === 'BLIPS') mode = 'SPEECH';
+        else if (mode === 'SPEECH') mode = 'OFF';
+        else mode = 'BLIPS';
+        try { localStorage.setItem(KEY, mode); } catch (_) {}
+        syncUI();
+        if (mode === 'SPEECH') {
+          const curTxt = document.getElementById('dialogue-text');
+          const curSp = document.getElementById('speaker-name');
+          if (curTxt && curTxt.innerHTML) speak(curSp ? curSp.textContent : 'NOEN', curTxt.innerHTML);
+        } else if (mode === 'BLIPS') {
+          SFX.voiceBlip('NOEN');
+        }
+        return mode;
+      }
+
+      return { getMode: () => mode, speak, stop, toggle, syncUI };
+    })();
+
+    function toggleVoiceMode() {
+      const m = VOICE.toggle();
+      setCaption(m === 'SPEECH' ? '[🗣️ VOICE ACTING ON] Full spoken character voices enabled (tap again for OFF)' : m === 'BLIPS' ? '[🗣️ CHARACTER BLIPS ON] Stylized noir character voice blips enabled' : '[🗣️ VOICE OFF] Silent dialogue text');
+    }
 
     // =========================================================================
     // 2. GAME STATE
@@ -2628,15 +2799,15 @@
     var lastDialogueSpeaker = null;
     var dialogueTypeTimer = null;
 
-    function typeDialogueHTML(el, html) {
+    function typeDialogueHTML(el, html, speaker = 'NOEN', allowVoice = true) {
       if (dialogueTypeTimer) { clearInterval(dialogueTypeTimer); dialogueTypeTimer = null; }
-      // Tokenize into HTML tags vs individual characters so markup never flickers!
       const tokens = html.match(/<[^>]+>|[^<]/g) || [];
       if (tokens.length <= 16) {
         el.innerHTML = html;
+        if (allowVoice && typeof VOICE !== 'undefined' && VOICE.getMode() === 'SPEECH') VOICE.speak(speaker, html);
         return;
       }
-      let i = 0, out = '';
+      let i = 0, out = '', tickCount = 0;
       el.innerHTML = '';
       el.onclick = () => {
         if (dialogueTypeTimer) {
@@ -2645,13 +2816,19 @@
           el.innerHTML = html;
         }
       };
+      if (allowVoice && typeof VOICE !== 'undefined' && VOICE.getMode() === 'SPEECH') {
+        VOICE.speak(speaker, html);
+      }
       dialogueTypeTimer = setInterval(() => {
-        // Advance 2 visible chars per 18ms tick for snappy, crisp noir pacing (~0.8-1.3s)
-        let vis = 0;
+        let vis = 0, lastChar = '';
         while (i < tokens.length && vis < 2) {
           const tok = tokens[i++];
           out += tok;
-          if (!tok.startsWith('<')) vis++;
+          if (!tok.startsWith('<')) { vis++; lastChar = tok; }
+        }
+        tickCount++;
+        if (allowVoice && typeof VOICE !== 'undefined' && VOICE.getMode() === 'BLIPS' && tickCount % 3 === 1 && /[A-Za-z0-9]/.test(lastChar)) {
+          if (SFX && SFX.voiceBlip) SFX.voiceBlip(speaker);
         }
         el.innerHTML = out;
         if (i >= tokens.length) {
@@ -2659,7 +2836,7 @@
           dialogueTypeTimer = null;
           el.innerHTML = html;
         }
-      }, 18);
+      }, 22);
     }
 
     function setDialogue(speaker, mood, text, choices = [], stressSpike = false, autoScroll = true) {
@@ -2685,10 +2862,10 @@
         : 'text-cyan-400'
       }`;
       if (speaker === 'ECHO' && SFX && SFX.echoChirp) SFX.echoChirp();
-      else if (SFX && SFX.dialogueTick) SFX.dialogueTick();
+      else if (SFX && SFX.dialogueTick && (typeof VOICE === 'undefined' || VOICE.getMode() === 'OFF')) SFX.dialogueTick();
       if (SFX && SFX.setTension) SFX.setTension(Boolean(stressSpike));
       document.getElementById('speaker-mood').textContent = mood;
-      typeDialogueHTML(document.getElementById('dialogue-text'), text);
+      typeDialogueHTML(document.getElementById('dialogue-text'), text, speaker, autoScroll);
 
       const stressBox = document.getElementById('vocal-stress-box');
       if (stressSpike) {
@@ -5249,6 +5426,7 @@
     document.getElementById('tab-texts').onclick = () => { SFX.click(); showSideTab('texts'); };
     document.getElementById('btn-audio').onclick = () => {
       const mode = SFX.toggle();
+      if (mode === 'MUTE' && typeof VOICE !== 'undefined') VOICE.stop();
       const btn = document.getElementById('btn-audio');
       btn.textContent = mode === 'FULL' ? '🔊 MUSIC' : mode === 'SFX' ? '🔔 SFX' : '🔇 MUTE';
     };
@@ -9327,6 +9505,7 @@
     loadReplayMeta();
     syncCorkboardCounts();
     renderTabletMeta();
+    if (typeof VOICE !== 'undefined') VOICE.syncUI();
     renderScene();
 
   </script>
