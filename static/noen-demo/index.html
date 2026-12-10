@@ -1549,10 +1549,11 @@
         <button onclick="closeModal('modal-lore')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-violet-400/60">CLOSE</button>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono">
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono">
         <button id="ltab-start" onclick="switchLoreTab('start')" class="py-2 px-2 rounded-lg font-bold bg-violet-500/20 text-violet-200 border border-violet-400/50">START HERE</button>
         <button id="ltab-world" onclick="switchLoreTab('world')" class="py-2 px-2 rounded-lg font-semibold text-slate-400 hover:text-white border border-transparent">WORLD &amp; CORPS</button>
         <button id="ltab-cast" onclick="switchLoreTab('cast')" class="py-2 px-2 rounded-lg font-semibold text-slate-400 hover:text-white border border-transparent">CAST &amp; ALLIES</button>
+        <button id="ltab-tech" onclick="switchLoreTab('tech')" class="py-2 px-2 rounded-lg font-semibold text-slate-400 hover:text-white border border-transparent">📡 2045 TECH</button>
         <button id="ltab-runes" onclick="switchLoreTab('runes')" class="py-2 px-2 rounded-lg font-semibold text-slate-400 hover:text-white border border-transparent">THE 5 RUNES</button>
       </div>
 
@@ -1604,6 +1605,9 @@
           <h2 id="forensic-modal-title" class="text-base sm:text-lg font-bold mt-0.5">Timed Evidence Sweep, Lab Dusting &amp; Suspect Lineup</h2>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-forensic-polarized" onclick="toggleForensicPolarized()" title="Switch on Polarized Optical Filter to reveal CHIRAL-9 mirror-chirality wetware traces!" class="min-h-[36px] text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg border border-fuchsia-500/50 bg-slate-900 text-fuchsia-200">
+            🌈 POLARIZED: OFF
+          </button>
           <button id="btn-forensic-blackout" onclick="toggleForensicBlackout()" title="Darken the crime scene and hunt with a live flashlight beam for 2x Street Credits!" class="min-h-[36px] text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg border border-amber-500/50 bg-slate-900 text-amber-200">
             🔦 FLASHLIGHT: OFF
           </button>
@@ -1682,19 +1686,19 @@
 
       <div class="grid grid-cols-2 gap-2.5">
         <button onclick="closeModal('modal-tablet'); openCorkboardModal();" class="text-left p-3 rounded-xl border border-amber-400/60 bg-amber-500/10 hover:bg-amber-500/20 space-y-1 transition">
-          <div class="flex items-center justify-between"><span class="text-lg">🔗</span><span id="tablet-cork-count" class="text-[11px] font-mono font-bold text-amber-300">0/4</span></div>
+          <div class="flex items-center justify-between"><span class="text-lg">🔗</span><span id="tablet-cork-count" class="text-[11px] font-mono font-bold text-amber-300">0/6</span></div>
           <div class="text-sm font-bold text-amber-200">Evidence Corkboard</div>
           <div class="text-[11px] text-slate-400 leading-snug">Pair clues &amp; expose lies</div>
         </button>
         <button onclick="closeModal('modal-tablet'); openForensicHub();" class="text-left p-3 rounded-xl border border-rose-400/60 bg-rose-500/10 hover:bg-rose-500/20 space-y-1 transition">
-          <div class="flex items-center justify-between"><span class="text-lg">⏱</span><span class="text-[11px] font-mono font-bold text-rose-300">4 + DAILY</span></div>
+          <div class="flex items-center justify-between"><span class="text-lg">⏱</span><span class="text-[11px] font-mono font-bold text-rose-300">5 + DAILY</span></div>
           <div class="text-sm font-bold text-rose-200">Forensic Sweeps</div>
-          <div class="text-[11px] text-slate-400 leading-snug">Hidden objects &amp; Flashlight 2×₡</div>
+          <div class="text-[11px] text-slate-400 leading-snug">Wetware Vault, Polarized &amp; 2×₡</div>
         </button>
         <button onclick="closeModal('modal-tablet'); openAugsModal();" class="text-left p-3 rounded-xl border border-emerald-400/60 bg-emerald-500/10 hover:bg-emerald-500/20 space-y-1 transition">
           <div class="flex items-center justify-between"><span class="text-lg">🦾</span><span id="tablet-credits-val" class="text-[11px] font-mono font-bold text-emerald-300">₡150</span></div>
           <div class="text-sm font-bold text-emerald-200">UnderGrid Cyberware</div>
-          <div class="text-[11px] text-slate-400 leading-snug">Optics, Signal &amp; Cortex builds</div>
+          <div class="text-[11px] text-slate-400 leading-snug">9 implants • OcuLens &amp; VeinMesh</div>
         </button>
         <button onclick="closeModal('modal-tablet'); openJukeboxModal();" class="text-left p-3 rounded-xl border border-fuchsia-400/60 bg-fuchsia-500/10 hover:bg-fuchsia-500/20 space-y-1 transition">
           <div class="flex items-center justify-between"><span class="text-lg">💿</span><span id="tablet-vinyl-count" class="text-[11px] font-mono font-bold text-fuchsia-300">2/4 VINYLS</span></div>
@@ -1709,9 +1713,9 @@
           <div class="text-sm font-bold text-slate-100">🎯 Missions (1–4)</div>
           <div class="text-[11px] text-slate-400">Step checklist &amp; chapter jump</div>
         </button>
-        <button onclick="closeModal('modal-tablet'); openLoreModal('start');" class="text-left p-3 rounded-xl border border-slate-700 bg-slate-950 hover:border-violet-400/60 space-y-0.5 transition">
-          <div class="text-sm font-bold text-slate-100">📖 Lore &amp; 16 Cast</div>
-          <div class="text-[11px] text-slate-400">Factions, Runes &amp; Characters</div>
+        <button onclick="closeModal('modal-tablet'); openLoreModal('tech');" class="text-left p-3 rounded-xl border border-slate-700 bg-slate-950 hover:border-violet-400/60 space-y-0.5 transition">
+          <div class="text-sm font-bold text-slate-100">📖 Lore, 2045 Tech &amp; Cast</div>
+          <div class="text-[11px] text-slate-400">Real-world sci-fi, Runes &amp; 16 Cast</div>
         </button>
         <button onclick="closeModal('modal-tablet'); openAchievementsModal();" class="text-left p-3 rounded-xl border border-slate-700 bg-slate-950 hover:border-amber-400/60 space-y-0.5 transition">
           <div class="text-sm font-bold text-slate-100">🏆 Trophies (<span id="ach-pill-count" class="text-amber-300">0/20</span>)</div>
@@ -1758,7 +1762,7 @@
       <div class="flex items-center justify-between gap-2">
         <div>
           <div class="text-xs font-mono text-amber-400 uppercase tracking-widest font-bold">Detective Deduction Board • Red-String Linker</div>
-          <h2 class="text-base sm:text-lg font-bold mt-0.5">Pair 2 Clues to Prove a Contradiction (<span id="cork-modal-count" class="text-amber-300">0/4</span>)</h2>
+          <h2 class="text-base sm:text-lg font-bold mt-0.5">Pair 2 Clues to Prove a Contradiction (<span id="cork-modal-count" class="text-amber-300">0/6</span>)</h2>
         </div>
         <button onclick="closeModal('modal-corkboard')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)]">CLOSE</button>
       </div>
@@ -1788,7 +1792,7 @@
       </div>
 
       <div class="space-y-2">
-        <div class="text-xs font-mono uppercase tracking-wider text-amber-300 font-bold">4 Core Elyria Contradictions</div>
+        <div class="text-xs font-mono uppercase tracking-wider text-amber-300 font-bold">6 Core Elyria Contradictions (Incl. CHIRAL-9 &amp; Neurorights)</div>
         <div id="cork-deductions-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
       </div>
 
@@ -5432,6 +5436,12 @@
             ]);
           }
         });
+        const fWetDone = getForensicRecord('F_WETWARE_VAULT');
+        addInteract({
+          x: 22, y: 74, icon: '🧪', title: fWetDone ? 'Forensic Sweep: Wetware Vault (Cleared)' : 'Forensic Sweep: NeuraSync Wetware Vault',
+          sub: fWetDone ? `Best: ${fWetDone.bestScore} pts` : 'CHIRAL-9 Polarized Scan & DishVault (+₡100–250)', color: fWetDone ? 'emerald' : 'fuchsia',
+          onClick: () => { openModal('modal-forensic'); startForensicCase('F_WETWARE_VAULT'); }
+        });
         addInteract({
           x: 50, y: 80, icon: '🗺️', title: 'Open Elyria City Map', sub: 'Travel to another district', color: 'cyan',
           onClick: openWorldMap
@@ -8635,7 +8645,7 @@
     }
 
     function renderLoreModal() {
-      ['start', 'world', 'cast', 'runes'].forEach(t => {
+      ['start', 'world', 'cast', 'tech', 'runes'].forEach(t => {
         const b = document.getElementById('ltab-' + t);
         if (!b) return;
         b.className = t === activeLoreTab
@@ -8730,6 +8740,59 @@
             </div>
           </div>
         `).join('')}</div>`;
+      } else if (activeLoreTab === 'tech') {
+        const techDossiers = [
+          {
+            badge: 'NEURAL INTERFACES • BCI',
+            color: 'cyan',
+            title: '🩸 VeinMesh™ & CortexFilm-7',
+            lore: 'Corporate elites in La Jolla Crest install surgical InfoNex <b>CortexFilm-7</b> cortical sheets with serialized cloud IDs. UnderGrid smugglers avoid skull surgery by injecting bootleg <b>VeinMesh</b> vascular stents up through the jugular vein—leaving a telltale pulse bruise behind the ear.',
+            realWorld: 'Real Science (2025–2026): Inspired by Synchron’s endovascular Stentrode (threaded through blood vessels without open skull surgery), Precision Neuroscience’s ultra-thin Layer 7 cortical film, and Neuralink’s clinical N1 & living-neuron BCI research.'
+          },
+          {
+            badge: 'BIOCOMPUTING • WETWARE',
+            color: 'amber',
+            title: '🧫 DishVault Living-Neuron Racks',
+            lore: 'Project V-AeL doesn’t run on ordinary silicon—it runs on illegal <b>DishVault</b> biocomputer cylinders keeping clusters of living human neurons suspended in glowing amber nutrient fluid. That is why Vael’s 618.0 Hz voice behaves like a dreaming mind instead of plain code.',
+            realWorld: 'Real Science (2025–2026): Inspired by Cortical Labs’ commercial CL1 biological computer (800,000+ living neurons on silicon electrodes), Singapore’s 20-unit living-neuron data center rack (Aug 2026), and organoid-controlled robotics.'
+          },
+          {
+            badge: 'SYNTHETIC PATHOGENS • BIOSECURITY',
+            color: 'fuchsia',
+            title: '🌈 CHIRAL-9 ("Mirror-Ghost" Dusk Strain)',
+            lore: 'Standard Precinct medical scanners falsely read <b>"CLEAN"</b> on Sylvia Voss’s Dusk Strain victims because CHIRAL-9 is built from reversed-chirality mirror proteins. Only Noen’s <b>🌈 Polarized Optical Filter</b> or <b>OcuLens-Zero</b> reveals its iridescent optical twist.',
+            realWorld: 'Real Science (2024–2026): Inspired by global synthetic-biology warnings on "mirror bacteria" (D-amino acid / L-sugar organisms that evade natural immune systems) and Nov 2026 polarized-light optical detection research.'
+          },
+          {
+            badge: 'BIONICS & SMART OPTICS',
+            color: 'emerald',
+            title: '👁️ OcuLens-Zero & 🧲 MagBead Prosthetics',
+            lore: 'InfoNex operatives wear wireless <b>OcuLens-Zero</b> contact lenses that read eye pressure and tear cortisol to spot lies in real time. Street couriers like Ryker run <b>MagBead</b> bionic arms—using implanted forearm muscle magnets for wire-free tactile grip.',
+            realWorld: 'Real Science (2025–2026): Inspired by XPANCEO’s wireless-powered AR/biosensing smart contact lenses (MWC 2025–2026) and a Dec 2026 Science Advances breakthrough using tiny implanted muscle magnets for intuitive prosthetic touch.'
+          },
+          {
+            badge: 'COGNITIVE PRIVACY • ELYRIA LAW',
+            color: 'rose',
+            title: '⚖️ Article 7 Neurorights & Un-Erasable Brainprints',
+            lore: 'Under <b>Article 7 of the Latin-Pacific Neurorights Charter</b>, non-consensual memory harvesting is a felony. Even when InfoNex scrubs names from stolen memories, every recording retains a unique, un-erasable <b>618.0 Hz EEG Brainprint</b> that Noen can use to prove identity.',
+            realWorld: 'Real Science (2024–2026): Inspired by Chile’s world-first constitutional Neurorights protections, UNESCO’s Nov 2025 Neurotech Ethics Recommendation, and 2026 research proving EEG signals carry identifiable "brainprints" even after anonymization.'
+          }
+        ];
+        body.innerHTML = `
+          <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-400/40 text-xs text-cyan-100 leading-relaxed">
+            <b>Elyria 2045 Hard Sci-Fi Codex:</b> Every implant, pathogen, and wetware server in <b>NOEN</b> extrapolates real 2025–2026 breakthroughs into a grounded cyber-noir future. Equip <b>OcuLens-Zero</b>, <b>VeinMesh</b> &amp; <b>MagBead</b> inside <b>🦾 UnderGrid Cyberware</b> or sweep the <b>🧪 Wetware Vault</b>!
+          </div>
+          <div class="space-y-2.5">
+            ${techDossiers.map(d => `
+              <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
+                <div class="text-[10px] font-mono font-bold text-${d.color}-400 tracking-wider uppercase">${d.badge}</div>
+                <div class="text-sm font-bold text-white">${d.title}</div>
+                <p class="text-xs text-slate-200 leading-relaxed">${d.lore}</p>
+                <div class="pt-1.5 border-t border-slate-800/80 text-[11px] font-mono text-slate-400 leading-snug">🔬 ${d.realWorld}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
       } else {
         const runes = [
           { sym: 'ᚹ', found: state.flags.has('RUNES_VALIDATED'), meaning: 'MEMORY', power: 'Used in WAKE (ᚹᚱ) — Wakes dead machines (+15% Memory Loss)', where: 'Mission 01 · Tune the buzzing neon sign in La Candelaria Alley (432.5 Hz).' },
@@ -8951,6 +9014,30 @@
           { id: 'SOLIS', name: 'Dr. Solis', img: '/images/portraits/solis.jpg', traits: ['Dual-Tint Cyber Glasses', 'UnderGrid Defector', 'Entered Before Dusk'] },
           { id: 'SYLVIA', name: 'Sylvia Voss', img: '/images/portraits/sylvia.jpg', traits: ['Corporate Ivory Blazer', 'Violet AR Glasses', 'Executive Override Key'] }
         ]
+      },
+      {
+        id: 'F_WETWARE_VAULT',
+        title: 'Case 05 — NeuraSync Wetware Vault (CHIRAL-9)',
+        sceneImg: '/images/scenes/forensic_wetware_vault.jpg',
+        timeLimit: 60,
+        briefing: 'Secret living-neuron DishVault server room beneath NeuraSync! Toggle 🌈 POLARIZED above to make CHIRAL-9 mirror-chirality traces shimmer, and recover all 5 bio-tech clues!',
+        items: [
+          { id: 'w1', name: 'DishVault Living-Neuron Pod', x: 13, y: 50, w: 12, h: 32 },
+          { id: 'w2', name: 'CHIRAL-9 Mirror Vial', x: 15, y: 74, w: 13, h: 12, chiral: true },
+          { id: 'w3', name: 'VeinMesh Jugular Injector', x: 31, y: 67, w: 14, h: 10 },
+          { id: 'w4', name: 'OcuLens-Zero Contact Case', x: 66, y: 79, w: 11, h: 14, chiral: true },
+          { id: 'w5', name: 'Article-7 Brainprint Drive', x: 78, y: 84, w: 13, h: 13 }
+        ],
+        labItem: 'CHIRAL-9 Polarized Culture Slide',
+        labReveal: 'MIRROR-CHIRALITY CONFIRMED: Reversed D-amino proteins + OcuLens-Zero cortisol signature + Article-7 Brainprint wipe!',
+        killerTraits: ['OcuLens-Zero Contact Lenses', 'Handles CHIRAL-9 Mirror Vials', 'Executive DishVault Key'],
+        culpritId: 'SYLVIA',
+        suspects: [
+          { id: 'SYLVIA', name: 'Sylvia Voss', img: '/images/portraits/sylvia.jpg', traits: ['OcuLens-Zero Contact Lenses', 'Handles CHIRAL-9 Mirror Vials', 'Executive DishVault Key'] },
+          { id: 'VESPER', name: 'Dr. Vesper', img: '/images/portraits/vesper.jpg', traits: ['Handles CHIRAL-9 Mirror Vials', 'NeuraSync Lab Coat', 'AR Diagnostic Glasses'] },
+          { id: 'SOLIS', name: 'Dr. Solis', img: '/images/portraits/solis.jpg', traits: ['Executive DishVault Key', 'Dual-Tint Cyber Glasses', 'UnderGrid Defector'] },
+          { id: 'RYKER', name: 'Ryker Eclipse', img: '/images/portraits/ryker.jpg', traits: ['MagBead Bionic Arm', 'OcuLens-Zero Contact Lenses', 'VeinMesh Neck Bruise'] }
+        ]
       }
     ];
 
@@ -8969,6 +9056,7 @@
       crossedSuspects: new Set(),
       wrongArrests: 0,
       blackout: false,
+      polarized: false,
       lightX: 50,
       lightY: 50
     };
@@ -9020,6 +9108,13 @@
     function toggleForensicBlackout() {
       SFX.click();
       forensicState.blackout = !forensicState.blackout;
+      syncForensicModeBtn();
+      if (forensicState.stage === 'sweep') renderForensicModal();
+    }
+
+    function toggleForensicPolarized() {
+      SFX.sonar();
+      forensicState.polarized = !forensicState.polarized;
       syncForensicModeBtn();
       if (forensicState.stage === 'sweep') renderForensicModal();
     }
@@ -9091,6 +9186,16 @@
           fb.className = 'min-h-[36px] text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg border border-amber-500/40 bg-slate-900 text-amber-300/80';
         }
       }
+      const pb = document.getElementById('btn-forensic-polarized');
+      if (pb) {
+        if (forensicState.polarized) {
+          pb.textContent = '🌈 POLARIZED: ON';
+          pb.className = 'min-h-[36px] text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg border border-fuchsia-400 bg-fuchsia-500/25 text-fuchsia-100 shadow-md shadow-fuchsia-500/25';
+        } else {
+          pb.textContent = '🌈 POLARIZED: OFF';
+          pb.className = 'min-h-[36px] text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg border border-fuchsia-500/40 bg-slate-900 text-fuchsia-300/80';
+        }
+      }
     }
 
     function startDailyForensicCase() {
@@ -9120,7 +9225,12 @@
       forensicState.score = 0;
       forensicState.streak = 0;
       forensicState.lastFindAt = Date.now();
-      forensicState.timeLeft = c.timeLimit + (typeof hasAug === 'function' && hasAug('OPTICS_UV_IRIS') ? 15 : 0);
+      const extraT = (typeof hasAug === 'function' && hasAug('OPTICS_OCULENS_ZERO')) ? 25
+        : (typeof hasAug === 'function' && hasAug('OPTICS_UV_IRIS')) ? 15 : 0;
+      forensicState.timeLeft = c.timeLimit + extraT;
+      if (typeof hasAug === 'function' && hasAug('OPTICS_OCULENS_ZERO')) {
+        forensicState.polarized = true;
+      }
       forensicState.freeUvUsed = false;
       forensicState.hintedItemId = null;
       forensicState.labTilesWiped = new Set();
@@ -9133,6 +9243,7 @@
         forensicState.score += 100;
         if (SFX && SFX.echoChirp) SFX.echoChirp();
       }
+      syncForensicModeBtn();
       if (!forensicState.relaxed) startForensicTimer();
       renderForensicModal();
     }
@@ -9262,6 +9373,14 @@
       if (forensicState.stage !== 'lab' || forensicState.labTilesWiped.has(idx)) return;
       forensicState.labTilesWiped.add(idx);
       forensicState.score += 75;
+      // MagBead Haptic Prosthetic perk: wipes 2 tiles per tap!
+      if (typeof hasAug === 'function' && hasAug('CORTEX_MAGBEAD')) {
+        const nextTile = [0,1,2,3,4,5].find(i => !forensicState.labTilesWiped.has(i));
+        if (nextTile !== undefined) {
+          forensicState.labTilesWiped.add(nextTile);
+          forensicState.score += 50;
+        }
+      }
       SFX.click();
       if (forensicState.labTilesWiped.size >= 6) {
         clearForensicTimer();
@@ -9302,11 +9421,18 @@
         let rewardCr = stars === 3 ? 250 : stars === 2 ? 175 : 100;
         if (forensicState.blackout) rewardCr *= 2;
         if (c.isDaily) rewardCr += 250;
+        if (typeof hasAug === 'function' && hasAug('SIGNAL_VEINMESH')) rewardCr = Math.round(rewardCr * 1.25);
         forensicState.lastRewardCredits = rewardCr;
         if (typeof addCredits === 'function') addCredits(rewardCr);
+        // MagBead Haptic Prosthetic perk: calms -5% Memory Loss on arrest!
+        if (typeof hasAug === 'function' && hasAug('CORTEX_MAGBEAD') && state.memoryLoss > 0) {
+          state.memoryLoss = Math.max(0, state.memoryLoss - 5);
+          if (SFX && SFX.updateMood) SFX.updateMood(state.memoryLoss);
+          updateStrainUI();
+        }
         if (typeof recordReplayCaseWin === 'function') recordReplayCaseWin(Boolean(c.isDaily));
         const culpritObj = c.suspects.find(s => s.id === c.culpritId);
-        addClue('CLUE_FORENSIC_' + c.id, `Forensic Arrest: ${c.title}`, 'Forensic', `Swept all 6 traces${forensicState.blackout ? ' in 🔦 Blackout Mode' : ''} and arrested ${culpritObj ? culpritObj.name : c.culpritId} (${stars}★ • ${forensicState.score} pts).`);
+        addClue('CLUE_FORENSIC_' + c.id, `Forensic Arrest: ${c.title}`, 'Forensic', `Swept all ${c.items.length} traces${forensicState.blackout ? ' in 🔦 Blackout Mode' : ''} and arrested ${culpritObj ? culpritObj.name : c.culpritId} (${stars}★ • ${forensicState.score} pts).`);
         forensicState.stage = 'result';
         renderForensicModal();
         renderScene();
@@ -9401,9 +9527,9 @@
           <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
             <div id="forensic-timer-bar" class="h-full transition-all duration-300 ${forensicState.timeLeft <= 10 ? 'bg-rose-500' : 'bg-cyan-400'}" style="width:${pct}%"></div>
           </div>`}
-          <div id="forensic-scene-box" onclick="forensicClickBackdrop(event)" onpointermove="updateFlashlightPos(event)" ontouchmove="updateFlashlightPos(event)" class="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-slate-700 bg-slate-950 select-none cursor-crosshair touch-none">
-            <img src="${c.sceneImg}" alt="${c.title}" class="w-full h-full object-cover block pointer-events-none" />
-            <div class="absolute inset-0 bg-slate-950/15 pointer-events-none"></div>
+          <div id="forensic-scene-box" onclick="forensicClickBackdrop(event)" onpointermove="updateFlashlightPos(event)" ontouchmove="updateFlashlightPos(event)" class="relative w-full aspect-[16/9] rounded-xl overflow-hidden border ${forensicState.polarized ? 'border-fuchsia-400/80 shadow-lg shadow-fuchsia-950/50' : 'border-slate-700'} bg-slate-950 select-none cursor-crosshair touch-none">
+            <img src="${c.sceneImg}" alt="${c.title}" class="w-full h-full object-cover block pointer-events-none transition duration-300" style="${forensicState.polarized ? 'filter: contrast(1.18) saturate(1.42) hue-rotate(16deg);' : ''}" />
+            <div class="absolute inset-0 ${forensicState.polarized ? 'bg-gradient-to-tr from-fuchsia-500/18 via-cyan-400/10 to-violet-500/20 mix-blend-screen' : 'bg-slate-950/15'} pointer-events-none"></div>
             ${forensicState.blackout ? `<div id="forensic-blackout-mask" class="absolute inset-0 z-10 pointer-events-none transition-[background] duration-75" style="background:radial-gradient(circle 92px at ${forensicState.lightX}% ${forensicState.lightY}%, rgba(2,6,23,0) 0%, rgba(2,6,23,0.45) 55%, rgba(2,6,23,0.96) 100%);"></div>` : ''}
             ${c.items.map(item => {
               const found = forensicState.foundIds.has(item.id);
@@ -9415,12 +9541,15 @@
                   </div>`;
               }
               const hinted = forensicState.hintedItemId === item.id;
+              const chiralGlow = forensicState.polarized && item.chiral;
               return `
                 <button data-fitem="${item.id}" onclick="forensicFindItem('${item.id}', event)" aria-label="Hidden clue"
                   style="left:${item.x}%;top:${item.y}%;width:${item.w || 9}%;height:${item.h || 11}%"
                   class="absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-xl cursor-crosshair focus:outline-none ${
                     hinted
                       ? 'border-2 border-cyan-300 bg-cyan-400/20 ring-4 ring-cyan-400/55 animate-pulse'
+                      : chiralGlow
+                      ? 'border-2 border-fuchsia-300/85 bg-fuchsia-500/15 ring-2 ring-cyan-300/60 animate-pulse'
                       : 'bg-transparent border-0 opacity-0'
                   }"></button>`;
             }).join('')}
@@ -9502,11 +9631,15 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             ${c.suspects.map(s => {
               const crossed = forensicState.crossedSuspects.has(s.id);
+              const ocuTell = typeof hasAug === 'function' && hasAug('OPTICS_OCULENS_ZERO') && s.id === c.culpritId;
               return `
-                <div class="p-3 rounded-xl border ${crossed ? 'border-slate-800 bg-slate-950/40 opacity-50' : 'border-slate-700 bg-slate-950'} flex items-start gap-3 transition">
+                <div class="p-3 rounded-xl border ${crossed ? 'border-slate-800 bg-slate-950/40 opacity-50' : ocuTell ? 'border-fuchsia-400/75 bg-fuchsia-950/20' : 'border-slate-700 bg-slate-950'} flex items-start gap-3 transition">
                   <img src="${s.img}" alt="${s.name}" class="w-16 h-16 rounded-lg object-cover border border-slate-600 shrink-0 ${crossed ? 'grayscale' : ''}" />
                   <div class="min-w-0 flex-1 space-y-1.5">
-                    <div class="text-sm font-bold text-white ${crossed ? 'line-through text-slate-400' : ''}">${s.name}</div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-sm font-bold text-white ${crossed ? 'line-through text-slate-400' : ''}">${s.name}</span>
+                      ${ocuTell ? '<span class="px-1.5 py-0.5 rounded bg-fuchsia-500/25 border border-fuchsia-400/60 text-[9px] font-mono font-black text-fuchsia-200">👁️ CORTISOL SPIKE</span>' : ''}
+                    </div>
                     <ul class="text-[11px] font-mono text-slate-300 space-y-0.5">
                       ${s.traits.map(tr => `<li>• ${tr}</li>`).join('')}
                     </ul>
@@ -9573,6 +9706,11 @@
         perk: 'Extends Forensic combo-streak window from 5.5s → 9.5s and boosts every found trace’s points by +35% for easy S-Ranks.'
       },
       {
+        id: 'OPTICS_OCULENS_ZERO', slot: 'OPTICS', icon: '🌈', cost: 240,
+        name: 'OcuLens-Zero Smart Contacts', archetype: 'Neuro-Profiler',
+        perk: 'Wireless tear-cortisol AR lenses (2026 XPANCEO tech): +25s sweep time, auto-enables 🌈 Polarized CHIRAL-9 scan, & flags suspect cortisol tells in Lineups!'
+      },
+      {
         id: 'SIGNAL_STEADY_HAND', slot: 'SIGNAL', icon: '🎧', cost: 150,
         name: 'Steady-Hand Neural Filter', archetype: 'Static Listener',
         perk: 'Completely eliminates the -2s miss-click time penalty during Timed Crime-Scene Sweeps.'
@@ -9583,6 +9721,11 @@
         perk: 'Grants +2 extra firewall probes vs. NULL-09 (8 tries instead of 6) AND auto-cleans 2/6 soot patches in Forensic Lab Dusting.'
       },
       {
+        id: 'SIGNAL_VEINMESH', slot: 'SIGNAL', icon: '🩸', cost: 260,
+        name: 'VeinMesh™ Vascular Shunt', archetype: 'Ghost Broker',
+        perk: 'Non-surgical jugular BCI (Synchron Stentrode tech): Doubles Street Credits (2×₡) on Evidence Corkboard deductions & adds +25% credits on Forensic Arrests!'
+      },
+      {
         id: 'CORTEX_MEMORY_BUFFER', slot: 'CORTEX', icon: 'ᚹ', cost: 200,
         name: 'Memory Buffer Co-Processor', archetype: 'Rune-Scribe',
         perk: 'Cuts ALL Elder Futhark Power Rune Memory Loss by 35% (WAKE 15%→10%, OPEN 10%→6%, END 25%→16%) — protects Noen’s mind!'
@@ -9591,6 +9734,11 @@
         id: 'CORTEX_ECHO_BRIDGE', slot: 'CORTEX', icon: '🤖', cost: 320,
         name: 'Echo Neural Bridge', archetype: 'Ghost-Hunter',
         perk: 'Links Echo to your visor — Echo automatically spots & marks 1 hidden object at the start of every Crime-Scene Sweep (+100 pts)!'
+      },
+      {
+        id: 'CORTEX_MAGBEAD', slot: 'CORTEX', icon: '🧲', cost: 250,
+        name: 'MagBead Haptic Prosthetic', archetype: 'Kinetic Hound',
+        perk: 'Implanted muscle-magnet feedback (Dec 2026 Science Advances): Wipes 2 Forensic Lab tiles per tap & calms -5% Memory Loss after every Forensic Arrest!'
       }
     ];
 
@@ -9837,6 +9985,26 @@
         reward: 150,
         hint: 'Pair The Cartographer’s Static Veil secret with Vael’s Broadcast Core or NULL-09’s purge log.',
         summary: 'The Elder Futhark runes were originally designed as human memory shields — Vespera inverted their polarity into weapons, which means Vael’s Living Script can be freed without burning Elyria.'
+      },
+      {
+        id: 'DEDUCTION_C5_CHIRAL',
+        caseLabel: 'CASE 05 • WETWARE VAULT',
+        title: 'The CHIRAL-9 Mirror-Strain Cover-Up',
+        pairA: ['CLUE_FORENSIC_F_WETWARE_VAULT'],
+        pairB: ['CLUE_FORENSIC_F_BIOLAB', 'CLUE_SOLIS_PLAQUE', 'CLUE_SOLIS_TAPE', 'CLUE_VAEL_VOICE'],
+        reward: 120,
+        hint: 'Pair your NeuraSync Wetware Vault arrest report with the Subterranean Bio-Lab arrest OR any Solis / Project V-AeL record.',
+        summary: 'Precinct med-scans falsely read "CLEAN" because Sylvia Voss grew Dusk Strain on mirror-chirality proteins (CHIRAL-9) inside living-neuron DishVault racks — invisible until exposed by polarized light!'
+      },
+      {
+        id: 'DEDUCTION_C6_NEURORIGHTS',
+        caseLabel: 'ELYRIA CHARTER • ARTICLE 7',
+        title: 'Article 7 Neurorights & Un-Erasable Brainprints',
+        pairA: ['CLUE_FORENSIC_F_CORPO_OFFICE', 'CLUE_FORENSIC_F_NOEN_OFFICE', 'CLUE_FORENSIC_F_WETWARE_VAULT'],
+        pairB: ['CLUE_FORENSIC_F_BLACKMARKET', 'CLUE_NOEN_FILE', 'CLUE_MINA_STORY', 'CLUE_MINA_OPTICS'],
+        reward: 140,
+        hint: 'Pair a Corpo / Office / Wetware forensic arrest with UnderGrid Black Market evidence, FILE_NOEN_00, or Mina’s memory-edit clues.',
+        summary: 'Even when InfoNex strips names from stolen memories using bootleg VeinMesh shunts, every file retains an un-erasable 618.0 Hz EEG Brainprint — proving felony violations of Article 7 of the Neurorights Charter!'
       }
     ];
 
@@ -9906,8 +10074,9 @@
         const isNew = !state.flags.has(match.id);
         state.flags.add(match.id);
         SFX.singingBowlLock();
+        const payout = (typeof hasAug === 'function' && hasAug('SIGNAL_VEINMESH')) ? match.reward * 2 : match.reward;
         if (isNew) {
-          addCredits(match.reward);
+          addCredits(payout);
           addClue('CLUE_' + match.id, `Deduction Proven: ${match.title}`, 'Deduction', match.summary);
           saveProgress();
         }
@@ -9915,7 +10084,7 @@
         if (sLine) { sLine.classList.remove('cork-snap-anim'); void sLine.offsetWidth; sLine.classList.add('cork-snap-anim'); }
         if (fb) {
           fb.className = 'text-xs sm:text-sm font-mono px-3 py-2 rounded-lg bg-emerald-500/20 border border-emerald-400/70 text-emerald-200';
-          fb.innerHTML = `✦ <b>CONTRADICTION PROVEN!</b> ${match.title} ${isNew ? `(+₡${match.reward} Street Credits!)` : '(Already Logged)'}<br/><span class="text-slate-200 font-sans">${match.summary}</span>`;
+          fb.innerHTML = `✦ <b>CONTRADICTION PROVEN!</b> ${match.title} ${isNew ? `(+₡${payout} Street Credits!)` : '(Already Logged)'}<br/><span class="text-slate-200 font-sans">${match.summary}</span>`;
           fb.classList.remove('hidden');
         }
         corkSlotA = null;
@@ -10014,7 +10183,7 @@
     var ROUTE_CATALOG = [
       { id: 'PURE_0_DETECTIVE', label: '💎 0% Pure Detective', check: () => state.caseFiled && state.memoryLoss === 0 },
       { id: 'HOLLOW_SCRIBE', label: '🕯️ Hollow Scribe (30%+)', check: () => state.memoryLoss >= 30 },
-      { id: 'ALL_CORKBOARD', label: '🔗 Master Deductor (4/4)', check: () => CORKBOARD_DEDUCTIONS.every(d => state.flags.has(d.id)) },
+      { id: 'ALL_CORKBOARD', label: '🔗 Master Deductor (6/6)', check: () => CORKBOARD_DEDUCTIONS.every(d => state.flags.has(d.id)) },
       { id: 'END_JUSTICIAR', label: '⚖️ Justiciar Finale', check: () => state.finalEnding === 'JUSTICIAR' },
       { id: 'END_MARTYR', label: '💜 Martyr Finale', check: () => state.finalEnding === 'MARTYR' },
       { id: 'END_GLITCH', label: '⚡ Glitch Finale', check: () => state.finalEnding === 'GLITCH' }
