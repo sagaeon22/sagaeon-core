@@ -1781,6 +1781,16 @@
           <div class="text-sm font-bold text-fuchsia-200">Vinyl Jukebox</div>
           <div class="text-[11px] text-slate-400 leading-snug">Spin records &amp; set home music</div>
         </button>
+        <button onclick="closeModal('modal-tablet'); openCrossExamHub();" class="text-left p-3 rounded-xl border border-cyan-400/60 bg-cyan-500/10 hover:bg-cyan-500/20 space-y-1 transition">
+          <div class="flex items-center justify-between"><span class="text-lg">⚖️</span><span id="tablet-ce-count" class="text-[11px] font-mono font-bold text-cyan-300">0/3</span></div>
+          <div class="text-sm font-bold text-cyan-200">Cross-Examination</div>
+          <div class="text-[11px] text-slate-400 leading-snug">Press lies &amp; slam evidence [X]</div>
+        </button>
+        <button onclick="closeModal('modal-tablet'); openSanctuaryShop();" class="text-left p-3 rounded-xl border border-amber-400/50 bg-amber-500/10 hover:bg-amber-500/20 space-y-1 transition">
+          <div class="flex items-center justify-between"><span class="text-lg">🏠</span><span id="tablet-decor-count" class="text-[11px] font-mono font-bold text-amber-300">0/4</span></div>
+          <div class="text-sm font-bold text-amber-200">Sanctuary Decor</div>
+          <div class="text-[11px] text-slate-400 leading-snug">Upgrades &amp; Sombra/Echo perks</div>
+        </button>
         <button onclick="closeModal('modal-tablet'); openWorldMap();" class="text-left p-3 rounded-xl border border-slate-700 bg-slate-950 hover:border-cyan-400/60 space-y-0.5 transition">
           <div class="text-sm font-bold text-slate-100">🗺️ Elyria World Map</div>
           <div class="text-[11px] text-slate-400">7 districts &amp; Echo rescue</div>
@@ -1800,9 +1810,14 @@
       </div>
 
       <div class="pt-2 border-t border-slate-800 space-y-2">
-        <button onclick="closeModal('modal-tablet'); openSettingsModal();" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-cyan-400/60 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 text-xs font-mono font-bold transition">
-          ⚙️ GAME SETTINGS &amp; AUDIO MIXER (Volume, Voice, Speed, Visuals &amp; Save Backup)
-        </button>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button onclick="shareDetectiveCard()" class="min-h-[40px] px-3 py-2 rounded-xl border border-emerald-400/60 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 text-xs font-mono font-bold transition">
+            📤 SHARE DETECTIVE CARD
+          </button>
+          <button onclick="closeModal('modal-tablet'); openSettingsModal();" class="min-h-[40px] px-3 py-2 rounded-xl border border-cyan-400/60 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 text-xs font-mono font-bold transition">
+            ⚙️ SETTINGS &amp; AUDIO MIXER
+          </button>
+        </div>
         <div class="flex flex-wrap items-center justify-between gap-2">
           <button onclick="closeModal('modal-tablet'); startNewGamePlus();" class="flex-1 min-h-[42px] px-3 py-2 rounded-xl border border-violet-400/60 bg-violet-500/15 hover:bg-violet-500/25 text-violet-200 text-xs font-mono font-bold transition">
             🔁 NEW GAME+ (NOEN+ • Keep Cyberware, ₡ &amp; Vinyls!)
@@ -2105,6 +2120,40 @@
         <button onclick="closeModal('modal-transcript')" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-cyan-400/60">CLOSE</button>
       </div>
       <div id="transcript-list" class="space-y-2 overflow-y-auto pr-1 flex-1 min-h-[200px]"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 32: V18.0 LIVE CROSS-EXAMINATION ("CATCH THE LIE" — ACE ATTORNEY x L.A. NOIRE) -->
+  <div id="modal-cross-exam" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-rose-500/65 rounded-2xl max-w-2xl w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-rose-400 uppercase tracking-widest font-bold">Elyria Interrogation Desk • Live Cross-Examination</div>
+          <h2 id="ce-modal-title" class="text-base sm:text-lg font-bold mt-0.5">⚖️ Press Statements &amp; Present Contradicting Evidence</h2>
+        </div>
+        <button onclick="closeCrossExamModal()" class="min-h-[40px] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-rose-400/60">CLOSE</button>
+      </div>
+      <div id="ce-body" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 33: V18.0 LIVING SANCTUARY DECOR & COZY APARTMENT UPGRADES -->
+  <div id="modal-sanctuary-shop" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="modal-spring bg-[var(--card)] border border-amber-500/60 rounded-2xl max-w-lg w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono text-amber-400 uppercase tracking-widest font-bold">Noen’s Apartment • Living Sanctuary Upgrades</div>
+          <h2 class="text-base sm:text-lg font-bold mt-0.5">🏠 Sanctuary Decor &amp; Companion Perks</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/50 text-amber-300 font-mono text-xs font-black"><span id="sanctuary-shop-credits">₡150</span></span>
+          <button onclick="closeModal('modal-sanctuary-shop')" class="min-h-[38px] text-xs font-mono font-bold px-3 py-1 rounded-lg border border-[var(--border)]">CLOSE</button>
+        </div>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Spend Street Credits (₡) to customize <b>Noen’s Apartment</b>! Every upgrade adds live visual touches, unlocks cozy <b>Sombra &amp; Echo</b> moments, and grants real permanent detective bonuses.
+      </p>
+      <div id="sanctuary-shop-list" class="space-y-2.5"></div>
     </div>
   </div>
 
@@ -4484,6 +4533,46 @@
           color: fNoenDone ? 'emerald' : 'crimson',
           onClick: () => { openModal('modal-forensic'); startForensicCase('F_NOEN_OFFICE'); }
         });
+
+        const ownedDecor = (typeof replayMeta === 'object' && replayMeta && Array.isArray(replayMeta.sanctuaryItems)) ? replayMeta.sanctuaryItems : [];
+        addInteract({
+          x: 15, y: 58, icon: '🏠', title: `Sanctuary Decor (${ownedDecor.length}/4)`,
+          sub: ownedDecor.includes('LASER_TOY') ? 'Play laser with Sombra or upgrade home' : 'Spend ₡ on cozy Sombra/Echo upgrades',
+          color: 'amber',
+          onClick: openSanctuaryShop
+        });
+        if (ownedDecor.includes('LASER_TOY')) {
+          addInteract({
+            x: 68, y: 64, icon: '🔴', title: 'Play Holo-Laser with Sombra',
+            sub: state.flags.has('SOMBRA_LASER_PLAYED') ? 'Sombra pounces happily!' : 'Cozy break: Calms -5% Memory Loss!',
+            color: 'emerald',
+            onClick: () => {
+              SFX.purr();
+              if (!state.flags.has('SOMBRA_LASER_PLAYED') && state.memoryLoss > 0) {
+                state.flags.add('SOMBRA_LASER_PLAYED');
+                state.memoryLoss = Math.max(0, state.memoryLoss - 5);
+                if (SFX && SFX.updateMood) SFX.updateMood(state.memoryLoss);
+                updateStrainUI();
+                showToast('🔴', 'SOMBRA’S COZY BREAK', 'Calmed -5% Memory Loss!', 'emerald');
+              }
+              setDialogue('SOMBRA', 'PLAYFUL POUNCE', 'Sombra darts across your rain-lit rug chasing the tiny crimson holo-dot, twin silver-and-gold bells ringing like wind chimes. Even in Elyria’s gray noise, this apartment still feels like home.', []);
+            }
+          });
+        }
+        if (ownedDecor.includes('ECHO_PROJ')) {
+          addInteract({
+            x: 50, y: 42, icon: '🌐', title: 'Echo’s Holographic Elyria Globe',
+            sub: 'Live city pulse & secret lore broadcast',
+            color: 'cyan',
+            onClick: () => {
+              SFX.discoveryChime();
+              setDialogue('ECHO', 'HOLOGRAM BROADCAST', '<i>"Projecting live Elyria frequencies, Noen! La Candelaria is calm at 432.5 Hz, Salton Flats caravans are moving north, and my DishVault shield is holding strong!"</i>', [
+                { label: '⚖️ Open Live Cross-Examinations [X]', style: 'crimson', action: openCrossExamHub },
+                { label: '📤 Share My Detective Dossier', style: 'emerald', action: () => shareDetectiveCard() }
+              ]);
+            }
+          });
+        }
 
         addInteract({
           x: 76, y: 57, icon: '🐈', title: 'Pet Sombra', sub: glitchedPhoto ? 'Collar glowing red...' : 'Your black cat on the server',
@@ -8218,8 +8307,8 @@
         'AURELIA_SPIRE': '/images/scenes/aurelia_spire.jpg',
         'VERIDIAN_HARBOR': '/images/scenes/veridian_harbor.jpg',
         'BLACKWALL': '/images/scenes/blackwall.jpg',
-        'CLOSET': '/images/scenes/solis_bunker.jpg',
-        'FRACTURED_CORRIDOR': '/images/scenes/containment_core.jpg',
+        'CLOSET': '/images/scenes/spy_closet.jpg',
+        'FRACTURED_CORRIDOR': '/images/scenes/fractured_corridor.jpg',
         'CHRONOCRISIS_CLINIC': '/images/scenes/neurasync_clinic.jpg',
         'NEON_KNIGHTS_PLANT': '/images/scenes/circuitwave_plant.jpg'
     };
@@ -8262,6 +8351,17 @@
         // Subtle living collar glow on sleeping Sombra (cyan when clear, crimson pulse when memory lost)
         const sColor = state.memoryLoss >= 15 ? 'rgba(244,63,94,0.55)' : 'rgba(34,211,238,0.48)';
         extraOverlay += `<div class="sombra-collar-fx absolute w-10 h-10 rounded-full blur-md" style="left:73.5%;top:58%;background:radial-gradient(circle, ${sColor} 0%, transparent 70%);"></div>`;
+        // Living Sanctuary Decor visual overlays
+        const decor = (typeof replayMeta === 'object' && replayMeta && Array.isArray(replayMeta.sanctuaryItems)) ? replayMeta.sanctuaryItems : [];
+        if (decor.includes('ECHO_PROJ')) {
+          extraOverlay += `<div class="echo-aura-fx absolute w-16 h-16 rounded-full blur-md" style="left:50%;top:42%;background:radial-gradient(circle, rgba(34,211,238,0.55) 0%, rgba(168,85,247,0.22) 55%, transparent 75%);"></div>`;
+        }
+        if (decor.includes('LASER_TOY')) {
+          extraOverlay += `<div class="sombra-collar-fx absolute w-4 h-4 rounded-full blur-[2px]" style="left:66%;top:64%;background:radial-gradient(circle, rgba(244,63,94,0.95) 0%, transparent 72%);"></div>`;
+        }
+        if (decor.includes('JAGUAR_FRAME') || decor.includes('GOLD_BADGE')) {
+          extraOverlay += `<div class="absolute bottom-10 left-2.5 pointer-events-none flex items-center gap-1.5">${decor.includes('JAGUAR_FRAME') ? '<span class="px-1.5 py-0.5 rounded bg-amber-950/85 border border-amber-400/60 text-[9px] font-mono font-bold text-amber-200">🐆 JAGUAR-QR (+₡25 DAILY)</span>' : ''}${decor.includes('GOLD_BADGE') ? '<span class="px-1.5 py-0.5 rounded bg-emerald-950/85 border border-emerald-400/60 text-[9px] font-mono font-bold text-emerald-200">🎖️ DETECTIVE SHELF</span>' : ''}</div>`;
+        }
         // Animated turquoise hovering aura around Echo once rescued
         if (state.flags.has('ECHO_RESCUED')) {
           extraOverlay += `<div class="echo-aura-fx absolute w-24 h-28 rounded-full blur-xl" style="left:62%;top:69%;background:radial-gradient(circle, rgba(34,211,238,0.42) 0%, rgba(56,189,248,0.12) 55%, transparent 75%);"></div>`;
@@ -9812,6 +9912,7 @@
         let rewardCr = stars === 3 ? 250 : stars === 2 ? 175 : 100;
         if (forensicState.blackout) rewardCr *= 2;
         if (c.isDaily) rewardCr += 250;
+        if (c.isDaily && typeof replayMeta === 'object' && replayMeta && Array.isArray(replayMeta.sanctuaryItems) && replayMeta.sanctuaryItems.includes('JAGUAR_FRAME')) rewardCr += 25;
         if (typeof hasAug === 'function' && hasAug('SIGNAL_VEINMESH')) rewardCr = Math.round(rewardCr * 1.25);
         forensicState.lastRewardCredits = rewardCr;
         if (typeof addCredits === 'function') addCredits(rewardCr);
@@ -10064,6 +10165,7 @@
             <div class="text-2xl font-mono font-black text-cyan-300 tabular-nums">FINAL SCORE: ${forensicState.score}</div>
             <div class="inline-block px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-400/50 text-amber-300 font-mono text-xs font-bold">+₡${forensicState.lastRewardCredits || 150} STREET CREDITS EARNED!</div>
             <div class="flex flex-wrap justify-center gap-2 pt-2">
+              <button onclick="shareDetectiveCard({ title: '${c.title.replace(/'/g, '')}', score: ${forensicState.score}, stars: ${stars}, blackout: ${Boolean(forensicState.blackout)}, isDaily: ${Boolean(c.isDaily)} })" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-mono font-black">📤 SHARE CASE CARD</button>
               <button onclick="startForensicCase('${c.id}')" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-mono font-bold">↺ REPLAY FOR S-RANK</button>
               <button onclick="closeForensicModal(); openAugsModal();" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-mono font-bold">🦾 UPGRADE AUGS (₡) →</button>
               <button onclick="openForensicHub()" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-mono font-bold">📁 NEXT CRIME SCENE →</button>
@@ -10424,6 +10526,7 @@
       syncCorkboardCounts();
       if (typeof checkAchievements === 'function') checkAchievements(false);
       if (typeof renderTabletMeta === 'function') renderTabletMeta();
+      if (typeof syncV18Meta === 'function') syncV18Meta();
       openModal('modal-tablet');
     }
 
@@ -10594,15 +10697,18 @@
           if (p && typeof p === 'object') {
             replayMeta = Object.assign({
               dailyStreak: 0, lastDailyDate: null, casesSolvedTotal: 0, ngPlusCount: 0,
-              unlockedRoutes: [], ownedVinyls: ['NOIR', 'JAZZ_VINYL'], activeVinyl: 'NOIR'
+              unlockedRoutes: [], ownedVinyls: ['NOIR', 'JAZZ_VINYL'], activeVinyl: 'NOIR',
+              sanctuaryItems: []
             }, p);
           }
         }
       } catch (_) {}
+      if (!Array.isArray(replayMeta.sanctuaryItems)) replayMeta.sanctuaryItems = [];
       if (SFX && SFX.setSanctuaryVinyl && replayMeta.activeVinyl) {
         SFX.setSanctuaryVinyl(replayMeta.activeVinyl);
       }
       syncUnlockedRoutes();
+      if (typeof syncV18Meta === 'function') syncV18Meta();
     }
 
     function saveReplayMeta() {
@@ -10740,6 +10846,392 @@
       location.reload();
     }
 
+    // =========================================================================
+    // 23. V18.0 LIVE CROSS-EXAMINATION, SANCTUARY DECOR SHOP & SHAREABLE CASE CARD
+    // =========================================================================
+    var CROSS_EXAM_CASES = [
+      {
+        id: 'CE_MINA',
+        speaker: 'MINA',
+        title: 'Witness #1 — Mina (La Candelaria Alley)',
+        caseTag: 'CASE 01 • MEMORY TAMPERING',
+        reward: 100,
+        portrait: '/images/portraits/mina.jpg?v=21',
+        lieIdx: 1,
+        correctEvId: 'EV_MUGS',
+        statements: [
+          {
+            bpm: 82,
+            text: '“I dropped off a spare battery at 1:40 AM. The shop smelled like soldering flux—Mateo hated coffee.”',
+            pressReply: 'Mina’s eyes dart nervously toward the steam alcove. “Well… maybe he brewed tea? Why are you asking about mugs, Noen?”'
+          },
+          {
+            bpm: 132,
+            text: '“Mateo locked the deadbolt from inside and worked completely alone. Nobody else was in Mateo’s Shop!”',
+            pressReply: 'Her voice cracks—her cortisol spikes! “I swear he was alone… wait, why do I smell fresh La Tostadora roast on my jacket?!”'
+          },
+          {
+            bpm: 94,
+            text: '“All I remember before my headache hit was a loud 432 Hz hum coming from the neon sign outside.”',
+            pressReply: '“My temples still throb whenever I look at blue neon. Like somebody hit erase on five minutes of my night.”'
+          }
+        ],
+        evidence: [
+          { id: 'EV_MUGS', label: '☕ Two Warm La Tostadora Coffee Mugs', desc: 'Still steaming on Mateo’s workbench—one stained with blue-suit cuff dust.' },
+          { id: 'EV_WRENCH', label: '🔧 Heavy Steel Wrench', desc: 'Standard repair tool left beside the generator.' },
+          { id: 'EV_TICKET', label: '🏮 Lantern Festival Ticket', desc: 'Noen’s childhood keepsake from Sector 09.' },
+          { id: 'EV_BATTERY', label: '🔋 Spare Courier Battery', desc: 'Routine delivery Mina brought to the shop.' }
+        ],
+        breakLine: '“Wait… TWO warm cups?! My head—I remember now! A man in a sterile blue suit was sitting across from Mateo holding a glowing neural wand! They wiped my memory!”'
+      },
+      {
+        id: 'CE_SOLIS',
+        speaker: 'DR. SOLIS',
+        title: 'Witness #2 — Dr. Victor Solis (UnderGrid Safehouse)',
+        caseTag: 'CASE 02/03 • PROJECT V-AeL',
+        reward: 120,
+        portrait: '/images/portraits/solis.jpg?v=21',
+        lieIdx: 2,
+        correctEvId: 'EV_CLEO_MIRROR',
+        statements: [
+          {
+            bpm: 86,
+            text: '“I defected from Lux-Veritas the exact night they weaponized Vael’s 618.0 Hz resonance.”',
+            pressReply: 'Solis adjusts his dual-tint optics. “My hands aren’t clean, Noen, I admit I designed the early Choir arrays—but I walked away.”'
+          },
+          {
+            bpm: 98,
+            text: '“I hid my confession tape inside the Memory Chapel so someone like you could shut the rig down.”',
+            pressReply: '“Look at the chapel timestamps—I left breadcrumbs knowing only a detective with an acoustic scanner would find them.”'
+          },
+          {
+            bpm: 138,
+            text: '“Your Precinct AI Cleo was NEVER wired into Project V-AeL’s servers—her precinct code is 100% air-gapped!”',
+            pressReply: 'His pulse jumps sharply! “Look, Precinct AI architecture is separate… unless someone cloned an acoustic telemetry mirror into her patch…”'
+          }
+        ],
+        evidence: [
+          { id: 'EV_TAPE', label: '🎙️ Chapel Confession Tape', desc: 'Solis admitting he built the Choir containment rig.' },
+          { id: 'EV_CLEO_MIRROR', label: '📡 Cleo’s Hidden Telemetry Mirror', desc: 'Packet log proving Cleo’s scanner silently mirrored Noen’s coordinates straight to Project V-AeL.' },
+          { id: 'EV_COMPASS', label: '🧭 Salton Flats Compass', desc: 'Analog desert navigation tool from Los Errantes.' },
+          { id: 'EV_SAFE', label: '🔐 Mateo’s Wall Safe Code', desc: 'Four-digit mechanical combination (7-4-1-9).' }
+        ],
+        breakLine: '“…Damn it, Noen. You found the mirror patch. I left that backdoor in Cleo’s firmware two years ago under executive orders—and InfoNex used it to track you into Sector 4!”'
+      },
+      {
+        id: 'CE_SYLVIA',
+        speaker: 'SYLVIA',
+        title: 'Witness #3 — Sylvia Voss (NeuraSync Wetware Vault)',
+        caseTag: 'CASE 04/05 • CHIRAL-9 & ARTICLE 7',
+        reward: 150,
+        portrait: '/images/portraits/sylvia.jpg?v=21',
+        lieIdx: 1,
+        correctEvId: 'EV_CHIRAL_POD',
+        statements: [
+          {
+            bpm: 78,
+            text: '“NeuraSync’s Dusk protocols passed every standard Precinct bio-safety scan with zero pathogens found.”',
+            pressReply: 'Sylvia smiles coldly. “Standard molecular tests read 100% clean, detective. Perhaps your Precinct hardware is simply obsolete.”'
+          },
+          {
+            bpm: 136,
+            text: '“We run sterile silicon servers—ZERO living human neural tissue, and zero Article 7 memory harvesting!”',
+            pressReply: 'Her OcuLens contact flashes crimson for half a second! “You have no warrant for sub-level four—there are no biological cylinders down there!”'
+          },
+          {
+            bpm: 92,
+            text: '“Even if telemetry existed, our anonymizers strip every name—nobody could prove identity in court.”',
+            pressReply: '“No names, no victims, detective. That’s how corporate compliance works in Elyria.”'
+          }
+        ],
+        evidence: [
+          { id: 'EV_MEDSCAN', label: '📋 Standard Precinct Med-Report', desc: 'Conventional chirality test that falsely reads CLEAN.' },
+          { id: 'EV_CHIRAL_POD', label: '🌈 CHIRAL-9 Polarized Slide & DishVault Pod', desc: 'Polarized optical proof of mirror-chirality proteins grown inside living-neuron DishVault racks + un-erasable 618.0 Hz Brainprints!' },
+          { id: 'EV_BLAZER', label: '🧥 Corporate Ivory Blazer', desc: 'Standard La Jolla Crest executive attire.' },
+          { id: 'EV_KEYCARD', label: '💳 Lobby Visitor Pass', desc: 'Public reception badge with no sub-level clearance.' }
+        ],
+        breakLine: '“Impossible—how did a street gumshoe get polarized optics past our vault firewall?! Turn off that recorder, Noen—if those Article 7 Brainprints hit the press, InfoNex’s board is finished!”'
+      }
+    ];
+
+    var ceState = {
+      activeCase: null,
+      stmtIdx: 0,
+      hearts: 3,
+      pressedLog: '',
+      broken: false,
+      feedback: ''
+    };
+
+    var SANCTUARY_SHOP = [
+      { id: 'LASER_TOY', icon: '🔴', name: 'Sombra’s Holo-Laser Toy', cost: 120, desc: 'Adds a glowing holo-laser dot in Sanctuary & unlocks a cozy Sombra play break (-5% Memory Loss!).' },
+      { id: 'JAGUAR_FRAME', icon: '🐆', name: 'Framed Wayuu Jaguar-QR Poster', cost: 140, desc: 'Displays your framed La Candelaria Jaguar-QR badge at home & adds +₡25 bonus to every Daily Cold Case!' },
+      { id: 'ECHO_PROJ', icon: '🌐', name: 'Echo’s Holographic Elyria Globe', cost: 160, desc: 'Adds a glowing cyan/violet holographic globe above your desk & unlocks Echo’s live city pulse broadcast.' },
+      { id: 'GOLD_BADGE', icon: '🎖️', name: 'Case-Closed Detective Trophy Shelf', cost: 200, desc: 'Displays your glowing Detective Standing shelf at home & unlocks a special celebratory bonus!' }
+    ];
+
+    function syncV18Meta() {
+      const ceDone = CROSS_EXAM_CASES.filter(c => state.flags.has('CE_BROKEN_' + c.id)).length;
+      const ceEl = document.getElementById('tablet-ce-count');
+      if (ceEl) ceEl.textContent = `${ceDone}/${CROSS_EXAM_CASES.length}`;
+      const decor = (typeof replayMeta === 'object' && replayMeta && Array.isArray(replayMeta.sanctuaryItems)) ? replayMeta.sanctuaryItems : [];
+      const dEl = document.getElementById('tablet-decor-count');
+      if (dEl) dEl.textContent = `${decor.length}/${SANCTUARY_SHOP.length}`;
+      const scEl = document.getElementById('sanctuary-shop-credits');
+      if (scEl && augState) scEl.textContent = '₡' + augState.credits;
+    }
+
+    function openCrossExamHub() {
+      SFX.click();
+      ceState.activeCase = null;
+      openModal('modal-cross-exam');
+      renderCrossExamModal();
+    }
+
+    function closeCrossExamModal() {
+      if (SFX && SFX.setTension) SFX.setTension(false);
+      closeModal('modal-cross-exam');
+    }
+
+    function startCrossExam(id) {
+      const c = CROSS_EXAM_CASES.find(x => x.id === id);
+      if (!c) return;
+      SFX.click();
+      if (SFX && SFX.setTension) SFX.setTension(true);
+      ceState = { activeCase: c, stmtIdx: 0, hearts: 3, pressedLog: '', broken: false, feedback: '' };
+      openModal('modal-cross-exam');
+      renderCrossExamModal();
+    }
+
+    function ceStep(delta) {
+      if (!ceState.activeCase || ceState.broken) return;
+      SFX.click();
+      const len = ceState.activeCase.statements.length;
+      ceState.stmtIdx = (ceState.stmtIdx + delta + len) % len;
+      ceState.pressedLog = '';
+      ceState.feedback = '';
+      renderCrossExamModal();
+    }
+
+    function cePress() {
+      if (!ceState.activeCase || ceState.broken) return;
+      const st = ceState.activeCase.statements[ceState.stmtIdx];
+      SFX.sonar();
+      if (typeof triggerHaptic === 'function') triggerHaptic(15);
+      ceState.pressedLog = st.pressReply;
+      ceState.feedback = '';
+      if (typeof VOICE !== 'undefined' && VOICE.getMode() === 'SPEECH') {
+        VOICE.speak(ceState.activeCase.speaker, st.pressReply);
+      }
+      renderCrossExamModal();
+    }
+
+    function cePresent(evId) {
+      const c = ceState.activeCase;
+      if (!c || ceState.broken) return;
+      if (ceState.stmtIdx === c.lieIdx && evId === c.correctEvId) {
+        ceState.broken = true;
+        if (SFX && SFX.setTension) SFX.setTension(false);
+        SFX.caseStamp();
+        if (typeof triggerHaptic === 'function') triggerHaptic([25, 30, 50]);
+        const flagKey = 'CE_BROKEN_' + c.id;
+        const isNew = !state.flags.has(flagKey);
+        state.flags.add(flagKey);
+        if (isNew) {
+          addCredits(c.reward);
+          addClue('CLUE_' + c.id, `Cross-Exam Broken: ${c.speaker}`, 'Interrogation', c.breakLine.replace(/[“”]/g, ''));
+          saveProgress();
+        }
+        syncV18Meta();
+        if (typeof VOICE !== 'undefined' && VOICE.getMode() === 'SPEECH') {
+          VOICE.speak(c.speaker, c.breakLine);
+        }
+        renderCrossExamModal();
+      } else {
+        SFX.thumperSolid();
+        if (typeof triggerHaptic === 'function') triggerHaptic([40, 30, 40]);
+        ceState.hearts = Math.max(0, ceState.hearts - 1);
+        ceState.feedback = ceState.stmtIdx !== c.lieIdx
+          ? '✕ Not a contradiction on THIS statement! Cycle to the statement where their BPM spikes (or tap ⚡ PRESS for a slip-up)!'
+          : '✕ Right lie, wrong exhibit! Read the statement closely and present the exact matching evidence!';
+        if (ceState.hearts === 0) {
+          ceState.hearts = 3;
+          ceState.feedback = '⚠️ Credibility reset! Tip: Watch the live BPM monitor (130+ BPM = the lie) and tap ⚡ PRESS first.';
+        }
+        renderCrossExamModal();
+      }
+    }
+
+    function renderCrossExamModal() {
+      const body = document.getElementById('ce-body');
+      const titleEl = document.getElementById('ce-modal-title');
+      if (!body) return;
+      const c = ceState.activeCase;
+      if (!c) {
+        if (titleEl) titleEl.textContent = '⚖️ Live Witness Cross-Examinations (Catch the Lie)';
+        body.innerHTML = `
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Grill key suspects in real time! Watch their live <b>BPM / Cortisol Monitor</b>, tap <b>⚡ PRESS</b> to force a slip-up, then slam the contradicting evidence onto their lie for <b>+₡100–150 Street Credits</b>!
+          </p>
+          <div class="space-y-2.5">
+            ${CROSS_EXAM_CASES.map(item => {
+              const done = state.flags.has('CE_BROKEN_' + item.id);
+              return `
+                <button onclick="startCrossExam('${item.id}')" class="w-full text-left p-3 rounded-xl border ${done ? 'border-emerald-400/60 bg-emerald-500/10' : 'border-slate-700 bg-slate-950 hover:border-rose-400/70'} flex items-center gap-3 transition">
+                  <img src="${item.portrait}" alt="${item.speaker}" class="w-14 h-14 rounded-lg object-cover border border-slate-600 shrink-0" />
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
+                      <span class="text-rose-300 font-bold">${item.caseTag}</span>
+                      <span class="px-1.5 py-0.5 rounded ${done ? 'bg-emerald-500/20 text-emerald-200 font-bold' : 'bg-amber-500/15 text-amber-300 font-bold'}">${done ? '✓ BROKEN' : '+₡' + item.reward}</span>
+                    </div>
+                    <div class="text-sm font-bold text-white mt-0.5">${item.title}</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">3 Statements • Live BPM &amp; Evidence Slam</div>
+                  </div>
+                </button>`;
+            }).join('')}
+          </div>`;
+        return;
+      }
+
+      if (titleEl) titleEl.textContent = c.title;
+      const st = c.statements[ceState.stmtIdx];
+      const ocuTell = typeof hasAug === 'function' && hasAug('OPTICS_OCULENS_ZERO') && ceState.stmtIdx === c.lieIdx;
+      const isSpike = st.bpm >= 120;
+
+      if (ceState.broken) {
+        body.innerHTML = `
+          <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-slate-950 via-[#1a0b1d] to-slate-950 border-2 border-emerald-400/80 text-center space-y-3">
+            <div class="stamp-slam inline-block px-4 py-1.5 rounded-lg border-2 border-amber-300 bg-amber-500/20 text-amber-200 font-mono text-base font-black tracking-widest">⚡ CONTRADICTION SLAMMED!</div>
+            <div class="flex items-center justify-center gap-3 text-left max-w-lg mx-auto bg-slate-950/90 p-3 rounded-xl border border-slate-700">
+              <img src="${c.portrait}" alt="${c.speaker}" class="w-16 h-16 rounded-lg object-cover border-2 border-rose-400 shrink-0" />
+              <p class="text-xs sm:text-sm text-slate-100 leading-relaxed">${c.breakLine}</p>
+            </div>
+            <div class="text-xs font-mono text-emerald-300 font-bold">+₡${c.reward} Street Credits &amp; Permanent Interrogation Clue Logged!</div>
+            <div class="flex flex-wrap justify-center gap-2 pt-1">
+              <button onclick="openCrossExamHub()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-mono font-bold">⚖️ NEXT WITNESS →</button>
+              <button onclick="closeCrossExamModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-slate-200 text-xs font-mono font-bold">RETURN TO STORY</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      body.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono">
+          <div class="flex items-center gap-2">
+            <span class="text-rose-400 font-bold">CREDIBILITY: ${'♥'.repeat(ceState.hearts)}${'♡'.repeat(3 - ceState.hearts)}</span>
+            <span class="px-2 py-0.5 rounded ${isSpike ? 'bg-rose-500/25 border border-rose-400/70 text-rose-200 animate-pulse' : 'bg-cyan-500/15 border border-cyan-400/40 text-cyan-200'} font-bold">♥ ${st.bpm} BPM</span>
+            ${ocuTell ? '<span class="px-2 py-0.5 rounded bg-fuchsia-500/25 border border-fuchsia-400 text-fuchsia-200 font-black">👁️ OCULENS LIE SPIKE</span>' : ''}
+          </div>
+          <span class="text-slate-300 font-bold">STATEMENT ${ceState.stmtIdx + 1} / ${c.statements.length}</span>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-950 border ${isSpike ? 'border-rose-500/60' : 'border-slate-700'} flex items-start gap-3">
+          <img src="${c.portrait}" alt="${c.speaker}" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border-2 ${isSpike ? 'border-rose-400 portrait-nervous' : 'border-slate-600'} shrink-0" />
+          <div class="min-w-0 flex-1 space-y-2">
+            <div class="text-xs font-mono font-bold text-amber-300 uppercase">${c.speaker} • TESTIMONY</div>
+            <p class="text-sm text-white leading-relaxed font-medium">${st.text}</p>
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              <button onclick="ceStep(-1)" class="min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-mono font-bold text-slate-200">← PREV</button>
+              <button onclick="cePress()" class="min-h-[34px] px-3 py-1 rounded-lg border border-amber-400/70 bg-amber-500/20 hover:bg-amber-500/30 text-xs font-mono font-black text-amber-200">⚡ PRESS STATEMENT</button>
+              <button onclick="ceStep(1)" class="min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-mono font-bold text-slate-200">NEXT →</button>
+            </div>
+          </div>
+        </div>
+
+        ${ceState.pressedLog ? `<div class="p-3 rounded-xl bg-amber-950/35 border border-amber-400/50 text-xs text-amber-100 leading-relaxed"><b>⚡ PRESSED REACTION:</b> ${ceState.pressedLog}</div>` : ''}
+        ${ceState.feedback ? `<div class="p-2.5 rounded-xl bg-rose-950/50 border border-rose-400/60 text-xs font-mono text-rose-200">${ceState.feedback}</div>` : ''}
+
+        <div class="space-y-2">
+          <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-300">📋 PRESENT EVIDENCE AGAINST STATEMENT #${ceState.stmtIdx + 1}:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${c.evidence.map(ev => `
+              <button onclick="cePresent('${ev.id}')" class="text-left p-2.5 rounded-xl border border-slate-700 bg-slate-950 hover:border-rose-400 hover:bg-rose-500/10 transition space-y-0.5">
+                <div class="text-xs font-bold text-white">${ev.label}</div>
+                <div class="text-[11px] text-slate-400 leading-snug">${ev.desc}</div>
+              </button>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function openSanctuaryShop() {
+      SFX.click();
+      if (!Array.isArray(replayMeta.sanctuaryItems)) replayMeta.sanctuaryItems = [];
+      renderSanctuaryShop();
+      openModal('modal-sanctuary-shop');
+    }
+
+    function buySanctuaryItem(itemId) {
+      const item = SANCTUARY_SHOP.find(x => x.id === itemId);
+      if (!item) return;
+      if (!Array.isArray(replayMeta.sanctuaryItems)) replayMeta.sanctuaryItems = [];
+      if (replayMeta.sanctuaryItems.includes(itemId)) return;
+      if (augState.credits < item.cost) { SFX.thumperSolid(); return; }
+      augState.credits -= item.cost;
+      saveAugState();
+      replayMeta.sanctuaryItems.push(itemId);
+      saveReplayMeta();
+      SFX.discoveryChime();
+      if (typeof triggerHaptic === 'function') triggerHaptic([18, 25, 18]);
+      showToast(item.icon, 'SANCTUARY UPGRADED!', item.name, 'amber');
+      syncV18Meta();
+      renderSanctuaryShop();
+      renderScene();
+    }
+
+    function renderSanctuaryShop() {
+      syncV18Meta();
+      const list = document.getElementById('sanctuary-shop-list');
+      if (!list) return;
+      const owned = Array.isArray(replayMeta.sanctuaryItems) ? replayMeta.sanctuaryItems : [];
+      list.innerHTML = SANCTUARY_SHOP.map(item => {
+        const has = owned.includes(item.id);
+        const canBuy = augState && augState.credits >= item.cost;
+        return `
+          <div class="p-3 rounded-xl border ${has ? 'border-emerald-400/70 bg-emerald-500/10' : 'border-slate-800 bg-slate-950'} flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-white">${item.icon} ${item.name}</div>
+              <div class="text-xs text-slate-400 mt-0.5 leading-snug">${item.desc}</div>
+            </div>
+            <button onclick="buySanctuaryItem('${item.id}')" ${has || !canBuy ? 'disabled' : ''} class="min-h-[38px] px-3 py-1.5 rounded-lg font-mono text-xs font-bold shrink-0 ${
+              has ? 'bg-emerald-500/20 border border-emerald-400/60 text-emerald-200'
+              : canBuy ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 font-black'
+              : 'bg-slate-900 border border-slate-800 text-slate-500 cursor-not-allowed'
+            }">
+              ${has ? '✓ INSTALLED' : `BUY (₡${item.cost})`}
+            </button>
+          </div>`;
+      }).join('');
+    }
+
+    function shareDetectiveCard(caseRun = null) {
+      const rank = typeof getDetectiveRank === 'function' ? getDetectiveRank() : 'Detective';
+      const streak = (replayMeta && replayMeta.dailyStreak) || 0;
+      const corkDone = Array.isArray(CORKBOARD_DEDUCTIONS) ? CORKBOARD_DEDUCTIONS.filter(d => state.flags.has(d.id)).length : 0;
+      const ceDone = CROSS_EXAM_CASES.filter(c => state.flags.has('CE_BROKEN_' + c.id)).length;
+      const chromeSlots = augState && augState.equipped ? Object.values(augState.equipped).filter(Boolean).length : 0;
+      const lines = [
+        '🕵️ NOEN: THE GRAY NOISE — Elyria, 2045',
+        `${rank} • 🔥 ${streak}d Daily Streak`,
+        caseRun
+          ? `${caseRun.isDaily ? '📅 Daily Case' : '🔍 Forensics'}: ${'★'.repeat(caseRun.stars || 1)}${'☆'.repeat(3 - (caseRun.stars || 1))} (${caseRun.score} pts)${caseRun.blackout ? ' 🔦 Blackout' : ''}`
+          : `🧠 Memory Loss: ${state.memoryLoss}% | ⚖️ Cross-Exams: ${ceDone}/3`,
+        `🔗 Corkboard: ${corkDone}/${CORKBOARD_DEDUCTIONS.length} | 🦾 Chrome: ${chromeSlots}/3 Slots`,
+        'Play free: https://www.sagaeon.com/noen-demo/'
+      ];
+      const text = lines.join('\n');
+      if (SFX && SFX.click) SFX.click();
+      if (navigator.share) {
+        navigator.share({ title: 'NOEN: The Gray Noise — Detective Dossier', text }).catch(() => {});
+        showToast('📤', 'CASE CARD SHARED!', 'Ready to post on Discord, X, or itch.io', 'emerald');
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('📋', 'CASE CARD COPIED!', 'Paste your spoiler-free score anywhere!', 'emerald'))
+          .catch(() => showToast('📤', 'DETECTIVE CARD READY', text.split('\n')[1], 'cyan'));
+      } else {
+        showToast('📤', 'DETECTIVE CARD READY', lines[1], 'cyan');
+      }
+    }
+
     document.addEventListener('keydown', (e) => {
       if (e.target && ['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
       const k = e.key.toLowerCase();
@@ -10749,9 +11241,10 @@
       else if (k === 's') openSettingsModal();
       else if (k === 'v') toggleCinemaFullscreen();
       else if (k === 'h') openTranscriptModal();
+      else if (k === 'x') openCrossExamHub();
       else if (e.key === 'Escape') {
         if (SFX && SFX.setTension) SFX.setTension(false);
-        ['modal-tablet', 'modal-corkboard', 'modal-forensic', 'modal-augs', 'modal-jukebox', 'modal-settings', 'modal-transcript'].forEach(id => {
+        ['modal-tablet', 'modal-corkboard', 'modal-forensic', 'modal-augs', 'modal-jukebox', 'modal-settings', 'modal-transcript', 'modal-cross-exam', 'modal-sanctuary-shop'].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.classList.add('hidden');
         });
@@ -10760,6 +11253,7 @@
     loadAugState();
     loadReplayMeta();
     syncCorkboardCounts();
+    syncV18Meta();
     renderTabletMeta();
     if (typeof SETTINGS !== 'undefined') SETTINGS.applyAll();
     if (typeof VOICE !== 'undefined') VOICE.syncUI();
