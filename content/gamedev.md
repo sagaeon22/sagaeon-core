@@ -20,12 +20,12 @@ description: "Upcoming Unreal Engine 5 & 2.5D game development initiatives by SA
 <img src="{{< relurl "images/noen-steam-capsule.jpg" >}}" alt="NOEN: The Gray Noise — Official Steam Key Art Concept (Elyria, 2045)" loading="lazy" style="width: 100%; display: block; height: auto;">
 </div>
 <div>
-<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.5rem;">// PLAYABLE EDITION v11.0 · MISSIONS 01–04 · LORE CODEX · 20 ACHIEVEMENTS · 16 PORTRAITS · ELYRIA, 2045</span>
+<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.5rem;">// PLAYABLE EDITION v18.1 · MISSIONS 01–04 · LORE CODEX · 20 ACHIEVEMENTS · 16 PORTRAITS · ELYRIA, 2045</span>
 <h3 style="margin: 0 0 0.85rem 0; color: #fff; font-family: 'Audiowide', sans-serif; font-size: 1.5rem; letter-spacing: 1px;">NOEN: The Gray Noise</h3>
 <p style="color: var(--text-main); font-size: 0.95rem; line-height: 1.65; margin: 0 0 0.9rem 0;">In rain-drenched <strong>Elyria, 2045</strong>, detective <strong>Noen</strong> investigates locked-room cyber crimes, rival megacorporations, and rogue AIs beyond <strong>The Static Veil</strong> using acoustic scanning, tactile detective puzzles, and glowing <strong>Elder Futhark Power Runes</strong> — at the permanent cost of his own memories.</p>
 <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin: 0 0 1.4rem 0;">Play all <strong>4 Main Missions (01–04)</strong> plus <strong>6 World Map Missions (A–F)</strong> across the isometric <strong>Elyria City Map</strong> — including <strong>Cartagena Pier 9</strong> (rescue <strong>Echo</strong>!), <strong>Salton Flats</strong> (Los Errantes logic grid), <strong>La Jolla Crest</strong> (Lux-Veritas cipher), <strong>NeuraSync Clinic</strong> (<em>The Dusk Strain</em>), <strong>CircuitWave Plant</strong> (<em>The Wire-Free</em>), and <strong>Beyond The Static Veil</strong> (vs. rogue AI <strong>NULL-09</strong>) — now featuring a step-by-step <strong>Mission Focus Tracker</strong>, built-in <strong>Lore Codex</strong>, <strong>20 Unlockable Achievements</strong>, 16 painted character portraits, 16 hand-painted graphic-novel backdrops, all 3 Major Endings, and automatic browser save.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
-<a href="{{< relurl "noen-demo/" >}}" class="btn-nexus" data-en="▶ Play NOEN Full Edition (v11.0) →" data-es="▶ Jugar NOEN Edición Completa (v11.0) →" style="display: inline-block; padding: 0.75rem 1.35rem; border: 1px solid var(--neon-cyan); color: #060913; background: var(--neon-cyan); font-weight: 700; text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px;">▶ Play NOEN Full Edition (v11.0) →</a>
+<a href="{{< relurl "noen-demo/" >}}" class="btn-nexus" data-en="▶ Play NOEN Full Edition (v18.1) →" data-es="▶ Jugar NOEN Edición Completa (v18.1) →" style="display: inline-block; padding: 0.75rem 1.35rem; border: 1px solid var(--neon-cyan); color: #060913; background: var(--neon-cyan); font-weight: 700; text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px;">▶ Play NOEN Full Edition (v18.1) →</a>
 <a href="{{< relurl "projects/" >}}" class="btn-nexus" style="display: inline-block; padding: 0.75rem 1.2rem; border: 1px solid var(--neon-cyan); color: var(--neon-cyan); text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(0, 255, 204, 0.04);">View Pitch &amp; Lookdev →</a>
 <a href="#noen-feedback" class="btn-nexus" style="display: inline-block; padding: 0.75rem 1.2rem; border: 1px solid #334155; color: #e2e8f0; text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(15, 23, 42, 0.75);">💬 Playtest Feedback ↓</a>
 <a href="{{< relurl "contact/" >}}" class="btn-nexus" style="display: inline-block; padding: 0.75rem 1.2rem; border: 1px solid #334155; color: var(--text-main); text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase; letter-spacing: 1px; background: rgba(10, 10, 12, 0.6);">Collaborate / Inquire →</a>
@@ -66,7 +66,7 @@ description: "Upcoming Unreal Engine 5 & 2.5D game development initiatives by SA
 <div class="featured-project-showcase" style="background: rgba(10, 10, 12, 0.65); border: 1px solid #1e293b; border-radius: 6px; padding: 2rem; margin-top: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
 <span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.5rem;">// FULL CAST : 16 GRAPHIC-NOVEL CHARACTER PORTRAITS · ELYRIA, 2045</span>
 <h3 style="margin: 0 0 0.6rem 0; color: #fff; font-family: monospace; letter-spacing: 0.5px;">The Full Cast of <em>NOEN: The Gray Noise</em></h3>
-<p style="color: #a0a0a5; font-size: 0.9rem; margin: 0 0 1.4rem 0; line-height: 1.6;">2D stylized cel-shaded portraits built for dialogue cards, memory-loss state shifts, the built-in Lore Codex, and every region of the playable v11.0 edition.</p>
+<p style="color: #a0a0a5; font-size: 0.9rem; margin: 0 0 1.4rem 0; line-height: 1.6;">2D stylized cel-shaded portraits built for dialogue cards, memory-loss state shifts, the built-in Lore Codex, and every region of the playable v18.1 edition.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
 <div style="border: 1px solid #334155; border-radius: 6px; overflow: hidden; background: #070b14;">
 <img src="{{< relurl "images/portraits/noen.jpg" >}}" alt="Noen — Detective Portrait (Elyria, 2045)" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;">
@@ -184,7 +184,7 @@ description: "Upcoming Unreal Engine 5 & 2.5D game development initiatives by SA
 </div>
 
 <div class="featured-project-showcase" style="background: rgba(10, 10, 12, 0.65); border: 1px solid #1e293b; border-radius: 6px; padding: 2rem; margin-top: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
-<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.5rem;">// ILLUSTRATED 2.5D ENVIRONMENTS · LIVE IN PLAYABLE v11.0</span>
+<span style="display: block; font-family: monospace; font-size: 0.8rem; color: var(--neon-cyan); letter-spacing: 1px; margin-bottom: 0.5rem;">// ILLUSTRATED 2.5D ENVIRONMENTS · LIVE IN PLAYABLE v18.1</span>
 <h3 style="margin: 0 0 0.6rem 0; color: #fff; font-family: monospace; letter-spacing: 0.5px;">World Regions &amp; Cityscapes of <em>Elyria, 2045</em></h3>
 <p style="color: #a0a0a5; font-size: 0.9rem; margin: 0 0 1.4rem 0; line-height: 1.6;">Painted 16:9 graphic-novel backdrops powering every scene in the playable browser edition and serving as 2.5D camera-projected plates for Unreal Engine 5.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
@@ -309,7 +309,7 @@ description: "Upcoming Unreal Engine 5 & 2.5D game development initiatives by SA
 <p style="color: #94a3b8; font-size: 0.88rem; line-height: 1.6; margin: 0 0 1.5rem 0;">Played Case 01 or finished the full 4-mission arc? Send honest feedback directly to my studio inbox below — bugs, favorite puzzles, pacing notes, or which ending you reached!</p>
 
 <form id="noen-feedback-form" action="https://formspree.io/f/xkoloavq" method="POST" style="font-family: monospace; max-width: 680px;">
-  <input type="hidden" name="_subject" value="[NOEN Playtest Feedback] Elyria 2045 Prototype v11.0">
+  <input type="hidden" name="_subject" value="[NOEN Playtest Feedback] Elyria 2045 Prototype v18.1">
   <input type="hidden" name="source" value="sagaeon.com/gamedev#noen-feedback">
 
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.15rem;">

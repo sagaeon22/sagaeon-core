@@ -37,6 +37,12 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
+      - name: Setup Node.js for NOEN QA Gate
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run NOEN QA & Regression Audit
+        run: node scripts/noen-audit.mjs
       - name: Build with Hugo
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
