@@ -1,0 +1,85 @@
+name: NOEN Daily Watchdog (QA + itch.io Build)
+
+on:
+  schedule:
+    # Runs daily at 13:00 UTC (8:00 AM EST / 5:00 AM PST)
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: "noen-daily-watchdog"
+  cancel-in-progress: true
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Playwright & Pillow
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright pillow
+          playwright install chromium
+
+      - name: Run NOEN Full QA & Headless Browser Audit
+        id: audit
+        run: |
+          set -o pipefail
+          node scripts/noen-audit.mjs --browser 2>&1 | tee /tmp/noen-audit.log
+
+      - name: Run Asset Pipeline Check
+        run: |
+          set -o pipefail
+          python3 scripts/noen-asset-sync.py --check 2>&1 | tee -a /tmp/noen-audit.log
+
+      - name: Build Synced itch.io HTML5 Package
+        run: bash scripts/noen-pack-itch.sh
+
+      - name: Upload itch.io ZIP Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: noen-itch-web-bundle
+          path: dist/NOEN_itch_web_*.zip
+          retention-days: 14
+
+      - name: Report Failure via GitHub Issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          TITLE="[NOEN Watchdog] Daily QA Audit Failed"
+          LOG_TAIL="$(tail -n 60 /tmp/noen-audit.log 2>/dev/null || echo 'Audit failed before producing log output.')"
+          EXISTING="$(gh issue list --repo "${{ github.repository }}" --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')"
+          BODY=$(cat <<EOF
+          The scheduled **NOEN Daily Watchdog** detected a failure.
+
+          - **Workflow Run:** $RUN_URL
+          - **Commit:** \`${{ github.sha }}\`
+
+          \`\`\`
+          $LOG_TAIL
+          \`\`\`
+          EOF
+          )
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --repo "${{ github.repository }}" --body "$BODY"
+          else
+            gh issue create --repo "${{ github.repository }}" --title "$TITLE" --body "$BODY"
+          fi
